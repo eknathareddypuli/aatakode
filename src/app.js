@@ -145,7 +145,7 @@
     void rk;
   }
   function renderFooter() {
-    $("#ftr").innerHTML = '<div class="row spread"><span>AataKode · <a href="https://eknathalabs.com">EknathaLabs</a> · MIT licensed · no ads, no tracking, progress stays on your device.</span><span><a href="#/playfair">Play fair</a> · <a href="#/calm">Calm &amp; settings</a> · <a href="#/install">Install offline</a> · <a href="#/about">Free-for-all promise</a></span></div>';
+    $("#ftr").innerHTML = '<div class="row spread"><span>AataKode · <a href="https://eknathalabs.com">EknathaLabs</a> · MIT licensed · no ads, no tracking, progress stays on your device.</span><span><a href="#/playfair">Play fair</a> · <a href="#/calm">Calm &amp; settings</a> · <a href="#/install">Install offline</a> · <a href="#/privacy">Privacy</a> · <a href="#/about">Free-for-all promise</a></span></div>';
   }
 
   /* ------------------------------------------------------------ views */
@@ -156,11 +156,19 @@
   let cleanups = [];
   const onLeave = (fn) => cleanups.push(fn);
 
+  let errToastAt = 0;
+  const softErr = () => { const n = Date.now(); if (n - errToastAt < 8000) return; errToastAt = n; try { toast("Something went wrong. Your progress is safe. Reload if the page looks stuck."); } catch (e) { /* ignore */ } };
+  window.addEventListener("error", (e) => { if (e && e.message && !/ResizeObserver/.test(e.message)) softErr(); });
+  window.addEventListener("unhandledrejection", softErr);
+
   function route() {
     cleanups.forEach((f) => { try { f(); } catch (e) { /* ignore */ } }); cleanups = [];
     const hash = location.hash.replace(/^#\/?/, "") || "home", parts = hash.split("/"), name = parts[0], arg = parts.slice(1).join("/");
-    renderHeader(VIEWS[name] ? name : "home");
-    const view = $("#view"); (VIEWS[name] || VIEWS.home)(view, arg);
+    const known = !!VIEWS[name] && name !== "notfound";
+    renderHeader(known ? name : "home");
+    const view = $("#view");
+    try { (known ? VIEWS[name] : VIEWS.notfound)(view, arg || name); }
+    catch (e) { view.innerHTML = '<div class="card" role="alert"><h2>This page hit a problem</h2><p>Your progress is saved on this device and is not affected. Go back and try again, or reload the page.</p><div class="row"><a class="btn primary" href="#/home">Home</a><button class="btn" id="reloadBtn">Reload</button></div></div>'; const rb = $("#reloadBtn"); if (rb) rb.onclick = () => location.reload(); if (window.console) console.error(e); }
     window.scrollTo(0, 0); H("route", name, arg);
   }
 
@@ -675,6 +683,17 @@
   };
 
   /* ---- about */
+  VIEWS.notfound = function (v, what) {
+    v.innerHTML = '<div class="card" role="alert"><h2>🦜 Chilaka cannot find that page</h2><p>There is nothing at <code>' + esc(String(what || "").slice(0, 60)) + '</code>. The link may be old or mistyped.</p><div class="row"><a class="btn primary" href="#/home">Home</a><a class="btn" href="#/map">Open the map</a><a class="btn" href="#/path">My path</a></div></div>';
+  };
+  VIEWS.privacy = function (v) {
+    v.innerHTML = '<h2>Privacy</h2><div class="card"><p><b>Short version:</b> AataKode has no accounts, no ads, no analytics and no tracking. It does not send your code or progress anywhere.</p>' +
+      '<h3>What is stored, and where</h3><ul><li>Your progress, settings, drafts and streak live in this browser\'s local storage on this device only.</li><li>Nothing is uploaded. Backups are files you export yourself, and a teacher card is text you copy and share yourself.</li><li>Your code runs in your browser. Web missions run in a sandbox that cannot reach the network or this site.</li></ul>' +
+      '<h3>The one network request</h3><p>The first time you run Python, the Python engine (Pyodide) is downloaded from the public jsDelivr CDN and then cached on your device for offline use. jsDelivr can see your IP address and browser details when that file is fetched, as with any file download. The site itself is hosted on GitHub Pages, which keeps ordinary server logs.</p>' +
+      '<h3>Your controls</h3><ul><li>Profile → Your data: export a backup, import one, or clear all progress.</li><li>Clearing this site\'s data in your browser settings also removes everything.</li></ul>' +
+      '<h3>Children</h3><p>There is no sign-up and no personal information is collected, so there is nothing to share about a child. Teachers can use the teacher card without student accounts.</p>' +
+      '<h3>Changes and contact</h3><p>If this ever changes, for example when optional cloud sync is added, it will be opt-in and this page will say so first. Questions: see <a href="https://eknathalabs.com">EknathaLabs</a>.</p><p class="muted">Last updated: 30 November 2026.</p></div>';
+  };
   VIEWS.about = function (v) {
     v.innerHTML = '<h2>About AataKode</h2><div class="grid g2"><div class="card"><h3>The promise</h3><p>Every lesson, project, badge and class tool is free, forever. No ads, no tracking, no locked missions.</p><p class="muted">Premium is planned only for things that cost money to run: cloud sync across devices, an unlimited AI tutor, human code review, and private groups. It is not available yet, and it will never gate learning.</p></div>' +
       '<div class="card"><h3>How your data works</h3><p>Your progress is stored in this browser. Export it from your Profile to back it up or move it. Nothing is uploaded; the Python engine runs inside your browser.</p></div>' +
