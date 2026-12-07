@@ -124,18 +124,18 @@
 
   /* ---------------------------------------------------------------- culture: places, festivals, muggu */
   FX.PLACES = [
-    { n: "Hampi", st: "Karnataka", fact: "Ruins of the Vijayanagara capital, with a famous stone chariot." },
-    { n: "Lepakshi", st: "Andhra Pradesh", fact: "A temple known for its hanging pillar and a huge monolithic Nandi." },
-    { n: "Tirupati", st: "Andhra Pradesh", fact: "Home of the Venkateswara temple on the Tirumala hills." },
-    { n: "Madurai", st: "Tamil Nadu", fact: "The Meenakshi temple rises in towers of painted sculpture." },
-    { n: "Thanjavur", st: "Tamil Nadu", fact: "The Brihadisvara temple, built by the Cholas, is a World Heritage Site." },
-    { n: "Mysuru", st: "Karnataka", fact: "Its palace is lit with thousands of bulbs during Dasara." },
-    { n: "Kochi", st: "Kerala", fact: "Chinese fishing nets line the old harbour." },
-    { n: "Araku", st: "Andhra Pradesh", fact: "A hill valley known for its coffee." },
-    { n: "Charminar", st: "Telangana", fact: "A 1591 monument with four minarets in the heart of Hyderabad." },
-    { n: "Alappuzha", st: "Kerala", fact: "Houseboats glide through its backwaters." },
-    { n: "Mahabalipuram", st: "Tamil Nadu", fact: "Rock-cut temples and a shore temple by the sea." },
-    { n: "Gandikota", st: "Andhra Pradesh", fact: "A gorge on the Penna river, often called India's Grand Canyon." },
+    { n: "Riverside", fact: "A calm block by the water, close to the waterfront." },
+    { n: "Old Quarter", fact: "Narrow lanes between the market and the cafe." },
+    { n: "Garden Row", fact: "Trees and benches under the maglev line." },
+    { n: "Maglev Stop", fact: "Trains glide past on a cushion of magnets." },
+    { n: "Market Lane", fact: "Fresh flowers and fruit, delivered by drone." },
+    { n: "Park Edge", fact: "Next to the lake, where the hover-boats float." },
+    { n: "Bay Walk", fact: "A path along the water where dolphins sometimes jump." },
+    { n: "Tech Mile", fact: "Glass towers with glowing rooftop rings." },
+    { n: "Arena Gate", fact: "Floodlights switch on at dusk." },
+    { n: "Canal Bridge", fact: "Self-driving pods cross every few minutes." },
+    { n: "Rooftop Row", fact: "Air taxis land on the pads up here." },
+    { n: "Plaza East", fact: "The sky port is just beyond the fog." },
   ];
   FX.festivalCard = function () {
     var f = AK.festivalFor(new Date()); if (!f) return ""; var lang = S().settings.lang;
@@ -180,7 +180,7 @@
         else if (f.decor === "kolam") o += '<g transform="translate(480,356) scale(.45)">' + FX.muggu(1, 1).replace(/<svg[^>]*>/, "").replace("</svg>", "") + "</g>";
         o += '<text class="festbanner" x="480" y="18" font-size="13" text-anchor="middle" fill="#fff">' + esc(f.icon + " " + AK.festivalName(f, S().settings.lang) + " " + f.icon) + "</text>";
       }
-      FX.PLACES.forEach(function (p, i) { o += '<text class="plname" x="' + (52 + i * 76) + '" y="426" font-size="9" text-anchor="middle">' + esc(p.n) + "</text>"; });
+      FX.PLACES.forEach(function (p, i) { o += '<text class="plname" x="' + (52 + i * 76) + '" y="548" font-size="9" text-anchor="middle">' + esc(p.n) + "</text>"; });
     } catch (e) { /* decoration is optional */ }
     return svg.replace(/<\/svg>\s*$/, '<g class="overlay">' + o + "</g></svg>");
   };
@@ -188,7 +188,7 @@
   var panelObs = null;
   function watchPlots() {
     if (panelObs) { panelObs.disconnect(); panelObs = null; } var p = $("#plotPanel"); if (!p) return;
-    var add = function () { if ($(".culture", p) || p.hidden) return; var m = /Plot (\d+)/.exec(p.textContent); if (!m) return; var pl = FX.PLACES[Number(m[1]) - 1]; if (pl) p.insertAdjacentHTML("afterbegin", '<div class="culture muted">📍 <b>' + esc(pl.n) + "</b>, " + esc(pl.st) + ": " + esc(pl.fact) + "</div>"); };
+    var add = function () { if ($(".culture", p) || p.hidden) return; var m = /Plot (\d+)/.exec(p.textContent); if (!m) return; var pl = FX.PLACES[Number(m[1]) - 1]; if (pl) p.insertAdjacentHTML("afterbegin", '<div class="culture muted">📍 <b>' + esc(pl.n) + "</b>: " + esc(pl.fact) + "</div>"); };
     panelObs = new MutationObserver(function () { panelObs.disconnect(); add(); panelObs.observe(p, { childList: true }); }); panelObs.observe(p, { childList: true }); add();
   }
 

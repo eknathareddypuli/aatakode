@@ -528,6 +528,83 @@ body{padding-bottom:64px}
 /* v7.1 mobile */
 .grid>*,#leftpane,#midpane,#rightpane,aside.card{min-width:0}
 .learnfirst,.learnfirst *{max-width:100%}.learnfirst pre,.card pre{overflow-x:auto}
+
+/* v8: futuristic city village */
+.ct-tw{transform-box:fill-box;transform-origin:85% 95%;animation:ct-tw 1.6s ease-in-out infinite}
+.ct-hd{transform-box:fill-box;transform-origin:50% 100%;animation:ct-hd 2.6s ease-in-out infinite}
+.ct-gz{transform-box:fill-box;transform-origin:20% 30%;animation:ct-gz 5s ease-in-out infinite}
+.ct-lg1,.ct-lg2{transform-box:fill-box;transform-origin:50% 0}
+.ct-lg1{animation:ct-lg .6s ease-in-out infinite alternate}
+.ct-lg2{animation:ct-lg .6s ease-in-out infinite alternate-reverse}
+.ct-cl{transform-box:fill-box;transform-origin:50% 100%;animation:ct-cl 1s ease-in-out infinite alternate}
+.ct-rot{transform-box:fill-box;transform-origin:50% 50%;animation:ct-rot .12s linear infinite alternate}@keyframes ct-rot{from{transform:scaleX(1)}to{transform:scaleX(.35)}}.ct-pod{animation:ct-pod 18s linear infinite}@keyframes ct-pod{from{transform:translateX(0)}to{transform:translateX(600px)}}.ct-podr{animation:ct-podr 22s linear infinite}@keyframes ct-podr{from{transform:translateX(600px)}to{transform:translateX(0)}}.ct-sway{transform-box:fill-box;transform-origin:50% 100%;animation:ct-sw 5s ease-in-out infinite alternate}
+.ct-hop{animation:ct-hop 3.2s ease-in-out infinite}
+.ct-walk{animation:ct-walk 14s linear infinite}
+.ct-walkh{animation:ct-walkh 22s linear infinite}
+.ct-scut{animation:ct-scut 5s ease-in-out infinite}
+.ct-drift{animation:ct-drift 9s ease-in-out infinite alternate}
+.ct-bob{animation:ct-bob 2.4s ease-in-out infinite}
+.ct-swing{animation:ct-swing 2.2s ease-in-out infinite alternate}
+.ct-dol{animation:ct-dol 6s ease-in-out infinite}
+.ct-fish{animation:ct-fish 7s ease-in-out infinite}
+.ct-train{animation:ct-train 16s linear infinite}
+.ct-cloud{animation:ct-cloud 60s linear infinite}
+.ct-steam{animation:ct-steam 2.4s ease-out infinite}
+.ct-rip{transform-box:fill-box;transform-origin:50% 50%;animation:ct-rip 4s ease-out infinite}
+.ct-fog{animation:ct-fogd 12s ease-in-out infinite alternate;transition:opacity 1.4s}
+.ct-wave{animation:ct-wave 3s ease-in-out infinite alternate}
+.ct-blink{animation:ct-blink 1.6s steps(2) infinite}
+.star{animation:ct-star 3s ease-in-out infinite alternate}
+.ct-gull{animation:ct-gull 18s linear infinite}
+.ct-cont{animation:ct-cont 6s ease-in-out infinite alternate}
+.ct-pop{animation:ct-pop .6s cubic-bezier(.3,1.6,.5,1)}
+.ct-sp{animation:ct-sp .8s ease-out forwards}
+@keyframes ct-tw{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+@keyframes ct-hd{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes ct-gz{0%,60%,100%{transform:rotate(0)}75%,90%{transform:rotate(22deg)}}
+@keyframes ct-lg{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes ct-cl{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+@keyframes ct-sw{from{transform:rotate(-2deg)}to{transform:rotate(3deg)}}
+@keyframes ct-hop{0%,55%,100%{transform:translateY(0)}65%{transform:translateY(-9px)}75%{transform:translateY(0)}85%{transform:translateY(-5px)}}
+@keyframes ct-walk{0%{transform:translateX(0) scaleX(1)}48%{transform:translateX(60px) scaleX(1)}50%{transform:translateX(60px) scaleX(-1)}98%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+@keyframes ct-walkh{0%{transform:translateX(0) scaleX(1)}48%{transform:translateX(90px) scaleX(1)}50%{transform:translateX(90px) scaleX(-1)}98%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+@keyframes ct-scut{0%,10%{transform:translateX(-18px)}40%,60%{transform:translateX(18px)}90%,100%{transform:translateX(-18px)}}
+@keyframes ct-drift{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+@keyframes ct-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(2.5px)}}
+@keyframes ct-swing{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes ct-dol{0%,55%,100%{transform:translate(-34px,4px) rotate(-70deg);opacity:0}58%{opacity:1}75%{transform:translate(0,-34px) rotate(0);opacity:1}92%{transform:translate(34px,4px) rotate(70deg);opacity:1}94%{opacity:0}}
+@keyframes ct-fish{0%,70%,100%{transform:translate(-14px,2px) rotate(-60deg);opacity:0}72%{opacity:1}82%{transform:translate(0,-16px) rotate(0);opacity:1}92%{transform:translate(14px,2px) rotate(60deg);opacity:1}94%{opacity:0}}
+@keyframes ct-train{from{transform:translateX(-150px)}to{transform:translateX(700px)}}
+@keyframes ct-cloud{from{transform:translateX(-120px)}to{transform:translateX(720px)}}
+@keyframes ct-steam{0%{transform:translateY(0);opacity:.7}100%{transform:translateY(-14px);opacity:0}}
+@keyframes ct-rip{0%{transform:scale(.3);opacity:.7}100%{transform:scale(1.2);opacity:0}}
+@keyframes ct-fogd{from{transform:translateX(-8px)}to{transform:translateX(10px)}}
+@keyframes ct-wave{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+@keyframes ct-blink{0%{opacity:1}50%{opacity:.15}}
+@keyframes ct-star{from{opacity:.25}to{opacity:1}}
+@keyframes ct-gull{from{transform:translateX(-60px)}to{transform:translateX(740px)}}
+@keyframes ct-cont{from{transform:translateY(0)}to{transform:translateY(8px)}}
+@keyframes ct-pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes ct-sp{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ctown *{animation:none!important}}body.zen .ctown *{animation:none!important}
+.ct-spin{transform-box:fill-box;transform-origin:50% 50%;animation:ct-spin 7s linear infinite}@keyframes ct-spin{to{transform:rotate(360deg)}}
+.ct-peek{animation:ct-peek 3.6s ease-in-out infinite}@keyframes ct-peek{0%,55%,100%{transform:translateY(12px)}70%,88%{transform:translateY(0)}}
+.ct-fan{transform-box:fill-box;transform-origin:50% 100%;animation:ct-fan 6s ease-in-out infinite}@keyframes ct-fan{0%,100%{transform:scale(.8)}40%,70%{transform:scale(1)}}
+.ct-heart{animation:ct-bob 1.8s ease-in-out infinite}
+.ct-pulse{transform-box:fill-box;transform-origin:50% 50%;animation:ct-pulse 1.4s ease-out 3}@keyframes ct-pulse{0%{transform:scale(.9)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+.ctown .cttag{cursor:pointer;outline:none}.ctown .cttag:hover rect,.ctown .cttag:focus rect{fill-opacity:1;stroke:var(--gold);stroke-width:1.5}
+.ctown .cttag text,.ctown .ctsign{font-size:11px;font-weight:600;fill:#fff;pointer-events:none}
+.ctown .ctpet{cursor:pointer;outline:none}.ctown .ctpet:focus{filter:drop-shadow(0 0 3px #ffd84a)}
+.ctlegend{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.ctchip{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .6rem .25rem .4rem;border:1px solid var(--line,rgba(127,127,127,.35));border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.85rem;cursor:pointer}
+.ctchip:hover,.ctchip:focus-visible{border-color:var(--gold)}
+.ctchip .ring{width:16px;height:16px;border-radius:50%;background:conic-gradient(#f5b942 calc(var(--p)*1%),rgba(127,127,127,.3) 0)}
+.ctchip.full .ring{background:#4ade80}
+.ctchip.lock{opacity:.75}
+@media(max-width:700px){.ctown .cttag{display:none}}
+@media(min-width:701px){.ctlegend.only-mobile{display:none}}
+
+body.zen .ctown *{animation:none!important}
 </style>
 </head>
 <body>
@@ -862,6 +939,7 @@ body{padding-bottom:64px}
     out.shop = out.shop || {}; for (const id in inc.shop || {}) out.shop[id] = Math.max(out.shop[id] || 0, inc.shop[id]);
     out.village = out.village || { plots: [], seen: {} };
     if (((inc.village || {}).plots || []).filter(Boolean).length > (out.village.plots || []).filter(Boolean).length) out.village.plots = inc.village.plots.slice();
+    if ((inc.village || {}).fog) out.village.fog = 1;
     out.village.seen = Object.assign({}, (inc.village || {}).seen || {}, out.village.seen || {});
     if (!out.companion && inc.companion) out.companion = inc.companion;
     if (!out.placed && inc.placed) out.placed = inc.placed;
@@ -2139,10 +2217,21 @@ body{padding-bottom:64px}
     { id: "field", kind: "building", icon: "🌾", en: "Paddy field", te: "వరి పొలం", cost: 8, desc: "Green rice paddies." },
     { id: "cow", kind: "building", icon: "🐄", en: "Cow", te: "ఆవు", cost: 10, desc: "Moo." },
     { id: "kite", kind: "building", icon: "🪁", en: "Kite", te: "గాలిపటం", cost: 5, desc: "Flies on a breezy day." },
+    { id: "tower", kind: "building", icon: "🏢", en: "Tower", cost: 14, desc: "Glass flats with lit windows." },
+    { id: "pad", kind: "building", icon: "🚁", en: "Air taxi pad", cost: 18, desc: "Taxis land here." },
+    { id: "charger", kind: "building", icon: "🔌", en: "Charging post", cost: 6, desc: "Power for pods and bikes." },
+    { id: "cafe", kind: "building", icon: "☕", en: "Cafe", cost: 10, desc: "Tea, steam and quiet chat." },
     { id: "udata", kind: "companion", icon: "🐿️", en: "Udata the squirrel", te: "ఉడత", cost: 15, desc: "Quick and curious." },
     { id: "nemali", kind: "companion", icon: "🦚", en: "Nemali the peacock", te: "నెమలి", cost: 25, desc: "Struts when you solve things." },
     { id: "tabelu", kind: "companion", icon: "🐢", en: "Tabelu the tortoise", te: "తాబేలు", cost: 20, desc: "Slow and steady wins." },
     { id: "kothi", kind: "companion", icon: "🐒", en: "Kothi the monkey", te: "కోతి", cost: 30, desc: "Loves a good bug hunt." },
+    { id: "pavuram", kind: "companion", icon: "🕊️", en: "Pavuram the pigeon", te: "పావురం", cost: 10, desc: "Coos when you return." },
+    { id: "chilaka", kind: "companion", icon: "🦜", en: "Chilaka the parrot", te: "చిలుక", cost: 25, desc: "Reads hints out loud." },
+    { id: "kukka", kind: "companion", icon: "🐕", en: "Kukka the dog", te: "కుక్క", cost: 22, desc: "Patrols the street." },
+    { id: "pelika", kind: "companion", icon: "🦩", en: "Pelika the pelican", te: "పెలికాన్", cost: 35, desc: "Scoops up streaks." },
+    { id: "gurram", kind: "companion", icon: "🐎", en: "Gurram the horse", te: "గుర్రం", cost: 40, desc: "Gallops on the waterfront." },
+    { id: "endra", kind: "companion", icon: "🦀", en: "Endra the crab", te: "పీత", cost: 12, desc: "Sideways thinker." },
+    { id: "alalu", kind: "companion", icon: "🐬", en: "Alalu the dolphin", te: "డాల్ఫిన్", cost: 45, desc: "Leaps in the bay." },
     { id: "enugu", kind: "companion", icon: "🐘", en: "Enugu the elephant", te: "ఏనుగు", cost: 40, desc: "Never forgets a loop." },
   ];
   const item = (id) => AK.SHOP.find((x) => x.id === id) || null;
@@ -2169,6 +2258,13 @@ body{padding-bottom:64px}
     if (AK.ownedCount(S, id) - AK.placedCount(S, id) <= 0) return { ok: false, reason: "None left in your stock. Buy another with seeds." };
     S.village.plots[plot] = id; for (let i = 0; i < AK.VILLAGE_PLOTS; i++) if (S.village.plots[i] === undefined) S.village.plots[i] = null;
     return { ok: true };
+  };
+  AK.FOG_COST = 20;
+  AK.clearFog = function (S) {
+    S.village = S.village || { plots: [], seen: {} };
+    if (S.village.fog) return { ok: false, reason: "The sky port is already clear." };
+    if (AK.seedBalance(S) < AK.FOG_COST) return { ok: false, reason: "Need " + AK.FOG_COST + " seeds to clear the fog. Solve missions to grow more." };
+    S.village.fog = 1; touch(S).spent += AK.FOG_COST; return { ok: true };
   };
   AK.removeBuilding = function (S, plot) { S.village = S.village || { plots: [], seen: {} }; S.village.plots[plot] = null; return true; };
   AK.companionStage = (S) => { const i = AK.rankFor(S.xp).index; return i >= 6 ? 3 : i >= 3 ? 2 : 1; };
@@ -6200,6 +6296,166 @@ body{padding-bottom:64px}
   };
 })();
 
+/* AataKode v8: the Village as a futuristic city. A generic city (no real places) with a tech park, maglev, arena, market, cafe, park lake,
+   waterfront and a sky port. Each place is a skill group and shows real progress. Companions are drawn when adopted. Air taxis, drones
+   and self-driving pods move about. Plots with your own buildings sit on the plaza below. Replaces FX.villageSvg; feel.js and feel4.js
+   still add weather, festival decoration and lit plots on top of it. */
+(function () {
+  "use strict";
+  var C = window.AK_CORE, AK = window.AK, FX = window.AK_FX;
+  if (!C || !FX) return;
+  var esc = C.esc, DATA = C.DATA;
+  var Z = {};
+  function put(id, h) { Z[id] = (Z[id] || "") + h; }
+  var MOODS={
+dawn:{s1:"#8c7ab8",s2:"#ffcfa0",far:"#b9a0b8",ground:"#7fb467",sea:"#5aa3c4",sand:"#efd3a0",win:"#ffe9b0",glass:"#8aa0c0",deck:"#8d90a0",bowl:"#d3cbd0",lake:"#6aa3c4",bank:"#b3a074",plaza:"#cfc0a4",ov:"rgba(255,160,120,.08)",go:".25",so:".12",co:".9",wo:".7"},
+day:{plaza:"#cdbf9f",s1:"#6fbfee",s2:"#cdeaf7",far:"#b2c7d8",ground:"#8fc760",sea:"#3aa6c9",sand:"#f0d9a0",win:"#cfe9f7",glass:"#6f9fc4",deck:"#9aa0ad",bowl:"#cfd3dc",lake:"#4aa0c7",bank:"#b9a874",ov:"rgba(0,0,0,0)",go:"0",so:"0",co:"1",wo:".55"},
+dusk:{plaza:"#a89478",s1:"#6a4a9c",s2:"#f6a56a",far:"#8a6aa0",ground:"#6f9a52",sea:"#5a7fb0",sand:"#d9b98a",win:"#ffd97a",glass:"#7a7fa8",deck:"#7d7487",bowl:"#b7a9b8",lake:"#5d7fae",bank:"#a08f6c",ov:"rgba(120,40,90,.14)",go:".6",so:".25",co:".8",wo:".9"},
+night:{plaza:"#4a4638",s1:"#0f1a3d",s2:"#2b3a73",far:"#2a3460",ground:"#355a3f",sea:"#1b4a73",sand:"#8f8470",win:"#ffe08a",glass:"#3a4e78",deck:"#3b4054",bowl:"#6b7188",lake:"#1d4f78",bank:"#5d5640",ov:"rgba(5,10,40,.38)",go:"1",so:"1",co:".25",wo:"1"}
+};
+var SUN={dawn:[100,206,26,"#ffc46b"],day:[590,70,22,"#ffe27a"],dusk:[560,238,26,"#ff9a3c"],night:[96,58,15,"#f3f0d8"]};
+
+  var i,h;
+h="";for(i=0;i<16;i++)h+='<circle class="star" style="animation-delay:-'+(i*.37)+'s" cx="'+(20+((i*173)%640))+'" cy="'+(12+((i*47)%90))+'" r="1.4" fill="#fff"/>';put("stars",h);
+h="";var fb=[[-140,50,22],[-90,40,30],[-45,36,26],[0,50,26],[40,36,34],[84,30,22],[128,44,40],[186,34,30],[230,30,44],[290,40,28],[340,32,36],[398,38,26],[440,34,42],[500,30,24],[560,40,34],[620,36,30],[684,40,28],[736,36,34],[784,40,22]];
+for(i=0;i<fb.length;i++)h+='<rect x="'+fb[i][0]+'" y="'+(268-fb[i][2]-14)+'" width="'+fb[i][1]+'" height="'+(fb[i][2]+14)+'" style="fill:var(--far)"/>';put("far",h);
+h="";for(i=0;i<6;i++)h+='<rect x="'+(190+i*90)+'" y="242" width="10" height="28" style="fill:var(--deck)"/>';put("pil",h);
+h="";for(i=0;i<9;i++)h+='<rect x="'+(6+i*15)+'" y="3" width="8" height="6" rx="1" style="fill:var(--win)"/>';put("tw",h);
+function wins(x,y,w,hh){var o="",cols=Math.floor((w-6)/10),rows=Math.floor((hh-8)/13),a,b;for(a=0;a<cols;a++)for(b=0;b<rows;b++)o+='<rect x="'+(x+5+a*10)+'" y="'+(y+6+b*13)+'" width="5" height="7" style="fill:var(--win);opacity:var(--wo)"/>';return o}
+put("it",'<rect x="30" y="168" width="38" height="100" style="fill:var(--glass)"/><rect x="72" y="140" width="46" height="128" style="fill:var(--glass)"/><rect x="122" y="200" width="28" height="68" style="fill:var(--glass)"/><rect x="72" y="140" width="46" height="5" fill="#2f4a66"/><ellipse class="ct-blink" cx="95" cy="128" rx="16" ry="3.5" fill="none" stroke="#22d3ee" stroke-width="1.6"/><ellipse cx="95" cy="122" rx="9" ry="2.5" fill="none" stroke="#22d3ee" stroke-width="1.2"/><rect x="72" y="140" width="2" height="128" fill="#22d3ee" opacity=".6"/><rect x="116" y="140" width="2" height="128" fill="#22d3ee" opacity=".6"/>'+wins(30,168,38,100)+wins(72,140,46,128)+wins(122,200,28,68));
+h="";var fx=[262,292,358,388],fy=[236,232,232,236];
+for(i=0;i<4;i++)h+='<rect x="'+(fx[i]-1.5)+'" y="'+fy[i]+'" width="3" height="'+(290-fy[i])+'" fill="#8a909c"/><rect x="'+(fx[i]-8)+'" y="'+(fy[i]-8)+'" width="16" height="8" rx="1" fill="#e5e7eb"/>';put("fl",h);
+h="";for(i=0;i<4;i++)h+='<circle cx="'+fx[i]+'" cy="'+(fy[i]-4)+'" r="13" fill="#fff6c0" opacity=".6"/><path d="M'+(fx[i]-6)+' '+(fy[i]-2)+' L325 284 L'+(fx[i]+6)+' '+(fy[i]-2)+'z" fill="#fff2b0" opacity=".16"/>';
+h+='<rect x="206" y="354" width="16" height="38" rx="8" fill="#ffcf5a" opacity=".7"/><rect x="236" y="354" width="12" height="18" fill="#ffcf5a" opacity=".8"/><rect x="254" y="354" width="12" height="18" fill="#ffcf5a" opacity=".8"/><circle cx="232" cy="352" r="22" fill="#ffd76a" opacity=".25"/>';
+for(i=0;i<3;i++)h+='<circle cx="'+(40+i*52)+'" cy="346" r="16" fill="#ffd76a" opacity=".28"/>';
+put("glow",h);
+h="";var mc=["#f5a623","#ff7a3d","#f06292","#fff","#f5a623","#e84a5f"],sx=[18,72,126];
+for(i=0;i<3;i++){var x=sx[i];h+='<rect x="'+x+'" y="374" width="46" height="20" fill="#8a5a33"/><rect x="'+(x+2)+'" y="340" width="3" height="54" fill="#5b4636"/><rect x="'+(x+41)+'" y="340" width="3" height="54" fill="#5b4636"/>';
+for(var j=0;j<6;j++)h+='<rect x="'+(x+j*7.7)+'" y="340" width="7.7" height="14" fill="'+(j%2?"#fff":"#e04b4b")+'"/>';
+for(j=0;j<6;j++)h+='<circle cx="'+(x+6+j*7)+'" cy="371" r="4.4" fill="'+mc[(i*2+j)%6]+'"/>';
+h+='<path d="M'+(x+8)+' 354 v10 M'+(x+22)+' 354 v13 M'+(x+36)+' 354 v10" stroke="#f5a623" stroke-width="2" stroke-dasharray="2 2"/>'}
+h+='<path d="M16 318 Q95 332 172 318" stroke="#5b4636" stroke-width="1.6" fill="none"/><rect x="15" y="318" width="3" height="76" fill="#5b4636"/><rect x="170" y="318" width="3" height="76" fill="#5b4636"/>';
+put("mkt",h);
+h='<rect x="560" y="216" width="8" height="42" fill="#c9d1de"/><ellipse cx="564" cy="214" rx="30" ry="6" fill="#dfe5ee"/><ellipse cx="564" cy="213" rx="22" ry="3.6" fill="none" stroke="#22d3ee" stroke-width="1.4"/><circle class="ct-blink" cx="564" cy="206" r="2.4" fill="#22d3ee"/><rect x="606" y="228" width="6" height="30" fill="#c9d1de"/><ellipse cx="609" cy="227" rx="22" ry="5" fill="#dfe5ee"/><ellipse cx="609" cy="226" rx="15" ry="3" fill="none" stroke="#22d3ee" stroke-width="1.2"/><g class="ct-cont"><g transform="translate(609,212)"><rect x="-10" y="-4" width="20" height="7" rx="3" fill="#eef1f5"/><rect x="-5" y="-8" width="10" height="5" rx="2" fill="#7ad3f0"/><ellipse class="ct-rot" cx="-13" cy="-6" rx="7" ry="1.4" fill="#334155"/><ellipse class="ct-rot" cx="13" cy="-6" rx="7" ry="1.4" fill="#334155"/><\/g><\/g>';put("cranes",h);
+h="";var cc=["#d94f4f","#3e6fb0","#e8a33a","#4aa86a","#8a5ab0","#d94f4f","#3e6fb0"];for(i=0;i<7;i++)h+='<rect x="'+(554+i*12.4)+'" y="260" width="12" height="10" fill="'+cc[i]+'" stroke="#2b3a55" stroke-width=".5"/>';
+for(i=0;i<5;i++)h+='<rect x="'+(560+i*12.4)+'" y="251" width="12" height="9" fill="'+cc[(i+3)%7]+'" stroke="#2b3a55" stroke-width=".5"/>';put("conts",h);
+put("palm",'<path d="M470 400 Q474 370 480 342" stroke="#8a6a3d" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#2f8f3e"><path d="M480 342 Q500 330 508 344 Q494 338 480 342z"/><path d="M480 342 Q462 328 450 342 Q466 336 480 342z"/><path d="M480 342 Q488 322 504 322 Q490 330 480 342z"/><path d="M480 342 Q470 322 454 324 Q470 330 480 342z"/><path d="M480 342 Q482 334 492 316 Q484 332 480 342z"/><\/g><circle cx="480" cy="346" r="2.6" fill="#7a4b1f"/><circle cx="484" cy="347" r="2.6" fill="#7a4b1f"/>');
+put("lakefx",'<ellipse class="ct-rip" cx="372" cy="388" rx="40" ry="14" fill="none" stroke="#fff" stroke-width="1.2"/><ellipse class="ct-rip" style="animation-delay:-2s" cx="372" cy="388" rx="40" ry="14" fill="none" stroke="#fff" stroke-width="1.2"/><ellipse cx="412" cy="372" rx="8" ry="3" fill="#3f8f3a"/><ellipse cx="338" cy="400" rx="8" ry="3" fill="#3f8f3a"/><circle cx="338" cy="399" r="2.6" fill="#f06292"/><circle cx="412" cy="371" r="2.6" fill="#fff"/><g class="ct-drift" style="animation-duration:14s"><g transform="translate(352,382)"><g class="ct-bob"><path d="M-14 0 L14 0 Q17 4 10 6 L-10 6 Q-17 4 -14 0z" fill="#e8edf5"/><path d="M-7 0 Q0 -11 7 0z" fill="#7ad3f0"/><rect x="-13" y="6" width="26" height="2" rx="1" fill="#22d3ee"/><\/g><\/g><\/g><g transform="translate(322,396)"><g class="ct-fish"><ellipse rx="6" ry="3" fill="#f5a623"/><path d="M-5 0 L-10 -3 L-10 3z" fill="#f5a623"/><\/g><\/g>');
+
+  var A={
+udata:{n:"Udata",k:"Squirrel",c:15,vb:"-22 -36 44 40",line:"Hops ahead when you solve a mission first try.",svg:'<g class="ct-tw"><path d="M-6 -8 Q-20 -10 -16 -26 Q-10 -34 -4 -24 Q-8 -16 -3 -10z" fill="#b8692b"/><\/g><ellipse cx="2" cy="-8" rx="9" ry="6.5" fill="#c97e3c"/><circle cx="10" cy="-15" r="5.5" fill="#c97e3c"/><path d="M8 -19 L9 -25 L12 -19z" fill="#a85a22"/><circle cx="12" cy="-16" r="1.2" fill="#222"/><circle cx="15" cy="-14" r="1" fill="#5a2c10"/><ellipse cx="9" cy="-3" rx="3" ry="2" fill="#a85a22"/>',x:291,y:366,s:1,a:"ct-hop"},
+pavuram:{n:"Pavuram",k:"Pigeon",c:10,vb:"-20 -26 42 30",line:"Coos when you come back the next day.",svg:'<ellipse cx="0" cy="-8" rx="9" ry="6" fill="#9aa3ad"/><path d="M-8 -8 L-17 -4 L-8 -4z" fill="#7d8791"/><ellipse cx="5" cy="-11" rx="4" ry="2.5" fill="#6aa28f"/><g class="ct-hd"><circle cx="8" cy="-15" r="4.5" fill="#8a949e"/><path d="M12 -15 L17 -14 L12 -13z" fill="#e8b04a"/><circle cx="9.5" cy="-16" r="1" fill="#222"/><\/g><path d="M-2 -2 V0 M3 -2 V0" stroke="#d9743a" stroke-width="1.5"/>',x:244,y:320,s:1,a:""},
+billi:{n:"Billi",k:"Cat",c:18,vb:"-22 -36 44 40",line:"Naps on the cafe roof until you finish a mission.",svg:'<g class="ct-tw"><path d="M-8 -3 Q-20 -2 -18 -16" stroke="#e39a3b" stroke-width="3.5" fill="none" stroke-linecap="round"/><\/g><path d="M-8 0 Q-10 -15 0 -16 Q10 -15 8 0z" fill="#e39a3b"/><path d="M-4 -12 L-2 -8 M2 -12 L4 -8" stroke="#b9711f" stroke-width="1.3"/><g class="ct-hd"><circle cx="1" cy="-21" r="6.5" fill="#e39a3b"/><path d="M-5 -25 L-4 -32 L0 -26z M3 -26 L6 -32 L7 -24z" fill="#e39a3b"/><circle cx="-1.5" cy="-21.5" r="1.1" fill="#222"/><circle cx="3.5" cy="-21.5" r="1.1" fill="#222"/><path d="M-.5 -19 l1.5 1.4 l1.5 -1.4z" fill="#d86b6b"/><\/g>',x:206,y:320,s:1,a:""},
+chilaka:{n:"Chilaka",k:"Parrot",c:25,vb:"-14 -40 28 46",line:"Reads your hints out loud, politely.",svg:'<path d="M-3 -4 L-5 8 L1 4z" fill="#2e8f3d"/><ellipse cx="0" cy="-14" rx="5.5" ry="10" fill="#3fb34f"/><ellipse cx="1.5" cy="-11" rx="3" ry="5" fill="#f2d24b"/><path d="M-4 -16 Q-8 -10 -3 -6 Q-1 -12 -2 -16z" fill="#2e8f3d"/><g class="ct-hd"><circle cx="1" cy="-27" r="5.5" fill="#4cc25a"/><path d="M5 -29 Q11 -27 8 -22 Q6 -24 5 -25z" fill="#e5483b"/><circle cx="2.5" cy="-28" r="1.3" fill="#222"/><\/g><path d="M-2 -4 V0 M2 -4 V0" stroke="#d98a3a" stroke-width="1.6"/>',x:48,y:322,s:1,a:""},
+kukka:{n:"Kukka",k:"Dog",c:22,vb:"-24 -36 54 40",line:"Patrols the street and barks at failing tests.",svg:'<g class="ct-tw"><path d="M-12 -18 Q-20 -22 -19 -30" stroke="#b97a3d" stroke-width="3.2" fill="none" stroke-linecap="round"/><\/g><g class="ct-lg1"><rect x="-10" y="-9" width="3.5" height="9" rx="1.5" fill="#9a6429"/><rect x="6" y="-9" width="3.5" height="9" rx="1.5" fill="#9a6429"/><\/g><g class="ct-lg2"><rect x="-5" y="-9" width="3.5" height="9" rx="1.5" fill="#9a6429"/><rect x="10" y="-9" width="3.5" height="9" rx="1.5" fill="#9a6429"/><\/g><ellipse cx="0" cy="-15" rx="13" ry="7" fill="#c58b4d"/><circle cx="14" cy="-21" r="6.5" fill="#c58b4d"/><ellipse cx="20" cy="-19" rx="4" ry="3" fill="#e0b27d"/><circle cx="23" cy="-20" r="1.3" fill="#222"/><circle cx="14" cy="-23" r="1.2" fill="#222"/><path d="M9 -27 Q5 -22 8 -17 Q11 -21 11 -26z" fill="#8a5a2b"/>',x:200,y:424,s:.95,a:"ct-walk"},
+kothi:{n:"Kothi",k:"Monkey",c:30,vb:"-18 -4 40 48",line:"Swings from the market rope when you fix a bug.",svg:'<path d="M-5 14 L-1 1 M5 14 L1 1" stroke="#7a4b2a" stroke-width="3.2" stroke-linecap="round" fill="none"/><g class="ct-tw"><path d="M5 34 Q22 32 16 20 Q14 15 18 12" stroke="#7a4b2a" stroke-width="3" fill="none" stroke-linecap="round"/><\/g><ellipse cx="0" cy="26" rx="7" ry="10" fill="#7a4b2a"/><path d="M-4 35 V41 M4 35 V41" stroke="#7a4b2a" stroke-width="3" stroke-linecap="round"/><circle cx="0" cy="12" r="6.5" fill="#7a4b2a"/><circle cx="-7" cy="11" r="2.4" fill="#e8c39e"/><circle cx="7" cy="11" r="2.4" fill="#e8c39e"/><ellipse cx="0" cy="13.5" rx="4.5" ry="3.8" fill="#e8c39e"/><circle cx="-2" cy="12" r="1" fill="#222"/><circle cx="2" cy="12" r="1" fill="#222"/>',x:102,y:325,s:1,a:"ct-swing"},
+pelika:{n:"Pelika",k:"Pelican",c:35,vb:"-24 -38 58 44",line:"Scoops up your streak so it does not sink.",svg:'<ellipse cx="0" cy="-7" rx="14" ry="7" fill="#f6f3ec"/><path d="M-12 -9 Q-20 -10 -22 -5 Q-14 -4 -10 -4z" fill="#d9d4c6"/><path d="M-4 -9 Q4 -16 0 -6z" fill="#d9d4c6"/><g class="ct-hd"><path d="M8 -10 Q14 -20 10 -26" stroke="#f6f3ec" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="10" cy="-27" r="4.5" fill="#f6f3ec"/><path d="M13 -28 L30 -25 L14 -22z" fill="#f2a53a"/><path d="M14 -23 Q22 -17 30 -25z" fill="#f7c36b"/><circle cx="11" cy="-28" r="1.1" fill="#222"/><\/g>',x:392,y:392,s:1,a:"ct-drift"},
+gurram:{n:"Gurram",k:"Horse",c:40,vb:"-26 -58 62 62",line:"Gallops along the waterfront when your streak grows.",svg:'<g class="ct-tw"><path d="M-14 -30 Q-24 -26 -22 -12" stroke="#3b2a1a" stroke-width="3.5" fill="none" stroke-linecap="round"/><\/g><g class="ct-lg1"><rect x="-11" y="-18" width="3.5" height="18" rx="1.5" fill="#7a4a20"/><rect x="7" y="-18" width="3.5" height="18" rx="1.5" fill="#7a4a20"/><\/g><g class="ct-lg2"><rect x="-6" y="-18" width="3.5" height="18" rx="1.5" fill="#7a4a20"/><rect x="11" y="-18" width="3.5" height="18" rx="1.5" fill="#7a4a20"/><\/g><ellipse cx="0" cy="-26" rx="16" ry="8.5" fill="#8b5a2b"/><path d="M10 -30 L16 -46 L24 -44 L20 -28z" fill="#8b5a2b"/><ellipse cx="25" cy="-45" rx="8" ry="4.2" transform="rotate(25 25 -45)" fill="#8b5a2b"/><path d="M14 -46 Q8 -40 12 -30" stroke="#3b2a1a" stroke-width="3" fill="none"/><path d="M18 -50 L20 -56 L22 -49z" fill="#6f441b"/><circle cx="27" cy="-47" r="1.2" fill="#111"/>',x:500,y:430,s:.85,a:"ct-walkh"},
+endra:{n:"Endra",k:"Crab",c:12,vb:"-22 -26 44 30",line:"Scuttles sideways. Loves edge cases.",svg:'<path d="M-8 -6 L-17 -2 M-9 -4 L-16 2 M8 -6 L17 -2 M9 -4 L16 2" stroke="#c8402b" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="0" cy="-7" rx="10" ry="6.5" fill="#e0553a"/><path d="M-4 -12 V-16 M4 -12 V-16" stroke="#c8402b" stroke-width="1.5"/><circle cx="-4" cy="-17" r="1.7" fill="#fff"/><circle cx="4" cy="-17" r="1.7" fill="#fff"/><circle cx="-4" cy="-17" r=".8" fill="#111"/><circle cx="4" cy="-17" r=".8" fill="#111"/><g class="ct-cl"><path d="M-8 -9 L-13 -15" stroke="#c8402b" stroke-width="2.4"/><circle cx="-14" cy="-17" r="4" fill="#e0553a"/><path d="M-16 -21 L-14 -17 L-12 -21z" fill="#a8331f"/><\/g><g class="ct-cl" style="animation-delay:-.5s"><path d="M8 -9 L13 -15" stroke="#c8402b" stroke-width="2.4"/><circle cx="14" cy="-17" r="4" fill="#e0553a"/><path d="M12 -21 L14 -17 L16 -21z" fill="#a8331f"/><\/g>',x:604,y:440,s:1,a:"ct-scut"},
+alalu:{n:"Alalu",k:"Dolphin",c:45,vb:"-34 -34 70 40",line:"Leaps out of the bay when a mission clears.",svg:'<path d="M-22 -4 Q-14 -20 8 -16 Q18 -14 26 -18 L20 -9 Q10 -2 -2 -2 Q-12 0 -22 -4z" fill="#6c8ea8"/><path d="M-22 -4 Q-12 -8 6 -8 Q16 -8 22 -11 L20 -9 Q10 -2 -2 -2 Q-12 0 -22 -4z" fill="#c9dbe6"/><path d="M-2 -17 L2 -27 L7 -16z" fill="#5a7b94"/><path d="M-22 -4 L-31 -11 L-28 -2z" fill="#5a7b94"/><path d="M26 -18 L33 -16 L26 -14z" fill="#6c8ea8"/><circle cx="19" cy="-14" r="1.2" fill="#111"/>',x:520,y:334,s:1,a:"ct-dol"}
+};
+
+  var NEW = {
+    kaki: { x: 136, y: 200, s: 1, a: "", svg: '<ellipse cx="0" cy="-8" rx="9" ry="6" fill="#23272f"/><path d="M-8 -8 L-18 -3 L-8 -4z" fill="#14171c"/><g class="ct-hd"><circle cx="8" cy="-15" r="4.6" fill="#2b303a"/><path d="M12 -15 L18 -13.5 L12 -12.5z" fill="#3a3f4b"/><circle cx="9.5" cy="-16" r="1" fill="#e5e7eb"/><\/g><path d="M-2 -2 V0 M3 -2 V0" stroke="#3a3f4b" stroke-width="1.5"/>' },
+    gopal: { x: 330, y: 432, s: 1, a: "", svg: '<g class="ct-peek"><ellipse cx="0" cy="-6" rx="8" ry="9" fill="#b0824f"/><ellipse cx="2" cy="-3" rx="5" ry="4" fill="#e3c39a"/><rect x="1" y="-1" width="2" height="3" fill="#fff"/><rect x="3.4" y="-1" width="2" height="3" fill="#fff"/><circle cx="-1" cy="-9" r="1.2" fill="#222"/><circle cx="5" cy="-9" r="1.2" fill="#222"/><circle cx="-6" cy="-13" r="2.4" fill="#8a5f33"/><circle cx="7" cy="-13" r="2.4" fill="#8a5f33"/><\/g><ellipse cx="0" cy="1" rx="13" ry="4.5" fill="#6b4a2b"/>' },
+    nemali: { x: 446, y: 424, s: 1, a: "", svg: '<g class="ct-fan"><g transform="rotate(-48 -2 -12)"><ellipse cx="-2" cy="-30" rx="3.4" ry="12" fill="#2fa38d"/><circle cx="-2" cy="-38" r="2" fill="#3b5fd0"/><\/g><g transform="rotate(-24 -2 -12)"><ellipse cx="-2" cy="-30" rx="3.4" ry="12" fill="#2fa38d"/><circle cx="-2" cy="-38" r="2" fill="#3b5fd0"/><\/g><g><ellipse cx="-2" cy="-30" rx="3.4" ry="12" fill="#2fa38d"/><circle cx="-2" cy="-38" r="2" fill="#3b5fd0"/><\/g><g transform="rotate(24 -2 -12)"><ellipse cx="-2" cy="-30" rx="3.4" ry="12" fill="#2fa38d"/><circle cx="-2" cy="-38" r="2" fill="#3b5fd0"/><\/g><g transform="rotate(48 -2 -12)"><ellipse cx="-2" cy="-30" rx="3.4" ry="12" fill="#2fa38d"/><circle cx="-2" cy="-38" r="2" fill="#3b5fd0"/><\/g><\/g><ellipse cx="4" cy="-12" rx="8" ry="7" fill="#1f78a8"/><path d="M8 -14 Q13 -24 11 -30" stroke="#1f78a8" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="11" cy="-31" r="3.6" fill="#1f78a8"/><path d="M10 -34 L9 -38 M12 -34 L13 -38" stroke="#1f78a8" stroke-width="1.2"/><path d="M14 -31 L18 -30 L14 -29z" fill="#e8b04a"/><circle cx="12" cy="-32" r=".9" fill="#fff"/><path d="M2 -5 V0 M7 -5 V0" stroke="#a87a3a" stroke-width="1.5"/>' },
+    tabelu: { x: 300, y: 432, s: 1, a: "ct-drift", svg: '<path d="M-12 0 Q-12 -15 0 -15 Q12 -15 12 0z" fill="#5a8f4a"/><path d="M-6 -3 Q-5 -11 0 -13 M6 -3 Q5 -11 0 -13 M-9 -3 H9" stroke="#3f6b33" stroke-width="1.2" fill="none"/><ellipse cx="14" cy="-5" rx="5" ry="3.5" fill="#8cae6a"/><circle cx="16" cy="-6" r=".9" fill="#111"/><rect x="-9" y="-1" width="4" height="3" rx="1.5" fill="#8cae6a"/><rect x="5" y="-1" width="4" height="3" rx="1.5" fill="#8cae6a"/><path d="M-12 -2 L-16 -1 L-12 0z" fill="#8cae6a"/>' },
+    enugu: { x: 60, y: 432, s: .7, a: "ct-walk", svg: '<g class="ct-tw"><path d="M-22 -26 Q-30 -22 -28 -10" stroke="#7d8896" stroke-width="3" fill="none" stroke-linecap="round"/><\/g><g class="ct-lg1"><rect x="-16" y="-14" width="7" height="14" rx="3" fill="#7d8896"/><rect x="10" y="-14" width="7" height="14" rx="3" fill="#7d8896"/><\/g><g class="ct-lg2"><rect x="-8" y="-14" width="7" height="14" rx="3" fill="#7d8896"/><rect x="18" y="-14" width="7" height="14" rx="3" fill="#7d8896"/><\/g><ellipse cx="0" cy="-26" rx="22" ry="15" fill="#8d98a6"/><circle cx="24" cy="-32" r="10" fill="#8d98a6"/><ellipse cx="18" cy="-31" rx="7" ry="10" fill="#7d8896"/><path d="M31 -28 Q38 -16 32 -6" stroke="#8d98a6" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M29 -24 Q34 -22 36 -17" stroke="#f3efe4" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="28" cy="-35" r="1.3" fill="#111"/><path d="M12 -38 Q22 -44 30 -38" stroke="#d94f4f" stroke-width="3" fill="none"/>' }
+  };
+  A.nakka = { x: 428, y: 330, s: 1, a: "", svg: A.kukka.svg.replace(/#c58b4d/g, "#d9732b").replace(/#9a6429/g, "#8a4a1a").replace(/#e0b27d/g, "#f6e1c3").replace(/#b97a3d/g, "#e0762e").replace(/#8a5a2b/g, "#5a2a10") };
+  for (var nk in NEW) A[nk] = NEW[nk];
+  var LINES = {
+    udata: "Hops ahead when you solve a mission first try.", billi: "Naps on the cafe roof until you finish a mission.", pavuram: "Coos when you come back the next day.",
+    chilaka: "Reads your hints out loud, politely.", kukka: "Patrols the street and barks at failing tests.", kothi: "Swings from the market rope when you fix a bug.",
+    pelika: "Scoops up your streak so it does not sink.", gurram: "Gallops along the waterfront when your streak grows.", endra: "Scuttles sideways. Loves edge cases.",
+    alalu: "Leaps out of the bay when a mission clears.", kaki: "Watches the tech park from the tallest roof.", gopal: "Pops out of the lawn to cheer on Go missions.",
+    nakka: "Sits on the lawn and waits for a clever puzzle.", nemali: "Fans its tail when you solve things.", tabelu: "Slow and steady wins the race.", enugu: "Marches the street. Never forgets a loop."
+  };
+  FX.CITY_LINES = LINES;
+  var cow='<g transform="translate(150,422) scale(.9)"><g class="ct-tw"><path d="M-17 -24 Q-23 -18 -21 -8" stroke="#f1ede4" stroke-width="3" fill="none"/><\/g><rect x="-13" y="-13" width="3.5" height="13" fill="#efe9dc"/><rect x="-6" y="-13" width="3.5" height="13" fill="#efe9dc"/><rect x="7" y="-13" width="3.5" height="13" fill="#efe9dc"/><rect x="13" y="-13" width="3.5" height="13" fill="#efe9dc"/><rect x="-18" y="-31" width="34" height="19" rx="7" fill="#f6f1e6"/><ellipse cx="-6" cy="-25" rx="6" ry="4.5" fill="#6b4a32"/><ellipse cx="8" cy="-21" rx="4" ry="3" fill="#6b4a32"/><g class="ct-gz"><rect x="14" y="-35" width="12" height="13" rx="5" fill="#f6f1e6"/><rect x="21" y="-28" width="8" height="8" rx="3" fill="#e9b7a8"/><path d="M15 -35 L13 -40 M24 -35 L26 -40" stroke="#c9bfa8" stroke-width="2.2"/><circle cx="20" cy="-31" r="1.2" fill="#222"/><\/g><\/g>';
+put("zoo",cow);
+h="";for(i=0;i<3;i++)h+='<g style="animation-delay:-'+(i*6)+'s;animation-duration:'+(17+i*3)+'s" class="ct-gull"><g transform="translate(0,'+(228+i*22)+')"><path d="M-8 0 Q-4 -6 0 0 Q4 -6 8 0" stroke="#fff" stroke-width="1.8" fill="none"/><\/g><\/g>';put("gulls",h);
+function taxi(y,d,dl,c){return '<g class="ct-gull" style="animation-duration:'+d+'s;animation-delay:'+dl+'s"><g transform="translate(0,'+y+')"><g class="ct-bob"><rect x="-13" y="-5" width="26" height="9" rx="4.5" fill="#f2f4f8"/><rect x="-6" y="-10" width="12" height="6" rx="3" fill="#7ad3f0"/><rect x="-13" y="1" width="26" height="1.6" fill="'+c+'"/><ellipse class="ct-rot" cx="-15" cy="-8" rx="8" ry="1.5" fill="#334155"/><ellipse class="ct-rot" cx="15" cy="-8" rx="8" ry="1.5" fill="#334155"/><circle cx="12" cy="0" r="1.6" fill="'+c+'"/><\/g><\/g><\/g>'}
+function drone(y,d,dl){return '<g class="ct-gull" style="animation-duration:'+d+'s;animation-delay:'+dl+'s"><g transform="translate(0,'+y+')"><g class="ct-bob"><rect x="-5" y="-3" width="10" height="5" rx="2" fill="#4b5563"/><ellipse class="ct-rot" cx="-7" cy="-5" rx="5" ry="1.2" fill="#9ca3af"/><ellipse class="ct-rot" cx="7" cy="-5" rx="5" ry="1.2" fill="#9ca3af"/><path d="M0 2 V6" stroke="#4b5563"/><rect x="-4" y="6" width="8" height="6" fill="#d6a85a"/><\/g><\/g><\/g>'}
+put("gulls",taxi(150,30,-6,"#22d3ee")+taxi(186,38,-22,"#f472b6")+drone(205,24,-3)+drone(168,28,-15));
+function pod(c,cls,dl,x,dir){return '<g transform="translate('+x+',440)"><g class="'+cls+'" style="animation-delay:'+dl+'s"><g transform="scale('+dir+',1)"><rect x="-14" y="-10" width="28" height="9" rx="4.5" fill="'+c+'"/><path d="M-8 -10 Q0 -19 8 -10z" fill="#bfe9f7"/><circle cx="-8" cy="-1" r="2.6" fill="#1f2937"/><circle cx="8" cy="-1" r="2.6" fill="#1f2937"/><rect x="12" y="-7" width="3" height="3" fill="#fff6a8"/><\/g><\/g><\/g>'}
+put("pods",pod("#f59e0b","ct-pod",-4,-130,1)+pod("#34d399","ct-podr",-9,-130,-1)+pod("#a78bfa","ct-pod",-12,-130,1));
+
+  var BASE = {
+    far: Z.far, it: Z.it, fl: Z.fl, mkt: Z.mkt, palm: Z.palm, lakefx: Z.lakefx, cranes: Z.cranes, conts: Z.conts, pil: Z.pil, tw: Z.tw, glow: Z.glow, gulls: Z.gulls, pods: Z.pods, zoo: Z.zoo
+  };
+  var TPL = "<g id=\"far\"><\/g>\n<rect x=\"-140\" y=\"268\" width=\"960\" height=\"182\" style=\"fill:var(--ground)\"/>\n<g id=\"metro\">\n<rect x=\"150\" y=\"232\" width=\"670\" height=\"10\" style=\"fill:var(--deck)\"/><rect x=\"150\" y=\"241\" width=\"670\" height=\"2\" fill=\"#22d3ee\" opacity=\".7\"/>\n<g id=\"pil\"><\/g>\n<g class=\"ct-train\"><g transform=\"translate(0,216)\"><rect width=\"46\" height=\"16\" rx=\"3\" fill=\"#eef1f5\"/><rect x=\"48\" width=\"46\" height=\"16\" rx=\"3\" fill=\"#eef1f5\"/><path d=\"M96 0 H126 Q148 2 148 12 Q148 16 140 16 H96z\" fill=\"#eef1f5\"/><rect y=\"10\" width=\"142\" height=\"3\" fill=\"#22d3ee\"/><g id=\"tw\"><\/g><\/g><\/g>\n<\/g>\n<g id=\"it\"><\/g>\n<g id=\"stad\">\n<ellipse cx=\"325\" cy=\"288\" rx=\"68\" ry=\"26\" style=\"fill:var(--bowl)\"/>\n<ellipse cx=\"325\" cy=\"284\" rx=\"54\" ry=\"18\" fill=\"#4aa24a\"/>\n<ellipse cx=\"325\" cy=\"284\" rx=\"38\" ry=\"12\" fill=\"#5db85d\"/>\n<rect x=\"317\" y=\"281\" width=\"16\" height=\"5\" rx=\"1\" fill=\"#d8c58a\"/>\n<g id=\"fl\"><\/g>\n<\/g>\n<ellipse cx=\"372\" cy=\"385\" rx=\"84\" ry=\"40\" style=\"fill:var(--bank)\"/>\n<ellipse cx=\"372\" cy=\"385\" rx=\"78\" ry=\"36\" style=\"fill:var(--lake)\"/>\n<g id=\"lakefx\"><\/g>\n<g id=\"tree\"><rect x=\"276\" y=\"338\" width=\"8\" height=\"40\" fill=\"#7a5230\"/><circle cx=\"280\" cy=\"330\" r=\"17\" fill=\"#3e8e41\"/><circle cx=\"267\" cy=\"340\" r=\"12\" fill=\"#4a9d4d\"/><circle cx=\"294\" cy=\"340\" r=\"12\" fill=\"#357f39\"/><\/g>\n<g id=\"cafe\">\n<rect x=\"192\" y=\"326\" width=\"80\" height=\"66\" fill=\"#f4d9a8\"/>\n<rect x=\"188\" y=\"320\" width=\"88\" height=\"8\" fill=\"#8b4a2f\"/>\n<rect x=\"200\" y=\"332\" width=\"64\" height=\"16\" rx=\"2\" fill=\"#1f6f5a\"/>\n<text class=\"ctsign\" x=\"232\" y=\"344\" text-anchor=\"middle\">Cafe<\/text>\n<path d=\"M206 392 L206 362 Q206 354 214 354 Q222 354 222 362 L222 392z\" fill=\"#6b3b22\"/>\n<path d=\"M236 372 L236 360 Q236 354 242 354 Q248 354 248 360 L248 372z\" fill=\"#8fc4d8\"/>\n<path d=\"M254 372 L254 360 Q254 354 260 354 Q266 354 266 360 L266 372z\" fill=\"#8fc4d8\"/>\n<rect x=\"232\" y=\"384\" width=\"34\" height=\"3\" fill=\"#6b3b22\"/><rect x=\"236\" y=\"387\" width=\"3\" height=\"8\" fill=\"#6b3b22\"/><rect x=\"260\" y=\"387\" width=\"3\" height=\"8\" fill=\"#6b3b22\"/>\n<rect x=\"242\" y=\"378\" width=\"5\" height=\"6\" rx=\"1\" fill=\"#fff\"/><rect x=\"252\" y=\"378\" width=\"5\" height=\"6\" rx=\"1\" fill=\"#fff\"/>\n<path class=\"ct-steam\" d=\"M244 376 q-3 -5 0 -9\" stroke=\"#fff\" stroke-width=\"1.5\" fill=\"none\"/><path class=\"ct-steam\" style=\"animation-delay:-1.2s\" d=\"M254 376 q-3 -5 0 -9\" stroke=\"#fff\" stroke-width=\"1.5\" fill=\"none\"/>\n<\/g>\n<g id=\"mkt\"><\/g>\n<g id=\"sea\">\n<path d=\"M456 268 L680 268 L680 345 Q640 335 600 348 Q560 358 520 346 Q480 338 456 352 Z\" style=\"fill:var(--sea)\"/>\n<path d=\"M456 352 Q480 338 520 346 Q560 358 600 348 Q640 335 680 345 L680 450 L456 450 Z\" style=\"fill:var(--sand)\"/>\n<g class=\"ct-wave\"><path d=\"M458 350 Q482 336 520 344 Q560 356 600 346 Q640 333 680 343\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" opacity=\".85\"/><\/g>\n<g class=\"ct-wave\" style=\"animation-delay:-1.5s\"><path d=\"M470 300 h26 M540 312 h30 M610 296 h24 M580 328 h22 M500 326 h20\" stroke=\"#fff\" stroke-width=\"1.5\" opacity=\".5\"/><\/g>\n<\/g>\n<g id=\"harb\">\n<rect x=\"470\" y=\"258\" width=\"210\" height=\"10\" fill=\"#5b6270\"/>\n<g id=\"cranes\"><\/g>\n<path d=\"M540 270 L652 270 L642 288 L552 288 Z\" fill=\"#2b3a55\"/>\n<g id=\"conts\"><\/g>\n<rect x=\"640\" y=\"254\" width=\"12\" height=\"16\" fill=\"#eef1f5\"/><rect x=\"642\" y=\"257\" width=\"8\" height=\"3\" fill=\"#2b3a55\"/>\n<\/g>\n<g id=\"palm\" class=\"ct-sway\"><\/g>\n<g id=\"beachstall\"><rect x=\"636\" y=\"410\" width=\"30\" height=\"20\" rx=\"2\" fill=\"#a0522d\"/><rect x=\"649\" y=\"382\" width=\"3\" height=\"30\" fill=\"#6b3b22\"/><path d=\"M626 398 Q650 366 674 398z\" fill=\"#e04b4b\"/><path d=\"M638 392 Q650 372 650 372 L650 398 Z\" fill=\"#fff\"/><path class=\"ct-steam\" d=\"M646 408 q-3 -5 0 -9\" stroke=\"#fff\" stroke-width=\"1.5\" fill=\"none\"/><\/g>\n<rect x=\"-140\" y=\"434\" width=\"596\" height=\"16\" fill=\"#454a58\"/><path d=\"M-140 442 H456\" stroke=\"#d8dbe3\" stroke-width=\"1.5\" stroke-dasharray=\"10 8\"/><g id=\"pods\"><\/g><g id=\"zoo\"><\/g>\n<g id=\"gulls\"><\/g>\n";
+  var FOG = "<g class=\"ct-fog\" id=\"fogg\"><ellipse cx=\"560\" cy=\"250\" rx=\"90\" ry=\"34\" fill=\"#eef2f6\" opacity=\".92\"/><ellipse cx=\"630\" cy=\"236\" rx=\"70\" ry=\"38\" fill=\"#eef2f6\" opacity=\".95\"/><ellipse cx=\"520\" cy=\"270\" rx=\"70\" ry=\"22\" fill=\"#eef2f6\" opacity=\".85\"/><ellipse cx=\"610\" cy=\"276\" rx=\"80\" ry=\"22\" fill=\"#eef2f6\" opacity=\".85\"/><\/g>";
+  var EXT = '<rect x="678" y="268" width="142" height="78" style="fill:var(--sea)"/><rect x="678" y="344" width="142" height="106" style="fill:var(--sand)"/><rect x="680" y="258" width="140" height="10" fill="#5b6270"/><path d="M680 343 Q720 334 760 345 Q790 352 820 342" stroke="#fff" stroke-width="3" fill="none" opacity=".85"/><g transform="translate(-90,300)"><rect x="-1.5" y="-62" width="3" height="62" fill="#e5e7eb"/><g transform="translate(0,-62)"><g class="ct-spin"><circle r="26" fill="none"/><path d="M0 0 V-26 M0 0 L22.5 13 M0 0 L-22.5 13" stroke="#f3f4f6" stroke-width="3" stroke-linecap="round"/><\/g><circle r="3" fill="#cbd5e1"/><\/g><\/g><g transform="translate(-45,300)"><rect x="-1.5" y="-48" width="3" height="48" fill="#e5e7eb"/><g transform="translate(0,-48)"><g class="ct-spin" style="animation-duration:9s"><circle r="20" fill="none"/><path d="M0 0 V-20 M0 0 L17 10 M0 0 L-17 10" stroke="#f3f4f6" stroke-width="3" stroke-linecap="round"/><\/g><circle r="2.4" fill="#cbd5e1"/><\/g><\/g><g><rect x="-120" y="316" width="3" height="20" fill="#7a5230"/><circle cx="-118" cy="310" r="12" fill="#3e8e41"/><rect x="-20" y="318" width="3" height="18" fill="#7a5230"/><circle cx="-18" cy="312" r="11" fill="#357f39"/><rect x="-80" y="326" width="3" height="16" fill="#7a5230"/><circle cx="-78" cy="320" r="10" fill="#4a9d4d"/><\/g><g transform="translate(290,16) scale(.9)" class="ct-sway">'+Z.palm+'<\/g>';
+  var GROUPS = [
+    { id: "it", n: "Tech park", t: ["python"], x: 84, y: 104, tip: "Python and backend" },
+    { id: "mt", n: "Maglev", t: ["go"], x: 470, y: 202, tip: "Go, built for speed" },
+    { id: "st", n: "Arena", t: ["arena", "games", "visual"], x: 325, y: 200, tip: "Arena, games and puzzles" },
+    { id: "mk", n: "Market", t: ["sql"], x: 105, y: 290, tip: "SQL and data" },
+    { id: "ca", n: "Cafe", t: ["shell", "ops"], x: 232, y: 282, tip: "Shell and ops" },
+    { id: "lk", n: "Park lake", t: ["web", "http"], x: 372, y: 337, tip: "Web and HTTP" },
+    { id: "bc", n: "Waterfront", t: ["git", "projects", "jobs"], x: 560, y: 360, tip: "Git, projects and jobs" },
+    { id: "hb", n: "Sky port", t: ["career", "security"], x: 610, y: 190, tip: "Career and security", fog: true }
+  ];
+  FX.CITY_GROUPS = GROUPS;
+  FX.cityProgress = function (st) {
+    var v = st.village || {};
+    return GROUPS.map(function (g) {
+      var regs = DATA.regions.filter(function (r) { return g.t.indexOf(r.track) >= 0; }).map(function (r) { return r.id; });
+      var ms = DATA.missions.filter(function (m) { return regs.indexOf(m.region) >= 0; }), done = ms.filter(function (m) { return st.solved[m.id]; }).length;
+      return { id: g.id, n: g.n, x: g.x, y: g.y, tip: g.tip, regs: regs, done: done, total: ms.length, pct: ms.length ? Math.round(done / ms.length * 100) : 0, locked: !!g.fog && !v.fog };
+    });
+  };
+  var RING = 2 * Math.PI * 7;
+  function tagSvg(p, rebuild) {
+    var w = Math.round(p.n.length * 6.6 + 42), pulse = p.regs.some(function (r) { return rebuild.indexOf(r) >= 0; }), col = p.pct >= 100 ? "#4ade80" : p.locked ? "#94a3b8" : "#f5b942";
+    return '<g class="cttag' + (pulse ? " rebuild" : "") + '" data-grp="' + p.id + '" data-locked="' + (p.locked ? 1 : 0) + '" transform="translate(' + p.x + "," + p.y + ')" role="button" tabindex="0" aria-label="' + esc(p.n + ": " + p.pct + "% complete" + (p.locked ? ", covered by fog" : "")) + '"><g class="' + (pulse ? "ct-pulse" : "") + '"><title>' + esc(p.n + " · " + p.tip + " · " + p.done + " of " + p.total + " missions") + '<\/title><rect x="' + (-w / 2) + '" y="-11" width="' + w + '" height="22" rx="11" fill="#1b2433" fill-opacity=".88"/><circle cx="' + (-w / 2 + 14) + '" cy="0" r="7" fill="none" stroke="#4b5563" stroke-width="3"/><circle cx="' + (-w / 2 + 14) + '" cy="0" r="7" fill="none" stroke="' + col + '" stroke-width="3" stroke-linecap="round" stroke-dasharray="' + (RING * p.pct / 100) + " " + RING + '" transform="rotate(-90 ' + (-w / 2 + 14) + ' 0)"/><text x="' + (-w / 2 + 27) + '" y="4">' + esc(p.n) + "<\/text><\/g><\/g>";
+  }
+  var ART_ORDER = ["udata", "billi", "pavuram", "chilaka", "kukka", "kothi", "pelika", "gurram", "endra", "alalu", "kaki", "gopal", "nakka", "nemali", "tabelu", "enugu"];
+  FX.hasCityArt = function (id) { return !!A[id]; };
+  function petSvg(id, st, pop) {
+    var a = A[id], it = AK.shopItem ? AK.shopItem(id) : null, chosen = st.companion === id;
+    return '<g class="ctpet" data-pet="' + id + '" transform="translate(' + a.x + "," + a.y + ") scale(" + a.s + ')" role="button" tabindex="0" aria-label="' + esc(it ? it.en : id) + '"><g class="' + (pop === id ? "ct-pop" : "") + '"><g class="' + a.a + '">' + a.svg + "<\/g>" + (chosen ? '<text class="ct-heart" y="-46" font-size="13" text-anchor="middle">💛<\/text>' : "") + "<\/g><\/g>";
+  }
+  FX.villageSvg = function (st, phase, opts) {
+    opts = opts || {}; phase = MOODS[phase] ? phase : "day";
+    var v = st.village || {}, plots = v.plots || [], rebuild = opts.rebuild || [], mv = MOODS[phase], style = "", k;
+    for (k in mv) style += "--" + k + ":" + mv[k] + ";";
+    var sun = SUN[phase], s = '<svg class="vscene ctown phase-' + phase + '" viewBox="0 0 960 560" role="img" aria-label="Your city in the ' + phase + '" style="' + style + '">';
+    s += '<rect width="960" height="130" style="fill:var(--s1)"/><rect y="130" width="960" height="140" style="fill:var(--s2)"/>';
+    var i, o = "";
+    for (i = 0; i < 18; i++) o += '<circle class="star" style="animation-delay:-' + (i * .37).toFixed(2) + 's;opacity:var(--so)" cx="' + (20 + ((i * 173) % 920)) + '" cy="' + (12 + ((i * 47) % 90)) + '" r="1.4"/>';
+    s += o + '<circle cx="' + (sun[0] + 140) + '" cy="' + sun[1] + '" r="' + sun[2] + '" fill="' + sun[3] + '"/>';
+    s += '<g transform="translate(140,0)">';
+    s += '<g style="opacity:var(--co)"><g class="ct-cloud"><g transform="translate(0,60)"><ellipse rx="30" ry="9" fill="#fff"/><ellipse cx="14" cy="-7" rx="18" ry="9" fill="#fff"/><\/g><\/g><g class="ct-cloud" style="animation-delay:-30s"><g transform="translate(0,110)"><ellipse rx="26" ry="8" fill="#fff"/><ellipse cx="-12" cy="-6" rx="15" ry="8" fill="#fff"/><\/g><\/g><\/g>';
+    var body = TPL.replace(/<g id="(\w+)"([^>]*)><\/g>/g, function (m, id, attrs) { return id !== "zoo" && Z[id] !== undefined ? '<g' + attrs + ">" + Z[id] + "<\/g>" : m; });
+    var zi = body.indexOf('<g id="zoo"'), zoo = Z.zoo || "", pets = "";
+    ART_ORDER.forEach(function (id) { if (A[id] && AK.ownedCount && AK.ownedCount(st, id) > 0) pets += petSvg(id, st, FX.popPet); });
+    FX.popPet = null;
+    body = body.replace('<g id="zoo"><\/g>', "<g>" + zoo + pets + "<\/g>");
+    s += body + EXT + (v.fog ? "" : FOG) + "<\/g>";
+    s += '<rect y="450" width="960" height="110" style="fill:var(--plaza)"/><path d="M0 452 H960" stroke="rgba(0,0,0,.2)" stroke-width="3"/>';
+    for (var p = 0; p < AK.VILLAGE_PLOTS; p++) {
+      var bx = 52 + p * 76, id = plots[p], it = id && AK.shopItem ? AK.shopItem(id) : null;
+      s += '<g class="plot' + (it ? " has" : "") + '" data-plot="' + p + '" transform="translate(' + bx + ',516)" tabindex="0" role="button" aria-label="Plot ' + (p + 1) + (it ? ": " + it.en : ": empty") + '"><rect x="-32" y="-44" width="64" height="58" rx="10" fill="rgba(255,255,255,.28)" stroke="rgba(0,0,0,.35)" stroke-dasharray="' + (it ? "0" : "4 4") + '"/>' +
+        (it ? '<text class="bld" font-size="40" text-anchor="middle" y="-2">' + it.icon + "<\/text>" + (id === "lamp" && phase !== "day" ? '<circle cx="0" cy="-16" r="30" fill="#ffd36a" opacity=".3" class="glow"/>' : "") : '<text font-size="20" text-anchor="middle" y="-10" opacity=".55">＋<\/text>') + "<\/g>";
+    }
+    s += '<rect width="960" height="560" style="fill:var(--ov);pointer-events:none"/>';
+    s += '<g transform="translate(140,0)"><g style="opacity:var(--go);pointer-events:none">' + Z.glow + "<\/g>";
+    var prog = FX.cityProgress(st);
+    s += prog.map(function (p) { return tagSvg(p, rebuild); }).join("") + "<\/g>";
+    if (phase === "night" || phase === "dusk") { for (var f = 0; f < 14; f++) s += '<circle class="ff" cx="' + (30 + ((f * 131) % 900)) + '" cy="' + (250 + ((f * 47) % 190)) + '" r="2.4" style="animation-delay:' + (f % 5) * 0.7 + "s;animation-duration:" + (4 + (f % 4)) + 's"/>'; }
+    return s + "<\/svg>";
+  };
+  FX.citySpark = function (svg, x, y, col) {
+    if (!svg) return;
+    var g = document.createElementNS("http://www.w3.org/2000/svg", "g"), o = "", a, an, d;
+    g.setAttribute("transform", "translate(" + x + "," + y + ")");
+    for (a = 0; a < 7; a++) { an = a / 7 * 6.283; d = 18 + (a % 3) * 8; o += '<circle class="ct-sp" r="2.6" fill="' + (col || (a % 2 ? "#ffd54a" : "#fff")) + '" style="--dx:' + Math.round(Math.cos(an) * d) + "px;--dy:" + Math.round(Math.sin(an) * d - 8) + 'px"/>'; }
+    g.innerHTML = o; svg.appendChild(g); setTimeout(function () { g.remove(); }, 900);
+  };
+})();
+
 /* AataKode modes: Village + shop, SQL, Pair Parrot, Speed Run + Blitz, Code Golf, Endless Dungeon, Placement quiz,
    Outage of the Day, worked-example fading, git/linux cheat sheets. Plugs into the core through AK_CORE and AK_UI.hooks. */
 (function () {
@@ -6228,12 +6484,18 @@ body{padding-bottom:64px}
     v.innerHTML = '<div class="row spread"><h2>🏘 Aata-gram<\/h2><div class="row"><span class="chip">🌱 ' + bal + ' seeds<\/span>' +
       ["live", "dawn", "day", "dusk", "night"].map(function (p) { return '<button class="btn small' + ((p === "live" ? !previewPhase : previewPhase === p) ? " primary" : "") + '" data-phase="' + p + '">' + (p === "live" ? "Now" : p[0].toUpperCase() + p.slice(1)) + "<\/button>"; }).join("") + "<\/div><\/div>" +
       '<div class="card" style="padding:.4rem"><div id="scene">' + FX.villageSvg(st, phase, { rebuild: pend }) + '<\/div><\/div>' +
-      '<p class="muted" style="margin:.4rem 0">Top row: the ' + DATA.regions.filter(function (r) { return r.track === "python"; }).length + ' Python places. Finish a region to rebuild its place. Bottom row: your plots. Tap a plot to build.<\/p><div id="plotPanel" class="card" hidden><\/div>' +
+      '<div class="ctlegend" role="list" aria-label="City places and your progress">' + FX.cityProgress(st).map(function (p) { return '<button class="ctchip' + (p.pct >= 100 ? " full" : "") + (p.locked ? " lock" : "") + '" role="listitem" data-grp="' + p.id + '" data-locked="' + (p.locked ? 1 : 0) + '" title="' + esc(p.tip + ": " + p.done + " of " + p.total + " missions") + '"><span class="ring" style="--p:' + p.pct + '"><\/span>' + esc(p.n) + " " + (p.locked ? "🔒" : p.pct + "%") + "<\/button>"; }).join("") + "<\/div>" +
+      (st.village && st.village.fog ? "" : '<div class="row" style="margin:.3rem 0"><button class="btn small" id="fogB">☁️ Clear the sky port fog · 🌱 ' + AK.FOG_COST + '<\/button><span class="muted" style="font-size:.85rem">Opens the Career and Security places.<\/span><\/div>') +
+      '<p class="muted" style="margin:.4rem 0">Each place is a group of skills; its ring fills as you solve missions. Tap an animal to say hello. Bottom row: your plots. Tap a plot to build.<\/p><div id="plotPanel" class="card" hidden><\/div>' +
       '<div class="grid g2" style="margin-top:1rem"><div class="card"><h3>🏗 Buildings<\/h3>' + byKind("building").map(item).join("") + '<\/div><div><div class="card"><h3>🐾 Companions<\/h3>' + byKind("companion").map(item).join("") + '<\/div><div class="card" style="margin-top:1rem"><h3>🎒 Boosts<\/h3>' + byKind("freeze").map(item).join("") + '<p class="muted" style="font-size:.8rem">Earn seeds by solving missions, the Daily Quest, streaks, speed runs, golf and the dungeon.<\/p><\/div><\/div><\/div>';
     if (pend.length) { pend.forEach(function (id) { st.village.seen[id] = 1; }); C.save(); sfx("build"); buzz([20, 30, 20, 30, 60]); }
     $$("[data-phase]", v).forEach(function (b) { b.onclick = function () { previewPhase = b.dataset.phase === "live" ? null : b.dataset.phase; sfx("click"); VIEWS.village(v); }; });
-    $$("[data-buy]", v).forEach(function (b) { b.onclick = function () { var r = AK.buy(st, b.dataset.buy, new Date()); if (!r.ok) { C.toast(r.reason); return; } C.save(); sfx("coin"); buzz(15); C.toast("Bought! 🌱"); (r.newBadges || []).length && C.badgeToasts(r.newBadges); refresh(); VIEWS.village(v); }; });
+    $$("[data-buy]", v).forEach(function (b) { b.onclick = function () { var r = AK.buy(st, b.dataset.buy, new Date()); if (!r.ok) { C.toast(r.reason); return; } C.save(); sfx("coin"); buzz(15); C.toast("Bought! 🌱"); var bi = AK.shopItem(b.dataset.buy); if (bi && bi.kind === "companion") FX.popPet = bi.id; (r.newBadges || []).length && C.badgeToasts(r.newBadges); refresh(); VIEWS.village(v); }; });
     $$("[data-pick]", v).forEach(function (b) { b.onclick = function () { AK.setCompanion(st, b.dataset.pick); C.save(); sfx("click"); FX.buddy("happy", "Hello, friend!"); VIEWS.village(v); }; });
+    var svgEl = $(".vscene", v), grpGo = function (el) { return function () { sfx("click"); if (el.dataset.locked === "1") { C.toast("Fog covers the sky port. Clear it with " + AK.FOG_COST + " seeds."); return; } location.hash = "#/map"; }; };
+    $$(".cttag, .ctchip", v).forEach(function (g) { var go = grpGo(g); g.onclick = go; g.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }; });
+    $$(".ctpet", v).forEach(function (g) { var go = function () { var id = g.dataset.pet, it = AK.shopItem(id); sfx("click"); C.toast((it ? it.en : id) + ": " + ((FX.CITY_LINES || {})[id] || "Hello!")); var m = /translate\(([\d.]+),([\d.]+)\)/.exec(g.getAttribute("transform") || ""); if (m && FX.citySpark) FX.citySpark(svgEl, Number(m[1]) + 140, Number(m[2]) - 22); }; g.onclick = go; g.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }; });
+    var fogB = $("#fogB", v); if (fogB) fogB.onclick = function () { var r = AK.clearFog(st); if (!r.ok) { C.toast(r.reason); return; } C.save(); sfx("build"); buzz([20, 30, 20]); C.toast("Fog lifted. The sky port is open ☁️"); refresh(); VIEWS.village(v); };
     var panel = $("#plotPanel", v);
     function openPlot(p) {
       selPlot = p; var cur = (st.village.plots || [])[p], own = AK.SHOP.filter(function (x) { return x.kind === "building" && AK.stockLeft(st, x.id) > 0; });
@@ -6942,18 +7204,18 @@ body{padding-bottom:64px}
 
   /* ---------------------------------------------------------------- culture: places, festivals, muggu */
   FX.PLACES = [
-    { n: "Hampi", st: "Karnataka", fact: "Ruins of the Vijayanagara capital, with a famous stone chariot." },
-    { n: "Lepakshi", st: "Andhra Pradesh", fact: "A temple known for its hanging pillar and a huge monolithic Nandi." },
-    { n: "Tirupati", st: "Andhra Pradesh", fact: "Home of the Venkateswara temple on the Tirumala hills." },
-    { n: "Madurai", st: "Tamil Nadu", fact: "The Meenakshi temple rises in towers of painted sculpture." },
-    { n: "Thanjavur", st: "Tamil Nadu", fact: "The Brihadisvara temple, built by the Cholas, is a World Heritage Site." },
-    { n: "Mysuru", st: "Karnataka", fact: "Its palace is lit with thousands of bulbs during Dasara." },
-    { n: "Kochi", st: "Kerala", fact: "Chinese fishing nets line the old harbour." },
-    { n: "Araku", st: "Andhra Pradesh", fact: "A hill valley known for its coffee." },
-    { n: "Charminar", st: "Telangana", fact: "A 1591 monument with four minarets in the heart of Hyderabad." },
-    { n: "Alappuzha", st: "Kerala", fact: "Houseboats glide through its backwaters." },
-    { n: "Mahabalipuram", st: "Tamil Nadu", fact: "Rock-cut temples and a shore temple by the sea." },
-    { n: "Gandikota", st: "Andhra Pradesh", fact: "A gorge on the Penna river, often called India's Grand Canyon." },
+    { n: "Riverside", fact: "A calm block by the water, close to the waterfront." },
+    { n: "Old Quarter", fact: "Narrow lanes between the market and the cafe." },
+    { n: "Garden Row", fact: "Trees and benches under the maglev line." },
+    { n: "Maglev Stop", fact: "Trains glide past on a cushion of magnets." },
+    { n: "Market Lane", fact: "Fresh flowers and fruit, delivered by drone." },
+    { n: "Park Edge", fact: "Next to the lake, where the hover-boats float." },
+    { n: "Bay Walk", fact: "A path along the water where dolphins sometimes jump." },
+    { n: "Tech Mile", fact: "Glass towers with glowing rooftop rings." },
+    { n: "Arena Gate", fact: "Floodlights switch on at dusk." },
+    { n: "Canal Bridge", fact: "Self-driving pods cross every few minutes." },
+    { n: "Rooftop Row", fact: "Air taxis land on the pads up here." },
+    { n: "Plaza East", fact: "The sky port is just beyond the fog." },
   ];
   FX.festivalCard = function () {
     var f = AK.festivalFor(new Date()); if (!f) return ""; var lang = S().settings.lang;
@@ -6998,7 +7260,7 @@ body{padding-bottom:64px}
         else if (f.decor === "kolam") o += '<g transform="translate(480,356) scale(.45)">' + FX.muggu(1, 1).replace(/<svg[^>]*>/, "").replace("<\/svg>", "") + "<\/g>";
         o += '<text class="festbanner" x="480" y="18" font-size="13" text-anchor="middle" fill="#fff">' + esc(f.icon + " " + AK.festivalName(f, S().settings.lang) + " " + f.icon) + "<\/text>";
       }
-      FX.PLACES.forEach(function (p, i) { o += '<text class="plname" x="' + (52 + i * 76) + '" y="426" font-size="9" text-anchor="middle">' + esc(p.n) + "<\/text>"; });
+      FX.PLACES.forEach(function (p, i) { o += '<text class="plname" x="' + (52 + i * 76) + '" y="548" font-size="9" text-anchor="middle">' + esc(p.n) + "<\/text>"; });
     } catch (e) { /* decoration is optional */ }
     return svg.replace(/<\/svg>\s*$/, '<g class="overlay">' + o + "<\/g><\/svg>");
   };
@@ -7006,7 +7268,7 @@ body{padding-bottom:64px}
   var panelObs = null;
   function watchPlots() {
     if (panelObs) { panelObs.disconnect(); panelObs = null; } var p = $("#plotPanel"); if (!p) return;
-    var add = function () { if ($(".culture", p) || p.hidden) return; var m = /Plot (\d+)/.exec(p.textContent); if (!m) return; var pl = FX.PLACES[Number(m[1]) - 1]; if (pl) p.insertAdjacentHTML("afterbegin", '<div class="culture muted">📍 <b>' + esc(pl.n) + "<\/b>, " + esc(pl.st) + ": " + esc(pl.fact) + "<\/div>"); };
+    var add = function () { if ($(".culture", p) || p.hidden) return; var m = /Plot (\d+)/.exec(p.textContent); if (!m) return; var pl = FX.PLACES[Number(m[1]) - 1]; if (pl) p.insertAdjacentHTML("afterbegin", '<div class="culture muted">📍 <b>' + esc(pl.n) + "<\/b>: " + esc(pl.fact) + "<\/div>"); };
     panelObs = new MutationObserver(function () { panelObs.disconnect(); add(); panelObs.observe(p, { childList: true }); }); panelObs.observe(p, { childList: true }); add();
   }
 
@@ -8633,7 +8895,7 @@ body{padding-bottom:64px}
     var svg = baseVillage(st, phase, opts), o = "";
     try {
       var done = C.DATA.regions.filter(function (r) { return AK.regionComplete(st, C.DATA, r.id); });
-      done.slice(0, 12).forEach(function (r, i) { var x = 52 + i * 76; o += '<g class="bldlit-g"><circle class="bld-glow" cx="' + x + '" cy="392" r="22" fill="#ffd84a" opacity=".22"/><circle cx="' + (x - 7) + '" cy="396" r="2.2" fill="#ffe27a"/><circle cx="' + (x + 7) + '" cy="396" r="2.2" fill="#ffe27a"/><title>' + esc(r.place || r.title) + " is lit<\/title><\/g>"; });
+      done.slice(0, 12).forEach(function (r, i) { var x = 52 + i * 76; o += '<g class="bldlit-g"><circle class="bld-glow" cx="' + x + '" cy="512" r="22" fill="#ffd84a" opacity=".22"/><circle cx="' + (x - 7) + '" cy="516" r="2.2" fill="#ffe27a"/><circle cx="' + (x + 7) + '" cy="516" r="2.2" fill="#ffe27a"/><title>' + esc(r.place || r.title) + " is lit<\/title><\/g>"; });
     } catch (e) { /* optional */ }
     return o ? svg.replace(/<\/svg>\s*$/, o + "<\/svg>") : svg;
   };

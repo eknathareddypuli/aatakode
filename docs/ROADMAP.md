@@ -63,3 +63,11 @@ Real Go execution, Web Basics, SQL windows and CTEs plus capstone, track-level T
 - Worked → faded → solo scaffolding, a free "show me a similar example" hint, Teach Chilaka.
 - Animation pack (domino tests, boss effects, bloom, honest flame states, level-up burst), all calm-mode and reduced-motion safe.
 - Nine guided tours plus "What's new", a checklist, and an ask-the-guide `?` search (Telugu strings need native review).
+
+
+## v8 built
+- Village redesigned as a generic futuristic city (no real places): tech park, maglev, arena, market, cafe, park lake, waterfront, sky port.
+- Each place is a skill group with a live progress ring (also shown as chips on phones). Sky port sits under fog until you spend 20 seeds.
+- 16 companions drawn in the scene when adopted (7 new: pigeon, parrot, dog, pelican, horse, crab, dolphin); tap one to hear its line.
+- Air taxis, drones, self-driving pods, maglev, hover-boat; Dawn/Day/Dusk/Night moods; calm mode and reduced motion stop all motion.
+- 4 new city buildings for your plots (tower, air taxi pad, charging post, cafe).

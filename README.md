@@ -68,3 +68,7 @@ MIT licensed.
 
 ## v7
 Shell Scripting track, Watch it run step-through visualizer, live web preview with click-to-source, worked→faded→solo scaffolding, Teach Chilaka, animation pack, and guided tours with an ask-the-guide `?`. Tests: `node tests/shell_diff.mjs` compares the shell interpreter with real bash.
+
+
+### v8
+The Village is now a futuristic city with air taxis, maglev and pods. Places show real progress, animals are adopted with seeds, and the sky port opens when you clear the fog. Source: `src/city.js`.

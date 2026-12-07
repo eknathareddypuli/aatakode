@@ -24,10 +24,21 @@
     { id: "field", kind: "building", icon: "🌾", en: "Paddy field", te: "వరి పొలం", cost: 8, desc: "Green rice paddies." },
     { id: "cow", kind: "building", icon: "🐄", en: "Cow", te: "ఆవు", cost: 10, desc: "Moo." },
     { id: "kite", kind: "building", icon: "🪁", en: "Kite", te: "గాలిపటం", cost: 5, desc: "Flies on a breezy day." },
+    { id: "tower", kind: "building", icon: "🏢", en: "Tower", cost: 14, desc: "Glass flats with lit windows." },
+    { id: "pad", kind: "building", icon: "🚁", en: "Air taxi pad", cost: 18, desc: "Taxis land here." },
+    { id: "charger", kind: "building", icon: "🔌", en: "Charging post", cost: 6, desc: "Power for pods and bikes." },
+    { id: "cafe", kind: "building", icon: "☕", en: "Cafe", cost: 10, desc: "Tea, steam and quiet chat." },
     { id: "udata", kind: "companion", icon: "🐿️", en: "Udata the squirrel", te: "ఉడత", cost: 15, desc: "Quick and curious." },
     { id: "nemali", kind: "companion", icon: "🦚", en: "Nemali the peacock", te: "నెమలి", cost: 25, desc: "Struts when you solve things." },
     { id: "tabelu", kind: "companion", icon: "🐢", en: "Tabelu the tortoise", te: "తాబేలు", cost: 20, desc: "Slow and steady wins." },
     { id: "kothi", kind: "companion", icon: "🐒", en: "Kothi the monkey", te: "కోతి", cost: 30, desc: "Loves a good bug hunt." },
+    { id: "pavuram", kind: "companion", icon: "🕊️", en: "Pavuram the pigeon", te: "పావురం", cost: 10, desc: "Coos when you return." },
+    { id: "chilaka", kind: "companion", icon: "🦜", en: "Chilaka the parrot", te: "చిలుక", cost: 25, desc: "Reads hints out loud." },
+    { id: "kukka", kind: "companion", icon: "🐕", en: "Kukka the dog", te: "కుక్క", cost: 22, desc: "Patrols the street." },
+    { id: "pelika", kind: "companion", icon: "🦩", en: "Pelika the pelican", te: "పెలికాన్", cost: 35, desc: "Scoops up streaks." },
+    { id: "gurram", kind: "companion", icon: "🐎", en: "Gurram the horse", te: "గుర్రం", cost: 40, desc: "Gallops on the waterfront." },
+    { id: "endra", kind: "companion", icon: "🦀", en: "Endra the crab", te: "పీత", cost: 12, desc: "Sideways thinker." },
+    { id: "alalu", kind: "companion", icon: "🐬", en: "Alalu the dolphin", te: "డాల్ఫిన్", cost: 45, desc: "Leaps in the bay." },
     { id: "enugu", kind: "companion", icon: "🐘", en: "Enugu the elephant", te: "ఏనుగు", cost: 40, desc: "Never forgets a loop." },
   ];
   const item = (id) => AK.SHOP.find((x) => x.id === id) || null;
@@ -54,6 +65,13 @@
     if (AK.ownedCount(S, id) - AK.placedCount(S, id) <= 0) return { ok: false, reason: "None left in your stock. Buy another with seeds." };
     S.village.plots[plot] = id; for (let i = 0; i < AK.VILLAGE_PLOTS; i++) if (S.village.plots[i] === undefined) S.village.plots[i] = null;
     return { ok: true };
+  };
+  AK.FOG_COST = 20;
+  AK.clearFog = function (S) {
+    S.village = S.village || { plots: [], seen: {} };
+    if (S.village.fog) return { ok: false, reason: "The sky port is already clear." };
+    if (AK.seedBalance(S) < AK.FOG_COST) return { ok: false, reason: "Need " + AK.FOG_COST + " seeds to clear the fog. Solve missions to grow more." };
+    S.village.fog = 1; touch(S).spent += AK.FOG_COST; return { ok: true };
   };
   AK.removeBuilding = function (S, plot) { S.village = S.village || { plots: [], seen: {} }; S.village.plots[plot] = null; return true; };
   AK.companionStage = (S) => { const i = AK.rankFor(S.xp).index; return i >= 6 ? 3 : i >= 3 ? 2 : 1; };

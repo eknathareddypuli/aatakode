@@ -516,3 +516,80 @@ body{padding-bottom:64px}
 /* v7.1 mobile */
 .grid>*,#leftpane,#midpane,#rightpane,aside.card{min-width:0}
 .learnfirst,.learnfirst *{max-width:100%}.learnfirst pre,.card pre{overflow-x:auto}
+
+/* v8: futuristic city village */
+.ct-tw{transform-box:fill-box;transform-origin:85% 95%;animation:ct-tw 1.6s ease-in-out infinite}
+.ct-hd{transform-box:fill-box;transform-origin:50% 100%;animation:ct-hd 2.6s ease-in-out infinite}
+.ct-gz{transform-box:fill-box;transform-origin:20% 30%;animation:ct-gz 5s ease-in-out infinite}
+.ct-lg1,.ct-lg2{transform-box:fill-box;transform-origin:50% 0}
+.ct-lg1{animation:ct-lg .6s ease-in-out infinite alternate}
+.ct-lg2{animation:ct-lg .6s ease-in-out infinite alternate-reverse}
+.ct-cl{transform-box:fill-box;transform-origin:50% 100%;animation:ct-cl 1s ease-in-out infinite alternate}
+.ct-rot{transform-box:fill-box;transform-origin:50% 50%;animation:ct-rot .12s linear infinite alternate}@keyframes ct-rot{from{transform:scaleX(1)}to{transform:scaleX(.35)}}.ct-pod{animation:ct-pod 18s linear infinite}@keyframes ct-pod{from{transform:translateX(0)}to{transform:translateX(600px)}}.ct-podr{animation:ct-podr 22s linear infinite}@keyframes ct-podr{from{transform:translateX(600px)}to{transform:translateX(0)}}.ct-sway{transform-box:fill-box;transform-origin:50% 100%;animation:ct-sw 5s ease-in-out infinite alternate}
+.ct-hop{animation:ct-hop 3.2s ease-in-out infinite}
+.ct-walk{animation:ct-walk 14s linear infinite}
+.ct-walkh{animation:ct-walkh 22s linear infinite}
+.ct-scut{animation:ct-scut 5s ease-in-out infinite}
+.ct-drift{animation:ct-drift 9s ease-in-out infinite alternate}
+.ct-bob{animation:ct-bob 2.4s ease-in-out infinite}
+.ct-swing{animation:ct-swing 2.2s ease-in-out infinite alternate}
+.ct-dol{animation:ct-dol 6s ease-in-out infinite}
+.ct-fish{animation:ct-fish 7s ease-in-out infinite}
+.ct-train{animation:ct-train 16s linear infinite}
+.ct-cloud{animation:ct-cloud 60s linear infinite}
+.ct-steam{animation:ct-steam 2.4s ease-out infinite}
+.ct-rip{transform-box:fill-box;transform-origin:50% 50%;animation:ct-rip 4s ease-out infinite}
+.ct-fog{animation:ct-fogd 12s ease-in-out infinite alternate;transition:opacity 1.4s}
+.ct-wave{animation:ct-wave 3s ease-in-out infinite alternate}
+.ct-blink{animation:ct-blink 1.6s steps(2) infinite}
+.star{animation:ct-star 3s ease-in-out infinite alternate}
+.ct-gull{animation:ct-gull 18s linear infinite}
+.ct-cont{animation:ct-cont 6s ease-in-out infinite alternate}
+.ct-pop{animation:ct-pop .6s cubic-bezier(.3,1.6,.5,1)}
+.ct-sp{animation:ct-sp .8s ease-out forwards}
+@keyframes ct-tw{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+@keyframes ct-hd{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes ct-gz{0%,60%,100%{transform:rotate(0)}75%,90%{transform:rotate(22deg)}}
+@keyframes ct-lg{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes ct-cl{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+@keyframes ct-sw{from{transform:rotate(-2deg)}to{transform:rotate(3deg)}}
+@keyframes ct-hop{0%,55%,100%{transform:translateY(0)}65%{transform:translateY(-9px)}75%{transform:translateY(0)}85%{transform:translateY(-5px)}}
+@keyframes ct-walk{0%{transform:translateX(0) scaleX(1)}48%{transform:translateX(60px) scaleX(1)}50%{transform:translateX(60px) scaleX(-1)}98%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+@keyframes ct-walkh{0%{transform:translateX(0) scaleX(1)}48%{transform:translateX(90px) scaleX(1)}50%{transform:translateX(90px) scaleX(-1)}98%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+@keyframes ct-scut{0%,10%{transform:translateX(-18px)}40%,60%{transform:translateX(18px)}90%,100%{transform:translateX(-18px)}}
+@keyframes ct-drift{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+@keyframes ct-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(2.5px)}}
+@keyframes ct-swing{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes ct-dol{0%,55%,100%{transform:translate(-34px,4px) rotate(-70deg);opacity:0}58%{opacity:1}75%{transform:translate(0,-34px) rotate(0);opacity:1}92%{transform:translate(34px,4px) rotate(70deg);opacity:1}94%{opacity:0}}
+@keyframes ct-fish{0%,70%,100%{transform:translate(-14px,2px) rotate(-60deg);opacity:0}72%{opacity:1}82%{transform:translate(0,-16px) rotate(0);opacity:1}92%{transform:translate(14px,2px) rotate(60deg);opacity:1}94%{opacity:0}}
+@keyframes ct-train{from{transform:translateX(-150px)}to{transform:translateX(700px)}}
+@keyframes ct-cloud{from{transform:translateX(-120px)}to{transform:translateX(720px)}}
+@keyframes ct-steam{0%{transform:translateY(0);opacity:.7}100%{transform:translateY(-14px);opacity:0}}
+@keyframes ct-rip{0%{transform:scale(.3);opacity:.7}100%{transform:scale(1.2);opacity:0}}
+@keyframes ct-fogd{from{transform:translateX(-8px)}to{transform:translateX(10px)}}
+@keyframes ct-wave{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+@keyframes ct-blink{0%{opacity:1}50%{opacity:.15}}
+@keyframes ct-star{from{opacity:.25}to{opacity:1}}
+@keyframes ct-gull{from{transform:translateX(-60px)}to{transform:translateX(740px)}}
+@keyframes ct-cont{from{transform:translateY(0)}to{transform:translateY(8px)}}
+@keyframes ct-pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes ct-sp{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ctown *{animation:none!important}}body.zen .ctown *{animation:none!important}
+.ct-spin{transform-box:fill-box;transform-origin:50% 50%;animation:ct-spin 7s linear infinite}@keyframes ct-spin{to{transform:rotate(360deg)}}
+.ct-peek{animation:ct-peek 3.6s ease-in-out infinite}@keyframes ct-peek{0%,55%,100%{transform:translateY(12px)}70%,88%{transform:translateY(0)}}
+.ct-fan{transform-box:fill-box;transform-origin:50% 100%;animation:ct-fan 6s ease-in-out infinite}@keyframes ct-fan{0%,100%{transform:scale(.8)}40%,70%{transform:scale(1)}}
+.ct-heart{animation:ct-bob 1.8s ease-in-out infinite}
+.ct-pulse{transform-box:fill-box;transform-origin:50% 50%;animation:ct-pulse 1.4s ease-out 3}@keyframes ct-pulse{0%{transform:scale(.9)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+.ctown .cttag{cursor:pointer;outline:none}.ctown .cttag:hover rect,.ctown .cttag:focus rect{fill-opacity:1;stroke:var(--gold);stroke-width:1.5}
+.ctown .cttag text,.ctown .ctsign{font-size:11px;font-weight:600;fill:#fff;pointer-events:none}
+.ctown .ctpet{cursor:pointer;outline:none}.ctown .ctpet:focus{filter:drop-shadow(0 0 3px #ffd84a)}
+.ctlegend{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.ctchip{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .6rem .25rem .4rem;border:1px solid var(--line,rgba(127,127,127,.35));border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.85rem;cursor:pointer}
+.ctchip:hover,.ctchip:focus-visible{border-color:var(--gold)}
+.ctchip .ring{width:16px;height:16px;border-radius:50%;background:conic-gradient(#f5b942 calc(var(--p)*1%),rgba(127,127,127,.3) 0)}
+.ctchip.full .ring{background:#4ade80}
+.ctchip.lock{opacity:.75}
+@media(max-width:700px){.ctown .cttag{display:none}}
+@media(min-width:701px){.ctlegend.only-mobile{display:none}}
+
+body.zen .ctown *{animation:none!important}

@@ -36,20 +36,24 @@ with sync_playwright() as p:
     check("home shows Outage of the Day", pg.locator("text=OUTAGE OF THE DAY").count() >= 1)
     check("home offers placement quiz", pg.locator('a[href="#/placement"]').count() >= 1)
     # --- village + shop + day/night
-    pg.evaluate("(()=>{AK_CORE.state().seeds={earned:60,spent:0};AK_CORE.save()})()")
+    pg.evaluate("(()=>{AK_CORE.state().seeds={earned:120,spent:0};AK_CORE.save()})()")
     go("#/village"); pg.wait_for_selector(".vscene")
-    check("village renders one landmark per python region", pg.locator(".vscene .land").count() == pg.evaluate("AK_DATA.regions.filter(r=>r.track==='python').length"))
+    check("city renders 8 place tags with progress", pg.locator(".vscene .cttag").count() == 8)
+    check("city has air taxis, pods and a legend", pg.locator(".vscene .ct-gull").count() >= 4 and pg.locator(".vscene .ct-pod, .vscene .ct-podr").count() >= 3 and pg.locator(".ctchip").count() == 8)
+    check("sky port starts under fog", pg.locator(".vscene .ct-fog").count() == 1 and pg.locator('.cttag[data-grp="hb"][data-locked="1"]').count() == 1)
     check("village renders 12 plots", pg.locator(".vscene .plot").count() == 12)
     for ph in ["dawn", "day", "dusk", "night"]:
         pg.click(f'[data-phase="{ph}"]'); pg.wait_for_selector(f".vscene.phase-{ph}")
         check(f"scene shows {ph} sky", True)
     check("night has fireflies and stars", pg.locator(".vscene .ff").count() > 0 and pg.locator(".vscene .star").count() > 0) if ph == "night" else None
     pg.click('[data-phase="night"]'); check("night fireflies", pg.locator(".vscene .ff").count() > 0)
-    pg.click('[data-buy="lamp"]'); check("bought a lamp (seeds spent)", st("AK.seedBalance(S)") == 56)
+    pg.click('[data-buy="lamp"]'); check("bought a lamp (seeds spent)", st("AK.seedBalance(S)") == 116)
     pg.click('.plot[data-plot="2"]'); pg.click('[data-put="lamp"]'); pg.wait_for_selector('.plot.has[data-plot="2"]')
     check("lamp placed on plot 3", st("S.village.plots[2]") == "lamp")
     pg.click('[data-buy="udata"]'); check("adopted a companion", st("S.companion") == "udata")
-    check("companion walks the village", pg.locator(".vscene .comp").count() == 1)
+    check("adopted companion appears in the city", pg.locator('.vscene .ctpet[data-pet="udata"]').count() == 1)
+    pg.click('[data-buy="kukka"]'); check("second animal adopted and drawn", pg.locator(".vscene .ctpet").count() == 2)
+    pg.click("#fogB"); pg.wait_for_selector(".vscene"); check("fog cleared with seeds", st("S.village.fog") == 1 and pg.locator(".vscene .ct-fog").count() == 0)
     pg.click('[data-phase="live"]')
     # --- sound / haptics settings
     go("#/profile"); pg.wait_for_selector("#set_sound")
@@ -82,7 +86,7 @@ with sync_playwright() as p:
     pg.wait_for_selector("#buddy.mood-sad", timeout=6000); check("buddy reacts sadly to a failed check", True)
     # --- village rebuild when a region completes
     pg.evaluate("(()=>{const S=AK_CORE.state();AK_DATA.missions.filter(m=>m.region==='first-steps').forEach(m=>{S.solved[m.id]={hints:0,stars:2,at:'x'}});S.village.seen={};AK_CORE.save()})()")
-    go("#/village"); pg.wait_for_selector(".vscene .land.rebuild"); check("village rebuild animation for finished region", pg.locator(".vscene .land.rebuild").count() >= 1)
+    go("#/village"); pg.wait_for_selector(".vscene .cttag.rebuild"); check("place pulses when a region is finished", pg.locator(".vscene .cttag.rebuild").count() >= 1)
     # --- SQL mission
     pg.evaluate("(()=>{const S=AK_CORE.state();AK_DATA.missions.filter(m=>m.type!=='sql').forEach(m=>{S.solved[m.id]={hints:0,stars:2,at:'x'}});AK_CORE.save()})()")
     go("#/mission/sql-select-all"); pg.wait_for_selector("#sqlcode")

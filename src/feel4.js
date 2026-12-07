@@ -70,7 +70,7 @@
     var svg = baseVillage(st, phase, opts), o = "";
     try {
       var done = C.DATA.regions.filter(function (r) { return AK.regionComplete(st, C.DATA, r.id); });
-      done.slice(0, 12).forEach(function (r, i) { var x = 52 + i * 76; o += '<g class="bldlit-g"><circle class="bld-glow" cx="' + x + '" cy="392" r="22" fill="#ffd84a" opacity=".22"/><circle cx="' + (x - 7) + '" cy="396" r="2.2" fill="#ffe27a"/><circle cx="' + (x + 7) + '" cy="396" r="2.2" fill="#ffe27a"/><title>' + esc(r.place || r.title) + " is lit</title></g>"; });
+      done.slice(0, 12).forEach(function (r, i) { var x = 52 + i * 76; o += '<g class="bldlit-g"><circle class="bld-glow" cx="' + x + '" cy="512" r="22" fill="#ffd84a" opacity=".22"/><circle cx="' + (x - 7) + '" cy="516" r="2.2" fill="#ffe27a"/><circle cx="' + (x + 7) + '" cy="516" r="2.2" fill="#ffe27a"/><title>' + esc(r.place || r.title) + " is lit</title></g>"; });
     } catch (e) { /* optional */ }
     return o ? svg.replace(/<\/svg>\s*$/, o + "</svg>") : svg;
   };

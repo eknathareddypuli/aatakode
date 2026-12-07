@@ -323,6 +323,7 @@
     out.shop = out.shop || {}; for (const id in inc.shop || {}) out.shop[id] = Math.max(out.shop[id] || 0, inc.shop[id]);
     out.village = out.village || { plots: [], seen: {} };
     if (((inc.village || {}).plots || []).filter(Boolean).length > (out.village.plots || []).filter(Boolean).length) out.village.plots = inc.village.plots.slice();
+    if ((inc.village || {}).fog) out.village.fog = 1;
     out.village.seen = Object.assign({}, (inc.village || {}).seen || {}, out.village.seen || {});
     if (!out.companion && inc.companion) out.companion = inc.companion;
     if (!out.placed && inc.placed) out.placed = inc.placed;
