@@ -1,0 +1,49 @@
+{
+  "id": "sr-03-purpose",
+  "region": "sql-read",
+  "order": 3,
+  "title": "What does this query do?",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Choose what this code does.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "sql"
+  ],
+  "lang": "sql",
+  "mode": "purpose",
+  "code": "SELECT name\nFROM users\nWHERE id NOT IN (SELECT user_id FROM orders);",
+  "demo": "-- users: Asha(1), Ravi(2). orders: one order by user 1.",
+  "demo_out": "Ravi",
+  "options": [
+    "Finds users who never ordered",
+    "Finds users who ordered most",
+    "Lists every order",
+    "Counts the orders"
+  ],
+  "answer": 0,
+  "solution": "Finds users who never ordered",
+  "why": "It keeps users whose id is absent from the orders table.",
+  "hints": [
+    "Try the code with a tiny input and trace it.",
+    "Ignore the names and watch what changes.",
+    "It: Finds users who never ordered"
+  ],
+  "socratic": [
+    "What does the first line do?",
+    "What is returned at the end?",
+    "Say it in plain words before you choose."
+  ],
+  "requires": [
+    "sr-02-having"
+  ]
+}

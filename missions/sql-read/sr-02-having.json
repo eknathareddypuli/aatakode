@@ -1,0 +1,50 @@
+{
+  "id": "sr-02-having",
+  "region": "sql-read",
+  "order": 2,
+  "title": "WHERE versus HAVING",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Click the line you would change to fix the program.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "sql"
+  ],
+  "lang": "sql",
+  "mode": "bug",
+  "code": "SELECT item, COUNT(*)\nFROM orders\nWHERE COUNT(*) > 1\nGROUP BY item;",
+  "options": [
+    "Line 1",
+    "Line 2",
+    "Line 3",
+    "Line 4"
+  ],
+  "answer": 2,
+  "bugline": 3,
+  "fixed_line": "GROUP BY item HAVING COUNT(*) > 1;",
+  "expect": "tea 2",
+  "solution": "Line 3",
+  "why": "WHERE filters rows before grouping, so it cannot use COUNT. HAVING filters the groups afterwards.",
+  "hints": [
+    "Read the error you would expect. Which line does it point at, or come from?",
+    "Compare how the variable is declared with how it is used.",
+    "The bug is on line 3."
+  ],
+  "socratic": [
+    "What should this program do?",
+    "Run it in your head. Where does the result first go wrong, or the compiler complain?",
+    "Which single line would you change?"
+  ],
+  "requires": [
+    "sr-01-group"
+  ]
+}

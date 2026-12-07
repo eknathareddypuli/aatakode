@@ -1,0 +1,47 @@
+{
+  "id": "sr-04-left",
+  "region": "sql-read",
+  "order": 4,
+  "title": "LEFT JOIN",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "sql"
+  ],
+  "lang": "sql",
+  "mode": "output",
+  "code": "-- users: Asha(1), Ravi(2). orders: one order for user 1.\nSELECT u.name, COUNT(o.id)\nFROM users u\nLEFT JOIN orders o ON o.user_id = u.id\nGROUP BY u.name\nORDER BY u.name;",
+  "options": [
+    "Asha 1\nRavi 0",
+    "Asha 1",
+    "Asha 1\nRavi 1",
+    "Ravi 0"
+  ],
+  "answer": 0,
+  "solution": "Asha 1\nRavi 0",
+  "why": "LEFT JOIN keeps Ravi even with no orders. COUNT(o.id) ignores the NULL, so he gets 0.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of every variable.",
+    "Which line changes a value, and which only reads it?",
+    "The output is:\nAsha 1\nRavi 0"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what does the language do there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": [
+    "sr-03-purpose"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "sr-01-group",
+  "region": "sql-read",
+  "order": 1,
+  "title": "Group and sum",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "sql"
+  ],
+  "lang": "sql",
+  "mode": "output",
+  "code": "-- orders(id, item, qty)\n-- 1 tea 2 | 2 tea 3 | 3 chai 1\nSELECT item, SUM(qty)\nFROM orders\nGROUP BY item\nORDER BY item;",
+  "options": [
+    "chai 1\ntea 5",
+    "tea 5\nchai 1",
+    "chai 1\ntea 2\ntea 3",
+    "tea 6"
+  ],
+  "answer": 0,
+  "solution": "chai 1\ntea 5",
+  "why": "GROUP BY makes one row per item: chai 1 and tea 2 + 3 = 5.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of every variable.",
+    "Which line changes a value, and which only reads it?",
+    "The output is:\nchai 1\ntea 5"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what does the language do there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": []
+}
