@@ -12,18 +12,23 @@
   AK.VILLAGE_PLOTS = 12;
   AK.SHOP = [
     { id: "freeze", kind: "freeze", icon: "❄️", en: "Streak freeze", te: "స్ట్రీక్ ఫ్రీజ్", cost: 20, desc: "Saves your streak if you miss a day. You can hold 2." },
-    { id: "hut", kind: "building", icon: "🛖", en: "Hut", te: "కుటీరం", cost: 8, desc: "A cosy hut for the village." },
-    { id: "house", kind: "building", icon: "🏠", en: "House", te: "ఇల్లు", cost: 12, desc: "A proper house with a tiled roof." },
-    { id: "tree", kind: "building", icon: "🌳", en: "Neem tree", te: "వేప చెట్టు", cost: 4, desc: "Shade for the village square." },
-    { id: "palm", kind: "building", icon: "🌴", en: "Coconut palm", te: "కొబ్బరి చెట్టు", cost: 6, desc: "Swaying coconuts." },
-    { id: "garden", kind: "building", icon: "🌻", en: "Flower garden", te: "పూల తోట", cost: 5, desc: "Marigolds and sunflowers." },
-    { id: "lamp", kind: "building", icon: "🪔", en: "Diya lamp", te: "దీపం", cost: 4, desc: "Glows at night." },
-    { id: "temple", kind: "building", icon: "🛕", en: "Temple", te: "గుడి", cost: 20, desc: "A small temple with a bell." },
-    { id: "fountain", kind: "building", icon: "⛲", en: "Fountain", te: "ఫౌంటెన్", cost: 12, desc: "Cool water in the square." },
-    { id: "market", kind: "building", icon: "🏪", en: "Market stall", te: "సంత దుకాణం", cost: 14, desc: "Fresh fruit and gossip." },
-    { id: "field", kind: "building", icon: "🌾", en: "Paddy field", te: "వరి పొలం", cost: 8, desc: "Green rice paddies." },
-    { id: "cow", kind: "building", icon: "🐄", en: "Cow", te: "ఆవు", cost: 10, desc: "Moo." },
-    { id: "kite", kind: "building", icon: "🪁", en: "Kite", te: "గాలిపటం", cost: 5, desc: "Flies on a breezy day." },
+    { id: "hut", kind: "building", icon: "🏠", en: "Pod home", cost: 8, desc: "A snug capsule home." },
+    { id: "house", kind: "building", icon: "🏡", en: "Townhouse", cost: 12, desc: "A smart townhouse with a green roof." },
+    { id: "tree", kind: "building", icon: "🌳", en: "Street tree", cost: 4, desc: "Shade for the plaza." },
+    { id: "palm", kind: "building", icon: "🌴", en: "Palm", cost: 6, desc: "Sways in the sea breeze." },
+    { id: "garden", kind: "building", icon: "🌻", en: "Rooftop garden", cost: 5, desc: "Flowers above the street." },
+    { id: "lamp", kind: "building", icon: "💡", en: "Smart lamp", cost: 4, desc: "Glows at night." },
+    { id: "temple", kind: "building", icon: "🔭", en: "Observatory", cost: 20, desc: "Look at the stars from the city." },
+    { id: "fountain", kind: "building", icon: "⛲", en: "Fountain", cost: 12, desc: "Cool water in the plaza." },
+    { id: "market", kind: "building", icon: "🏪", en: "Market stall", cost: 14, desc: "Fresh fruit by drone delivery." },
+    { id: "field", kind: "building", icon: "🔆", en: "Solar field", cost: 8, desc: "Panels that follow the sun." },
+    { id: "cow", kind: "building", icon: "🐄", en: "City cow", cost: 10, desc: "Moo." },
+    { id: "kite", kind: "building", icon: "🪁", en: "Drone kite", cost: 5, desc: "Flies on a breezy day." },
+    { id: "podneon", kind: "skin", slot: "pod", icon: "🚕", en: "Neon pods", cost: 12, desc: "Glowing cyan, pink and lime pods." },
+    { id: "podgold", kind: "skin", slot: "pod", icon: "🚖", en: "Gold pods", cost: 12, desc: "Golden self-driving pods." },
+    { id: "taxisun", kind: "skin", slot: "taxi", icon: "🚁", en: "Sunset taxis", cost: 14, desc: "Orange and rose air taxis." },
+    { id: "taxiviolet", kind: "skin", slot: "taxi", icon: "🛸", en: "Violet taxis", cost: 14, desc: "Violet air taxis with white trim." },
+    { id: "trainpink", kind: "skin", slot: "train", icon: "🚄", en: "Magenta maglev", cost: 16, desc: "A magenta stripe on the maglev." },
     { id: "tower", kind: "building", icon: "🏢", en: "Tower", cost: 14, desc: "Glass flats with lit windows." },
     { id: "pad", kind: "building", icon: "🚁", en: "Air taxi pad", cost: 18, desc: "Taxis land here." },
     { id: "charger", kind: "building", icon: "🔌", en: "Charging post", cost: 6, desc: "Power for pods and bikes." },
@@ -52,6 +57,7 @@
     if (AK.seedBalance(S) < it.cost) return { ok: false, reason: "Not enough seeds yet. Solve missions to grow more." };
     S.shop = S.shop || {};
     if (it.kind === "freeze") { if ((S.streak.freezes || 0) >= 2) return { ok: false, reason: "You already hold 2 streak freezes." }; S.streak.freezes = (S.streak.freezes || 0) + 1; }
+    else if (it.kind === "skin") { if (S.shop[id]) return { ok: false, reason: "You already own this skin." }; S.shop[id] = 1; (S.village = S.village || { plots: [], seen: {} }); S.village.skin = S.village.skin || {}; S.village.skin[it.slot] = id; }
     else if (it.kind === "companion") { if (S.shop[id]) return { ok: false, reason: "Already adopted." }; S.shop[id] = 1; if (!S.companion) S.companion = id; }
     else { if ((S.shop[id] || 0) >= 3) return { ok: false, reason: "You can own up to 3 of these." }; S.shop[id] = (S.shop[id] || 0) + 1; }
     touch(S).spent += it.cost;
@@ -66,6 +72,7 @@
     S.village.plots[plot] = id; for (let i = 0; i < AK.VILLAGE_PLOTS; i++) if (S.village.plots[i] === undefined) S.village.plots[i] = null;
     return { ok: true };
   };
+  AK.setSkin = function (S, slot, id) { S.village = S.village || { plots: [], seen: {} }; S.village.skin = S.village.skin || {}; if (id && !(S.shop || {})[id]) return false; S.village.skin[slot] = id || ""; return true; };
   AK.FOG_COST = 20;
   AK.clearFog = function (S) {
     S.village = S.village || { plots: [], seen: {} };

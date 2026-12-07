@@ -36,6 +36,9 @@
     { id: "job", icon: "💼", en: "Get a dev or SRE job", line: "Python, Git, SQL, Go, then interview prep.", stages: [{ label: "Python", of: [T("python")] }, { label: "Git", of: [T("git")] }, { label: "SQL", of: [T("sql")] }, { label: "Go", of: [T("go")] }, { label: "Interview prep", of: [Rg("interview-prep")] }] },
     { id: "ops", icon: "🛠", en: "Automate my work / DevOps", line: "Python, Git, HTTP and APIs, then Python for DevOps.", stages: [{ label: "Python", of: [T("python")] }, { label: "Git", of: [T("git")] }, { label: "HTTP and APIs", of: [T("http")] }, { label: "Python for DevOps", of: [Rg("python-devops")] }] },
     { id: "data", icon: "🗄", en: "Work with data", line: "SQL first, then Python.", stages: [{ label: "SQL", of: [T("sql")] }, { label: "Python", of: [T("python")] }] },
+    { id: "rust", icon: "🦀", en: "Learn Rust", line: "Rust basics, ownership and borrowing, then Compiler Court.", stages: [{ label: "Rust", of: [T("rust")] }] },
+    { id: "sql", icon: "🗃", en: "Learn SQL", line: "Select, aggregate, join and modify data.", stages: [{ label: "SQL", of: [T("sql")] }] },
+    { id: "git", icon: "🌿", en: "Learn Git", line: "Save, branch, merge and undo.", stages: [{ label: "Git", of: [T("git")] }] },
     { id: "go", icon: "🐹", en: "Learn Go", line: "Go basics, data and flow. A short Python primer is optional.", primer: "first-steps", stages: [{ label: "Go", of: [T("go")] }] },
     { id: "web", icon: "🌐", en: "Build web pages", line: "HTML, CSS and JavaScript, then a small quiz app.", stages: [{ label: "Web Basics", of: [T("web")] }] },
     { id: "script", icon: "📜", en: "Write shell scripts", line: "Bash from echo to a nightly log report.", stages: [{ label: "Shell Scripting", of: [T("shell")] }] },
@@ -103,6 +106,7 @@
 
   /* ---------------------------------------------------------------- mastery map */
   AK.CONCEPTS = [
+    { id: "rust", icon: "🦀", en: "Rust: ownership and borrowing", regions: ["rust-basics", "rust-own", "rust-read"], skills: ["rust"] },
     { id: "basics", icon: "🔤", en: "Variables and printing", regions: ["first-steps"], skills: ["print", "variables", "input", "f-strings", "arithmetic", "math"] },
     { id: "decisions", icon: "🔀", en: "Decisions (if / else)", regions: ["decisions"], skills: ["if", "elif", "conditions"] },
     { id: "loops", icon: "🔁", en: "Loops", regions: ["loops"], skills: ["loops", "for", "while", "range"] },

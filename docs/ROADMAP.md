@@ -71,3 +71,21 @@ Real Go execution, Web Basics, SQL windows and CTEs plus capstone, track-level T
 - 16 companions drawn in the scene when adopted (7 new: pigeon, parrot, dog, pelican, horse, crab, dolphin); tap one to hear its line.
 - Air taxis, drones, self-driving pods, maglev, hover-boat; Dawn/Day/Dusk/Night moods; calm mode and reduced motion stop all motion.
 - 4 new city buildings for your plots (tower, air taxi pad, charging post, cafe).
+
+## v8.1 — the living city
+- Shop buildings renamed to city items (ids kept); festival decor moved off the lake; scene pauses when hidden or off-screen.
+- Learning events in the city: seed-crate pod, FIRST TRY banner, bug-fixed drone, region lights + maglev stop, boss fireworks, streak-risk dimming, freeze ice.
+- City life: maglev every ~40s with optional whoosh, rain and puddles, lake glints, morning steam, parallax, pinch/ctrl-scroll zoom, followers, buildings grow with rank.
+- Deeper play: daily city event with a mission, citizens with skill stories, district decor by progress, vehicle skins, pet care (+1 seed).
+- Learning links: place panel (next mission, skills, code snippet), stale-place dimming, next-step arrow, parrot story chapters, screen-reader description, high-contrast mode.
+- Animals are ink-outlined stylised vector art with a sketch filter, not artist hand-drawn.
+
+## v9 — choose your language
+- **Language picker** on first run (Python, Go, Rust, SQL, Shell, Web, Git, plus "something else" wish list). Picking sets the learning path, then a pod delivers a seed crate and the parrot flies to that district. "Change language" lives on Home, the village and Profile; `#/lang` is the page.
+- **Rust Reef** track: 24 missions (lessons, predict, debug, purpose, explain). Honest limit: there is no Rust compiler in the browser, so Rust is a read-and-debug course, not a typing course.
+- **Read and debug** hub (`#/reading`): 54 + 34 new missions across Python, Rust, Go, SQL and Shell; every non-Python answer was checked by really compiling or running it (rustc, go, bash, sqlite) in the content generator.
+- **Explain-the-code** mode: pick what one line does, then see the whole program line by line.
+- **Code visualiser** (`#/viz`): live step-through for Python and Go, hand-made traces for Rust, SQL and Shell, and "edit and watch" for your own Python or Go.
+- **Shareable city card**: a 1200x900 PNG made on-device with rank, streak, district progress and a watermark. Nothing is uploaded.
+- **Lite mode** (Profile): no heavy effects or city animation, Python never preloads, ink filter off. A toast offers it on slow or low-memory devices.
+- **City**: real-clock sun and moon arc, set-piece animations per district when you solve, optional ambience (hum and birds), and **Parcel Run**, a travelling-salesman route puzzle (+2 seeds a day for 2 or 3 stars).

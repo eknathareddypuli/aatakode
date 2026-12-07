@@ -168,7 +168,7 @@
         o += '<g class="cloud c1"><ellipse cx="180" cy="46" rx="70" ry="20" fill="#7d86a8"/><ellipse cx="230" cy="40" rx="50" ry="18" fill="#8d96b8"/></g><g class="cloud c2"><ellipse cx="640" cy="62" rx="80" ry="22" fill="#7d86a8"/><ellipse cx="700" cy="54" rx="55" ry="18" fill="#8d96b8"/></g>';
         for (var i = 0; i < (weather === "rain" ? 46 : 16); i++) o += '<line class="drop" x1="' + ((i * 71) % W) + '" y1="70" x2="' + (((i * 71) % W) - 6) + '" y2="86" style="animation-delay:' + (i % 9) * 0.13 + 's"/>';
       } else if (solvedToday && phase !== "night") o += '<g class="rays"><circle cx="480" cy="60" r="46" fill="#ffd84a" opacity=".12"/></g>';
-      var f = AK.festivalFor(new Date());
+      var f = AK.festivalFor(new Date()), o0 = o.length;
       if (f) {
         if (f.decor === "lamps") for (var l = 0; l < 14; l++) o += '<text class="diya" x="' + (40 + l * 68) + '" y="' + (44 + (l % 2) * 8) + '" font-size="22" text-anchor="middle" style="animation-delay:' + (l % 5) * 0.3 + 's">🪔</text>';
         else if (f.decor === "kites") for (var k = 0; k < 6; k++) o += '<text class="kite" x="' + (90 + k * 150) + '" y="' + (70 + (k % 3) * 28) + '" font-size="26" style="animation-delay:' + k * 0.4 + 's">🪁</text>';
@@ -178,6 +178,7 @@
         else if (f.decor === "ganesha") o += '<text class="ganesh" x="480" y="334" font-size="40" text-anchor="middle">🐘</text><text x="448" y="334" font-size="20">🌺</text><text x="500" y="334" font-size="20">🌺</text>';
         else if (f.decor === "golu") for (var step = 0; step < 3; step++) { o += '<rect x="' + (400 + step * 16) + '" y="' + (330 + step * 14) + '" width="' + (160 - step * 32) + '" height="14" fill="#a8743a" opacity=".9"/>'; for (var dl = 0; dl < 5 - step * 2; dl++) o += '<text x="' + (420 + step * 16 + dl * 26) + '" y="' + (328 + step * 14) + '" font-size="16">' + ["🪆", "🏹", "🐘", "🦚", "🛕"][(dl + step) % 5] + "</text>"; }
         else if (f.decor === "kolam") o += '<g transform="translate(480,356) scale(.45)">' + FX.muggu(1, 1).replace(/<svg[^>]*>/, "").replace("</svg>", "") + "</g>";
+        if (["pookalam", "ganesha", "golu", "kolam"].indexOf(f.decor) >= 0) { var tail = o.slice(o0); o = o.slice(0, o0) + '<g transform="translate(220,45)">' + tail + "</g>"; }
         o += '<text class="festbanner" x="480" y="18" font-size="13" text-anchor="middle" fill="#fff">' + esc(f.icon + " " + AK.festivalName(f, S().settings.lang) + " " + f.icon) + "</text>";
       }
       FX.PLACES.forEach(function (p, i) { o += '<text class="plname" x="' + (52 + i * 76) + '" y="548" font-size="9" text-anchor="middle">' + esc(p.n) + "</text>"; });

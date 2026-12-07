@@ -187,7 +187,7 @@
       (w ? '<section class="card" style="margin-top:1rem"><div class="row spread"><div><span class="tag">OUTAGE OF THE WEEK</span><h3 style="margin:.4rem 0 .2rem">🚨 ' + esc(w.title) + '</h3><span class="muted">' + esc(w.goal) + '</span></div><a class="btn" href="#/arena">Take the call →</a></div></section>' : "") +
       '<section style="margin-top:1.4rem"><h2>How a mission works</h2><div class="grid g3">' +
       ["Read the story and the goal", "Write or fix code, or use the terminal", "Check: tests give instant feedback", "Explain it, compare solutions, level up"].map((s, i) => '<div class="card"><span class="chip gold">' + (i + 1) + "</span><p>" + esc(s) + "</p></div>").join("") + "</div></section>";
-    const pb = $("#playBtn"); const warm = () => { if (nxt.type !== "terminal") ensurePy().catch(() => {}); };
+    const pb = $("#playBtn"); const warm = () => { if (nxt.type !== "terminal" && !(S.settings && S.settings.lite)) ensurePy().catch(() => {}); };
     pb.addEventListener("pointerenter", warm); pb.addEventListener("focus", warm);
   };
 

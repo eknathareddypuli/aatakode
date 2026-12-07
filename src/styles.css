@@ -525,7 +525,7 @@ body{padding-bottom:64px}
 .ct-lg1{animation:ct-lg .6s ease-in-out infinite alternate}
 .ct-lg2{animation:ct-lg .6s ease-in-out infinite alternate-reverse}
 .ct-cl{transform-box:fill-box;transform-origin:50% 100%;animation:ct-cl 1s ease-in-out infinite alternate}
-.ct-rot{transform-box:fill-box;transform-origin:50% 50%;animation:ct-rot .12s linear infinite alternate}@keyframes ct-rot{from{transform:scaleX(1)}to{transform:scaleX(.35)}}.ct-pod{animation:ct-pod 18s linear infinite}@keyframes ct-pod{from{transform:translateX(0)}to{transform:translateX(600px)}}.ct-podr{animation:ct-podr 22s linear infinite}@keyframes ct-podr{from{transform:translateX(600px)}to{transform:translateX(0)}}.ct-sway{transform-box:fill-box;transform-origin:50% 100%;animation:ct-sw 5s ease-in-out infinite alternate}
+.ct-rot{transform-box:fill-box;transform-origin:50% 50%;animation:ct-rot .12s linear infinite alternate}@keyframes ct-rot{from{transform:scaleX(1)}to{transform:scaleX(.35)}}.ct-pod{animation:ct-pod 18s linear infinite}@keyframes ct-pod{0%{transform:translateX(0)}74%{transform:translateX(460px)}80%{transform:translateX(460px)}100%{transform:translateX(600px)}}.ct-podr{animation:ct-podr 22s linear infinite}@keyframes ct-podr{0%{transform:translateX(600px)}22%{transform:translateX(472px)}28%{transform:translateX(472px)}100%{transform:translateX(0)}}.ct-sway{transform-box:fill-box;transform-origin:50% 100%;animation:ct-sw 5s ease-in-out infinite alternate}
 .ct-hop{animation:ct-hop 3.2s ease-in-out infinite}
 .ct-walk{animation:ct-walk 14s linear infinite}
 .ct-walkh{animation:ct-walkh 22s linear infinite}
@@ -535,7 +535,7 @@ body{padding-bottom:64px}
 .ct-swing{animation:ct-swing 2.2s ease-in-out infinite alternate}
 .ct-dol{animation:ct-dol 6s ease-in-out infinite}
 .ct-fish{animation:ct-fish 7s ease-in-out infinite}
-.ct-train{animation:ct-train 16s linear infinite}
+.ct-train{transform:translateX(-160px)}
 .ct-cloud{animation:ct-cloud 60s linear infinite}
 .ct-steam{animation:ct-steam 2.4s ease-out infinite}
 .ct-rip{transform-box:fill-box;transform-origin:50% 50%;animation:ct-rip 4s ease-out infinite}
@@ -593,3 +593,48 @@ body{padding-bottom:64px}
 @media(min-width:701px){.ctlegend.only-mobile{display:none}}
 
 body.zen .ctown *{animation:none!important}
+
+/* v8.1: living city */
+.ctown.ct-paused *{animation-play-state:paused!important}
+.ctown .ct-par{transform:translateX(calc(var(--px,0)*-12px))}
+.ctown .ctpet :is(ellipse,circle,rect,path):not([fill="none"]):not([stroke]){stroke:rgba(40,28,20,.7);stroke-width:.9;stroke-linejoin:round}
+.ctown.ctink .ctpet>g{filter:url(#ctInk)}
+.ctown.ct-hc .cttag rect{fill:#000;fill-opacity:1;stroke:#fff;stroke-width:2}
+.ctown.ct-hc .ctpet :is(ellipse,circle,rect,path):not([fill="none"]):not([stroke]){stroke:#000;stroke-width:1.6}
+.ctown.ct-hc .plot rect{stroke:#000;stroke-width:2;fill:rgba(255,255,255,.6)}
+.ctown .cttag.ct-stale{opacity:.55}.ctchip.ct-stale{opacity:.7;border-style:dashed}
+.ctown .ct-arrow{animation:ct-bob 1.2s ease-in-out infinite;filter:drop-shadow(0 0 3px #ffd84a)}
+.ctown.ct-blackout-it #it{filter:brightness(.38);animation:ct-flick 1.4s steps(2) infinite}
+@keyframes ct-flick{50%{filter:brightness(.55)}}
+.ctown.ct-jam .ct-pod,.ctown.ct-jam .ct-podr{animation-play-state:paused}
+.ctown.ct-ice .ct-pod,.ctown.ct-ice .ct-podr{animation-duration:36s}
+.ctown .ctpet.ct-fast .ct-swing{animation-duration:.5s}
+.ct-glint{animation:ct-glint 2.4s ease-in-out infinite}@keyframes ct-glint{0%,100%{opacity:.1}50%{opacity:.9}}
+.ct-cwalk{animation:ct-cwalk 18s ease-in-out infinite}@keyframes ct-cwalk{0%{transform:translateX(0) scaleX(1)}48%{transform:translateX(var(--r)) scaleX(1)}50%{transform:translateX(var(--r)) scaleX(-1)}98%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+.ct-cross{animation:ct-cross 14s ease-in-out infinite}@keyframes ct-cross{0%,40%{transform:translateY(-6px)}55%,75%{transform:translateY(16px)}90%,100%{transform:translateY(-6px)}}
+.ctown .ctcit{cursor:pointer;outline:none}.ctown .ctcit:focus{filter:drop-shadow(0 0 3px #ffd84a)}
+.ctbar{margin:.4rem 0;gap:.4rem;align-items:center;flex-wrap:wrap}
+.ctday{margin:.5rem 0;padding:.6rem .9rem}
+.ppregs{margin:.2rem 0 .4rem;padding-left:1.1rem;font-size:.9rem}
+.ctmodal{position:fixed;inset:0;z-index:95;background:rgba(5,8,25,.7);display:flex;align-items:center;justify-content:center;padding:1rem}
+.ctcard{background:var(--panel);border:2px solid var(--gold);border-radius:14px;padding:1.2rem 1.4rem;max-width:420px;text-align:center}
+.bcomp{animation:ct-bob 2.4s ease-in-out infinite}
+body.zen .ctown *,body.zen .bcomp{animation:none!important}
+
+/* v9: language picker, reading hub, explain lines, lite mode */
+.langgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.7rem;margin:.8rem 0}
+.lpick{display:flex;flex-direction:column;gap:.25rem;text-align:left;padding:.9rem;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);box-shadow:var(--shadow);cursor:pointer;animation:lp-float 4s ease-in-out infinite;animation-delay:calc(var(--i)*-.55s);transition:border-color .15s,transform .15s}
+.lpick:hover,.lpick:focus-visible{border-color:var(--mint);transform:translateY(-4px) scale(1.02);animation-play-state:paused}.lpick.on{border-color:var(--mint);box-shadow:0 0 0 2px var(--mint) inset}
+.lpick .lic{font-size:2rem;display:inline-block}.lpick:hover .lic{animation:lp-wave .6s ease-in-out}
+.lpick .ltag{font-size:.72rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.04em}.lpick .muted{font-size:.85rem}.lpick .lcount{font-size:.78rem;color:var(--mint)}
+@keyframes lp-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes lp-wave{0%,100%{transform:rotate(0)}30%{transform:rotate(-16deg)}70%{transform:rotate(14deg)}}
+.lwish{margin:.6rem 0}.lwish summary{cursor:pointer;font-weight:600}
+.explines{margin-top:.5rem;font-size:.88rem}.explines .el{display:grid;grid-template-columns:2rem minmax(0,1.2fr) minmax(0,1.4fr);gap:.5rem;padding:.25rem 0;border-bottom:1px dashed var(--line)}.explines .ln{color:var(--muted)}.explines .ex{color:var(--mint)}
+@media(max-width:640px){.explines .el{grid-template-columns:1.5rem 1fr}.explines .ex{grid-column:2}}
+.ctown .ctsun{transition:cx 3s linear,cy 3s linear}
+.pcstop circle{transition:fill .15s}.pcstop:hover circle,.pcstop:focus circle{fill:#3b4d8a}
+body.lite *,body.lite *::before,body.lite *::after{animation:none!important;transition:none!important}
+body.lite .ctown .ct-extras,body.lite .ctown .ctev{display:none}body.lite .ctown .ctpet>g{filter:none}
+body.zen .lpick,body.lite .lpick{animation:none}
+@media(prefers-reduced-motion:reduce){.lpick,.lpick:hover .lic{animation:none}}
+.hline{white-space:pre-wrap}.hline .lt,.hline code{white-space:pre-wrap}

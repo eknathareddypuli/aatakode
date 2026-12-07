@@ -354,9 +354,16 @@ const runPy = (code) => AK.py.run(code, [], false);
 
 // ---- read-the-code missions: marked answers are real
 for (const m of missions.filter((x) => x.type === "read")) {
-  if (!["output", "bug", "purpose"].includes(m.mode)) { bad(m, "read needs mode output|bug|purpose"); continue; }
+  if (!["output", "bug", "purpose", "explain"].includes(m.mode)) { bad(m, "read needs mode output|bug|purpose|explain"); continue; }
   if (typeof m.code !== "string" || !Array.isArray(m.options) || !Number.isInteger(m.answer) || m.answer < 0 || m.answer >= m.options.length || !m.why) { bad(m, "read needs code, options, answer, why"); continue; }
   if (new Set(m.options.map((o) => o.trim())).size !== m.options.length) bad(m, "read options must be distinct"); else ok();
+  if (m.lang && m.lang !== "python") {
+    // Rust, Go, SQL and shell read missions are checked against the real toolchains by the content generator; here we check structure.
+    if (m.mode === "bug") { const n = m.code.split("\n").length; if (m.options.length !== n || m.answer !== m.bugline - 1 || !m.fixed_line || !m.expect) bad(m, "bug options must be one per line, answer = bugline-1, with fixed_line and expect"); else ok(); }
+    else if (m.mode === "purpose") { if (!m.demo || !m.demo_out) bad(m, "purpose needs demo and demo_out"); else ok(); }
+    else if (m.mode === "explain") { if (!m.q || !Array.isArray(m.explain_lines) || m.explain_lines.length !== m.code.split("\n").length) bad(m, "explain needs q and one explain_lines entry per code line"); else ok(); }
+    continue;
+  }
   if (m.mode === "output") {
     const r = runPy(m.code); if (r.err) bad(m, "output code crashes"); else if (r.out.replace(/\s+$/, "") !== m.options[m.answer]) bad(m, `marked "${m.options[m.answer]}" but code prints "${r.out.trim()}"`); else ok();
     m.options.forEach((o, i) => { if (i !== m.answer && o.trim() === r.out.trim()) bad(m, `option ${i} is also correct`); });
@@ -548,7 +555,7 @@ for (const m of missions.filter((x) => x.type === "read")) {
   const D = { regions: regionsFile.regions, missions, tracks: regionsFile.tracks };
   A_ = (c, msg) => { if (c) ok(); else bad({ id: "paths" }, msg); };
   A_(AK.GOALS.length >= 9 && ["new", "job", "ops", "data", "go", "sec", "play"].every((id) => AK.goalById(id)), "all seven requested goals exist");
-  const firstOf = { new: "py-01-hello", job: "py-01-hello", ops: "py-01-hello", data: "sql-select-all", go: "go-01-hello", sec: "sec-01-mindset", play: "golf-01-double", game: "py-01-hello", jobs: "py-01-hello", web: "wh-01-heading", script: "sb-01-hello" };
+  const firstOf = { rust: "rs-01-hello", sql: "sql-select-all", git: "git-01-init", new: "py-01-hello", job: "py-01-hello", ops: "py-01-hello", data: "sql-select-all", go: "go-01-hello", sec: "sec-01-mindset", play: "golf-01-double", game: "py-01-hello", jobs: "py-01-hello", web: "wh-01-heading", script: "sb-01-hello" };
   const orderOf = (g) => AK.pathOf(AK.newState(), D, g.id).stages.map((s) => s.label).join(" > ");
   A_(orderOf(AK.goalById("job")) === "Python > Git > SQL > Go > Interview prep", "job path order: Python, Git, SQL, Go, Interview prep");
   A_(orderOf(AK.goalById("ops")) === "Python > Git > HTTP and APIs > Python for DevOps", "devops path order");
