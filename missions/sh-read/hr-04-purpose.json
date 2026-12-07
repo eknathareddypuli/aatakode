@@ -1,0 +1,49 @@
+{
+  "id": "hr-04-purpose",
+  "region": "sh-read",
+  "order": 4,
+  "title": "What does this command do?",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Choose what this code does.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "shell"
+  ],
+  "lang": "sh",
+  "mode": "purpose",
+  "code": "grep -c ERROR app.log",
+  "demo": "# app.log has 3 lines that contain ERROR",
+  "demo_out": "3",
+  "options": [
+    "Counts the lines that contain ERROR",
+    "Prints the first ERROR",
+    "Deletes ERROR lines",
+    "Counts all lines"
+  ],
+  "answer": 0,
+  "solution": "Counts the lines that contain ERROR",
+  "why": "-c makes grep print how many lines matched.",
+  "hints": [
+    "Try the code with a tiny input and trace it.",
+    "Ignore the names and watch what changes.",
+    "It: Counts the lines that contain ERROR"
+  ],
+  "socratic": [
+    "What does the first line do?",
+    "What is returned at the end?",
+    "Say it in plain words before you choose."
+  ],
+  "requires": [
+    "hr-03-math"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "hr-02-space",
+  "region": "sh-read",
+  "order": 2,
+  "title": "Spaces around =",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Click the line you would change to fix the program.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "shell"
+  ],
+  "lang": "sh",
+  "mode": "bug",
+  "code": "name = \"Eka\"\necho \"Hi $name\"",
+  "options": [
+    "Line 1",
+    "Line 2"
+  ],
+  "answer": 0,
+  "bugline": 1,
+  "fixed_line": "name=\"Eka\"",
+  "expect": "Hi Eka",
+  "solution": "Line 1",
+  "why": "Shell assignments must have no spaces around =. With spaces, `name` is run as a command.",
+  "hints": [
+    "Read the error you would expect. Which line does it point at, or come from?",
+    "Compare how the variable is declared with how it is used.",
+    "The bug is on line 1."
+  ],
+  "socratic": [
+    "What should this program do?",
+    "Run it in your head. Where does the result first go wrong, or the compiler complain?",
+    "Which single line would you change?"
+  ],
+  "requires": [
+    "hr-01-loop"
+  ]
+}

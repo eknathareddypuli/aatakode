@@ -1,0 +1,47 @@
+{
+  "id": "hr-03-math",
+  "region": "sh-read",
+  "order": 3,
+  "title": "Shell arithmetic",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "shell"
+  ],
+  "lang": "sh",
+  "mode": "output",
+  "code": "x=5\necho $((x * 2))",
+  "options": [
+    "10",
+    "x * 2",
+    "55",
+    "error"
+  ],
+  "answer": 0,
+  "solution": "10",
+  "why": "$(( )) does integer arithmetic, so 5 * 2 is 10.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of every variable.",
+    "Which line changes a value, and which only reads it?",
+    "The output is:\n10"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what does the language do there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": [
+    "hr-02-space"
+  ]
+}

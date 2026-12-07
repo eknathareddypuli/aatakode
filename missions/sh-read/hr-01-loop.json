@@ -1,0 +1,45 @@
+{
+  "id": "hr-01-loop",
+  "region": "sh-read",
+  "order": 1,
+  "title": "A for loop",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "shell"
+  ],
+  "lang": "sh",
+  "mode": "output",
+  "code": "for f in a b c; do\n  echo \"$f.txt\"\ndone",
+  "options": [
+    "a.txt\nb.txt\nc.txt",
+    "a b c",
+    "f.txt",
+    "a.txtb.txtc.txt"
+  ],
+  "answer": 0,
+  "solution": "a.txt\nb.txt\nc.txt",
+  "why": "The loop runs once per word and prints it with .txt added.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of every variable.",
+    "Which line changes a value, and which only reads it?",
+    "The output is:\na.txt\nb.txt\nc.txt"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what does the language do there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": []
+}
