@@ -1,0 +1,49 @@
+{
+  "id": "rr-04-purpose",
+  "region": "rust-read",
+  "order": 4,
+  "title": "What does this function do?",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Choose what this code does.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "rust"
+  ],
+  "lang": "rust",
+  "mode": "purpose",
+  "code": "fn f(v: &[i32]) -> Option<i32> {\n    v.iter().copied().max()\n}",
+  "demo": "fn main() {\n    println!(\"{:?}\", f(&[3, 9, 2]));\n}",
+  "demo_out": "Some(9)",
+  "options": [
+    "Finds the largest number, or None if empty",
+    "Finds the smallest number",
+    "Sums the numbers",
+    "Counts the numbers"
+  ],
+  "answer": 0,
+  "solution": "Finds the largest number, or None if empty",
+  "why": "`max` returns the largest item wrapped in Some, or None for an empty slice.",
+  "hints": [
+    "Try the code with a tiny input and trace it.",
+    "Ignore the names and watch what changes.",
+    "It: Finds the largest number, or None if empty"
+  ],
+  "socratic": [
+    "What does the first line do?",
+    "What is returned at the end?",
+    "Say it in plain words before you choose."
+  ],
+  "requires": [
+    "rr-03-match"
+  ]
+}

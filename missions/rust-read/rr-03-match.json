@@ -1,0 +1,56 @@
+{
+  "id": "rr-03-match",
+  "region": "rust-read",
+  "order": 3,
+  "title": "A missing arm",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Click the line after which a new arm must be added.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "rust"
+  ],
+  "lang": "rust",
+  "mode": "bug",
+  "code": "enum Light { Red, Green, Yellow }\nfn name(l: Light) -> &'static str {\n    match l {\n        Light::Red => \"stop\",\n        Light::Green => \"go\",\n    }\n}\nfn main() {\n    println!(\"{}\", name(Light::Yellow));\n}",
+  "options": [
+    "Line 1",
+    "Line 2",
+    "Line 3",
+    "Line 4",
+    "Line 5",
+    "Line 6",
+    "Line 7",
+    "Line 8",
+    "Line 9",
+    "Line 10"
+  ],
+  "answer": 4,
+  "bugline": 5,
+  "fixed_line": "        Light::Green => \"go\",\n        Light::Yellow => \"slow\",",
+  "expect": "slow",
+  "solution": "Line 5",
+  "why": "A `match` must cover every variant. Adding the Yellow arm makes it exhaustive.",
+  "hints": [
+    "Read the error you would expect. Which line does it point at, or come from?",
+    "Compare how the variable is declared with how it is used.",
+    "The bug is on line 5."
+  ],
+  "socratic": [
+    "What should this program do?",
+    "Run it in your head. Where does the result first go wrong, or the compiler complain?",
+    "Which single line would you change?"
+  ],
+  "requires": [
+    "rr-02-iter"
+  ]
+}

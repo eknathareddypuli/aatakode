@@ -1,0 +1,56 @@
+{
+  "id": "rr-06-explain",
+  "region": "rust-read",
+  "order": 6,
+  "title": "Explain the loop",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Explain one line of the code.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "rust"
+  ],
+  "lang": "rust",
+  "mode": "explain",
+  "code": "fn main() {\n    let words = vec![\"go\", \"rust\", \"sql\"];\n    for w in &words {\n        println!(\"{}\", w.len());\n    }\n}",
+  "q": "What does `for w in &words` on line 3 do?",
+  "options": [
+    "Visits each word by borrowing, so `words` is still usable after",
+    "Moves every word out of `words`",
+    "Sorts `words`",
+    "Copies `words` into `w`"
+  ],
+  "answer": 0,
+  "solution": "Visits each word by borrowing, so `words` is still usable after",
+  "why": "Looping over `&words` borrows each item.",
+  "explain_lines": [
+    "Starts main.",
+    "Builds a vector of three string slices.",
+    "Loops over the vector by reference.",
+    "Prints the length of each word.",
+    "Ends the loop.",
+    "Ends main."
+  ],
+  "hints": [
+    "Read the line on its own, then read the lines around it.",
+    "Which word in the line names what it does?",
+    "It: Visits each word by borrowing, so `words` is still usable after"
+  ],
+  "socratic": [
+    "What is this line given?",
+    "What does it produce?",
+    "Say it in your own words before you choose."
+  ],
+  "requires": [
+    "rr-05-result"
+  ]
+}

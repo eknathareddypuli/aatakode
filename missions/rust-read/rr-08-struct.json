@@ -1,0 +1,47 @@
+{
+  "id": "rr-08-struct",
+  "region": "rust-read",
+  "order": 8,
+  "title": "A struct with a method",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "rust"
+  ],
+  "lang": "rust",
+  "mode": "output",
+  "code": "struct Counter { n: u32 }\nimpl Counter {\n    fn tick(&mut self) -> u32 {\n        self.n += 1;\n        self.n\n    }\n}\nfn main() {\n    let mut c = Counter { n: 0 };\n    c.tick();\n    println!(\"{}\", c.tick());\n}",
+  "options": [
+    "1",
+    "2",
+    "0",
+    "error"
+  ],
+  "answer": 1,
+  "solution": "2",
+  "why": "The first tick makes n 1, the second makes it 2 and returns 2.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of every variable.",
+    "Which line changes a value, and which only reads it?",
+    "The output is:\n2"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what does the language do there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": [
+    "rr-07-types"
+  ]
+}

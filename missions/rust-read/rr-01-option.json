@@ -1,0 +1,45 @@
+{
+  "id": "rr-01-option",
+  "region": "rust-read",
+  "order": 1,
+  "title": "No value",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "rust"
+  ],
+  "lang": "rust",
+  "mode": "output",
+  "code": "fn main() {\n    let v = vec![10, 20, 30];\n    match v.get(5) {\n        Some(x) => println!(\"got {}\", x),\n        None => println!(\"none\"),\n    }\n}",
+  "options": [
+    "got 5",
+    "none",
+    "got 30",
+    "panic"
+  ],
+  "answer": 1,
+  "solution": "none",
+  "why": "`get` returns an Option. Index 5 does not exist, so it is None and the program does not panic.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of every variable.",
+    "Which line changes a value, and which only reads it?",
+    "The output is:\nnone"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what does the language do there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": []
+}

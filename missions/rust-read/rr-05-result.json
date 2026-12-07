@@ -1,0 +1,47 @@
+{
+  "id": "rr-05-result",
+  "region": "rust-read",
+  "order": 5,
+  "title": "Parsing",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "rust"
+  ],
+  "lang": "rust",
+  "mode": "output",
+  "code": "fn main() {\n    let a = \"41\".parse::<i32>();\n    let b = \"x\".parse::<i32>();\n    println!(\"{} {}\", a.is_ok(), b.is_ok());\n}",
+  "options": [
+    "true true",
+    "true false",
+    "false false",
+    "panic"
+  ],
+  "answer": 1,
+  "solution": "true false",
+  "why": "\"41\" parses, \"x\" does not. `Result` lets you check instead of crashing.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of every variable.",
+    "Which line changes a value, and which only reads it?",
+    "The output is:\ntrue false"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what does the language do there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": [
+    "rr-04-purpose"
+  ]
+}
