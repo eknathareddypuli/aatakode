@@ -1,0 +1,54 @@
+{
+  "id": "ro-05-notmut",
+  "region": "rust-own",
+  "order": 5,
+  "title": "Borrowing something not mut",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Click the line you would change to fix the program.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "rust"
+  ],
+  "lang": "rust",
+  "mode": "bug",
+  "code": "fn add_one(v: &mut Vec<i32>) {\n    v.push(1);\n}\nfn main() {\n    let v = Vec::new();\n    add_one(&mut v);\n    println!(\"{:?}\", v);\n}",
+  "options": [
+    "Line 1",
+    "Line 2",
+    "Line 3",
+    "Line 4",
+    "Line 5",
+    "Line 6",
+    "Line 7",
+    "Line 8"
+  ],
+  "answer": 4,
+  "bugline": 5,
+  "fixed_line": "    let mut v = Vec::new();",
+  "expect": "[1]",
+  "solution": "Line 5",
+  "why": "You cannot take `&mut v` of a variable that was not declared `mut`.",
+  "hints": [
+    "Read the error you would expect. Which line does it point at, or come from?",
+    "Compare how the variable is declared with how it is used.",
+    "The bug is on line 5."
+  ],
+  "socratic": [
+    "What should this program do?",
+    "Run it in your head. Where does the result first go wrong, or the compiler complain?",
+    "Which single line would you change?"
+  ],
+  "requires": [
+    "ro-04-borrow"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "ro-08-explain",
+  "region": "rust-own",
+  "order": 8,
+  "title": "Explain the borrow",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Explain one line of the code.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "rust"
+  ],
+  "lang": "rust",
+  "mode": "explain",
+  "code": "fn longest(a: &str, b: &str) -> usize {\n    if a.len() > b.len() { a.len() } else { b.len() }\n}\nfn main() {\n    let s = String::from(\"rust\");\n    println!(\"{}\", longest(&s, \"go\"));\n}",
+  "q": "What does `&s` on line 6 do?",
+  "options": [
+    "Lends `s` to the function without giving it away",
+    "Copies `s`",
+    "Moves `s` into the function",
+    "Deletes `s`"
+  ],
+  "answer": 0,
+  "solution": "Lends `s` to the function without giving it away",
+  "why": "`&s` is a shared borrow, so `s` is still usable afterwards.",
+  "explain_lines": [
+    "Declares a function that borrows two string slices and returns a length.",
+    "Compares the two lengths and returns the larger one. No semicolon, so it is the return value.",
+    "Ends the function.",
+    "Starts main.",
+    "Creates an owned String.",
+    "Passes `&s` (a borrow) and a literal, then prints the result.",
+    "Ends main."
+  ],
+  "hints": [
+    "Read the line on its own, then read the lines around it.",
+    "Which word in the line names what it does?",
+    "It: Lends `s` to the function without giving it away"
+  ],
+  "socratic": [
+    "What is this line given?",
+    "What does it produce?",
+    "Say it in your own words before you choose."
+  ],
+  "requires": [
+    "ro-07-mutref"
+  ]
+}

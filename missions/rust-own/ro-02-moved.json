@@ -1,0 +1,54 @@
+{
+  "id": "ro-02-moved",
+  "region": "rust-own",
+  "order": 2,
+  "title": "Use after move",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Click the line to change so the program compiles.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "rust"
+  ],
+  "lang": "rust",
+  "mode": "bug",
+  "code": "fn takes(s: String) {\n    println!(\"{}\", s);\n}\nfn main() {\n    let name = String::from(\"Eka\");\n    takes(name);\n    println!(\"{}\", name);\n}",
+  "options": [
+    "Line 1",
+    "Line 2",
+    "Line 3",
+    "Line 4",
+    "Line 5",
+    "Line 6",
+    "Line 7",
+    "Line 8"
+  ],
+  "answer": 5,
+  "bugline": 6,
+  "fixed_line": "    takes(name.clone());",
+  "expect": "Eka\nEka",
+  "solution": "Line 6",
+  "why": "`takes(name)` moves the String into the function, so line 7 uses a moved value. Passing a clone keeps `name` alive.",
+  "hints": [
+    "Read the error you would expect. Which line does it point at, or come from?",
+    "Compare how the variable is declared with how it is used.",
+    "The bug is on line 6."
+  ],
+  "socratic": [
+    "What should this program do?",
+    "Run it in your head. Where does the result first go wrong, or the compiler complain?",
+    "Which single line would you change?"
+  ],
+  "requires": [
+    "rs-09-ownership"
+  ]
+}

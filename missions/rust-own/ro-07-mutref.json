@@ -1,0 +1,47 @@
+{
+  "id": "ro-07-mutref",
+  "region": "rust-own",
+  "order": 7,
+  "title": "Changing through a reference",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "rust"
+  ],
+  "lang": "rust",
+  "mode": "output",
+  "code": "fn bump(n: &mut i32) {\n    *n += 5;\n}\nfn main() {\n    let mut x = 1;\n    bump(&mut x);\n    bump(&mut x);\n    println!(\"{}\", x);\n}",
+  "options": [
+    "6",
+    "11",
+    "1",
+    "error"
+  ],
+  "answer": 1,
+  "solution": "11",
+  "why": "Each call adds 5 to the original, so 1 + 5 + 5 = 11.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of every variable.",
+    "Which line changes a value, and which only reads it?",
+    "The output is:\n11"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what does the language do there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": [
+    "ro-06-purpose"
+  ]
+}

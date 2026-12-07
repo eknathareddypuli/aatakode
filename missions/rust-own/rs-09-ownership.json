@@ -1,0 +1,74 @@
+{
+  "id": "rs-09-ownership",
+  "region": "rust-own",
+  "order": 1,
+  "title": "Ownership",
+  "story": "At the Borrow Bridge, every crate has exactly one owner at a time.",
+  "goal": "Learn that assigning a String moves it.",
+  "type": "lesson",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "lesson",
+      "label": "Finish every quick check"
+    }
+  ],
+  "hints": [
+    "Read each block, then answer the quick checks.",
+    "The code blocks show real programs and what they print.",
+    "Take your time. There is no timer."
+  ],
+  "socratic": [
+    "What is the one idea in this lesson?",
+    "Where would you use it?",
+    "Say it in your own words."
+  ],
+  "explain": "In one sentence: what is the most useful thing you learned here?",
+  "xp": 25,
+  "skills": [
+    "rust"
+  ],
+  "solution": "lesson",
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Each value in Rust has one **owner**. When you write `let b = a;` for a `String`, ownership **moves** to `b`, and `a` can no longer be used. This is how Rust frees memory without a garbage collector."
+    },
+    {
+      "kind": "code",
+      "title": "A move",
+      "code": "fn main() {\n    let a = String::from(\"hi\");\n    let b = a;\n    println!(\"{}\", b);\n}\n",
+      "output": "hi"
+    },
+    {
+      "kind": "text",
+      "text": "If you really need two copies, call `.clone()`. Simple numbers like `i32` are copied automatically."
+    },
+    {
+      "kind": "quiz",
+      "q": "After `let b = a;` with a String, can you still use `a`?",
+      "options": [
+        "No, it was moved",
+        "Yes, always",
+        "Only inside a loop",
+        "Only once"
+      ],
+      "answer": 0,
+      "why": "The String moved to `b`. Using `a` is a compile error."
+    },
+    {
+      "kind": "quiz",
+      "q": "How do you get a second independent String?",
+      "options": [
+        "a.clone()",
+        "a.copy()",
+        "a.dup",
+        "&&a"
+      ],
+      "answer": 0,
+      "why": "`.clone()` makes a deep copy."
+    }
+  ],
+  "lang": "rust",
+  "requires": []
+}

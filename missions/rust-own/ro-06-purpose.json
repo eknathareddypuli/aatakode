@@ -1,0 +1,49 @@
+{
+  "id": "ro-06-purpose",
+  "region": "rust-own",
+  "order": 6,
+  "title": "What does this function do?",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Choose what this code does.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "rust"
+  ],
+  "lang": "rust",
+  "mode": "purpose",
+  "code": "fn f(s: &str) -> usize {\n    s.chars().filter(|c| *c == 'a').count()\n}",
+  "demo": "fn main() {\n    println!(\"{}\", f(\"banana\"));\n}",
+  "demo_out": "3",
+  "options": [
+    "Counts the letter a",
+    "Counts all letters",
+    "Finds the first a",
+    "Removes every a"
+  ],
+  "answer": 0,
+  "solution": "Counts the letter a",
+  "why": "It keeps only the characters equal to 'a' and counts them.",
+  "hints": [
+    "Try the code with a tiny input and trace it.",
+    "Ignore the names and watch what changes.",
+    "It: Counts the letter a"
+  ],
+  "socratic": [
+    "What does the first line do?",
+    "What is returned at the end?",
+    "Say it in plain words before you choose."
+  ],
+  "requires": [
+    "ro-05-notmut"
+  ]
+}

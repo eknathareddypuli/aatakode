@@ -1,0 +1,76 @@
+{
+  "id": "ro-04-borrow",
+  "region": "rust-own",
+  "order": 4,
+  "title": "Borrowing",
+  "story": "Instead of handing over a crate, you can lend it across the bridge.",
+  "goal": "Learn & and &mut.",
+  "type": "lesson",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "lesson",
+      "label": "Finish every quick check"
+    }
+  ],
+  "hints": [
+    "Read each block, then answer the quick checks.",
+    "The code blocks show real programs and what they print.",
+    "Take your time. There is no timer."
+  ],
+  "socratic": [
+    "What is the one idea in this lesson?",
+    "Where would you use it?",
+    "Say it in your own words."
+  ],
+  "explain": "In one sentence: what is the most useful thing you learned here?",
+  "xp": 25,
+  "skills": [
+    "rust"
+  ],
+  "solution": "lesson",
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "A reference `&x` **borrows** a value without taking ownership. `&mut x` borrows it so you can change it. The rule: at any time you may have **many** `&` borrows **or one** `&mut` borrow, never both."
+    },
+    {
+      "kind": "code",
+      "title": "Borrowing",
+      "code": "fn len_of(s: &String) -> usize {\n    s.len()\n}\nfn main() {\n    let s = String::from(\"rust\");\n    println!(\"{}\", len_of(&s));\n    println!(\"{}\", s);\n}\n",
+      "output": "4\nrust"
+    },
+    {
+      "kind": "text",
+      "text": "The function only looked at the String, so the caller still owns it. This rule is checked at compile time."
+    },
+    {
+      "kind": "quiz",
+      "q": "What does `&mut x` give you?",
+      "options": [
+        "A borrow you may change",
+        "A copy",
+        "A new variable",
+        "Nothing"
+      ],
+      "answer": 0,
+      "why": "A mutable reference lets the callee change the value."
+    },
+    {
+      "kind": "quiz",
+      "q": "How many `&mut` borrows of one value can exist at once?",
+      "options": [
+        "One",
+        "Two",
+        "Unlimited",
+        "Zero"
+      ],
+      "answer": 0,
+      "why": "Only one mutable borrow at a time, so changes can never collide."
+    }
+  ],
+  "lang": "rust",
+  "requires": [
+    "ro-03-clone"
+  ]
+}
