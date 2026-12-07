@@ -1,0 +1,47 @@
+{
+  "id": "gr-02-defer",
+  "region": "go-read",
+  "order": 2,
+  "title": "Defer",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "go-basics"
+  ],
+  "lang": "go",
+  "mode": "output",
+  "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer fmt.Println(\"one\")\n\tfmt.Println(\"two\")\n}",
+  "options": [
+    "one\ntwo",
+    "two\none",
+    "two",
+    "one"
+  ],
+  "answer": 1,
+  "solution": "two\none",
+  "why": "`defer` waits until main returns, so \"two\" prints first.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of every variable.",
+    "Which line changes a value, and which only reads it?",
+    "The output is:\ntwo\none"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what does the language do there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": [
+    "gr-01-append"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "gr-06-shadow",
+  "region": "go-read",
+  "order": 6,
+  "title": "The shadow bug",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Click the line you would change to fix the program.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "go-basics"
+  ],
+  "lang": "go",
+  "mode": "bug",
+  "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ttotal := 0\n\tfor i := 1; i <= 3; i++ {\n\t\ttotal := total + i\n\t\t_ = total\n\t}\n\tfmt.Println(total)\n}",
+  "options": [
+    "Line 1",
+    "Line 2",
+    "Line 3",
+    "Line 4",
+    "Line 5",
+    "Line 6",
+    "Line 7",
+    "Line 8",
+    "Line 9",
+    "Line 10",
+    "Line 11",
+    "Line 12"
+  ],
+  "answer": 7,
+  "bugline": 8,
+  "fixed_line": "\t\ttotal = total + i",
+  "expect": "6",
+  "solution": "Line 8",
+  "why": "`:=` inside the loop makes a new `total` that hides the outer one, so the outer total stays 0.",
+  "hints": [
+    "Read the error you would expect. Which line does it point at, or come from?",
+    "Compare how the variable is declared with how it is used.",
+    "The bug is on line 8."
+  ],
+  "socratic": [
+    "What should this program do?",
+    "Run it in your head. Where does the result first go wrong, or the compiler complain?",
+    "Which single line would you change?"
+  ],
+  "requires": [
+    "gr-05-zero"
+  ]
+}

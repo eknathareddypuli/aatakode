@@ -1,0 +1,47 @@
+{
+  "id": "rs-06-return",
+  "region": "rust-basics",
+  "order": 6,
+  "title": "The last expression",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "rust"
+  ],
+  "lang": "rust",
+  "mode": "output",
+  "code": "fn double(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", double(4) + 1);\n}",
+  "options": [
+    "8",
+    "9",
+    "10",
+    "error"
+  ],
+  "answer": 1,
+  "solution": "9",
+  "why": "double(4) is 8, and 8 + 1 is 9.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of every variable.",
+    "Which line changes a value, and which only reads it?",
+    "The output is:\n9"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what does the language do there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": [
+    "rs-05-types"
+  ]
+}

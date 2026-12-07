@@ -1,0 +1,53 @@
+{
+  "id": "rs-04-mut",
+  "region": "rust-basics",
+  "order": 4,
+  "title": "Forgot mut",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Click the line you would change to fix the program.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "rust"
+  ],
+  "lang": "rust",
+  "mode": "bug",
+  "code": "fn main() {\n    let count = 0;\n    for _ in 0..3 {\n        count += 1;\n    }\n    println!(\"{}\", count);\n}",
+  "options": [
+    "Line 1",
+    "Line 2",
+    "Line 3",
+    "Line 4",
+    "Line 5",
+    "Line 6",
+    "Line 7"
+  ],
+  "answer": 1,
+  "bugline": 2,
+  "fixed_line": "    let mut count = 0;",
+  "expect": "3",
+  "solution": "Line 2",
+  "why": "`count` is immutable, so `count += 1` is a compile error. Declare it with `let mut`.",
+  "hints": [
+    "Read the error you would expect. Which line does it point at, or come from?",
+    "Compare how the variable is declared with how it is used.",
+    "The bug is on line 2."
+  ],
+  "socratic": [
+    "What should this program do?",
+    "Run it in your head. Where does the result first go wrong, or the compiler complain?",
+    "Which single line would you change?"
+  ],
+  "requires": [
+    "rs-03-shadow"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "rs-02-let",
+  "region": "rust-basics",
+  "order": 2,
+  "title": "let and mut",
+  "story": "At the dock, every crate has a label that cannot be changed unless you say so.",
+  "goal": "Learn that variables are immutable by default.",
+  "type": "lesson",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "lesson",
+      "label": "Finish every quick check"
+    }
+  ],
+  "hints": [
+    "Read each block, then answer the quick checks.",
+    "The code blocks show real programs and what they print.",
+    "Take your time. There is no timer."
+  ],
+  "socratic": [
+    "What is the one idea in this lesson?",
+    "Where would you use it?",
+    "Say it in your own words."
+  ],
+  "explain": "In one sentence: what is the most useful thing you learned here?",
+  "xp": 25,
+  "skills": [
+    "rust"
+  ],
+  "solution": "lesson",
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "`let x = 5;` makes a variable you cannot change. To allow changes, write `let mut x = 5;`. You can also *shadow* a name by writing `let` again."
+    },
+    {
+      "kind": "code",
+      "title": "Mutable and shadowed",
+      "code": "fn main() {\n    let mut n = 1;\n    n += 1;\n    let n = n * 10;\n    println!(\"{}\", n);\n}\n",
+      "output": "20"
+    },
+    {
+      "kind": "text",
+      "text": "Immutable by default means a value cannot change behind your back. Use `mut` only where you need it."
+    },
+    {
+      "kind": "quiz",
+      "q": "What happens if you write `let x = 1; x = 2;`?",
+      "options": [
+        "Compile error: cannot assign twice to an immutable variable",
+        "x becomes 2",
+        "x stays 1 silently",
+        "It prints a warning only"
+      ],
+      "answer": 0,
+      "why": "Variables are immutable unless you write `mut`."
+    },
+    {
+      "kind": "quiz",
+      "q": "What does `let n = n * 10;` do to the old `n`?",
+      "options": [
+        "Shadows it with a new variable",
+        "Changes it in place",
+        "Deletes the program",
+        "Nothing"
+      ],
+      "answer": 0,
+      "why": "Shadowing creates a new variable with the same name."
+    }
+  ],
+  "lang": "rust",
+  "requires": [
+    "rs-01-hello"
+  ]
+}

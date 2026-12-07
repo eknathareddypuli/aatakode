@@ -1,0 +1,49 @@
+{
+  "id": "rs-07-purpose",
+  "region": "rust-basics",
+  "order": 7,
+  "title": "What does this function do?",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Choose what this code does.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "rust"
+  ],
+  "lang": "rust",
+  "mode": "purpose",
+  "code": "fn f(v: &Vec<i32>) -> i32 {\n    let mut t = 0;\n    for x in v {\n        t += x;\n    }\n    t\n}",
+  "demo": "fn main() {\n    println!(\"{}\", f(&vec![1, 2, 3]));\n}",
+  "demo_out": "6",
+  "options": [
+    "Adds up all the numbers",
+    "Finds the largest number",
+    "Counts the numbers",
+    "Reverses the vector"
+  ],
+  "answer": 0,
+  "solution": "Adds up all the numbers",
+  "why": "It keeps a running total and returns it.",
+  "hints": [
+    "Try the code with a tiny input and trace it.",
+    "Ignore the names and watch what changes.",
+    "It: Adds up all the numbers"
+  ],
+  "socratic": [
+    "What does the first line do?",
+    "What is returned at the end?",
+    "Say it in plain words before you choose."
+  ],
+  "requires": [
+    "rs-06-return"
+  ]
+}

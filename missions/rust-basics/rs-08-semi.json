@@ -1,0 +1,52 @@
+{
+  "id": "rs-08-semi",
+  "region": "rust-basics",
+  "order": 8,
+  "title": "One semicolon too many",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Click the line you would change to fix the program.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "rust"
+  ],
+  "lang": "rust",
+  "mode": "bug",
+  "code": "fn square(n: i32) -> i32 {\n    n * n;\n}\nfn main() {\n    println!(\"{}\", square(3));\n}",
+  "options": [
+    "Line 1",
+    "Line 2",
+    "Line 3",
+    "Line 4",
+    "Line 5",
+    "Line 6"
+  ],
+  "answer": 1,
+  "bugline": 2,
+  "fixed_line": "    n * n",
+  "expect": "9",
+  "solution": "Line 2",
+  "why": "A semicolon turns `n * n` into a statement, so the function returns `()` instead of an `i32`.",
+  "hints": [
+    "Read the error you would expect. Which line does it point at, or come from?",
+    "Compare how the variable is declared with how it is used.",
+    "The bug is on line 2."
+  ],
+  "socratic": [
+    "What should this program do?",
+    "Run it in your head. Where does the result first go wrong, or the compiler complain?",
+    "Which single line would you change?"
+  ],
+  "requires": [
+    "rs-07-purpose"
+  ]
+}

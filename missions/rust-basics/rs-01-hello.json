@@ -1,0 +1,74 @@
+{
+  "id": "rs-01-hello",
+  "region": "rust-basics",
+  "order": 1,
+  "title": "Meet Rust",
+  "story": "Chilaka found a crab at the Iron Dock. Rust is fast like Go, but its compiler also checks who owns every value. Mistakes become compile errors, not midnight crashes.",
+  "goal": "Read how a Rust program starts, then answer two quick checks.",
+  "type": "lesson",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "lesson",
+      "label": "Finish every quick check"
+    }
+  ],
+  "hints": [
+    "Read each block, then answer the quick checks.",
+    "The code blocks show real programs and what they print.",
+    "Take your time. There is no timer."
+  ],
+  "socratic": [
+    "What is the one idea in this lesson?",
+    "Where would you use it?",
+    "Say it in your own words."
+  ],
+  "explain": "In one sentence: what is the most useful thing you learned here?",
+  "xp": 25,
+  "skills": [
+    "rust"
+  ],
+  "solution": "lesson",
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Every Rust program starts at a function called `main`. To print, you call the macro `println!`. The `!` marks a macro, not a normal function."
+    },
+    {
+      "kind": "code",
+      "title": "The smallest Rust program",
+      "code": "fn main() {\n    println!(\"Namaste, Rust\");\n}\n",
+      "output": "Namaste, Rust"
+    },
+    {
+      "kind": "text",
+      "text": "Rust programs are compiled. With Cargo, `cargo run` builds and runs your project. Statements end with a semicolon."
+    },
+    {
+      "kind": "quiz",
+      "q": "Which line makes `println!` a macro?",
+      "options": [
+        "The `!` after the name",
+        "The brackets",
+        "The semicolon",
+        "The quotes"
+      ],
+      "answer": 0,
+      "why": "A name followed by `!` is a macro call."
+    },
+    {
+      "kind": "quiz",
+      "q": "What does `cargo run` do?",
+      "options": [
+        "Builds and runs the project",
+        "Deletes the project",
+        "Formats the code only",
+        "Installs Rust"
+      ],
+      "answer": 0,
+      "why": "Cargo is Rust's build tool. `cargo run` compiles, then runs."
+    }
+  ],
+  "lang": "rust",
+  "requires": []
+}

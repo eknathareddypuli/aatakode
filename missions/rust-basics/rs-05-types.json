@@ -1,0 +1,76 @@
+{
+  "id": "rs-05-types",
+  "region": "rust-basics",
+  "order": 5,
+  "title": "Types and functions",
+  "story": "A dock needs clear labels: how many, how big, what kind.",
+  "goal": "Learn basic types and how functions return values.",
+  "type": "lesson",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "lesson",
+      "label": "Finish every quick check"
+    }
+  ],
+  "hints": [
+    "Read each block, then answer the quick checks.",
+    "The code blocks show real programs and what they print.",
+    "Take your time. There is no timer."
+  ],
+  "socratic": [
+    "What is the one idea in this lesson?",
+    "Where would you use it?",
+    "Say it in your own words."
+  ],
+  "explain": "In one sentence: what is the most useful thing you learned here?",
+  "xp": 25,
+  "skills": [
+    "rust"
+  ],
+  "solution": "lesson",
+  "blocks": [
+    {
+      "kind": "text",
+      "text": "Rust infers most types, but you can write them: `let n: i32 = 5;`. Common types are `i32`, `u32`, `f64`, `bool` and `String`."
+    },
+    {
+      "kind": "code",
+      "title": "A function that returns",
+      "code": "fn double(n: i32) -> i32 {\n    n * 2\n}\nfn main() {\n    println!(\"{}\", double(4));\n}\n",
+      "output": "8"
+    },
+    {
+      "kind": "text",
+      "text": "The last expression in a function is its return value, written **without** a semicolon. Adding a semicolon turns it into a statement and returns nothing."
+    },
+    {
+      "kind": "quiz",
+      "q": "Which function returns n + 1?",
+      "options": [
+        "fn f(n: i32) -> i32 { n + 1 }",
+        "fn f(n: i32) -> i32 { n + 1; }",
+        "fn f(n: i32) { n + 1 }",
+        "fn f(n) -> i32 { n + 1 }"
+      ],
+      "answer": 0,
+      "why": "No semicolon on the last expression, and the return type is declared."
+    },
+    {
+      "kind": "quiz",
+      "q": "What is `-> i32` in a function signature?",
+      "options": [
+        "The return type",
+        "A pointer",
+        "A loop",
+        "A comment"
+      ],
+      "answer": 0,
+      "why": "`->` introduces the return type."
+    }
+  ],
+  "lang": "rust",
+  "requires": [
+    "rs-04-mut"
+  ]
+}

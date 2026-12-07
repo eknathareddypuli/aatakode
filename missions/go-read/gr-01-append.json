@@ -1,0 +1,45 @@
+{
+  "id": "gr-01-append",
+  "region": "go-read",
+  "order": 1,
+  "title": "Append",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "go-basics"
+  ],
+  "lang": "go",
+  "mode": "output",
+  "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ts := []int{1, 2, 3}\n\ts = append(s, 4)\n\tfmt.Println(len(s), s[3])\n}",
+  "options": [
+    "3 3",
+    "4 4",
+    "4 3",
+    "panic"
+  ],
+  "answer": 1,
+  "solution": "4 4",
+  "why": "append adds 4 at index 3, so the length is 4 and s[3] is 4.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of every variable.",
+    "Which line changes a value, and which only reads it?",
+    "The output is:\n4 4"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what does the language do there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": []
+}
