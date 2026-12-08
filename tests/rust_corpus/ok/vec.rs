@@ -1,0 +1,1 @@
+fn main(){ let mut v=vec![5,3,8,1]; v.sort(); println!("{:?}", v); v.push(9); let s:i32=v.iter().sum(); println!("{} {}", s, v.len()); let d:Vec<i32>=v.iter().map(|x| x*2).collect(); println!("{:?}", d); }

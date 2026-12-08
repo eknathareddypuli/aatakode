@@ -1,0 +1,2 @@
+fn make_adder(n:i32)->impl Fn(i32)->i32{ move |x| x+n }
+fn main(){ let a=make_adder(5); println!("{}", a(2)); let sq=|x:i32| x*x; println!("{}", sq(7)); let v:Vec<i32>=(1..4).map(sq).collect(); println!("{:?}", v); }

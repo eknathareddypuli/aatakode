@@ -1,0 +1,1 @@
+fn main(){ let a=7; let b=3; println!("{} {} {} {}", a+b, a-b, a*b, a/b); println!("{}", a%b); let f=2.5_f64; println!("{} {:.2}", f*2.0, f/3.0); }

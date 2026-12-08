@@ -1,0 +1,1 @@
+fn main(){ let mut g=vec![vec![0;3];2]; g[1][2]=5; println!("{:?}", g); let t:i32=g.iter().map(|r| r.iter().sum::<i32>()).sum(); println!("{}", t); }

@@ -1,0 +1,1 @@
+fn main(){ let s=String::from("hello"); println!("{}", &s[1..3]); println!("{}", s.chars().nth(1).unwrap()); let mut t=s.clone(); t.insert(0,'X'); println!("{}", t); println!("{}", s.starts_with("he")); println!("{:?}", s.find("ll")); }

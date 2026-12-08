@@ -1,0 +1,1 @@
+fn main(){ let v=vec![1,2,3]; println!("start"); let i=7; println!("{}", v[i]); }

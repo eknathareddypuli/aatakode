@@ -1,0 +1,1 @@
+fn main(){ let x=5; let x=x*2; { let x=x+1; println!("{}", x); } println!("{}", x); let t=(1,"a",2.5); println!("{} {} {}", t.0,t.1,t.2); let [a,b]=[1,2]; println!("{}", a+b); }

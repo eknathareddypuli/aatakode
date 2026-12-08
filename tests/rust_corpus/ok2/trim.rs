@@ -1,0 +1,1 @@
+fn main(){ let s="  hello world  "; println!("[{}]", s.trim()); let w:Vec<&str>=s.split_whitespace().collect(); println!("{:?} {}", w, w.len()); println!("{}", w.join("-")); println!("{}", s.trim().replace("o","0")); }

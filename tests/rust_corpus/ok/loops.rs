@@ -1,0 +1,1 @@
+fn main(){ let mut i=0; while i<3 { println!("w{}", i); i+=1; } for j in 0..3 { print!("{} ", j); } println!(); let mut c=0; let r=loop{ c+=1; if c==5 { break c*2; } }; println!("{}", r); for k in (1..=3).rev(){ print!("{}",k); } println!(); }

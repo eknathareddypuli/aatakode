@@ -1,0 +1,1 @@
+fn main(){ let v=vec![10,20,30]; if let Some(x)=v.get(1){ println!("{}",x);} if let None=v.get(9){ println!("none"); } let total:i32=v.iter().sum(); let avg=total as f64/v.len() as f64; println!("{:.1}", avg); }

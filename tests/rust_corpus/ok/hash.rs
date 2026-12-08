@@ -1,0 +1,2 @@
+use std::collections::HashMap;
+fn main(){ let mut m:HashMap<String,i32>=HashMap::new(); for w in "a b a c b a".split_whitespace(){ *m.entry(w.to_string()).or_insert(0)+=1; } let mut k:Vec<_>=m.iter().collect(); k.sort(); println!("{:?}", k); }

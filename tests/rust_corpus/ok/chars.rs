@@ -1,0 +1,1 @@
+fn main(){ let s="Hello"; let r:String=s.chars().rev().collect(); println!("{}", r); let c=s.chars().filter(|c| c.is_uppercase()).count(); println!("{}", c); println!("{}", 'a' as u8 + 1); println!("{}", (b'a'+2) as char); }

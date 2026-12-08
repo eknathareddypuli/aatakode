@@ -1,0 +1,2 @@
+use std::collections::HashMap;
+fn main(){ let mut m=HashMap::new(); m.insert("a",1); m.insert("b",2); if let Some(v)=m.get("a"){ println!("{}",v);} println!("{}", m.contains_key("z")); m.remove("a"); println!("{}", m.len()); let mut ks:Vec<_>=m.keys().cloned().collect(); ks.sort(); println!("{:?}", ks); }

@@ -1,0 +1,1 @@
+fn main(){ let mut s=String::from("hi"); s.push_str(" there"); println!("{} {}", s, s.len()); let u=s.to_uppercase(); println!("{}", u); for w in s.split(' '){ println!("[{}]", w); } let n:i32="42".parse().unwrap(); println!("{}", n+1); }

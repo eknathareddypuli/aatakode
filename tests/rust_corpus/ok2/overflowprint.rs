@@ -1,0 +1,1 @@
+fn main(){ let x:u8=200; let y=x as u32+100; println!("{}", y); let z=-7; println!("{} {}", z/2, z%2); println!("{}", 7.0/2.0); println!("{}", (2.0_f64).powi(10)); println!("{}", i32::MAX); }

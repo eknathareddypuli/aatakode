@@ -1,0 +1,2 @@
+fn half(n:i32)->Option<i32>{ if n%2==0 {Some(n/2)} else {None} }
+fn main(){ println!("{:?} {:?}", half(4), half(3)); match half(10){ Some(x)=>println!("got {}",x), None=>println!("none") } let r:Result<i32,String>=Ok(3); println!("{:?}", r); if let Some(x)=half(8){ println!("{}",x); } }

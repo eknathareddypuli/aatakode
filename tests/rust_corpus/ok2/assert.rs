@@ -1,0 +1,1 @@
+fn main(){ assert_eq!(1+1,2); assert!(3>2); println!("ok"); let v:Vec<i32>=Vec::new(); assert_eq!(v.len(), 1, "empty"); }

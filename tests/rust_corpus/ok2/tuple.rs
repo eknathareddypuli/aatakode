@@ -1,0 +1,2 @@
+fn minmax(v:&[i32])->(i32,i32){ let mut lo=v[0]; let mut hi=v[0]; for &x in v{ if x<lo{lo=x} if x>hi{hi=x} } (lo,hi) }
+fn main(){ let (a,b)=minmax(&[3,9,-2,5]); println!("{} {}", a,b); println!("{:?}", minmax(&[4])); }

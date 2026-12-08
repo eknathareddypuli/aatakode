@@ -1,0 +1,2 @@
+fn inc(x:&mut i32){ *x+=1; }
+fn main(){ let mut a=1; inc(&mut a); inc(&mut a); println!("{}", a); let mut v=vec![1,2,3]; for x in v.iter_mut(){ *x*=2; } println!("{:?}", v); let r=&v; println!("{}", r.len()); }

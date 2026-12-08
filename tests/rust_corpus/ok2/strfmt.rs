@@ -1,0 +1,1 @@
+fn main(){ let name="Eka"; let age=37; println!("{name} is {age}"); println!("{:>8}|{:<8}|{:^8}|", name,name,name); println!("{:08.3}", 3.14159); println!("{:?}", Some("x")); let v=vec!["a","b"]; println!("{:?}", v); println!("{}", format!("{}-{}", 1, 2)); }

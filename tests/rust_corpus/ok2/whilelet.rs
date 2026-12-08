@@ -1,0 +1,1 @@
+fn main(){ let mut v=vec![1,2,3]; while let Some(x)=v.pop(){ print!("{} ", x); } println!(); let mut n=27u64; let mut steps=0; while n!=1 { n= if n%2==0 {n/2} else {3*n+1}; steps+=1; } println!("{}", steps); }

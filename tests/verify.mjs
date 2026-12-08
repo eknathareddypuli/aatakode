@@ -11,7 +11,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
 const require = createRequire(import.meta.url);
 const AK = require(join(root, "src", "engine.js"));
-for (const f of ["term_extra.js", "git.js", "play.js", "more.js", "more2.js", "more3.js", "goeval.js", "web.js", "shell.js"]) require(join(root, "src", f));
+for (const f of ["term_extra.js", "git.js", "play.js", "more.js", "more2.js", "more3.js", "goeval.js", "rusteval.js", "rusteval2.js", "web.js", "shell.js"]) require(join(root, "src", f));
 
 const regionsFile = JSON.parse(readFileSync(join(root, "missions", "regions.json"), "utf8"));
 const regionIds = regionsFile.regions.map((r) => r.id);
@@ -31,7 +31,7 @@ const ok = () => { checks++; };
 // ---- structure
 const ids = new Set(missions.map((m) => m.id));
 const REQUIRED = ["id", "region", "order", "title", "story", "goal", "type", "starter", "tests", "hints", "socratic", "explain", "xp", "skills", "requires", "solution"];
-const TYPES = ["write-code", "fix-the-bug", "terminal", "predict", "fill", "order", "sql", "pair", "lesson", "go", "hunt", "grid", "pipe", "read", "gocode", "web", "shell"];
+const TYPES = ["write-code", "fix-the-bug", "terminal", "predict", "fill", "order", "sql", "pair", "lesson", "go", "hunt", "grid", "pipe", "read", "gocode", "rustcode", "review", "web", "shell"];
 const seen = new Set();
 for (const m of missions) {
   for (const k of REQUIRED) if (!(k in m)) bad(m, `missing field "${k}"`); else ok();
@@ -155,7 +155,7 @@ const place = JSON.parse(readFileSync(join(root, "missions", "placement.json"), 
   }
 }
 
-const NEWT = ["lesson", "go", "hunt", "grid", "pipe", "read", "gocode", "web", "shell"];
+const NEWT = ["lesson", "go", "hunt", "grid", "pipe", "read", "gocode", "rustcode", "review", "web", "shell"];
 for (const m of missions.filter((x) => x.type !== "terminal" && x.type !== "predict" && x.type !== "sql" && !NEWT.includes(x.type))) {
   if (typeof m.solution !== "string") { bad(m, "solution must be a string of code"); continue; }
   let res = AK.py.grade(m.solution, m.tests);
@@ -207,6 +207,13 @@ for (const m of missions.filter((x) => x.type === "gocode")) {
   r = AK.goGrade(m.starter, m.tests); if (r.some((x) => !x.ok)) ok(); else bad(m, "go starter already passes");
   if (!m.tests.some((t) => t.hidden) && !m.project_step && m.order > 1) bad(m, "go mission needs a hidden check");
   if (m.tests.some((t) => t.kind === "go-call" && (t.expect === undefined))) bad(m, "go-call test missing expectation");
+}
+for (const m of missions.filter((x) => x.type === "rustcode")) {
+  if (m.lang !== "rust") bad(m, "rustcode mission needs lang rust");
+  let r = AK.rustGrade(m.solution, m.tests); if (r.every((x) => x.ok)) ok(); else bad(m, "rust reference fails: " + r.filter((x) => !x.ok).map((x) => `${x.label} (got ${String(x.got).slice(0, 80)})`).join("; "));
+  if (m.alt) { r = AK.rustGrade(m.alt, m.tests); if (r.every((x) => x.ok)) ok(); else bad(m, "rust alternative fails"); }
+  r = AK.rustGrade(m.starter, m.tests); if (r.some((x) => !x.ok)) ok(); else bad(m, "rust starter already passes");
+  if (!m.tests.some((t) => t.hidden) && m.order > 1) bad(m, "rust mission needs a hidden check");
 }
 for (const m of missions.filter((x) => x.type === "shell")) {
   if (m.lang !== "bash") bad(m, "shell mission needs lang bash");
@@ -352,6 +359,13 @@ const A = (c, msg) => { if (c) ok(); else bad({ id: "engine" }, msg); };
 const DATAFILES = Object.fromEntries(["arena", "arena2", "clash", "learn", "story", "boss", "misconceptions"].map((k) => [k, JSON.parse(readFileSync(join(root, "missions", k + ".json"), "utf8"))]));
 const runPy = (code) => AK.py.run(code, [], false);
 
+// ---- code review missions: structure
+for (const m of missions.filter((x) => x.type === "review")) {
+  const n = (m.code || "").split("\n").length;
+  if (!Array.isArray(m.flag) || !m.flag.length || m.flag.some((l) => !Number.isInteger(l) || l < 1 || l > n)) bad(m, "review needs flag lines inside the code"); else ok();
+  if (!Array.isArray(m.options) || m.options.length < 3 || !Number.isInteger(m.answer) || m.answer < 0 || m.answer >= m.options.length || !m.why) bad(m, "review needs 3+ comment options, answer and why"); else ok();
+  if (new Set(m.options.map((o) => o.trim())).size !== m.options.length) bad(m, "review options must be distinct"); else ok();
+}
 // ---- read-the-code missions: marked answers are real
 for (const m of missions.filter((x) => x.type === "read")) {
   if (!["output", "bug", "purpose", "explain"].includes(m.mode)) { bad(m, "read needs mode output|bug|purpose|explain"); continue; }
