@@ -1,0 +1,59 @@
+{
+  "id": "cp-04-longest",
+  "region": "cli-power",
+  "order": 4,
+  "title": "Longest Word",
+  "story": "${#var} is the length of a variable's text.",
+  "goal": "Print the longest argument (the first one if there is a tie). Print nothing if there are none.",
+  "type": "shell",
+  "lang": "bash",
+  "starter": "# Print the longest argument (the first one if there is a tie). Print nothing if there are none.\n",
+  "tests": [
+    {
+      "label": "pick",
+      "kind": "sh-out",
+      "expect": "python\n",
+      "args": [
+        "go",
+        "python",
+        "rust"
+      ]
+    },
+    {
+      "label": "tie",
+      "kind": "sh-out",
+      "expect": "ab\n",
+      "args": [
+        "ab",
+        "cd"
+      ]
+    },
+    {
+      "label": "none",
+      "kind": "sh-out",
+      "expect": "",
+      "args": [],
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Remember the best so far and compare lengths.",
+    "[ ${#w} -gt ${#best} ] compares lengths. Use -gt (strictly greater) so the first wins a tie.",
+    "best=\"\"\nfor w in \"$@\"; do\n  if [ ${#w} -gt ${#best} ]; then\n    best=\"$w\"\n  fi\ndone\n[ -n \"$best\" ] && echo \"$best\"\n"
+  ],
+  "socratic": [
+    "What are the inputs, exactly?",
+    "What should be printed for no arguments?",
+    "Can you test it with the edge case in your head?"
+  ],
+  "explain": "In one sentence: which shell feature did the work here?",
+  "xp": 25,
+  "skills": [
+    "shell"
+  ],
+  "requires": [
+    "cp-03-case"
+  ],
+  "solution": "best=\"\"\nfor w in \"$@\"; do\n  if [ ${#w} -gt ${#best} ]; then\n    best=\"$w\"\n  fi\ndone\n[ -n \"$best\" ] && echo \"$best\"\n",
+  "alt": "best=\"\"\nfor w in \"$@\"; do [ ${#w} -gt ${#best} ] && best=\"$w\"; done\nif [ -n \"$best\" ]; then echo \"$best\"; fi\n"
+}

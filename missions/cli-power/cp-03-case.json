@@ -1,0 +1,64 @@
+{
+  "id": "cp-03-case",
+  "region": "cli-power",
+  "order": 3,
+  "title": "Answer Machine",
+  "story": "case matches a value against patterns, like a tidy chain of ifs.",
+  "goal": "If the first argument is yes or y print agree, if it is no or n print decline, anything else print unknown.",
+  "type": "shell",
+  "lang": "bash",
+  "starter": "# If the first argument is yes or y print agree, if it is no or n print decline, anything else print unknown.\n",
+  "tests": [
+    {
+      "label": "yes",
+      "kind": "sh-out",
+      "expect": "agree\n",
+      "args": [
+        "yes"
+      ]
+    },
+    {
+      "label": "short no",
+      "kind": "sh-out",
+      "expect": "decline\n",
+      "args": [
+        "n"
+      ]
+    },
+    {
+      "label": "other",
+      "kind": "sh-out",
+      "expect": "unknown\n",
+      "args": [
+        "maybe"
+      ]
+    },
+    {
+      "label": "nothing",
+      "kind": "sh-out",
+      "expect": "unknown\n",
+      "args": [],
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "case WORD in pattern) commands ;; esac",
+    "Use | to allow several patterns and * as the catch-all.",
+    "case \"$1\" in\n  yes|y) echo agree ;;\n  no|n) echo decline ;;\n  *) echo unknown ;;\nesac\n"
+  ],
+  "socratic": [
+    "What are the inputs, exactly?",
+    "What should be printed for no arguments?",
+    "Can you test it with the edge case in your head?"
+  ],
+  "explain": "In one sentence: which shell feature did the work here?",
+  "xp": 25,
+  "skills": [
+    "shell"
+  ],
+  "requires": [
+    "cp-02-sum"
+  ],
+  "solution": "case \"$1\" in\n  yes|y) echo agree ;;\n  no|n) echo decline ;;\n  *) echo unknown ;;\nesac\n",
+  "alt": "if [ \"$1\" = yes ] || [ \"$1\" = y ]; then echo agree\nelif [ \"$1\" = no ] || [ \"$1\" = n ]; then echo decline\nelse echo unknown; fi\n"
+}

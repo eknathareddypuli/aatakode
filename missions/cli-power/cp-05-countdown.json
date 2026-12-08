@@ -1,0 +1,58 @@
+{
+  "id": "cp-05-countdown",
+  "region": "cli-power",
+  "order": 5,
+  "title": "Countdown",
+  "story": "A while loop repeats until its condition fails.",
+  "goal": "Count down from the first argument to 1, one number per line, then print liftoff.",
+  "type": "shell",
+  "lang": "bash",
+  "starter": "# Count down from the first argument to 1, one number per line, then print liftoff.\n",
+  "tests": [
+    {
+      "label": "three",
+      "kind": "sh-out",
+      "expect": "3\n2\n1\nliftoff\n",
+      "args": [
+        "3"
+      ]
+    },
+    {
+      "label": "one",
+      "kind": "sh-out",
+      "expect": "1\nliftoff\n",
+      "args": [
+        "1"
+      ]
+    },
+    {
+      "label": "zero",
+      "kind": "sh-out",
+      "expect": "liftoff\n",
+      "args": [
+        "0"
+      ],
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Use a loop that checks the number each time round.",
+    "while [ \"$n\" -ge 1 ]; do ... n=$((n - 1)); done",
+    "n=$1\nwhile [ \"$n\" -ge 1 ]; do\n  echo $n\n  n=$((n - 1))\ndone\necho liftoff\n"
+  ],
+  "socratic": [
+    "What are the inputs, exactly?",
+    "What should be printed for no arguments?",
+    "Can you test it with the edge case in your head?"
+  ],
+  "explain": "In one sentence: which shell feature did the work here?",
+  "xp": 25,
+  "skills": [
+    "shell"
+  ],
+  "requires": [
+    "cp-04-longest"
+  ],
+  "solution": "n=$1\nwhile [ \"$n\" -ge 1 ]; do\n  echo $n\n  n=$((n - 1))\ndone\necho liftoff\n",
+  "alt": "for ((i=$1; i>=1; i--)); do echo $i; done\necho liftoff\n"
+}

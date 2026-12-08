@@ -1,0 +1,59 @@
+{
+  "id": "cp-02-sum",
+  "region": "cli-power",
+  "order": 2,
+  "title": "Add Them Up",
+  "story": "A loop over \"$@\" visits every argument. $(( )) does arithmetic.",
+  "goal": "Print the sum of all the numeric arguments (0 if none).",
+  "type": "shell",
+  "lang": "bash",
+  "starter": "# Print the sum of all the numeric arguments (0 if none).\n",
+  "tests": [
+    {
+      "label": "three",
+      "kind": "sh-out",
+      "expect": "6\n",
+      "args": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "label": "none",
+      "kind": "sh-out",
+      "expect": "0\n",
+      "args": []
+    },
+    {
+      "label": "negative",
+      "kind": "sh-out",
+      "expect": "3\n",
+      "args": [
+        "5",
+        "-2"
+      ],
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Start a variable at 0 and add in a loop.",
+    "for n in \"$@\"; do total=$((total + n)); done",
+    "total=0\nfor n in \"$@\"; do\n  total=$((total + n))\ndone\necho $total\n"
+  ],
+  "socratic": [
+    "What are the inputs, exactly?",
+    "What should be printed for no arguments?",
+    "Can you test it with the edge case in your head?"
+  ],
+  "explain": "In one sentence: which shell feature did the work here?",
+  "xp": 25,
+  "skills": [
+    "shell"
+  ],
+  "requires": [
+    "cp-01-count"
+  ],
+  "solution": "total=0\nfor n in \"$@\"; do\n  total=$((total + n))\ndone\necho $total\n",
+  "alt": "t=0\nfor n; do t=$((t+n)); done\necho \"$t\"\n"
+}

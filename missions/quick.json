@@ -1,0 +1,543 @@
+[
+ {
+  "id": "q-bigo",
+  "icon": "📈",
+  "title": "Big-O in two minutes",
+  "mins": 2,
+  "cards": [
+   {
+    "h": "Count the steps, not the seconds",
+    "t": "Big-O describes how the work grows as the input grows. Seconds depend on your computer; steps do not."
+   },
+   {
+    "h": "O(1) and O(n)",
+    "t": "O(1): the work does not depend on input size, such as reading `items[0]`. O(n): you touch each item once, such as a single loop.",
+    "code": "total = 0\nfor x in items:\n    total += x"
+   },
+   {
+    "h": "O(n²)",
+    "t": "A loop inside a loop over the same data does n × n work. Doubling the input makes it four times slower.",
+    "code": "for a in items:\n    for b in items:\n        compare(a, b)"
+   },
+   {
+    "h": "O(log n)",
+    "t": "Halving the problem each step: binary search on 1,000,000 sorted items needs only about 20 looks."
+   },
+   {
+    "h": "Check yourself",
+    "q": {
+     "ask": "Your code has a loop over n items and, inside it, `x in some_list`. Roughly how does it grow?",
+     "options": [
+      "O(n)",
+      "O(n²)",
+      "O(log n)"
+     ],
+     "answer": 1,
+     "why": "`x in some_list` scans the list, so it is a loop hidden inside a loop: O(n²)."
+    }
+   }
+  ]
+ },
+ {
+  "id": "q-hash",
+  "icon": "🗂️",
+  "title": "Pattern: hash map",
+  "mins": 2,
+  "cards": [
+   {
+    "h": "The question behind the pattern",
+    "t": "If you keep asking “have I seen this before?”, store what you have seen in a dict or set. Lookup is about O(1)."
+   },
+   {
+    "h": "Counting",
+    "t": "Count each word in one pass.",
+    "code": "counts = {}\nfor w in words:\n    counts[w] = counts.get(w, 0) + 1"
+   },
+   {
+    "h": "Seen before?",
+    "t": "A set answers membership instantly.",
+    "code": "seen = set()\nfor x in items:\n    if x in seen:\n        return x\n    seen.add(x)"
+   },
+   {
+    "h": "Check yourself",
+    "q": {
+     "ask": "Which is faster for repeated “is x present?” checks on a big collection?",
+     "options": [
+      "a list",
+      "a set"
+     ],
+     "answer": 1,
+     "why": "A set hashes the value and jumps straight to it. A list is scanned item by item."
+    }
+   }
+  ]
+ },
+ {
+  "id": "q-two",
+  "icon": "👉",
+  "title": "Pattern: two pointers",
+  "mins": 2,
+  "cards": [
+   {
+    "h": "Two fingers on a sorted list",
+    "t": "One pointer at each end. If the pair is too small, move the left one up. Too big, move the right one down."
+   },
+   {
+    "h": "Why it works",
+    "t": "Each step rules out one value for good, so the whole search is O(n) instead of checking every pair in O(n²)."
+   },
+   {
+    "h": "Check yourself",
+    "q": {
+     "ask": "Sorted list [1, 4, 6, 9], target 10. Pointers at 1 and 9 sum to 10. What next?",
+     "options": [
+      "Found it",
+      "Move both inward and keep going",
+      "Sort again"
+     ],
+     "answer": 0,
+     "why": "1 + 9 = 10, so the pair is found."
+    }
+   }
+  ]
+ },
+ {
+  "id": "q-window",
+  "icon": "🪟",
+  "title": "Pattern: sliding window",
+  "mins": 2,
+  "cards": [
+   {
+    "h": "Reuse the last answer",
+    "t": "For the sum of every run of 3 neighbours, do not re-add each run. Add the item that enters and subtract the one that leaves."
+   },
+   {
+    "h": "Window of fixed size",
+    "code": "s = sum(a[:k])\nbest = s\nfor i in range(k, len(a)):\n    s += a[i] - a[i - k]\n    best = max(best, s)"
+   },
+   {
+    "h": "Check yourself",
+    "q": {
+     "ask": "What does the window version cost for n items and window size k?",
+     "options": [
+      "O(n)",
+      "O(n × k)",
+      "O(k²)"
+     ],
+     "answer": 0,
+     "why": "Each item enters once and leaves once: O(n), however big k is."
+    }
+   }
+  ]
+ },
+ {
+  "id": "q-stack",
+  "icon": "🥞",
+  "title": "Pattern: stack",
+  "mins": 2,
+  "cards": [
+   {
+    "h": "Last in, first out",
+    "t": "A stack hands back the most recent item first. Python's `list.append` and `list.pop` work as a stack."
+   },
+   {
+    "h": "Brackets",
+    "t": "Push every opener. At a closer, the top of the stack must be its partner, or the text is wrong."
+   },
+   {
+    "h": "Check yourself",
+    "q": {
+     "ask": "Is `([)]` balanced?",
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "answer": 1,
+     "why": "The `)` arrives while `[` is on top, so the nesting is crossed."
+    }
+   }
+  ]
+ },
+ {
+  "id": "q-bsearch",
+  "icon": "🔎",
+  "title": "Pattern: binary search",
+  "mins": 2,
+  "cards": [
+   {
+    "h": "Half the room each time",
+    "t": "Look at the middle. If the target is bigger, drop the left half. Otherwise drop the right half."
+   },
+   {
+    "h": "Not only for lists",
+    "t": "If an answer flips from “too small” to “big enough” once, you can binary search the answer itself, such as the slowest speed that still finishes in time."
+   },
+   {
+    "h": "Check yourself",
+    "q": {
+     "ask": "About how many looks does binary search need in 1,000,000 sorted items?",
+     "options": [
+      "20",
+      "1,000",
+      "500,000"
+     ],
+     "answer": 0,
+     "why": "2²⁰ is just over a million, so about 20 halvings."
+    }
+   }
+  ]
+ },
+ {
+  "id": "q-graph",
+  "icon": "🕸️",
+  "title": "Pattern: graph search",
+  "mins": 2,
+  "cards": [
+   {
+    "h": "Things with links",
+    "t": "Maps, friends and mazes are graphs: nodes joined by edges."
+   },
+   {
+    "h": "BFS finds fewest steps",
+    "t": "Breadth-first search explores everything 1 step away, then 2 steps, and so on, using a queue. The first time you reach the goal is the shortest way."
+   },
+   {
+    "h": "Remember where you have been",
+    "t": "Keep a `visited` set. Without it, a loop in the graph makes you walk forever."
+   },
+   {
+    "h": "Check yourself",
+    "q": {
+     "ask": "Which gives the fewest steps in a maze with no weights?",
+     "options": [
+      "DFS",
+      "BFS"
+     ],
+     "answer": 1,
+     "why": "BFS expands level by level, so the first arrival is the shortest."
+    }
+   }
+  ]
+ },
+ {
+  "id": "q-dp",
+  "icon": "🧩",
+  "title": "Pattern: dynamic programming",
+  "mins": 2,
+  "cards": [
+   {
+    "h": "Same question again and again",
+    "t": "Plain recursion for Fibonacci recomputes `fib(3)` many times. Save each answer the first time."
+   },
+   {
+    "h": "Memo in a dict",
+    "code": "memo = {}\ndef fib(n):\n    if n < 2: return n\n    if n not in memo:\n        memo[n] = fib(n-1) + fib(n-2)\n    return memo[n]"
+   },
+   {
+    "h": "Check yourself",
+    "q": {
+     "ask": "Memoised fib(n) makes about how many real computations?",
+     "options": [
+      "n",
+      "2ⁿ"
+     ],
+     "answer": 0,
+     "why": "Each value from 0 to n is computed once."
+    }
+   }
+  ]
+ },
+ {
+  "id": "q-greedy",
+  "icon": "🎯",
+  "title": "Pattern: greedy",
+  "mins": 2,
+  "cards": [
+   {
+    "h": "Take the best-looking choice now",
+    "t": "Greedy never looks back. It works only when a local best choice is provably safe."
+   },
+   {
+    "h": "Meetings in one room",
+    "t": "Sort by end time and always take the next meeting that starts after the last one ended."
+   },
+   {
+    "h": "Check yourself",
+    "q": {
+     "ask": "Which rule picks the most meetings?",
+     "options": [
+      "Earliest start",
+      "Shortest meeting",
+      "Earliest end"
+     ],
+     "answer": 2,
+     "why": "Ending soonest leaves the most room for the rest. The other two have counter-examples."
+    }
+   }
+  ]
+ },
+ {
+  "id": "q-stackviz",
+  "icon": "📚",
+  "title": "How the call stack works",
+  "mins": 2,
+  "cards": [
+   {
+    "h": "Every call gets a frame",
+    "t": "A frame holds a function's inputs and local variables. Calling a function pushes a frame; returning pops it."
+   },
+   {
+    "h": "Recursion",
+    "t": "`down(3)` waits for `down(2)`, which waits for `down(1)`. The stack is 4 deep at its tallest, counting `down(0)`.",
+    "code": "def down(n):\n    if n == 0:\n        return\n    down(n - 1)\n\ndown(3)"
+   },
+   {
+    "h": "Stack overflow",
+    "t": "Python stops you at about 1,000 nested calls with RecursionError. A missing base case causes it."
+   },
+   {
+    "h": "Check yourself",
+    "q": {
+     "ask": "Which line is the base case that stops the recursion?",
+     "options": [
+      "down(n - 1)",
+      "if n == 0: return"
+     ],
+     "answer": 1,
+     "why": "It returns without calling again, so the stack can unwind."
+    }
+   },
+   {
+    "h": "Try it",
+    "t": "Open the call stack visualiser from the Gym page and step through `fact`."
+   }
+  ]
+ },
+ {
+  "id": "q-memory",
+  "icon": "🧠",
+  "title": "Names and objects",
+  "mins": 2,
+  "cards": [
+   {
+    "h": "A variable is a name tag",
+    "t": "`b = a` puts a second tag on the same object. It does not copy.",
+    "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)",
+    "out": "[1, 2, 3]"
+   },
+   {
+    "h": "Copy when you need one",
+    "t": "`b = a[:]` or `list(a)` makes a new top-level list. Nested lists inside are still shared (a shallow copy)."
+   },
+   {
+    "h": "Numbers and text cannot change in place",
+    "t": "`y = y + 1` creates a new number and moves the tag."
+   },
+   {
+    "h": "Check yourself",
+    "q": {
+     "ask": "`a = [0]`, `grid = [a, a]`, `a[0] = 5`. What is `grid`?",
+     "options": [
+      "[[0], [0]]",
+      "[[5], [5]]"
+     ],
+     "answer": 1,
+     "why": "Both rows are the same list object."
+    }
+   }
+  ]
+ },
+ {
+  "id": "q-csv",
+  "icon": "📄",
+  "title": "Python: CSV and JSON",
+  "mins": 2,
+  "cards": [
+   {
+    "h": "CSV rows are lists",
+    "t": "The csv module splits lines and handles quotes for you.",
+    "code": "import csv, io\nrows = list(csv.reader(io.StringIO('a,b\\n1,2')))"
+   },
+   {
+    "h": "DictReader",
+    "t": "Gives each row as a dict keyed by the header.",
+    "code": "for r in csv.DictReader(f):\n    print(r['name'])"
+   },
+   {
+    "h": "JSON round trip",
+    "t": "`dumps` makes text from data; `loads` reads text back. Add `indent=2` for human-friendly output.",
+    "code": "import json\ntext = json.dumps({'a': 1})\ndata = json.loads(text)"
+   },
+   {
+    "h": "Check yourself",
+    "q": {
+     "ask": "Every value read from a CSV file is a...",
+     "options": [
+      "int",
+      "string"
+     ],
+     "answer": 1,
+     "why": "csv gives you text. Convert with `int(...)` or `float(...)` yourself."
+    }
+   }
+  ]
+ },
+ {
+  "id": "q-files",
+  "icon": "🗃️",
+  "title": "Python: files and dates",
+  "mins": 2,
+  "cards": [
+   {
+    "h": "Always use with",
+    "t": "`with open(path) as f:` closes the file even if something goes wrong."
+   },
+   {
+    "h": "Dates are objects, not strings",
+    "code": "from datetime import date\nd = date(2026, 12, 8)\nprint((date(2026, 12, 25) - d).days)",
+    "out": "17"
+   },
+   {
+    "h": "Check yourself",
+    "q": {
+     "ask": "What does subtracting two `date` objects give?",
+     "options": [
+      "a number",
+      "a timedelta"
+     ],
+     "answer": 1,
+     "why": "A timedelta; use `.days` to get the number of days."
+    }
+   }
+  ]
+ },
+ {
+  "id": "q-regex",
+  "icon": "🔤",
+  "title": "Python: regular expressions",
+  "mins": 2,
+  "cards": [
+   {
+    "h": "Patterns for text",
+    "code": "import re\nprint(re.findall(r'\\d+', 'room 12, floor 3'))",
+    "out": "['12', '3']"
+   },
+   {
+    "h": "Pieces",
+    "t": "`\\d` a digit, `\\w` a word character, `+` one or more, `*` zero or more, `( )` capture a part."
+   },
+   {
+    "h": "Check yourself",
+    "q": {
+     "ask": "`re.findall(r'\\d+', 'a1b22')` returns...",
+     "options": [
+      "['1', '22']",
+      "['1', '2', '2']"
+     ],
+     "answer": 0,
+     "why": "`+` keeps consecutive digits together."
+    }
+   }
+  ]
+ },
+ {
+  "id": "q-sql",
+  "icon": "🗄️",
+  "title": "SQL in two minutes",
+  "mins": 2,
+  "cards": [
+   {
+    "h": "SELECT, FROM, WHERE",
+    "t": "Pick columns, name the table, filter rows.",
+    "code": "SELECT name, price\nFROM items\nWHERE price < 100;"
+   },
+   {
+    "h": "GROUP BY",
+    "t": "Collapses rows into groups so you can count or total each group.",
+    "code": "SELECT city, COUNT(*)\nFROM users\nGROUP BY city;"
+   },
+   {
+    "h": "JOIN",
+    "t": "Combine rows from two tables that share a key.",
+    "code": "SELECT u.name, o.total\nFROM users u\nJOIN orders o ON o.user_id = u.id;"
+   },
+   {
+    "h": "Check yourself",
+    "q": {
+     "ask": "Which clause filters the groups after GROUP BY?",
+     "options": [
+      "WHERE",
+      "HAVING"
+     ],
+     "answer": 1,
+     "why": "WHERE filters rows before grouping. HAVING filters the finished groups."
+    }
+   }
+  ]
+ },
+ {
+  "id": "q-git",
+  "icon": "🌿",
+  "title": "Git in two minutes",
+  "mins": 2,
+  "cards": [
+   {
+    "h": "Three places",
+    "t": "Working folder, staging area, repository. `git add` moves a change to staging. `git commit` saves it."
+   },
+   {
+    "h": "Branches are cheap",
+    "t": "`git switch -c idea` starts a line of work without touching main."
+   },
+   {
+    "h": "Undo safely",
+    "t": "`git restore file` drops unstaged edits. `git revert <commit>` adds a new commit that cancels an old one without rewriting history."
+   },
+   {
+    "h": "Check yourself",
+    "q": {
+     "ask": "Which keeps history intact when undoing a pushed commit?",
+     "options": [
+      "git revert",
+      "git reset --hard"
+     ],
+     "answer": 0,
+     "why": "Revert records the undo as a new commit, so teammates' history stays valid."
+    }
+   }
+  ]
+ },
+ {
+  "id": "q-cli",
+  "icon": "⌨️",
+  "title": "Command line in two minutes",
+  "mins": 2,
+  "cards": [
+   {
+    "h": "Move and look",
+    "t": "`pwd` where am I, `ls` what is here, `cd folder` go in, `cd ..` go up."
+   },
+   {
+    "h": "Pipes",
+    "t": "`|` feeds one command's output into the next.",
+    "code": "cat names.txt | sort | uniq -c"
+   },
+   {
+    "h": "Redirect",
+    "t": "`>` writes to a file (replacing it). `>>` adds to the end."
+   },
+   {
+    "h": "Check yourself",
+    "q": {
+     "ask": "`echo hi > a.txt` run twice leaves the file containing...",
+     "options": [
+      "hi once",
+      "hi twice"
+     ],
+     "answer": 0,
+     "why": "`>` replaces the file each time. Use `>>` to append."
+    }
+   }
+  ]
+ }
+]

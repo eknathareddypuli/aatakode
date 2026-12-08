@@ -1,0 +1,56 @@
+{
+  "id": "cp-01-count",
+  "region": "cli-power",
+  "order": 1,
+  "title": "How Many Arguments",
+  "story": "Scripts receive their inputs as $1, $2 and so on. $# says how many there are.",
+  "goal": "Print how many arguments the script got.",
+  "type": "shell",
+  "lang": "bash",
+  "starter": "# Print how many arguments the script got.\n",
+  "tests": [
+    {
+      "label": "three",
+      "kind": "sh-out",
+      "expect": "3\n",
+      "args": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "label": "none",
+      "kind": "sh-out",
+      "expect": "0\n",
+      "args": []
+    },
+    {
+      "label": "one",
+      "kind": "sh-out",
+      "expect": "1\n",
+      "args": [
+        "x"
+      ],
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Special variable: $# holds the count.",
+    "echo $#",
+    "echo $#\n"
+  ],
+  "socratic": [
+    "What are the inputs, exactly?",
+    "What should be printed for no arguments?",
+    "Can you test it with the edge case in your head?"
+  ],
+  "explain": "In one sentence: which shell feature did the work here?",
+  "xp": 25,
+  "skills": [
+    "shell"
+  ],
+  "requires": [],
+  "solution": "echo $#\n",
+  "alt": "echo \"$#\"\n"
+}
