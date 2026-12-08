@@ -1,0 +1,59 @@
+{
+  "id": "pd-06-emails",
+  "region": "py-data",
+  "order": 6,
+  "title": "Find the Emails",
+  "story": "A support team pastes messy text and wants every email address pulled out.",
+  "goal": "find_emails(text): return the list of email addresses in text, in order. An address looks like name@site.tld (letters, digits, dots, dashes, plus signs). A full stop that ends a sentence is not part of the address.",
+  "type": "write-code",
+  "starter": "# find_emails(text)\ndef find_emails(text):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "two",
+      "expr": "find_emails('write to asha@mail.com or ravi.k@site.org today')",
+      "expect": "['asha@mail.com', 'ravi.k@site.org']"
+    },
+    {
+      "kind": "eval",
+      "label": "sentence end",
+      "expr": "find_emails('Mail me at meena@corp.in.')",
+      "expect": "['meena@corp.in']"
+    },
+    {
+      "kind": "eval",
+      "label": "none",
+      "expr": "find_emails('no address here')",
+      "expect": "[]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "plus tag",
+      "expr": "find_emails('x+news@a-b.co.uk, y@z.io')",
+      "expect": "['x+news@a-b.co.uk', 'y@z.io']",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "The re module has findall. You need a pattern for name, @, domain.",
+    "Name: [\\w.+-]+ . Domain: [\\w-]+ followed by one or more groups of a dot and more word characters.",
+    "import re\n\ndef find_emails(text):\n    return re.findall(r'[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+', text)\n"
+  ],
+  "socratic": [
+    "What should happen to the full stop at the end of a sentence?",
+    "What does + mean after a character class?",
+    "Why use a raw string r'...' for patterns?"
+  ],
+  "explain": "In one sentence: which module or method did the work, and why that one?",
+  "xp": 30,
+  "skills": [
+    "regex",
+    "automation"
+  ],
+  "requires": [
+    "pd-05-weekday"
+  ],
+  "solution": "import re\n\ndef find_emails(text):\n    return re.findall(r'[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+', text)\n",
+  "alt": "import re\n\nPATTERN = re.compile(r'[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+')\n\ndef find_emails(text):\n    return PATTERN.findall(text)\n"
+}

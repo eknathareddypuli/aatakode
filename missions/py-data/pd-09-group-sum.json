@@ -1,0 +1,59 @@
+{
+  "id": "pd-09-group-sum",
+  "region": "py-data",
+  "order": 9,
+  "title": "Totals by City",
+  "story": "Sales rows come as dictionaries. Add up the amounts for each city.",
+  "goal": "totals_by_city(rows): rows is a list of dicts with city and amount. Return a dict city -> sum of amounts.",
+  "type": "write-code",
+  "starter": "# totals_by_city(rows)\ndef totals_by_city(rows):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "two cities",
+      "expr": "sorted(totals_by_city([{'city': 'Pune', 'amount': 5}, {'city': 'Goa', 'amount': 7}, {'city': 'Pune', 'amount': 10}]).items())",
+      "expect": "[('Goa', 7), ('Pune', 15)]"
+    },
+    {
+      "kind": "eval",
+      "label": "one city",
+      "expr": "totals_by_city([{'city': 'Goa', 'amount': 1}])",
+      "expect": "{'Goa': 1}"
+    },
+    {
+      "kind": "eval",
+      "label": "empty",
+      "expr": "totals_by_city([])",
+      "expect": "{}",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "negative amount",
+      "expr": "sorted(totals_by_city([{'city': 'A', 'amount': 5}, {'city': 'A', 'amount': -2}]).items())",
+      "expect": "[('A', 3)]",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "You need a dict that starts each city at 0.",
+    "defaultdict(int) gives 0 for a missing key. Or use totals.get(city, 0).",
+    "from collections import defaultdict\n\ndef totals_by_city(rows):\n    totals = defaultdict(int)\n    for r in rows:\n        totals[r['city']] += r['amount']\n    return dict(totals)\n"
+  ],
+  "socratic": [
+    "What should a city's total be before you see its first row?",
+    "Why is a dict a good fit for grouping?",
+    "What does the expected answer look like for an empty list?"
+  ],
+  "explain": "In one sentence: which module or method did the work, and why that one?",
+  "xp": 30,
+  "skills": [
+    "collections",
+    "automation"
+  ],
+  "requires": [
+    "pd-08-top-words"
+  ],
+  "solution": "from collections import defaultdict\n\ndef totals_by_city(rows):\n    totals = defaultdict(int)\n    for r in rows:\n        totals[r['city']] += r['amount']\n    return dict(totals)\n",
+  "alt": "def totals_by_city(rows):\n    totals = {}\n    for r in rows:\n        totals[r['city']] = totals.get(r['city'], 0) + r['amount']\n    return totals\n"
+}

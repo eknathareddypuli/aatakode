@@ -1,0 +1,59 @@
+{
+  "id": "pd-10-clean-lines",
+  "region": "py-data",
+  "order": 10,
+  "title": "Tidy the Config",
+  "story": "A config file has blank lines, comments and stray spaces. Keep only the real settings.",
+  "goal": "clean(text): split text into lines, strip spaces from each, drop empty lines and lines starting with #. Return the remaining lines as a list.",
+  "type": "write-code",
+  "starter": "# clean(text)\ndef clean(text):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "mixed",
+      "expr": "clean('  a=1  \\n\\n# note\\nb=2\\n')",
+      "expect": "['a=1', 'b=2']"
+    },
+    {
+      "kind": "eval",
+      "label": "only comments",
+      "expr": "clean('# one\\n# two')",
+      "expect": "[]"
+    },
+    {
+      "kind": "eval",
+      "label": "empty",
+      "expr": "clean('')",
+      "expect": "[]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "indented comment",
+      "expr": "clean('  # hidden\\nx=9')",
+      "expect": "['x=9']",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Strip each line before you decide whether it is empty or a comment.",
+    "line.strip() removes spaces at both ends. Then test if line and not line.startswith('#').",
+    "def clean(text):\n    out = []\n    for line in text.split('\\n'):\n        line = line.strip()\n        if line and not line.startswith('#'):\n            out.append(line)\n    return out\n"
+  ],
+  "socratic": [
+    "Why strip before testing for #?",
+    "What does an empty string count as in an if?",
+    "Could a list comprehension do this?"
+  ],
+  "explain": "In one sentence: which module or method did the work, and why that one?",
+  "xp": 30,
+  "skills": [
+    "files",
+    "automation"
+  ],
+  "requires": [
+    "pd-09-group-sum"
+  ],
+  "solution": "def clean(text):\n    out = []\n    for line in text.split('\\n'):\n        line = line.strip()\n        if line and not line.startswith('#'):\n            out.append(line)\n    return out\n",
+  "alt": "def clean(text):\n    lines = [l.strip() for l in text.splitlines()]\n    return [l for l in lines if l and l[0] != '#']\n"
+}

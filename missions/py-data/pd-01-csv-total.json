@@ -1,0 +1,57 @@
+{
+  "id": "pd-01-csv-total",
+  "region": "py-data",
+  "order": 1,
+  "title": "Shop Sheet Total",
+  "story": "A shop exports its sales as CSV text. Add up quantity times price for every row.",
+  "goal": "total_sales(text): text is CSV with a header line item,qty,price. Return the sum of qty*price over all rows, rounded to 2 decimals.",
+  "type": "write-code",
+  "starter": "# total_sales(text)\ndef total_sales(text):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "two rows",
+      "expr": "total_sales('item,qty,price\\nmango,3,40\\nrice,1,320.5')",
+      "expect": "440.5"
+    },
+    {
+      "kind": "eval",
+      "label": "one row",
+      "expr": "total_sales('item,qty,price\\nghee,2,560')",
+      "expect": "1120.0"
+    },
+    {
+      "kind": "eval",
+      "label": "header only",
+      "expr": "total_sales('item,qty,price')",
+      "expect": "0",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "many rows",
+      "expr": "total_sales('item,qty,price\\na,1,0.1\\nb,2,0.2\\nc,3,0.3')",
+      "expect": "1.4",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "csv gives text. Convert qty with int() and price with float().",
+    "csv.DictReader(io.StringIO(text)) gives one dict per row, keyed by the header.",
+    "import csv, io\n\ndef total_sales(text):\n    total = 0\n    for row in csv.DictReader(io.StringIO(text)):\n        total += int(row['qty']) * float(row['price'])\n    return round(total, 2)\n"
+  ],
+  "socratic": [
+    "What type is row['qty']?",
+    "What should the answer be when there are no data rows?",
+    "Why round at the end rather than on every row?"
+  ],
+  "explain": "In one sentence: which module or method did the work, and why that one?",
+  "xp": 30,
+  "skills": [
+    "csv",
+    "automation"
+  ],
+  "requires": [],
+  "solution": "import csv, io\n\ndef total_sales(text):\n    total = 0\n    for row in csv.DictReader(io.StringIO(text)):\n        total += int(row['qty']) * float(row['price'])\n    return round(total, 2)\n",
+  "alt": "def total_sales(text):\n    lines = text.strip().split('\\n')[1:]\n    t = 0\n    for ln in lines:\n        _, q, p = ln.split(',')\n        t += int(q) * float(p)\n    return round(t, 2)\n"
+}

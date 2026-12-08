@@ -1,0 +1,59 @@
+{
+  "id": "pd-02-json-adults",
+  "region": "py-data",
+  "order": 2,
+  "title": "Who Can Vote",
+  "story": "An API returns JSON text listing people. Find the adults.",
+  "goal": "adult_names(text): text is JSON, a list of objects with name and age. Return the names of people aged 18 or more, sorted.",
+  "type": "write-code",
+  "starter": "# adult_names(text)\ndef adult_names(text):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "mixed",
+      "expr": "adult_names('[{\"name\": \"Ravi\", \"age\": 30}, {\"name\": \"Asha\", \"age\": 12}, {\"name\": \"Meena\", \"age\": 18}]')",
+      "expect": "['Meena', 'Ravi']"
+    },
+    {
+      "kind": "eval",
+      "label": "nobody",
+      "expr": "adult_names('[{\"name\": \"Kid\", \"age\": 9}]')",
+      "expect": "[]"
+    },
+    {
+      "kind": "eval",
+      "label": "empty list",
+      "expr": "adult_names('[]')",
+      "expect": "[]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "sorted",
+      "expr": "adult_names('[{\"name\": \"Zed\", \"age\": 40}, {\"name\": \"Amy\", \"age\": 41}]')",
+      "expect": "['Amy', 'Zed']",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "The text is not a list yet. Which json function turns text into data?",
+    "json.loads(text) gives a list of dicts. Filter on p['age'] >= 18.",
+    "import json\n\ndef adult_names(text):\n    people = json.loads(text)\n    return sorted(p['name'] for p in people if p['age'] >= 18)\n"
+  ],
+  "socratic": [
+    "What is the difference between json.load and json.loads?",
+    "Is 18 an adult here?",
+    "Where does sorting belong, before or after filtering?"
+  ],
+  "explain": "In one sentence: which module or method did the work, and why that one?",
+  "xp": 30,
+  "skills": [
+    "json",
+    "automation"
+  ],
+  "requires": [
+    "pd-01-csv-total"
+  ],
+  "solution": "import json\n\ndef adult_names(text):\n    people = json.loads(text)\n    return sorted(p['name'] for p in people if p['age'] >= 18)\n",
+  "alt": "import json\n\ndef adult_names(text):\n    out = []\n    for p in json.loads(text):\n        if p['age'] >= 18:\n            out.append(p['name'])\n    out.sort()\n    return out\n"
+}

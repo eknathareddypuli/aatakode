@@ -1,0 +1,59 @@
+{
+  "id": "pd-08-top-words",
+  "region": "py-data",
+  "order": 8,
+  "title": "Top Words",
+  "story": "Find the most common words in a text, ignoring capital letters.",
+  "goal": "top_words(text, n): return the n most common words (lowercased, split on whitespace) as a list. Words with equal counts are in alphabetical order.",
+  "type": "write-code",
+  "starter": "# top_words(text, n)\ndef top_words(text, n):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "clear winner",
+      "expr": "top_words('the cat and The dog and the bird', 2)",
+      "expect": "['the', 'and']"
+    },
+    {
+      "kind": "eval",
+      "label": "ties alphabetical",
+      "expr": "top_words('b a c a b c', 3)",
+      "expect": "['a', 'b', 'c']"
+    },
+    {
+      "kind": "eval",
+      "label": "n bigger than words",
+      "expr": "top_words('x y', 5)",
+      "expect": "['x', 'y']",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "empty text",
+      "expr": "top_words('', 3)",
+      "expect": "[]",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Lowercase first, then split into words, then count.",
+    "Sort the words with a key that puts bigger counts first and breaks ties alphabetically: (-count, word).",
+    "from collections import Counter\n\ndef top_words(text, n):\n    counts = Counter(text.lower().split())\n    ranked = sorted(counts, key=lambda w: (-counts[w], w))\n    return ranked[:n]\n"
+  ],
+  "socratic": [
+    "Why lowercase before counting?",
+    "How can a sort key use two things at once?",
+    "What does the slice [:n] do when n is too large?"
+  ],
+  "explain": "In one sentence: which module or method did the work, and why that one?",
+  "xp": 30,
+  "skills": [
+    "collections",
+    "automation"
+  ],
+  "requires": [
+    "pd-07-log-levels"
+  ],
+  "solution": "from collections import Counter\n\ndef top_words(text, n):\n    counts = Counter(text.lower().split())\n    ranked = sorted(counts, key=lambda w: (-counts[w], w))\n    return ranked[:n]\n",
+  "alt": "def top_words(text, n):\n    counts = {}\n    for w in text.lower().split():\n        counts[w] = counts.get(w, 0) + 1\n    return sorted(counts, key=lambda w: (-counts[w], w))[:n]\n"
+}

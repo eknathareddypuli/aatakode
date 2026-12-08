@@ -1,0 +1,205 @@
+{
+ "id": "gb-04-hilltop",
+ "region": "gym-bsearch",
+ "order": 4,
+ "title": "Find The Hilltop",
+ "story": "A trail climbs up and then only goes down. Heights are listed along the trail. Where is the top?",
+ "goal": "Write hilltop(heights): heights strictly increase, then strictly decrease (at least 3 values, the peak is not at an end). Return the index of the highest point.",
+ "type": "ladder",
+ "starter": "def hilltop(heights):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "hilltop([1, 3, 7, 5, 2])",
+   "expr": "hilltop([1, 3, 7, 5, 2])",
+   "expect": "2"
+  },
+  {
+   "kind": "eval",
+   "label": "hilltop([0, 4, 1])",
+   "expr": "hilltop([0, 4, 1])",
+   "expect": "1"
+  },
+  {
+   "kind": "eval",
+   "label": "hilltop([2, 6, 9, 8, 7, 3])",
+   "expr": "hilltop([2, 6, 9, 8, 7, 3])",
+   "expect": "2"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "hilltop([1, 2, 3, 4, 3])",
+   "expect": "3",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "hilltop([5, 9, 4, 3, 2, 1])",
+   "expect": "1",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "hilltop([1, 5, 4])",
+   "expect": "1",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "Look at the middle and the value after it. Is the trail still climbing there?",
+  "If heights[mid] < heights[mid + 1] the peak is to the right, otherwise it is at mid or to the left.",
+  "lo, hi = 0, len(heights) - 1\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if heights[mid] < heights[mid + 1]:\n        lo = mid + 1\n    else:\n        hi = mid\nreturn lo"
+ ],
+ "socratic": [
+  "If you are climbing at the middle, where is the peak?",
+  "If you are descending at the middle, where is it?",
+  "Why does the range always shrink?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "binary-search"
+ ],
+ "requires": [
+  "gb-03-rotated-min"
+ ],
+ "solution": "def hilltop(heights):\n    lo, hi = 0, len(heights) - 1\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if heights[mid] < heights[mid + 1]:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo\n",
+ "pattern": "binary-search",
+ "why": "The slope at the middle tells you which side contains the peak. Following the slope halves the search each time.",
+ "spot": "Find the peak position in a list that rises then falls.",
+ "coach": {
+  "fn": "hilltop",
+  "gen": "(list(range(n)) + list(range(n - 2, -1, -1)),)",
+  "sizes": [
+   250,
+   500,
+   1000,
+   2000
+  ],
+  "brute": "O(n)",
+  "best": "O(log n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def hilltop(heights):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "hilltop([1, 3, 7, 5, 2])",
+     "expr": "hilltop([1, 3, 7, 5, 2])",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "hilltop([0, 4, 1])",
+     "expr": "hilltop([0, 4, 1])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "hilltop([2, 6, 9, 8, 7, 3])",
+     "expr": "hilltop([2, 6, 9, 8, 7, 3])",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "hilltop([1, 2, 3, 4, 3])",
+     "expect": "3",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "hilltop([5, 9, 4, 3, 2, 1])",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "hilltop([1, 5, 4])",
+     "expect": "1",
+     "hidden": true
+    }
+   ],
+   "solution": "def hilltop(heights):\n    best = 0\n    for i in range(len(heights)):\n        if heights[i] > heights[best]:\n            best = i\n    return best\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def hilltop(heights):\n    best = 0\n    for i in range(len(heights)):\n        if heights[i] > heights[best]:\n            best = i\n    return best\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "hilltop([1, 3, 7, 5, 2])",
+     "expr": "hilltop([1, 3, 7, 5, 2])",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "hilltop([0, 4, 1])",
+     "expr": "hilltop([0, 4, 1])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "hilltop([2, 6, 9, 8, 7, 3])",
+     "expr": "hilltop([2, 6, 9, 8, 7, 3])",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "hilltop([1, 2, 3, 4, 3])",
+     "expect": "3",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "hilltop([5, 9, 4, 3, 2, 1])",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "hilltop([1, 5, 4])",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 3000, within 1500 steps",
+     "expr": "hilltop(*(lambda n: (list(range(n)) + list(range(n - 2, -1, -1)),))(3000))",
+     "expect": "2999",
+     "limit": 1500
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 2250, within 1500 steps",
+     "expr": "hilltop(*(lambda n: (list(range(n)) + list(range(n - 2, -1, -1)),))(2250))",
+     "expect": "2249",
+     "limit": 1500
+    }
+   ],
+   "solution": "def hilltop(heights):\n    lo, hi = 0, len(heights) - 1\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if heights[mid] < heights[mid + 1]:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "O(n)",
+    "best": "O(log n)",
+    "pattern": "binary-search"
+   }
+  }
+ ]
+}

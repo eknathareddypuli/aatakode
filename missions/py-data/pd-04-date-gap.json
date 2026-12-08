@@ -1,0 +1,59 @@
+{
+  "id": "pd-04-date-gap",
+  "region": "py-data",
+  "order": 4,
+  "title": "Days Until Launch",
+  "story": "Planning scripts constantly need the gap between two dates.",
+  "goal": "days_between(a, b): a and b are dates like '2026-12-08'. Return how many days from a to b (negative if b is earlier).",
+  "type": "write-code",
+  "starter": "# days_between(a, b)\ndef days_between(a, b):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "same month",
+      "expr": "days_between('2026-12-01', '2026-12-08')",
+      "expect": "7"
+    },
+    {
+      "kind": "eval",
+      "label": "across year",
+      "expr": "days_between('2026-12-25', '2027-01-05')",
+      "expect": "11"
+    },
+    {
+      "kind": "eval",
+      "label": "backwards",
+      "expr": "days_between('2026-03-10', '2026-03-01')",
+      "expect": "-9",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "leap day",
+      "expr": "days_between('2028-02-28', '2028-03-01')",
+      "expect": "2",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Do not subtract the strings. Turn each into a date object first.",
+    "date.fromisoformat('2026-12-08') parses that format. Subtracting dates gives a timedelta.",
+    "from datetime import date\n\ndef days_between(a, b):\n    return (date.fromisoformat(b) - date.fromisoformat(a)).days\n"
+  ],
+  "socratic": [
+    "What does subtracting two dates give you?",
+    "How do you turn a timedelta into a plain number?",
+    "Why is 2028 interesting?"
+  ],
+  "explain": "In one sentence: which module or method did the work, and why that one?",
+  "xp": 30,
+  "skills": [
+    "dates",
+    "automation"
+  ],
+  "requires": [
+    "pd-03-json-out"
+  ],
+  "solution": "from datetime import date\n\ndef days_between(a, b):\n    return (date.fromisoformat(b) - date.fromisoformat(a)).days\n",
+  "alt": "from datetime import datetime\n\ndef days_between(a, b):\n    fmt = '%Y-%m-%d'\n    return (datetime.strptime(b, fmt) - datetime.strptime(a, fmt)).days\n"
+}

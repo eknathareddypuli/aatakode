@@ -1,0 +1,59 @@
+{
+  "id": "pd-05-weekday",
+  "region": "py-data",
+  "order": 5,
+  "title": "Which Day Is It",
+  "story": "Reports are labelled with the day of the week.",
+  "goal": "weekday_name(s): s is a date like '2026-12-08'. Return the weekday's full name, such as 'Tuesday'.",
+  "type": "write-code",
+  "starter": "# weekday_name(s)\ndef weekday_name(s):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "a Tuesday",
+      "expr": "weekday_name('2026-12-08')",
+      "expect": "'Tuesday'"
+    },
+    {
+      "kind": "eval",
+      "label": "new year",
+      "expr": "weekday_name('2027-01-01')",
+      "expect": "'Friday'"
+    },
+    {
+      "kind": "eval",
+      "label": "a Sunday",
+      "expr": "weekday_name('2026-12-13')",
+      "expect": "'Sunday'",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "leap day",
+      "expr": "weekday_name('2028-02-29')",
+      "expect": "'Tuesday'",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Parse the text into a date first.",
+    "date objects have strftime. The format code %A means the full weekday name.",
+    "from datetime import date\n\ndef weekday_name(s):\n    return date.fromisoformat(s).strftime('%A')\n"
+  ],
+  "socratic": [
+    "What does %A mean in a format string?",
+    "What does .weekday() return?",
+    "Which is simpler here, a format code or a list of names?"
+  ],
+  "explain": "In one sentence: which module or method did the work, and why that one?",
+  "xp": 30,
+  "skills": [
+    "dates",
+    "automation"
+  ],
+  "requires": [
+    "pd-04-date-gap"
+  ],
+  "solution": "from datetime import date\n\ndef weekday_name(s):\n    return date.fromisoformat(s).strftime('%A')\n",
+  "alt": "from datetime import date\n\ndef weekday_name(s):\n    names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']\n    return names[date.fromisoformat(s).weekday()]\n"
+}

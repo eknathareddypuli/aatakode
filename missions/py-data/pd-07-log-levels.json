@@ -1,0 +1,59 @@
+{
+  "id": "pd-07-log-levels",
+  "region": "py-data",
+  "order": 7,
+  "title": "Count the Log Levels",
+  "story": "A log has lines such as '2026-12-08 ERROR disk full'. Count how many lines each level has.",
+  "goal": "count_levels(lines): each line is 'DATE LEVEL message'. Return a dict mapping each LEVEL to how many lines have it.",
+  "type": "write-code",
+  "starter": "# count_levels(lines)\ndef count_levels(lines):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "three levels",
+      "expr": "sorted(count_levels(['d ERROR x', 'd INFO y', 'd ERROR z', 'd WARN w']).items())",
+      "expect": "[('ERROR', 2), ('INFO', 1), ('WARN', 1)]"
+    },
+    {
+      "kind": "eval",
+      "label": "one level",
+      "expr": "sorted(count_levels(['d INFO a', 'd INFO b']).items())",
+      "expect": "[('INFO', 2)]"
+    },
+    {
+      "kind": "eval",
+      "label": "empty",
+      "expr": "count_levels([])",
+      "expect": "{}",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "message with spaces",
+      "expr": "sorted(count_levels(['d ERROR disk is full now', 'd INFO ok']).items())",
+      "expect": "[('ERROR', 1), ('INFO', 1)]",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "The level is the second word of each line.",
+    "line.split()[1] is the level. Count with a dict or collections.Counter.",
+    "from collections import Counter\n\ndef count_levels(lines):\n    return dict(Counter(line.split()[1] for line in lines))\n"
+  ],
+  "socratic": [
+    "Which word on the line is the level?",
+    "What should an empty list give?",
+    "What does dict.get(key, 0) do?"
+  ],
+  "explain": "In one sentence: which module or method did the work, and why that one?",
+  "xp": 30,
+  "skills": [
+    "collections",
+    "automation"
+  ],
+  "requires": [
+    "pd-06-emails"
+  ],
+  "solution": "from collections import Counter\n\ndef count_levels(lines):\n    return dict(Counter(line.split()[1] for line in lines))\n",
+  "alt": "def count_levels(lines):\n    out = {}\n    for line in lines:\n        level = line.split()[1]\n        out[level] = out.get(level, 0) + 1\n    return out\n"
+}

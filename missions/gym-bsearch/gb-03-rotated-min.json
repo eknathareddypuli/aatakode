@@ -1,0 +1,205 @@
+{
+ "id": "gb-03-rotated-min",
+ "region": "gym-bsearch",
+ "order": 3,
+ "title": "The Turned Calendar",
+ "story": "A sorted calendar of distinct days was cut and turned, so it now starts partway through. Where does the earliest day sit?",
+ "goal": "Write earliest(days): days came from a sorted list of distinct numbers that was rotated. Return the smallest value.",
+ "type": "ladder",
+ "starter": "def earliest(days):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "earliest([4, 5, 6, 1, 2, 3])",
+   "expr": "earliest([4, 5, 6, 1, 2, 3])",
+   "expect": "1"
+  },
+  {
+   "kind": "eval",
+   "label": "earliest([1, 2, 3])",
+   "expr": "earliest([1, 2, 3])",
+   "expect": "1"
+  },
+  {
+   "kind": "eval",
+   "label": "earliest([9])",
+   "expr": "earliest([9])",
+   "expect": "9"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "earliest([2, 3, 1])",
+   "expect": "1",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "earliest([3, 1, 2])",
+   "expect": "1",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "earliest([5, 1])",
+   "expect": "1",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "Compare the middle with the last value. If the middle is bigger, the smallest value is to its right.",
+  "Otherwise the smallest is at mid or to its left. Shrink the range either way.",
+  "lo, hi = 0, len(days) - 1\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if days[mid] > days[hi]:\n        lo = mid + 1\n    else:\n        hi = mid\nreturn days[lo]"
+ ],
+ "socratic": [
+  "What does 'middle bigger than last' tell you about where the turn is?",
+  "Which half can you discard?",
+  "When does the loop stop?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "binary-search"
+ ],
+ "requires": [
+  "gb-02-slowest-speed"
+ ],
+ "solution": "def earliest(days):\n    lo, hi = 0, len(days) - 1\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if days[mid] > days[hi]:\n            lo = mid + 1\n        else:\n            hi = mid\n    return days[lo]\n",
+ "pattern": "binary-search",
+ "why": "One comparison with the last value tells you which side still hides the turning point. Halving that range repeatedly beats checking every day.",
+ "spot": "Find the minimum of a sorted list that has been rotated.",
+ "coach": {
+  "fn": "earliest",
+  "gen": "(list(range(n // 2, n)) + list(range(0, n // 2)),)",
+  "sizes": [
+   500,
+   1000,
+   2000,
+   4000
+  ],
+  "brute": "O(n)",
+  "best": "O(log n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def earliest(days):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "earliest([4, 5, 6, 1, 2, 3])",
+     "expr": "earliest([4, 5, 6, 1, 2, 3])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "earliest([1, 2, 3])",
+     "expr": "earliest([1, 2, 3])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "earliest([9])",
+     "expr": "earliest([9])",
+     "expect": "9"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "earliest([2, 3, 1])",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "earliest([3, 1, 2])",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "earliest([5, 1])",
+     "expect": "1",
+     "hidden": true
+    }
+   ],
+   "solution": "def earliest(days):\n    low = days[0]\n    for d in days:\n        if d < low:\n            low = d\n    return low\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def earliest(days):\n    low = days[0]\n    for d in days:\n        if d < low:\n            low = d\n    return low\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "earliest([4, 5, 6, 1, 2, 3])",
+     "expr": "earliest([4, 5, 6, 1, 2, 3])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "earliest([1, 2, 3])",
+     "expr": "earliest([1, 2, 3])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "earliest([9])",
+     "expr": "earliest([9])",
+     "expect": "9"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "earliest([2, 3, 1])",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "earliest([3, 1, 2])",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "earliest([5, 1])",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 5000, within 1500 steps",
+     "expr": "earliest(*(lambda n: (list(range(n // 2, n)) + list(range(0, n // 2)),))(5000))",
+     "expect": "0",
+     "limit": 1500
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 3750, within 1500 steps",
+     "expr": "earliest(*(lambda n: (list(range(n // 2, n)) + list(range(0, n // 2)),))(3750))",
+     "expect": "0",
+     "limit": 1500
+    }
+   ],
+   "solution": "def earliest(days):\n    lo, hi = 0, len(days) - 1\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if days[mid] > days[hi]:\n            lo = mid + 1\n        else:\n            hi = mid\n    return days[lo]\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "O(n)",
+    "best": "O(log n)",
+    "pattern": "binary-search"
+   }
+  }
+ ]
+}

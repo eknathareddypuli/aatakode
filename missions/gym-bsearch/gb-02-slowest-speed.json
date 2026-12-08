@@ -1,0 +1,205 @@
+{
+ "id": "gb-02-slowest-speed",
+ "region": "gym-bsearch",
+ "order": 2,
+ "title": "Slowest Speed",
+ "story": "A reader has piles of pages and a fixed number of hours. Each hour she reads from one pile at a steady speed (pages per hour), finishing or leaving it. What is the slowest speed that finishes in time?",
+ "goal": "Write slowest_speed(piles, hours): the smallest whole speed s >= 1 such that the sum of ceil(pile / s) over all piles is at most hours. hours is always at least len(piles).",
+ "type": "ladder",
+ "starter": "def slowest_speed(piles, hours):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "slowest_speed([3, 6, 7, 11], 8)",
+   "expr": "slowest_speed([3, 6, 7, 11], 8)",
+   "expect": "4"
+  },
+  {
+   "kind": "eval",
+   "label": "slowest_speed([30, 11, 23, 4, 20], 6)",
+   "expr": "slowest_speed([30, 11, 23, 4, 20], 6)",
+   "expect": "23"
+  },
+  {
+   "kind": "eval",
+   "label": "slowest_speed([5], 5)",
+   "expr": "slowest_speed([5], 5)",
+   "expect": "1"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "slowest_speed([1, 1, 1], 3)",
+   "expect": "1",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "slowest_speed([100, 100], 4)",
+   "expect": "50",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "slowest_speed([9, 9, 9], 6)",
+   "expect": "5",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "If a speed works, every faster speed works too. That is a yes/no ladder.",
+  "Binary search the speed between 1 and the biggest pile, using a helper that adds up the hours.",
+  "lo, hi = 1, max(piles)\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    used = sum of ceil(p / mid)\n    if used <= hours: hi = mid\n    else: lo = mid + 1\nreturn lo"
+ ],
+ "socratic": [
+  "If speed 5 works, what about speed 6?",
+  "What range of speeds do you need to consider?",
+  "What do you do after testing a middle speed?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "binary-search"
+ ],
+ "requires": [
+  "gb-01-first-at-least"
+ ],
+ "solution": "def slowest_speed(piles, hours):\n    lo, hi = 1, max(piles)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        used = 0\n        for p in piles:\n            used += (p + mid - 1) // mid\n        if used <= hours:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\n",
+ "pattern": "binary-search",
+ "why": "The answer is a boundary between 'too slow' and 'fast enough'. Because the check is monotonic, you can halve the speed range each time instead of trying speeds one by one.",
+ "spot": "Find the smallest speed that finishes all work within a time limit.",
+ "coach": {
+  "fn": "slowest_speed",
+  "gen": "([n] * 4, 8)",
+  "sizes": [
+   250,
+   500,
+   1000,
+   2000
+  ],
+  "brute": "O(n)",
+  "best": "O(log n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def slowest_speed(piles, hours):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "slowest_speed([3, 6, 7, 11], 8)",
+     "expr": "slowest_speed([3, 6, 7, 11], 8)",
+     "expect": "4"
+    },
+    {
+     "kind": "eval",
+     "label": "slowest_speed([30, 11, 23, 4, 20], 6)",
+     "expr": "slowest_speed([30, 11, 23, 4, 20], 6)",
+     "expect": "23"
+    },
+    {
+     "kind": "eval",
+     "label": "slowest_speed([5], 5)",
+     "expr": "slowest_speed([5], 5)",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "slowest_speed([1, 1, 1], 3)",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "slowest_speed([100, 100], 4)",
+     "expect": "50",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "slowest_speed([9, 9, 9], 6)",
+     "expect": "5",
+     "hidden": true
+    }
+   ],
+   "solution": "def slowest_speed(piles, hours):\n    speed = 1\n    while True:\n        used = 0\n        for p in piles:\n            used += (p + speed - 1) // speed\n        if used <= hours:\n            return speed\n        speed += 1\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def slowest_speed(piles, hours):\n    speed = 1\n    while True:\n        used = 0\n        for p in piles:\n            used += (p + speed - 1) // speed\n        if used <= hours:\n            return speed\n        speed += 1\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "slowest_speed([3, 6, 7, 11], 8)",
+     "expr": "slowest_speed([3, 6, 7, 11], 8)",
+     "expect": "4"
+    },
+    {
+     "kind": "eval",
+     "label": "slowest_speed([30, 11, 23, 4, 20], 6)",
+     "expr": "slowest_speed([30, 11, 23, 4, 20], 6)",
+     "expect": "23"
+    },
+    {
+     "kind": "eval",
+     "label": "slowest_speed([5], 5)",
+     "expr": "slowest_speed([5], 5)",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "slowest_speed([1, 1, 1], 3)",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "slowest_speed([100, 100], 4)",
+     "expect": "50",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "slowest_speed([9, 9, 9], 6)",
+     "expect": "5",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 3000, within 1500 steps",
+     "expr": "slowest_speed(*(lambda n: ([n] * 4, 8))(3000))",
+     "expect": "1500",
+     "limit": 1500
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 2250, within 1500 steps",
+     "expr": "slowest_speed(*(lambda n: ([n] * 4, 8))(2250))",
+     "expect": "1125",
+     "limit": 1500
+    }
+   ],
+   "solution": "def slowest_speed(piles, hours):\n    lo, hi = 1, max(piles)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        used = 0\n        for p in piles:\n            used += (p + mid - 1) // mid\n        if used <= hours:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "O(n)",
+    "best": "O(log n)",
+    "pattern": "binary-search"
+   }
+  }
+ ]
+}

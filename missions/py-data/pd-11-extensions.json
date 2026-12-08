@@ -1,0 +1,59 @@
+{
+  "id": "pd-11-extensions",
+  "region": "py-data",
+  "order": 11,
+  "title": "Count the File Types",
+  "story": "A folder listing needs a quick summary of file types.",
+  "goal": "extension_counts(names): names is a list of file names. Return a dict from extension (lowercase, with the dot, such as '.py') to the number of files. Files with no extension are skipped.",
+  "type": "write-code",
+  "starter": "# extension_counts(names)\ndef extension_counts(names):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "mixed",
+      "expr": "sorted(extension_counts(['a.py', 'b.PY', 'c.txt', 'README']).items())",
+      "expect": "[('.py', 2), ('.txt', 1)]"
+    },
+    {
+      "kind": "eval",
+      "label": "none",
+      "expr": "extension_counts(['Makefile', 'LICENSE'])",
+      "expect": "{}"
+    },
+    {
+      "kind": "eval",
+      "label": "dotfile",
+      "expr": "sorted(extension_counts(['.env', 'x.tar.gz', 'y.gz']).items())",
+      "expect": "[('.gz', 2)]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "empty",
+      "expr": "extension_counts([])",
+      "expect": "{}",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "The os.path or pathlib modules know how to find a file's extension.",
+    "os.path.splitext('a.py') gives ('a', '.py'). Lowercase the second part and skip it if empty.",
+    "import os\n\ndef extension_counts(names):\n    out = {}\n    for n in names:\n        ext = os.path.splitext(n)[1].lower()\n        if ext:\n            out[ext] = out.get(ext, 0) + 1\n    return out\n"
+  ],
+  "socratic": [
+    "What does splitext do with 'x.tar.gz'?",
+    "Why lowercase the extension?",
+    "What does splitext return for '.env'?"
+  ],
+  "explain": "In one sentence: which module or method did the work, and why that one?",
+  "xp": 30,
+  "skills": [
+    "files",
+    "automation"
+  ],
+  "requires": [
+    "pd-10-clean-lines"
+  ],
+  "solution": "import os\n\ndef extension_counts(names):\n    out = {}\n    for n in names:\n        ext = os.path.splitext(n)[1].lower()\n        if ext:\n            out[ext] = out.get(ext, 0) + 1\n    return out\n",
+  "alt": "from collections import Counter\nfrom pathlib import PurePath\n\ndef extension_counts(names):\n    return dict(Counter(PurePath(n).suffix.lower() for n in names if PurePath(n).suffix))\n"
+}

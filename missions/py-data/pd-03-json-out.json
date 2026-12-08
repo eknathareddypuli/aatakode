@@ -1,0 +1,59 @@
+{
+  "id": "pd-03-json-out",
+  "region": "py-data",
+  "order": 3,
+  "title": "Write the Report",
+  "story": "Another system wants your result as JSON text, with keys in a stable order.",
+  "goal": "to_json(data): return the JSON text for data with keys sorted (so the output is always the same).",
+  "type": "write-code",
+  "starter": "# to_json(data)\ndef to_json(data):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "flat",
+      "expr": "to_json({'b': 1, 'a': 2})",
+      "expect": "'{\"a\": 2, \"b\": 1}'"
+    },
+    {
+      "kind": "eval",
+      "label": "nested",
+      "expr": "to_json({'z': [1, 2], 'a': {'y': True, 'x': None}})",
+      "expect": "'{\"a\": {\"x\": null, \"y\": true}, \"z\": [1, 2]}'"
+    },
+    {
+      "kind": "eval",
+      "label": "empty",
+      "expr": "to_json({})",
+      "expect": "'{}'",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "text value",
+      "expr": "to_json({'name': 'Asha'})",
+      "expect": "'{\"name\": \"Asha\"}'",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Which json function turns data into text?",
+    "json.dumps has a sort_keys option.",
+    "import json\n\ndef to_json(data):\n    return json.dumps(data, sort_keys=True)\n"
+  ],
+  "socratic": [
+    "What does True become in JSON?",
+    "Why would sorted keys help when comparing two files?",
+    "What does dumps stand for?"
+  ],
+  "explain": "In one sentence: which module or method did the work, and why that one?",
+  "xp": 30,
+  "skills": [
+    "json",
+    "automation"
+  ],
+  "requires": [
+    "pd-02-json-adults"
+  ],
+  "solution": "import json\n\ndef to_json(data):\n    return json.dumps(data, sort_keys=True)\n",
+  "alt": "import json\n\ndef to_json(data):\n    return json.JSONEncoder(sort_keys=True).encode(data)\n"
+}
