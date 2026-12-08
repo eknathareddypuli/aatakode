@@ -1,0 +1,203 @@
+{
+ "id": "gw-01-best-week",
+ "region": "gym-window",
+ "order": 1,
+ "title": "The Best Stretch",
+ "story": "A sweet-seller wants the k busiest days in a row. Daily sales are listed in order.",
+ "goal": "Write best_stretch(sales, k): the largest total of k consecutive days. If there are fewer than k days, return 0.",
+ "type": "ladder",
+ "starter": "def best_stretch(sales, k):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "best_stretch([2, 1, 5, 1, 3, 2], 3)",
+   "expr": "best_stretch([2, 1, 5, 1, 3, 2], 3)",
+   "expect": "9"
+  },
+  {
+   "kind": "eval",
+   "label": "best_stretch([4, 4, 4], 2)",
+   "expr": "best_stretch([4, 4, 4], 2)",
+   "expect": "8"
+  },
+  {
+   "kind": "eval",
+   "label": "best_stretch([1, 2], 5)",
+   "expr": "best_stretch([1, 2], 5)",
+   "expect": "0"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "best_stretch([], 1)",
+   "expect": "0",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "best_stretch([-1, -2, -3], 2)",
+   "expect": "-3",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "best_stretch([7], 1)",
+   "expect": "7",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "Neighbouring windows share almost all their days.",
+  "Slide the window: add the day that enters, subtract the day that leaves.",
+  "total = sum(sales[:k])\nbest = total\nfor i in range(k, len(sales)):\n    total += sales[i] - sales[i - k]\n    best = max(best, total)\nreturn best"
+ ],
+ "socratic": [
+  "How different is the window at day 5 from the window at day 4?",
+  "Do you need to add all k days again?",
+  "What changes when the window moves one step?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "sliding-window"
+ ],
+ "requires": [],
+ "solution": "def best_stretch(sales, k):\n    if len(sales) < k:\n        return 0\n    total = sum(sales[:k])\n    best = total\n    for i in range(k, len(sales)):\n        total += sales[i] - sales[i - k]\n        best = max(best, total)\n    return best\n",
+ "pattern": "sliding-window",
+ "why": "Moving the window one step changes only two days: one leaves, one enters. Updating the total in place makes each step cost a constant amount, however large k is.",
+ "spot": "Find the maximum sum of any k consecutive numbers.",
+ "coach": {
+  "fn": "best_stretch",
+  "gen": "(list(range(n)), n // 2)",
+  "sizes": [
+   100,
+   200,
+   400,
+   800
+  ],
+  "brute": "O(n²)",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def best_stretch(sales, k):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "best_stretch([2, 1, 5, 1, 3, 2], 3)",
+     "expr": "best_stretch([2, 1, 5, 1, 3, 2], 3)",
+     "expect": "9"
+    },
+    {
+     "kind": "eval",
+     "label": "best_stretch([4, 4, 4], 2)",
+     "expr": "best_stretch([4, 4, 4], 2)",
+     "expect": "8"
+    },
+    {
+     "kind": "eval",
+     "label": "best_stretch([1, 2], 5)",
+     "expr": "best_stretch([1, 2], 5)",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "best_stretch([], 1)",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "best_stretch([-1, -2, -3], 2)",
+     "expect": "-3",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "best_stretch([7], 1)",
+     "expect": "7",
+     "hidden": true
+    }
+   ],
+   "solution": "def best_stretch(sales, k):\n    if len(sales) < k:\n        return 0\n    best = None\n    for i in range(len(sales) - k + 1):\n        total = 0\n        for j in range(i, i + k):\n            total += sales[j]\n        if best is None or total > best:\n            best = total\n    return best\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def best_stretch(sales, k):\n    if len(sales) < k:\n        return 0\n    best = None\n    for i in range(len(sales) - k + 1):\n        total = 0\n        for j in range(i, i + k):\n            total += sales[j]\n        if best is None or total > best:\n            best = total\n    return best\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "best_stretch([2, 1, 5, 1, 3, 2], 3)",
+     "expr": "best_stretch([2, 1, 5, 1, 3, 2], 3)",
+     "expect": "9"
+    },
+    {
+     "kind": "eval",
+     "label": "best_stretch([4, 4, 4], 2)",
+     "expr": "best_stretch([4, 4, 4], 2)",
+     "expect": "8"
+    },
+    {
+     "kind": "eval",
+     "label": "best_stretch([1, 2], 5)",
+     "expr": "best_stretch([1, 2], 5)",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "best_stretch([], 1)",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "best_stretch([-1, -2, -3], 2)",
+     "expect": "-3",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "best_stretch([7], 1)",
+     "expect": "7",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 600, within 5500 steps",
+     "expr": "best_stretch(*(lambda n: (list(range(n)), n // 2))(600))",
+     "expect": "134850",
+     "limit": 5500
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 450, within 4500 steps",
+     "expr": "best_stretch(*(lambda n: (list(range(n)), n // 2))(450))",
+     "expect": "75825",
+     "limit": 4500
+    }
+   ],
+   "solution": "def best_stretch(sales, k):\n    if len(sales) < k:\n        return 0\n    total = sum(sales[:k])\n    best = total\n    for i in range(k, len(sales)):\n        total += sales[i] - sales[i - k]\n        best = max(best, total)\n    return best\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "O(n²)",
+    "best": "O(n)",
+    "pattern": "sliding-window"
+   }
+  }
+ ]
+}

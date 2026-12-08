@@ -1,0 +1,205 @@
+{
+ "id": "gy-04-best-trade",
+ "region": "gym-greedy",
+ "order": 4,
+ "title": "Buy Low, Sell Later",
+ "story": "A trader knows each day's mango price. She may buy once and sell once afterwards. What is the largest profit (0 if every trade loses)?",
+ "goal": "Write best_trade(prices): the largest value of prices[j] - prices[i] for i < j, or 0 if no profitable trade exists.",
+ "type": "ladder",
+ "starter": "def best_trade(prices):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "best_trade([7, 1, 5, 3, 6, 4])",
+   "expr": "best_trade([7, 1, 5, 3, 6, 4])",
+   "expect": "5"
+  },
+  {
+   "kind": "eval",
+   "label": "best_trade([5, 4, 3])",
+   "expr": "best_trade([5, 4, 3])",
+   "expect": "0"
+  },
+  {
+   "kind": "eval",
+   "label": "best_trade([2])",
+   "expr": "best_trade([2])",
+   "expect": "0"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "best_trade([])",
+   "expect": "0",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "best_trade([1, 2, 3, 4])",
+   "expect": "3",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "best_trade([3, 8, 1, 2])",
+   "expect": "5",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "For a given selling day, the best buying day is the cheapest day before it.",
+  "Walk through the days remembering the lowest price so far.",
+  "best = 0; low = None\nfor p in prices:\n    if low is None or p < low: low = p\n    if p - low > best: best = p - low\nreturn best"
+ ],
+ "socratic": [
+  "For a fixed selling day, which buying day is best?",
+  "What single number could you remember as you walk?",
+  "Do you ever need to look backwards?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "greedy"
+ ],
+ "requires": [
+  "gy-03-fewest-jumps"
+ ],
+ "solution": "def best_trade(prices):\n    best = 0\n    low = None\n    for p in prices:\n        if low is None or p < low:\n            low = p\n        if p - low > best:\n            best = p - low\n    return best\n",
+ "pattern": "greedy",
+ "why": "Instead of trying every buy day for every sell day, remember the lowest price seen so far. Each day then costs a constant amount.",
+ "spot": "Find the best single buy-then-sell profit in a list of daily prices.",
+ "coach": {
+  "fn": "best_trade",
+  "gen": "(list(range(n, 0, -1)),)",
+  "sizes": [
+   100,
+   200,
+   400,
+   800
+  ],
+  "brute": "O(n²)",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def best_trade(prices):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "best_trade([7, 1, 5, 3, 6, 4])",
+     "expr": "best_trade([7, 1, 5, 3, 6, 4])",
+     "expect": "5"
+    },
+    {
+     "kind": "eval",
+     "label": "best_trade([5, 4, 3])",
+     "expr": "best_trade([5, 4, 3])",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "best_trade([2])",
+     "expr": "best_trade([2])",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "best_trade([])",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "best_trade([1, 2, 3, 4])",
+     "expect": "3",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "best_trade([3, 8, 1, 2])",
+     "expect": "5",
+     "hidden": true
+    }
+   ],
+   "solution": "def best_trade(prices):\n    best = 0\n    for i in range(len(prices)):\n        for j in range(i + 1, len(prices)):\n            if prices[j] - prices[i] > best:\n                best = prices[j] - prices[i]\n    return best\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def best_trade(prices):\n    best = 0\n    for i in range(len(prices)):\n        for j in range(i + 1, len(prices)):\n            if prices[j] - prices[i] > best:\n                best = prices[j] - prices[i]\n    return best\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "best_trade([7, 1, 5, 3, 6, 4])",
+     "expr": "best_trade([7, 1, 5, 3, 6, 4])",
+     "expect": "5"
+    },
+    {
+     "kind": "eval",
+     "label": "best_trade([5, 4, 3])",
+     "expr": "best_trade([5, 4, 3])",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "best_trade([2])",
+     "expr": "best_trade([2])",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "best_trade([])",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "best_trade([1, 2, 3, 4])",
+     "expect": "3",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "best_trade([3, 8, 1, 2])",
+     "expect": "5",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 1000, within 24500 steps",
+     "expr": "best_trade(*(lambda n: (list(range(n, 0, -1)),))(1000))",
+     "expect": "0",
+     "limit": 24500
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 750, within 18500 steps",
+     "expr": "best_trade(*(lambda n: (list(range(n, 0, -1)),))(750))",
+     "expect": "0",
+     "limit": 18500
+    }
+   ],
+   "solution": "def best_trade(prices):\n    best = 0\n    low = None\n    for p in prices:\n        if low is None or p < low:\n            low = p\n        if p - low > best:\n            best = p - low\n    return best\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "O(n²)",
+    "best": "O(n)",
+    "pattern": "greedy"
+   }
+  }
+ ]
+}

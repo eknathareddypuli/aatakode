@@ -1,0 +1,205 @@
+{
+ "id": "gt-04-sunshade",
+ "region": "gym-two",
+ "order": 4,
+ "title": "The Widest Sunshade",
+ "story": "Two poles of different heights hold a cloth between them. The cloth hangs as high as the shorter pole.",
+ "goal": "Write widest_shade(heights): choose two positions i < j. Area = min(heights[i], heights[j]) * (j - i). Return the largest area (0 if fewer than two poles).",
+ "type": "ladder",
+ "starter": "def widest_shade(heights):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "widest_shade([1, 8, 6, 2, 5, 4, 8, 3, 7])",
+   "expr": "widest_shade([1, 8, 6, 2, 5, 4, 8, 3, 7])",
+   "expect": "49"
+  },
+  {
+   "kind": "eval",
+   "label": "widest_shade([4, 4])",
+   "expr": "widest_shade([4, 4])",
+   "expect": "4"
+  },
+  {
+   "kind": "eval",
+   "label": "widest_shade([5])",
+   "expr": "widest_shade([5])",
+   "expect": "0"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "widest_shade([])",
+   "expect": "0",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "widest_shade([1, 2, 3, 4, 5])",
+   "expect": "6",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "widest_shade([9, 1, 1, 1, 9])",
+   "expect": "36",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "Start with the widest cloth (outer poles). Width only shrinks from here.",
+  "The shorter pole limits the height. Moving the taller pole inward can never help, so move the shorter one.",
+  "lo, hi = 0, len(heights) - 1\nbest = 0\nwhile lo < hi:\n    best = max(best, min(heights[lo], heights[hi]) * (hi - lo))\n    if heights[lo] < heights[hi]:\n        lo += 1\n    else:\n        hi -= 1\nreturn best"
+ ],
+ "socratic": [
+  "Which pole decides the height of the cloth?",
+  "If you move the taller pole inward, can the area ever improve?",
+  "So which pointer do you move?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "two-pointers"
+ ],
+ "requires": [
+  "gt-03-dedupe-sorted"
+ ],
+ "solution": "def widest_shade(heights):\n    lo, hi = 0, len(heights) - 1\n    best = 0\n    while lo < hi:\n        area = min(heights[lo], heights[hi]) * (hi - lo)\n        best = max(best, area)\n        if heights[lo] < heights[hi]:\n            lo += 1\n        else:\n            hi -= 1\n    return best\n",
+ "pattern": "two-pointers",
+ "why": "Moving the taller pole can only shrink the width while the height is still capped by the shorter pole, so that move is never useful. Always moving the shorter one visits each pole once.",
+ "spot": "Pick two bars to maximise the smaller height times the distance between them.",
+ "coach": {
+  "fn": "widest_shade",
+  "gen": "(list(range(1, n + 1)),)",
+  "sizes": [
+   100,
+   200,
+   400,
+   800
+  ],
+  "brute": "O(n²)",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def widest_shade(heights):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "widest_shade([1, 8, 6, 2, 5, 4, 8, 3, 7])",
+     "expr": "widest_shade([1, 8, 6, 2, 5, 4, 8, 3, 7])",
+     "expect": "49"
+    },
+    {
+     "kind": "eval",
+     "label": "widest_shade([4, 4])",
+     "expr": "widest_shade([4, 4])",
+     "expect": "4"
+    },
+    {
+     "kind": "eval",
+     "label": "widest_shade([5])",
+     "expr": "widest_shade([5])",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "widest_shade([])",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "widest_shade([1, 2, 3, 4, 5])",
+     "expect": "6",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "widest_shade([9, 1, 1, 1, 9])",
+     "expect": "36",
+     "hidden": true
+    }
+   ],
+   "solution": "def widest_shade(heights):\n    best = 0\n    for i in range(len(heights)):\n        for j in range(i + 1, len(heights)):\n            area = min(heights[i], heights[j]) * (j - i)\n            if area > best:\n                best = area\n    return best\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def widest_shade(heights):\n    best = 0\n    for i in range(len(heights)):\n        for j in range(i + 1, len(heights)):\n            area = min(heights[i], heights[j]) * (j - i)\n            if area > best:\n                best = area\n    return best\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "widest_shade([1, 8, 6, 2, 5, 4, 8, 3, 7])",
+     "expr": "widest_shade([1, 8, 6, 2, 5, 4, 8, 3, 7])",
+     "expect": "49"
+    },
+    {
+     "kind": "eval",
+     "label": "widest_shade([4, 4])",
+     "expr": "widest_shade([4, 4])",
+     "expect": "4"
+    },
+    {
+     "kind": "eval",
+     "label": "widest_shade([5])",
+     "expr": "widest_shade([5])",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "widest_shade([])",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "widest_shade([1, 2, 3, 4, 5])",
+     "expect": "6",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "widest_shade([9, 1, 1, 1, 9])",
+     "expect": "36",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 1200, within 36000 steps",
+     "expr": "widest_shade(*(lambda n: (list(range(1, n + 1)),))(1200))",
+     "expect": "360000",
+     "limit": 36000
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 900, within 27000 steps",
+     "expr": "widest_shade(*(lambda n: (list(range(1, n + 1)),))(900))",
+     "expect": "202500",
+     "limit": 27000
+    }
+   ],
+   "solution": "def widest_shade(heights):\n    lo, hi = 0, len(heights) - 1\n    best = 0\n    while lo < hi:\n        area = min(heights[lo], heights[hi]) * (hi - lo)\n        best = max(best, area)\n        if heights[lo] < heights[hi]:\n            lo += 1\n        else:\n            hi -= 1\n    return best\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "O(n²)",
+    "best": "O(n)",
+    "pattern": "two-pointers"
+   }
+  }
+ ]
+}

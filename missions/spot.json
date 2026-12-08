@@ -1,0 +1,132 @@
+{
+ "spot": [
+  {
+   "p": "hash-map",
+   "t": "A shop logs every sale as a product name. Report the name that sold most often."
+  },
+  {
+   "p": "hash-map",
+   "t": "Given two lists of student names, list the names that appear in both."
+  },
+  {
+   "p": "hash-map",
+   "t": "A string of letters: find the first letter that shows up twice."
+  },
+  {
+   "p": "hash-map",
+   "t": "Given tickets sold as numbers, tell whether any ticket number was sold twice."
+  },
+  {
+   "p": "two-pointers",
+   "t": "A sorted list of prices and a budget: find two prices that add up to exactly the budget."
+  },
+  {
+   "p": "two-pointers",
+   "t": "Reverse a word in place, swapping from the outside in."
+  },
+  {
+   "p": "two-pointers",
+   "t": "Two sorted playlists must be merged into one sorted playlist."
+  },
+  {
+   "p": "two-pointers",
+   "t": "Check whether a sentence is a palindrome, ignoring spaces."
+  },
+  {
+   "p": "sliding-window",
+   "t": "Find the 7 consecutive days with the highest total rainfall."
+  },
+  {
+   "p": "sliding-window",
+   "t": "Longest stretch of a text with no letter repeated."
+  },
+  {
+   "p": "sliding-window",
+   "t": "Smallest run of consecutive numbers whose sum reaches at least a target."
+  },
+  {
+   "p": "sliding-window",
+   "t": "Every block of 3 neighbouring readings: report the biggest average."
+  },
+  {
+   "p": "stack",
+   "t": "Check that every bracket in a line of code is closed in the right order."
+  },
+  {
+   "p": "stack",
+   "t": "For each day, find how many days until a hotter day arrives."
+  },
+  {
+   "p": "stack",
+   "t": "Evaluate a calculation written as 3 4 + 2 *."
+  },
+  {
+   "p": "stack",
+   "t": "Implement undo for a text editor: the last change is the first one reverted."
+  },
+  {
+   "p": "binary-search",
+   "t": "A sorted list of a million names: find one quickly without reading them all."
+  },
+  {
+   "p": "binary-search",
+   "t": "Find the smallest speed that still lets a courier finish all deliveries in time."
+  },
+  {
+   "p": "binary-search",
+   "t": "The first version of a program that broke the tests, among 1,000 numbered builds, where every later build is also broken."
+  },
+  {
+   "p": "binary-search",
+   "t": "In a sorted list, count how many times a number appears."
+  },
+  {
+   "p": "graph-search",
+   "t": "A grid maze: find the fewest steps from the start to the exit."
+  },
+  {
+   "p": "graph-search",
+   "t": "Given friendships, count how many separate friend circles exist."
+  },
+  {
+   "p": "graph-search",
+   "t": "Can you travel from city A to city B using only the listed flights?"
+  },
+  {
+   "p": "graph-search",
+   "t": "Find the fewest bus changes between two stops."
+  },
+  {
+   "p": "dynamic-programming",
+   "t": "Count the ways to climb 30 stairs taking 1 or 2 steps at a time."
+  },
+  {
+   "p": "dynamic-programming",
+   "t": "Fewest coins to make an amount, using coins of given sizes."
+  },
+  {
+   "p": "dynamic-programming",
+   "t": "Longest sequence of letters that appears in order in both of two words."
+  },
+  {
+   "p": "dynamic-programming",
+   "t": "A thief cannot rob two neighbouring houses. Find the maximum total loot."
+  },
+  {
+   "p": "greedy",
+   "t": "Fit the most meetings into one room: always pick the one that ends soonest."
+  },
+  {
+   "p": "greedy",
+   "t": "Give change using the fewest notes from standard denominations (1, 5, 10, 20)."
+  },
+  {
+   "p": "greedy",
+   "t": "Jump game: can you reach the last square if each square tells the farthest you may jump?"
+  },
+  {
+   "p": "greedy",
+   "t": "Assign the smallest cookies to the least hungry children so as many as possible are happy."
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "id": "gg-02-can-reach",
+ "region": "gym-graph",
+ "order": 2,
+ "title": "Can the Message Get There?",
+ "story": "Villages are linked by one-way roads. A rider starts in one village. Can the rider reach another?",
+ "goal": "Write can_reach(roads, a, b): roads is a dict from a village to the list of villages it has a road to. Return True if you can travel from a to b (a village can always reach itself).",
+ "type": "ladder",
+ "starter": "def can_reach(roads, a, b):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "can_reach({1: [2, 3], 2: [4], 3: [4], 4: []}, 1, 4)",
+   "expr": "can_reach({1: [2, 3], 2: [4], 3: [4], 4: []}, 1, 4)",
+   "expect": "True"
+  },
+  {
+   "kind": "eval",
+   "label": "can_reach({1: [2]}, 2, 1)",
+   "expr": "can_reach({1: [2]}, 2, 1)",
+   "expect": "False"
+  },
+  {
+   "kind": "eval",
+   "label": "can_reach({5: [6], 6: [5]}, 5, 5)",
+   "expr": "can_reach({5: [6], 6: [5]}, 5, 5)",
+   "expect": "True"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "can_reach({}, 1, 2)",
+   "expect": "False",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "can_reach({1: [2], 2: [3], 3: [1]}, 1, 9)",
+   "expect": "False",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "can_reach({1: [2, 3], 3: [4]}, 1, 4)",
+   "expect": "True",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "A rider can come back to the same village by different roads. Remember where you have already been.",
+  "Keep a set of visited villages and a stack of villages still to explore.",
+  "seen = {a}; stack = [a]\nwhile stack:\n    x = stack.pop()\n    if x == b: return True\n    for y in roads.get(x, []):\n        if y not in seen:\n            seen.add(y); stack.append(y)\nreturn False"
+ ],
+ "socratic": [
+  "How many different roads can lead to the same village?",
+  "What happens in your code each time you arrive there again?",
+  "How could you make sure each village is explored only once?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "graph-search"
+ ],
+ "requires": [
+  "gg-01-maze-steps"
+ ],
+ "solution": "def can_reach(roads, a, b):\n    seen = {a}\n    stack = [a]\n    while stack:\n        x = stack.pop()\n        if x == b:\n            return True\n        for y in roads.get(x, []):\n            if y not in seen:\n                seen.add(y)\n                stack.append(y)\n    return False\n",
+ "pattern": "graph-search",
+ "why": "Without a visited set the search re-explores the same villages through every route, which explodes as roads multiply. Marking villages as seen makes the work proportional to villages plus roads.",
+ "spot": "Decide whether one node can reach another in a directed graph.",
+ "coach": {
+  "fn": "can_reach",
+  "gen": "({i: [i + 1, i + 2] for i in range(n)}, 0, n + 9)",
+  "sizes": [
+   8,
+   10,
+   12,
+   14
+  ],
+  "brute": "exponential",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def can_reach(roads, a, b):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "can_reach({1: [2, 3], 2: [4], 3: [4], 4: []}, 1, 4)",
+     "expr": "can_reach({1: [2, 3], 2: [4], 3: [4], 4: []}, 1, 4)",
+     "expect": "True"
+    },
+    {
+     "kind": "eval",
+     "label": "can_reach({1: [2]}, 2, 1)",
+     "expr": "can_reach({1: [2]}, 2, 1)",
+     "expect": "False"
+    },
+    {
+     "kind": "eval",
+     "label": "can_reach({5: [6], 6: [5]}, 5, 5)",
+     "expr": "can_reach({5: [6], 6: [5]}, 5, 5)",
+     "expect": "True"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "can_reach({}, 1, 2)",
+     "expect": "False",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "can_reach({1: [2], 2: [3], 3: [1]}, 1, 9)",
+     "expect": "False",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "can_reach({1: [2, 3], 3: [4]}, 1, 4)",
+     "expect": "True",
+     "hidden": true
+    }
+   ],
+   "solution": "def can_reach(roads, a, b):\n    def go(x, path):\n        if x == b:\n            return True\n        for y in roads.get(x, []):\n            if y not in path and go(y, path + [y]):\n                return True\n        return False\n    return go(a, [a])\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def can_reach(roads, a, b):\n    def go(x, path):\n        if x == b:\n            return True\n        for y in roads.get(x, []):\n            if y not in path and go(y, path + [y]):\n                return True\n        return False\n    return go(a, [a])\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "can_reach({1: [2, 3], 2: [4], 3: [4], 4: []}, 1, 4)",
+     "expr": "can_reach({1: [2, 3], 2: [4], 3: [4], 4: []}, 1, 4)",
+     "expect": "True"
+    },
+    {
+     "kind": "eval",
+     "label": "can_reach({1: [2]}, 2, 1)",
+     "expr": "can_reach({1: [2]}, 2, 1)",
+     "expect": "False"
+    },
+    {
+     "kind": "eval",
+     "label": "can_reach({5: [6], 6: [5]}, 5, 5)",
+     "expr": "can_reach({5: [6], 6: [5]}, 5, 5)",
+     "expect": "True"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "can_reach({}, 1, 2)",
+     "expect": "False",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "can_reach({1: [2], 2: [3], 3: [1]}, 1, 9)",
+     "expect": "False",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "can_reach({1: [2, 3], 3: [4]}, 1, 4)",
+     "expect": "True",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 24, within 2000 steps",
+     "expr": "can_reach(*(lambda n: ({i: [i + 1, i + 2] for i in range(n)}, 0, n + 9))(24))",
+     "expect": "False",
+     "limit": 2000
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 18, within 1500 steps",
+     "expr": "can_reach(*(lambda n: ({i: [i + 1, i + 2] for i in range(n)}, 0, n + 9))(18))",
+     "expect": "False",
+     "limit": 1500
+    }
+   ],
+   "solution": "def can_reach(roads, a, b):\n    seen = {a}\n    stack = [a]\n    while stack:\n        x = stack.pop()\n        if x == b:\n            return True\n        for y in roads.get(x, []):\n            if y not in seen:\n                seen.add(y)\n                stack.append(y)\n    return False\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "exponential",
+    "best": "O(n)",
+    "pattern": "graph-search"
+   }
+  }
+ ]
+}

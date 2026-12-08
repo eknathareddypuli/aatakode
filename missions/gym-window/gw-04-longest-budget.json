@@ -1,0 +1,205 @@
+{
+ "id": "gw-04-longest-budget",
+ "region": "gym-window",
+ "order": 4,
+ "title": "Within the Budget",
+ "story": "A traveller walks past market stalls, paying each stall's fee. With a fixed budget, what is the longest unbroken walk?",
+ "goal": "Write longest_walk(fees, budget): fees are zero or positive. Return the length of the longest run of consecutive stalls whose fees add up to at most budget.",
+ "type": "ladder",
+ "starter": "def longest_walk(fees, budget):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "longest_walk([3, 1, 2, 1, 1], 4)",
+   "expr": "longest_walk([3, 1, 2, 1, 1], 4)",
+   "expect": "3"
+  },
+  {
+   "kind": "eval",
+   "label": "longest_walk([5, 5], 4)",
+   "expr": "longest_walk([5, 5], 4)",
+   "expect": "0"
+  },
+  {
+   "kind": "eval",
+   "label": "longest_walk([0, 0, 0], 0)",
+   "expr": "longest_walk([0, 0, 0], 0)",
+   "expect": "3"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "longest_walk([], 5)",
+   "expect": "0",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "longest_walk([2, 2, 2, 2], 6)",
+   "expect": "3",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "longest_walk([1, 2, 3, 4, 5], 9)",
+   "expect": "3",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "Extending the walk to the right can only raise the total; dropping from the left lowers it.",
+  "Add the new stall. While you are over budget, drop stalls from the left.",
+  "best = 0; total = 0; left = 0\nfor right in range(len(fees)):\n    total += fees[right]\n    while total > budget:\n        total -= fees[left]\n        left += 1\n    best = max(best, right - left + 1)\nreturn best"
+ ],
+ "socratic": [
+  "What happens to the total when you add a stall? When you drop one?",
+  "When over budget, which stall should go?",
+  "Does the left end ever move backwards?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "sliding-window"
+ ],
+ "requires": [
+  "gw-03-vowel-chunk"
+ ],
+ "solution": "def longest_walk(fees, budget):\n    best = 0\n    total = 0\n    left = 0\n    for right in range(len(fees)):\n        total += fees[right]\n        while total > budget:\n            total -= fees[left]\n            left += 1\n        best = max(best, right - left + 1)\n    return best\n",
+ "pattern": "sliding-window",
+ "why": "The window grows on the right and shrinks on the left, never backwards. Each stall enters and leaves at most once, so the work stays linear.",
+ "spot": "Find the longest stretch of non-negative numbers whose sum stays within a limit.",
+ "coach": {
+  "fn": "longest_walk",
+  "gen": "([1] * n, n // 2)",
+  "sizes": [
+   100,
+   200,
+   400,
+   800
+  ],
+  "brute": "O(n²)",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def longest_walk(fees, budget):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "longest_walk([3, 1, 2, 1, 1], 4)",
+     "expr": "longest_walk([3, 1, 2, 1, 1], 4)",
+     "expect": "3"
+    },
+    {
+     "kind": "eval",
+     "label": "longest_walk([5, 5], 4)",
+     "expr": "longest_walk([5, 5], 4)",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "longest_walk([0, 0, 0], 0)",
+     "expr": "longest_walk([0, 0, 0], 0)",
+     "expect": "3"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "longest_walk([], 5)",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "longest_walk([2, 2, 2, 2], 6)",
+     "expect": "3",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "longest_walk([1, 2, 3, 4, 5], 9)",
+     "expect": "3",
+     "hidden": true
+    }
+   ],
+   "solution": "def longest_walk(fees, budget):\n    best = 0\n    for i in range(len(fees)):\n        total = 0\n        for j in range(i, len(fees)):\n            total += fees[j]\n            if total > budget:\n                break\n            if j - i + 1 > best:\n                best = j - i + 1\n    return best\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def longest_walk(fees, budget):\n    best = 0\n    for i in range(len(fees)):\n        total = 0\n        for j in range(i, len(fees)):\n            total += fees[j]\n            if total > budget:\n                break\n            if j - i + 1 > best:\n                best = j - i + 1\n    return best\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "longest_walk([3, 1, 2, 1, 1], 4)",
+     "expr": "longest_walk([3, 1, 2, 1, 1], 4)",
+     "expect": "3"
+    },
+    {
+     "kind": "eval",
+     "label": "longest_walk([5, 5], 4)",
+     "expr": "longest_walk([5, 5], 4)",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "longest_walk([0, 0, 0], 0)",
+     "expr": "longest_walk([0, 0, 0], 0)",
+     "expect": "3"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "longest_walk([], 5)",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "longest_walk([2, 2, 2, 2], 6)",
+     "expect": "3",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "longest_walk([1, 2, 3, 4, 5], 9)",
+     "expect": "3",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 600, within 20000 steps",
+     "expr": "longest_walk(*(lambda n: ([1] * n, n // 2))(600))",
+     "expect": "300",
+     "limit": 20000
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 450, within 15000 steps",
+     "expr": "longest_walk(*(lambda n: ([1] * n, n // 2))(450))",
+     "expect": "225",
+     "limit": 15000
+    }
+   ],
+   "solution": "def longest_walk(fees, budget):\n    best = 0\n    total = 0\n    left = 0\n    for right in range(len(fees)):\n        total += fees[right]\n        while total > budget:\n            total -= fees[left]\n            left += 1\n        best = max(best, right - left + 1)\n    return best\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "O(n²)",
+    "best": "O(n)",
+    "pattern": "sliding-window"
+   }
+  }
+ ]
+}

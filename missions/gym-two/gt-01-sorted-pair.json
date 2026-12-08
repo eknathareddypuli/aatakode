@@ -1,0 +1,203 @@
+{
+ "id": "gt-01-sorted-pair",
+ "region": "gym-two",
+ "order": 1,
+ "title": "Two Lamps, One Budget",
+ "story": "Lamp prices hang on a rope from cheapest to dearest. Can two different lamps cost exactly the budget together?",
+ "goal": "Write has_pair(prices, budget): prices are sorted ascending. Return True if two different positions add up to budget.",
+ "type": "ladder",
+ "starter": "def has_pair(prices, budget):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "has_pair([1, 3, 4, 8, 11], 12)",
+   "expr": "has_pair([1, 3, 4, 8, 11], 12)",
+   "expect": "True"
+  },
+  {
+   "kind": "eval",
+   "label": "has_pair([2, 5, 9], 4)",
+   "expr": "has_pair([2, 5, 9], 4)",
+   "expect": "False"
+  },
+  {
+   "kind": "eval",
+   "label": "has_pair([1, 2, 3], 5)",
+   "expr": "has_pair([1, 2, 3], 5)",
+   "expect": "True"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "has_pair([], 3)",
+   "expect": "False",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "has_pair([5], 10)",
+   "expect": "False",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "has_pair([-3, 0, 3], 0)",
+   "expect": "True",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "The list is sorted, so the smallest and largest values tell you which way to move.",
+  "Start one pointer at each end. Too small a sum? Move the left pointer right. Too big? Move the right one left.",
+  "lo, hi = 0, len(prices) - 1\nwhile lo < hi:\n    s = prices[lo] + prices[hi]\n    if s == budget:\n        return True\n    if s < budget:\n        lo += 1\n    else:\n        hi -= 1\nreturn False"
+ ],
+ "socratic": [
+  "What does sortedness tell you about the sum when you move the left end right?",
+  "Which end should move when the sum is too big?",
+  "When can the loop stop?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "two-pointers"
+ ],
+ "requires": [],
+ "solution": "def has_pair(prices, budget):\n    lo, hi = 0, len(prices) - 1\n    while lo < hi:\n        s = prices[lo] + prices[hi]\n        if s == budget:\n            return True\n        if s < budget:\n            lo += 1\n        else:\n            hi -= 1\n    return False\n",
+ "pattern": "two-pointers",
+ "why": "Because the list is sorted, each step rules out an entire end value for good. The two pointers meet after at most n moves, instead of trying every pair.",
+ "spot": "In a sorted list, decide whether two different numbers add up to a target.",
+ "coach": {
+  "fn": "has_pair",
+  "gen": "(list(range(n)), 2 * n + 5)",
+  "sizes": [
+   100,
+   200,
+   400,
+   800
+  ],
+  "brute": "O(n²)",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def has_pair(prices, budget):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "has_pair([1, 3, 4, 8, 11], 12)",
+     "expr": "has_pair([1, 3, 4, 8, 11], 12)",
+     "expect": "True"
+    },
+    {
+     "kind": "eval",
+     "label": "has_pair([2, 5, 9], 4)",
+     "expr": "has_pair([2, 5, 9], 4)",
+     "expect": "False"
+    },
+    {
+     "kind": "eval",
+     "label": "has_pair([1, 2, 3], 5)",
+     "expr": "has_pair([1, 2, 3], 5)",
+     "expect": "True"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "has_pair([], 3)",
+     "expect": "False",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "has_pair([5], 10)",
+     "expect": "False",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "has_pair([-3, 0, 3], 0)",
+     "expect": "True",
+     "hidden": true
+    }
+   ],
+   "solution": "def has_pair(prices, budget):\n    for i in range(len(prices)):\n        for j in range(i + 1, len(prices)):\n            if prices[i] + prices[j] == budget:\n                return True\n    return False\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def has_pair(prices, budget):\n    for i in range(len(prices)):\n        for j in range(i + 1, len(prices)):\n            if prices[i] + prices[j] == budget:\n                return True\n    return False\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "has_pair([1, 3, 4, 8, 11], 12)",
+     "expr": "has_pair([1, 3, 4, 8, 11], 12)",
+     "expect": "True"
+    },
+    {
+     "kind": "eval",
+     "label": "has_pair([2, 5, 9], 4)",
+     "expr": "has_pair([2, 5, 9], 4)",
+     "expect": "False"
+    },
+    {
+     "kind": "eval",
+     "label": "has_pair([1, 2, 3], 5)",
+     "expr": "has_pair([1, 2, 3], 5)",
+     "expect": "True"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "has_pair([], 3)",
+     "expect": "False",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "has_pair([5], 10)",
+     "expect": "False",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "has_pair([-3, 0, 3], 0)",
+     "expect": "True",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 1500, within 45000 steps",
+     "expr": "has_pair(*(lambda n: (list(range(n)), 2 * n + 5))(1500))",
+     "expect": "False",
+     "limit": 45000
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 1125, within 34000 steps",
+     "expr": "has_pair(*(lambda n: (list(range(n)), 2 * n + 5))(1125))",
+     "expect": "False",
+     "limit": 34000
+    }
+   ],
+   "solution": "def has_pair(prices, budget):\n    lo, hi = 0, len(prices) - 1\n    while lo < hi:\n        s = prices[lo] + prices[hi]\n        if s == budget:\n            return True\n        if s < budget:\n            lo += 1\n        else:\n            hi -= 1\n    return False\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "O(n²)",
+    "best": "O(n)",
+    "pattern": "two-pointers"
+   }
+  }
+ ]
+}

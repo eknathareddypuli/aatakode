@@ -1,0 +1,205 @@
+{
+ "id": "gy-02-most-events",
+ "region": "gym-greedy",
+ "order": 2,
+ "title": "Most Events In One Stage",
+ "story": "One stage, many requests with a start and an end. No two shows may overlap (touching at an end time is fine). What is the most shows you can fit?",
+ "goal": "Write most_shows(requests): requests is a list of (start, end). Return the largest number of non-overlapping requests you can accept.",
+ "type": "ladder",
+ "starter": "def most_shows(requests):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "most_shows([(1, 3), (2, 4), (3, 5)])",
+   "expr": "most_shows([(1, 3), (2, 4), (3, 5)])",
+   "expect": "2"
+  },
+  {
+   "kind": "eval",
+   "label": "most_shows([(0, 10), (1, 2), (2, 3)])",
+   "expr": "most_shows([(0, 10), (1, 2), (2, 3)])",
+   "expect": "2"
+  },
+  {
+   "kind": "eval",
+   "label": "most_shows([(1, 2)])",
+   "expr": "most_shows([(1, 2)])",
+   "expect": "1"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "most_shows([])",
+   "expect": "0",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "most_shows([(1, 5), (1, 5), (1, 5)])",
+   "expect": "1",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "most_shows([(0, 2), (2, 4), (4, 6), (1, 5)])",
+   "expect": "3",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "Which show leaves the most room for the others?",
+  "The one that ends earliest. Sort by end time and take each show that starts after the last accepted one ended.",
+  "count = 0; last_end = -1\nfor s, e in sorted(requests, key=lambda r: r[1]):\n    if s >= last_end:\n        count += 1\n        last_end = e\nreturn count"
+ ],
+ "socratic": [
+  "After accepting a show, what limits the next one?",
+  "Which show finishes soonest?",
+  "Why might taking the earliest-ending show never hurt?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "greedy"
+ ],
+ "requires": [
+  "gy-01-rooms"
+ ],
+ "solution": "def most_shows(requests):\n    count = 0\n    last_end = -1\n    for s, e in sorted(requests, key=lambda r: r[1]):\n        if s >= last_end:\n            count += 1\n            last_end = e\n    return count\n",
+ "pattern": "greedy",
+ "why": "Choosing the show that ends earliest always leaves the most time for the rest, so a single sorted pass is enough. The brute force tries every subset of shows.",
+ "spot": "Pick the maximum number of non-overlapping intervals.",
+ "coach": {
+  "fn": "most_shows",
+  "gen": "([(i, i + 1) for i in range(n)],)",
+  "sizes": [
+   8,
+   10,
+   12,
+   14
+  ],
+  "brute": "exponential",
+  "best": "O(n log n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def most_shows(requests):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "most_shows([(1, 3), (2, 4), (3, 5)])",
+     "expr": "most_shows([(1, 3), (2, 4), (3, 5)])",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "most_shows([(0, 10), (1, 2), (2, 3)])",
+     "expr": "most_shows([(0, 10), (1, 2), (2, 3)])",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "most_shows([(1, 2)])",
+     "expr": "most_shows([(1, 2)])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "most_shows([])",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "most_shows([(1, 5), (1, 5), (1, 5)])",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "most_shows([(0, 2), (2, 4), (4, 6), (1, 5)])",
+     "expect": "3",
+     "hidden": true
+    }
+   ],
+   "solution": "def most_shows(requests):\n    requests = sorted(requests)\n    def go(i, last_end):\n        if i == len(requests):\n            return 0\n        best = go(i + 1, last_end)\n        s, e = requests[i]\n        if s >= last_end:\n            best = max(best, 1 + go(i + 1, e))\n        return best\n    return go(0, -1)\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def most_shows(requests):\n    requests = sorted(requests)\n    def go(i, last_end):\n        if i == len(requests):\n            return 0\n        best = go(i + 1, last_end)\n        s, e = requests[i]\n        if s >= last_end:\n            best = max(best, 1 + go(i + 1, e))\n        return best\n    return go(0, -1)\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "most_shows([(1, 3), (2, 4), (3, 5)])",
+     "expr": "most_shows([(1, 3), (2, 4), (3, 5)])",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "most_shows([(0, 10), (1, 2), (2, 3)])",
+     "expr": "most_shows([(0, 10), (1, 2), (2, 3)])",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "most_shows([(1, 2)])",
+     "expr": "most_shows([(1, 2)])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "most_shows([])",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "most_shows([(1, 5), (1, 5), (1, 5)])",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "most_shows([(0, 2), (2, 4), (4, 6), (1, 5)])",
+     "expect": "3",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 40, within 1500 steps",
+     "expr": "most_shows(*(lambda n: ([(i, i + 1) for i in range(n)],))(40))",
+     "expect": "40",
+     "limit": 1500
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 30, within 1500 steps",
+     "expr": "most_shows(*(lambda n: ([(i, i + 1) for i in range(n)],))(30))",
+     "expect": "30",
+     "limit": 1500
+    }
+   ],
+   "solution": "def most_shows(requests):\n    count = 0\n    last_end = -1\n    for s, e in sorted(requests, key=lambda r: r[1]):\n        if s >= last_end:\n            count += 1\n            last_end = e\n    return count\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "exponential",
+    "best": "O(n log n)",
+    "pattern": "greedy"
+   }
+  }
+ ]
+}

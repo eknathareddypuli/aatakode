@@ -1,0 +1,205 @@
+{
+ "id": "gg-03-friend-groups",
+ "region": "gym-graph",
+ "order": 3,
+ "title": "Friend Circles",
+ "story": "Villagers number 0 to n-1. Each friendship links two of them. Friends of friends form one circle. How many circles are there?",
+ "goal": "Write circles(n, pairs): n people, pairs is a list of (a, b) friendships. Return the number of separate circles (a person with no friends is a circle of one).",
+ "type": "ladder",
+ "starter": "def circles(n, pairs):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "circles(5, [(0, 1), (1, 2), (3, 4)])",
+   "expr": "circles(5, [(0, 1), (1, 2), (3, 4)])",
+   "expect": "2"
+  },
+  {
+   "kind": "eval",
+   "label": "circles(3, [])",
+   "expr": "circles(3, [])",
+   "expect": "3"
+  },
+  {
+   "kind": "eval",
+   "label": "circles(4, [(0, 1), (2, 3), (1, 2)])",
+   "expr": "circles(4, [(0, 1), (2, 3), (1, 2)])",
+   "expect": "1"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "circles(0, [])",
+   "expect": "0",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "circles(1, [])",
+   "expect": "1",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "circles(6, [(0, 1), (0, 1), (4, 5)])",
+   "expect": "4",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "Start at a person nobody has visited and spread to all their friends, then their friends' friends.",
+  "Build a dict of each person's friends. Each time you start from an unvisited person, that is one new circle.",
+  "friends = {i: [] for i in range(n)}\nfor a, b in pairs: link both ways\nseen = set(); count = 0\nfor start in range(n):\n    if start not in seen:\n        count += 1\n        explore everyone reachable from start, adding to seen\nreturn count"
+ ],
+ "socratic": [
+  "How can you tell you have found a brand new circle?",
+  "What do you need to explore all of one circle?",
+  "What do you do with the people you have already visited?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "graph-search"
+ ],
+ "requires": [
+  "gg-02-can-reach"
+ ],
+ "solution": "def circles(n, pairs):\n    friends = {i: [] for i in range(n)}\n    for a, b in pairs:\n        friends[a].append(b)\n        friends[b].append(a)\n    seen = set()\n    count = 0\n    for start in range(n):\n        if start in seen:\n            continue\n        count += 1\n        seen.add(start)\n        stack = [start]\n        while stack:\n            x = stack.pop()\n            for y in friends[x]:\n                if y not in seen:\n                    seen.add(y)\n                    stack.append(y)\n    return count\n",
+ "pattern": "graph-search",
+ "why": "Each unvisited person starts a new circle, and a search from them finds the whole circle once. Visiting every person and friendship once is linear, unlike repeatedly merging lists of people.",
+ "spot": "Count how many separate groups exist when items are linked by pairs.",
+ "coach": {
+  "fn": "circles",
+  "gen": "(n, [(i, i + 1) for i in range(n - 1)])",
+  "sizes": [
+   50,
+   100,
+   200,
+   400
+  ],
+  "brute": "O(n²)",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def circles(n, pairs):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "circles(5, [(0, 1), (1, 2), (3, 4)])",
+     "expr": "circles(5, [(0, 1), (1, 2), (3, 4)])",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "circles(3, [])",
+     "expr": "circles(3, [])",
+     "expect": "3"
+    },
+    {
+     "kind": "eval",
+     "label": "circles(4, [(0, 1), (2, 3), (1, 2)])",
+     "expr": "circles(4, [(0, 1), (2, 3), (1, 2)])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "circles(0, [])",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "circles(1, [])",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "circles(6, [(0, 1), (0, 1), (4, 5)])",
+     "expect": "4",
+     "hidden": true
+    }
+   ],
+   "solution": "def circles(n, pairs):\n    groups = [[i] for i in range(n)]\n    for a, b in pairs:\n        ga = gb = -1\n        for k in range(len(groups)):\n            for x in groups[k]:\n                if x == a:\n                    ga = k\n                if x == b:\n                    gb = k\n        if ga != gb:\n            groups[ga] = groups[ga] + groups[gb]\n            groups.pop(gb)\n    return len(groups)\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def circles(n, pairs):\n    groups = [[i] for i in range(n)]\n    for a, b in pairs:\n        ga = gb = -1\n        for k in range(len(groups)):\n            for x in groups[k]:\n                if x == a:\n                    ga = k\n                if x == b:\n                    gb = k\n        if ga != gb:\n            groups[ga] = groups[ga] + groups[gb]\n            groups.pop(gb)\n    return len(groups)\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "circles(5, [(0, 1), (1, 2), (3, 4)])",
+     "expr": "circles(5, [(0, 1), (1, 2), (3, 4)])",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "circles(3, [])",
+     "expr": "circles(3, [])",
+     "expect": "3"
+    },
+    {
+     "kind": "eval",
+     "label": "circles(4, [(0, 1), (2, 3), (1, 2)])",
+     "expr": "circles(4, [(0, 1), (2, 3), (1, 2)])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "circles(0, [])",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "circles(1, [])",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "circles(6, [(0, 1), (0, 1), (4, 5)])",
+     "expect": "4",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 300, within 29000 steps",
+     "expr": "circles(*(lambda n: (n, [(i, i + 1) for i in range(n - 1)]))(300))",
+     "expect": "1",
+     "limit": 29000
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 225, within 22000 steps",
+     "expr": "circles(*(lambda n: (n, [(i, i + 1) for i in range(n - 1)]))(225))",
+     "expect": "1",
+     "limit": 22000
+    }
+   ],
+   "solution": "def circles(n, pairs):\n    friends = {i: [] for i in range(n)}\n    for a, b in pairs:\n        friends[a].append(b)\n        friends[b].append(a)\n    seen = set()\n    count = 0\n    for start in range(n):\n        if start in seen:\n            continue\n        count += 1\n        seen.add(start)\n        stack = [start]\n        while stack:\n            x = stack.pop()\n            for y in friends[x]:\n                if y not in seen:\n                    seen.add(y)\n                    stack.append(y)\n    return count\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "O(n²)",
+    "best": "O(n)",
+    "pattern": "graph-search"
+   }
+  }
+ ]
+}

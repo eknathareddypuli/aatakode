@@ -1,0 +1,205 @@
+{
+ "id": "gw-03-vowel-chunk",
+ "region": "gym-window",
+ "order": 3,
+ "title": "Vowel Banner",
+ "story": "A banner is painted in a long line of letters. Which k-letter chunk has the most vowels (a, e, i, o, u)?",
+ "goal": "Write most_vowels(text, k): the largest number of vowels in any k consecutive letters. If text is shorter than k, return 0.",
+ "type": "ladder",
+ "starter": "def most_vowels(text, k):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "most_vowels('abciiidef', 3)",
+   "expr": "most_vowels('abciiidef', 3)",
+   "expect": "3"
+  },
+  {
+   "kind": "eval",
+   "label": "most_vowels('xyz', 2)",
+   "expr": "most_vowels('xyz', 2)",
+   "expect": "0"
+  },
+  {
+   "kind": "eval",
+   "label": "most_vowels('aeiou', 5)",
+   "expr": "most_vowels('aeiou', 5)",
+   "expect": "5"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "most_vowels('', 1)",
+   "expect": "0",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "most_vowels('bcd', 4)",
+   "expect": "0",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "most_vowels('queueing', 3)",
+   "expect": "3",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "Each new window only differs from the last by one letter in and one letter out.",
+  "Keep a running vowel count. Add 1 if the new letter is a vowel, subtract 1 if the old one was.",
+  "count = number of vowels in the first k letters\nbest = count\nfor i in range(k, len(text)):\n    if text[i] in 'aeiou': count += 1\n    if text[i - k] in 'aeiou': count -= 1\n    best = max(best, count)"
+ ],
+ "socratic": [
+  "Which letters are in the window at i and not at i + 1?",
+  "Do you need to recount the letters that stayed?",
+  "What is the count of the very first window?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "sliding-window"
+ ],
+ "requires": [
+  "gw-02-short-cover"
+ ],
+ "solution": "def most_vowels(text, k):\n    if len(text) < k:\n        return 0\n    count = 0\n    for i in range(k):\n        if text[i] in 'aeiou':\n            count += 1\n    best = count\n    for i in range(k, len(text)):\n        if text[i] in 'aeiou':\n            count += 1\n        if text[i - k] in 'aeiou':\n            count -= 1\n        best = max(best, count)\n    return best\n",
+ "pattern": "sliding-window",
+ "why": "Instead of recounting k letters each time, update the count for the one letter that leaves and the one that enters. The cost per step no longer depends on k.",
+ "spot": "Count the most vowels inside any fixed-length chunk of a string.",
+ "coach": {
+  "fn": "most_vowels",
+  "gen": "('ab' * n, n)",
+  "sizes": [
+   50,
+   100,
+   200,
+   400
+  ],
+  "brute": "O(n²)",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def most_vowels(text, k):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "most_vowels('abciiidef', 3)",
+     "expr": "most_vowels('abciiidef', 3)",
+     "expect": "3"
+    },
+    {
+     "kind": "eval",
+     "label": "most_vowels('xyz', 2)",
+     "expr": "most_vowels('xyz', 2)",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "most_vowels('aeiou', 5)",
+     "expr": "most_vowels('aeiou', 5)",
+     "expect": "5"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "most_vowels('', 1)",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "most_vowels('bcd', 4)",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "most_vowels('queueing', 3)",
+     "expect": "3",
+     "hidden": true
+    }
+   ],
+   "solution": "def most_vowels(text, k):\n    if len(text) < k:\n        return 0\n    best = 0\n    for i in range(len(text) - k + 1):\n        count = 0\n        for j in range(i, i + k):\n            if text[j] in 'aeiou':\n                count += 1\n        best = max(best, count)\n    return best\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def most_vowels(text, k):\n    if len(text) < k:\n        return 0\n    best = 0\n    for i in range(len(text) - k + 1):\n        count = 0\n        for j in range(i, i + k):\n            if text[j] in 'aeiou':\n                count += 1\n        best = max(best, count)\n    return best\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "most_vowels('abciiidef', 3)",
+     "expr": "most_vowels('abciiidef', 3)",
+     "expect": "3"
+    },
+    {
+     "kind": "eval",
+     "label": "most_vowels('xyz', 2)",
+     "expr": "most_vowels('xyz', 2)",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "most_vowels('aeiou', 5)",
+     "expr": "most_vowels('aeiou', 5)",
+     "expect": "5"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "most_vowels('', 1)",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "most_vowels('bcd', 4)",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "most_vowels('queueing', 3)",
+     "expect": "3",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 300, within 14000 steps",
+     "expr": "most_vowels(*(lambda n: ('ab' * n, n))(300))",
+     "expect": "150",
+     "limit": 14000
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 225, within 10500 steps",
+     "expr": "most_vowels(*(lambda n: ('ab' * n, n))(225))",
+     "expect": "113",
+     "limit": 10500
+    }
+   ],
+   "solution": "def most_vowels(text, k):\n    if len(text) < k:\n        return 0\n    count = 0\n    for i in range(k):\n        if text[i] in 'aeiou':\n            count += 1\n    best = count\n    for i in range(k, len(text)):\n        if text[i] in 'aeiou':\n            count += 1\n        if text[i - k] in 'aeiou':\n            count -= 1\n        best = max(best, count)\n    return best\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "O(n²)",
+    "best": "O(n)",
+    "pattern": "sliding-window"
+   }
+  }
+ ]
+}

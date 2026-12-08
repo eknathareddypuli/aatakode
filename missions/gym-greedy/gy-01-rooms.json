@@ -1,0 +1,203 @@
+{
+ "id": "gy-01-rooms",
+ "region": "gym-greedy",
+ "order": 1,
+ "title": "How Many Halls?",
+ "story": "Several village meetings have fixed start and end times. Two meetings cannot share a hall at the same time, but one may start exactly when another ends. How many halls are needed?",
+ "goal": "Write halls_needed(meetings): meetings is a list of (start, end) with start < end. Return the fewest halls so that no two meetings overlap in a hall. Empty list gives 0.",
+ "type": "ladder",
+ "starter": "def halls_needed(meetings):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "halls_needed([(0, 30), (5, 10), (15, 20)])",
+   "expr": "halls_needed([(0, 30), (5, 10), (15, 20)])",
+   "expect": "2"
+  },
+  {
+   "kind": "eval",
+   "label": "halls_needed([(1, 2), (2, 3)])",
+   "expr": "halls_needed([(1, 2), (2, 3)])",
+   "expect": "1"
+  },
+  {
+   "kind": "eval",
+   "label": "halls_needed([(1, 5), (2, 6), (3, 7)])",
+   "expr": "halls_needed([(1, 5), (2, 6), (3, 7)])",
+   "expect": "3"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "halls_needed([])",
+   "expect": "0",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "halls_needed([(4, 9)])",
+   "expect": "1",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "halls_needed([(1, 4), (4, 6), (2, 5), (6, 8)])",
+   "expect": "2",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "The number of halls is the most meetings running at the same moment.",
+  "Sort the start times and the end times separately. Walk through the starts, freeing a hall whenever an earlier meeting has ended.",
+  "starts = sorted(...); ends = sorted(...)\nj = 0; halls = best = 0\nfor s in starts:\n    while ends[j] <= s: j += 1; halls -= 1\n    halls += 1\n    best = max(best, halls)\nreturn best"
+ ],
+ "socratic": [
+  "At which moments can the number of busy halls increase?",
+  "Do you need to know which meeting ends, or only how many ended?",
+  "How could sorting starts and ends separately help?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "greedy"
+ ],
+ "requires": [],
+ "solution": "def halls_needed(meetings):\n    starts = sorted(s for s, e in meetings)\n    ends = sorted(e for s, e in meetings)\n    halls = best = 0\n    j = 0\n    for s in starts:\n        while ends[j] <= s:\n            j += 1\n            halls -= 1\n        halls += 1\n        best = max(best, halls)\n    return best\n",
+ "pattern": "greedy",
+ "why": "Only the busiest moment matters, and it can only rise at a start time. Sorting starts and ends separately lets one sweep count how many meetings are running, instead of comparing every pair.",
+ "spot": "Find the minimum number of rooms so no two overlapping meetings share one.",
+ "coach": {
+  "fn": "halls_needed",
+  "gen": "([(i, i + 2) for i in range(n)],)",
+  "sizes": [
+   50,
+   100,
+   200,
+   400
+  ],
+  "brute": "O(n²)",
+  "best": "O(n log n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def halls_needed(meetings):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "halls_needed([(0, 30), (5, 10), (15, 20)])",
+     "expr": "halls_needed([(0, 30), (5, 10), (15, 20)])",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "halls_needed([(1, 2), (2, 3)])",
+     "expr": "halls_needed([(1, 2), (2, 3)])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "halls_needed([(1, 5), (2, 6), (3, 7)])",
+     "expr": "halls_needed([(1, 5), (2, 6), (3, 7)])",
+     "expect": "3"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "halls_needed([])",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "halls_needed([(4, 9)])",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "halls_needed([(1, 4), (4, 6), (2, 5), (6, 8)])",
+     "expect": "2",
+     "hidden": true
+    }
+   ],
+   "solution": "def halls_needed(meetings):\n    most = 0\n    for s, e in meetings:\n        count = 0\n        for s2, e2 in meetings:\n            if s2 <= s < e2:\n                count += 1\n        most = max(most, count)\n    return most\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def halls_needed(meetings):\n    most = 0\n    for s, e in meetings:\n        count = 0\n        for s2, e2 in meetings:\n            if s2 <= s < e2:\n                count += 1\n        most = max(most, count)\n    return most\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "halls_needed([(0, 30), (5, 10), (15, 20)])",
+     "expr": "halls_needed([(0, 30), (5, 10), (15, 20)])",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "halls_needed([(1, 2), (2, 3)])",
+     "expr": "halls_needed([(1, 2), (2, 3)])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "halls_needed([(1, 5), (2, 6), (3, 7)])",
+     "expr": "halls_needed([(1, 5), (2, 6), (3, 7)])",
+     "expect": "3"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "halls_needed([])",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "halls_needed([(4, 9)])",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "halls_needed([(1, 4), (4, 6), (2, 5), (6, 8)])",
+     "expect": "2",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 500, within 27500 steps",
+     "expr": "halls_needed(*(lambda n: ([(i, i + 2) for i in range(n)],))(500))",
+     "expect": "2",
+     "limit": 27500
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 375, within 20500 steps",
+     "expr": "halls_needed(*(lambda n: ([(i, i + 2) for i in range(n)],))(375))",
+     "expect": "2",
+     "limit": 20500
+    }
+   ],
+   "solution": "def halls_needed(meetings):\n    starts = sorted(s for s, e in meetings)\n    ends = sorted(e for s, e in meetings)\n    halls = best = 0\n    j = 0\n    for s in starts:\n        while ends[j] <= s:\n            j += 1\n            halls -= 1\n        halls += 1\n        best = max(best, halls)\n    return best\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "O(n²)",
+    "best": "O(n log n)",
+    "pattern": "greedy"
+   }
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "id": "gg-01-maze-steps",
+ "region": "gym-graph",
+ "order": 1,
+ "title": "Out Of The Hedge Maze",
+ "story": "Lost in the hedge maze, you want the shortest way to the exit.",
+ "goal": "Write maze_steps(rows): rows is a list of strings with '.' open, '#' wall, 'S' start and 'E' exit. Move up, down, left or right. Return the fewest steps from S to E, or -1.",
+ "type": "ladder",
+ "starter": "def maze_steps(rows):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "maze_steps(['S.#', '..#', '#.E'])",
+   "expr": "maze_steps(['S.#', '..#', '#.E'])",
+   "expect": "4"
+  },
+  {
+   "kind": "eval",
+   "label": "maze_steps(['S#E'])",
+   "expr": "maze_steps(['S#E'])",
+   "expect": "-1"
+  },
+  {
+   "kind": "eval",
+   "label": "maze_steps(['SE'])",
+   "expr": "maze_steps(['SE'])",
+   "expect": "1"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "maze_steps(['S..', '...', '..E'])",
+   "expect": "4",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "maze_steps(['S#.', '##.', '..E'])",
+   "expect": "-1",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "maze_steps(['S...E'])",
+   "expect": "4",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "The shortest path in a maze with equal steps is found by exploring in rings: all cells 1 step away, then 2, then 3.",
+  "Use a queue (list with an index works) and a set of visited cells. Mark a cell the moment you add it.",
+  "queue = [(start, 0)]; seen = {start}\nwhile queue not empty:\n    take (r, c), steps from the front\n    if it is E: return steps\n    for each open neighbour not in seen:\n        add to seen and queue with steps + 1\nreturn -1"
+ ],
+ "socratic": [
+  "In which order should cells be explored so the first time you reach E is the shortest?",
+  "What stops you visiting the same cell again and again?",
+  "What do you return if the queue runs out?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "graph-search"
+ ],
+ "requires": [],
+ "solution": "def maze_steps(rows):\n    h, w = len(rows), len(rows[0])\n    for r in range(h):\n        for c in range(w):\n            if rows[r][c] == 'S':\n                start = (r, c)\n    seen = {start}\n    queue = [(start, 0)]\n    i = 0\n    while i < len(queue):\n        (r, c), steps = queue[i]\n        i += 1\n        if rows[r][c] == 'E':\n            return steps\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < h and 0 <= nc < w and rows[nr][nc] != '#' and (nr, nc) not in seen:\n                seen.add((nr, nc))\n                queue.append(((nr, nc), steps + 1))\n    return -1\n",
+ "pattern": "graph-search",
+ "why": "Breadth-first search explores by distance, so the first arrival at E is the shortest. The visited set means every cell is handled once, unlike trying every possible path.",
+ "spot": "Find the shortest path through a grid maze.",
+ "coach": {
+  "fn": "maze_steps",
+  "gen": "(['S' + '.' * (n - 1), '.' * (n - 1) + 'E'],)",
+  "sizes": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "brute": "exponential",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def maze_steps(rows):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "maze_steps(['S.#', '..#', '#.E'])",
+     "expr": "maze_steps(['S.#', '..#', '#.E'])",
+     "expect": "4"
+    },
+    {
+     "kind": "eval",
+     "label": "maze_steps(['S#E'])",
+     "expr": "maze_steps(['S#E'])",
+     "expect": "-1"
+    },
+    {
+     "kind": "eval",
+     "label": "maze_steps(['SE'])",
+     "expr": "maze_steps(['SE'])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "maze_steps(['S..', '...', '..E'])",
+     "expect": "4",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "maze_steps(['S#.', '##.', '..E'])",
+     "expect": "-1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "maze_steps(['S...E'])",
+     "expect": "4",
+     "hidden": true
+    }
+   ],
+   "solution": "def maze_steps(rows):\n    h, w = len(rows), len(rows[0])\n    for r in range(h):\n        for c in range(w):\n            if rows[r][c] == 'S':\n                sr, sc = r, c\n    best = [-1]\n    def walk(r, c, steps, path):\n        if rows[r][c] == 'E':\n            if best[0] == -1 or steps < best[0]:\n                best[0] = steps\n            return\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < h and 0 <= nc < w and rows[nr][nc] != '#' and (nr, nc) not in path:\n                walk(nr, nc, steps + 1, path + [(nr, nc)])\n    walk(sr, sc, 0, [(sr, sc)])\n    return best[0]\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def maze_steps(rows):\n    h, w = len(rows), len(rows[0])\n    for r in range(h):\n        for c in range(w):\n            if rows[r][c] == 'S':\n                sr, sc = r, c\n    best = [-1]\n    def walk(r, c, steps, path):\n        if rows[r][c] == 'E':\n            if best[0] == -1 or steps < best[0]:\n                best[0] = steps\n            return\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < h and 0 <= nc < w and rows[nr][nc] != '#' and (nr, nc) not in path:\n                walk(nr, nc, steps + 1, path + [(nr, nc)])\n    walk(sr, sc, 0, [(sr, sc)])\n    return best[0]\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "maze_steps(['S.#', '..#', '#.E'])",
+     "expr": "maze_steps(['S.#', '..#', '#.E'])",
+     "expect": "4"
+    },
+    {
+     "kind": "eval",
+     "label": "maze_steps(['S#E'])",
+     "expr": "maze_steps(['S#E'])",
+     "expect": "-1"
+    },
+    {
+     "kind": "eval",
+     "label": "maze_steps(['SE'])",
+     "expr": "maze_steps(['SE'])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "maze_steps(['S..', '...', '..E'])",
+     "expect": "4",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "maze_steps(['S#.', '##.', '..E'])",
+     "expect": "-1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "maze_steps(['S...E'])",
+     "expect": "4",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 12, within 3000 steps",
+     "expr": "maze_steps(*(lambda n: (['S' + '.' * (n - 1), '.' * (n - 1) + 'E'],))(12))",
+     "expect": "12",
+     "limit": 3000
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 9, within 2500 steps",
+     "expr": "maze_steps(*(lambda n: (['S' + '.' * (n - 1), '.' * (n - 1) + 'E'],))(9))",
+     "expect": "9",
+     "limit": 2500
+    }
+   ],
+   "solution": "def maze_steps(rows):\n    h, w = len(rows), len(rows[0])\n    for r in range(h):\n        for c in range(w):\n            if rows[r][c] == 'S':\n                start = (r, c)\n    seen = {start}\n    queue = [(start, 0)]\n    i = 0\n    while i < len(queue):\n        (r, c), steps = queue[i]\n        i += 1\n        if rows[r][c] == 'E':\n            return steps\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < h and 0 <= nc < w and rows[nr][nc] != '#' and (nr, nc) not in seen:\n                seen.add((nr, nc))\n                queue.append(((nr, nc), steps + 1))\n    return -1\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "exponential",
+    "best": "O(n)",
+    "pattern": "graph-search"
+   }
+  }
+ ]
+}

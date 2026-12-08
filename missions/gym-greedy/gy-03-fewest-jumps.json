@@ -1,0 +1,205 @@
+{
+ "id": "gy-03-fewest-jumps",
+ "region": "gym-greedy",
+ "order": 3,
+ "title": "Stepping Stones",
+ "story": "Stones in a river carry a number: the farthest you may jump forward from that stone. What is the fewest jumps from the first stone to the last?",
+ "goal": "Write fewest_jumps(stones): stones[i] is the farthest forward jump allowed from i. The last stone is always reachable. Return the fewest jumps from index 0 to the last index (0 if there is only one stone).",
+ "type": "ladder",
+ "starter": "def fewest_jumps(stones):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "fewest_jumps([2, 3, 1, 1, 4])",
+   "expr": "fewest_jumps([2, 3, 1, 1, 4])",
+   "expect": "2"
+  },
+  {
+   "kind": "eval",
+   "label": "fewest_jumps([1, 1, 1])",
+   "expr": "fewest_jumps([1, 1, 1])",
+   "expect": "2"
+  },
+  {
+   "kind": "eval",
+   "label": "fewest_jumps([5])",
+   "expr": "fewest_jumps([5])",
+   "expect": "0"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "fewest_jumps([2, 3, 0, 1, 4])",
+   "expect": "2",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "fewest_jumps([1, 2, 3, 1, 1])",
+   "expect": "3",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "fewest_jumps([4, 1, 1, 1, 1])",
+   "expect": "1",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "Think in waves: from where you are, how far could one more jump take you?",
+  "Track the farthest reach so far. When you pass the end of the current wave, you must have jumped once more.",
+  "jumps = 0; end = 0; far = 0\nfor i in range(len(stones) - 1):\n    far = max(far, i + stones[i])\n    if i == end:\n        jumps += 1\n        end = far\nreturn jumps"
+ ],
+ "socratic": [
+  "What is the farthest stone you can reach with one jump from the start?",
+  "Which stones can you choose among for the second jump?",
+  "When is a new jump really needed?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "greedy"
+ ],
+ "requires": [
+  "gy-02-most-events"
+ ],
+ "solution": "def fewest_jumps(stones):\n    jumps = 0\n    end = 0\n    far = 0\n    for i in range(len(stones) - 1):\n        far = max(far, i + stones[i])\n        if i == end:\n            jumps += 1\n            end = far\n    return jumps\n",
+ "pattern": "greedy",
+ "why": "You do not need to decide which stone to land on, only how far each extra jump could reach. Tracking the farthest reach makes it a single pass.",
+ "spot": "Find the minimum number of jumps to reach the end of an array of jump lengths.",
+ "coach": {
+  "fn": "fewest_jumps",
+  "gen": "([2] * n + [0],)",
+  "sizes": [
+   8,
+   10,
+   12,
+   14
+  ],
+  "brute": "exponential",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def fewest_jumps(stones):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "fewest_jumps([2, 3, 1, 1, 4])",
+     "expr": "fewest_jumps([2, 3, 1, 1, 4])",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "fewest_jumps([1, 1, 1])",
+     "expr": "fewest_jumps([1, 1, 1])",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "fewest_jumps([5])",
+     "expr": "fewest_jumps([5])",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "fewest_jumps([2, 3, 0, 1, 4])",
+     "expect": "2",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "fewest_jumps([1, 2, 3, 1, 1])",
+     "expect": "3",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "fewest_jumps([4, 1, 1, 1, 1])",
+     "expect": "1",
+     "hidden": true
+    }
+   ],
+   "solution": "def fewest_jumps(stones):\n    def go(i):\n        if i >= len(stones) - 1:\n            return 0\n        best = None\n        for step in range(1, stones[i] + 1):\n            sub = go(i + step)\n            if sub is not None and (best is None or sub + 1 < best):\n                best = sub + 1\n        return best\n    return go(0)\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def fewest_jumps(stones):\n    def go(i):\n        if i >= len(stones) - 1:\n            return 0\n        best = None\n        for step in range(1, stones[i] + 1):\n            sub = go(i + step)\n            if sub is not None and (best is None or sub + 1 < best):\n                best = sub + 1\n        return best\n    return go(0)\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "fewest_jumps([2, 3, 1, 1, 4])",
+     "expr": "fewest_jumps([2, 3, 1, 1, 4])",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "fewest_jumps([1, 1, 1])",
+     "expr": "fewest_jumps([1, 1, 1])",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "fewest_jumps([5])",
+     "expr": "fewest_jumps([5])",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "fewest_jumps([2, 3, 0, 1, 4])",
+     "expect": "2",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "fewest_jumps([1, 2, 3, 1, 1])",
+     "expect": "3",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "fewest_jumps([4, 1, 1, 1, 1])",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 26, within 1500 steps",
+     "expr": "fewest_jumps(*(lambda n: ([2] * n + [0],))(26))",
+     "expect": "13",
+     "limit": 1500
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 19, within 1500 steps",
+     "expr": "fewest_jumps(*(lambda n: ([2] * n + [0],))(19))",
+     "expect": "10",
+     "limit": 1500
+    }
+   ],
+   "solution": "def fewest_jumps(stones):\n    jumps = 0\n    end = 0\n    far = 0\n    for i in range(len(stones) - 1):\n        far = max(far, i + stones[i])\n        if i == end:\n            jumps += 1\n            end = far\n    return jumps\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "exponential",
+    "best": "O(n)",
+    "pattern": "greedy"
+   }
+  }
+ ]
+}

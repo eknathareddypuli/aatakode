@@ -1,0 +1,205 @@
+{
+ "id": "gg-04-fewest-hops",
+ "region": "gym-graph",
+ "order": 4,
+ "title": "Fewest Hops",
+ "story": "Boats run between islands in both directions. What is the fewest boat rides between two islands?",
+ "goal": "Write fewest_hops(boats, a, b): boats is a dict from island to the list of islands you can reach in one ride (rides work both ways, so lists are symmetric). Return the fewest rides from a to b, or -1.",
+ "type": "ladder",
+ "starter": "def fewest_hops(boats, a, b):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "fewest_hops({1: [2], 2: [1, 3], 3: [2]}, 1, 3)",
+   "expr": "fewest_hops({1: [2], 2: [1, 3], 3: [2]}, 1, 3)",
+   "expect": "2"
+  },
+  {
+   "kind": "eval",
+   "label": "fewest_hops({1: [2], 2: [1]}, 1, 9)",
+   "expr": "fewest_hops({1: [2], 2: [1]}, 1, 9)",
+   "expect": "-1"
+  },
+  {
+   "kind": "eval",
+   "label": "fewest_hops({4: []}, 4, 4)",
+   "expr": "fewest_hops({4: []}, 4, 4)",
+   "expect": "0"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "fewest_hops({}, 1, 2)",
+   "expect": "-1",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "fewest_hops({1: [2, 3], 2: [1, 3], 3: [1, 2, 4], 4: [3]}, 1, 4)",
+   "expect": "2",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "fewest_hops({1: [2], 2: [1, 3], 3: [2], 5: [6], 6: [5]}, 3, 5)",
+   "expect": "-1",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "Explore islands in rings: all one ride away, then two rides away, and so on.",
+  "A queue gives you that order. Record the distance when you first reach an island.",
+  "dist = {a: 0}; queue = [a]\nwhile queue not empty:\n    x = next in queue\n    if x == b: return dist[x]\n    for y in boats.get(x, []):\n        if y not in dist:\n            dist[y] = dist[x] + 1; queue.append(y)\nreturn -1"
+ ],
+ "socratic": [
+  "Why does the first time you reach an island give the fewest rides?",
+  "What stops you going back to islands you already reached?",
+  "What if b is never reached?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "graph-search"
+ ],
+ "requires": [
+  "gg-03-friend-groups"
+ ],
+ "solution": "def fewest_hops(boats, a, b):\n    dist = {a: 0}\n    queue = [a]\n    i = 0\n    while i < len(queue):\n        x = queue[i]\n        i += 1\n        if x == b:\n            return dist[x]\n        for y in boats.get(x, []):\n            if y not in dist:\n                dist[y] = dist[x] + 1\n                queue.append(y)\n    return -1\n",
+ "pattern": "graph-search",
+ "why": "A queue handles islands in order of distance, so the first arrival is the shortest route. Each island and boat is processed once.",
+ "spot": "Count the minimum number of edges between two nodes in an unweighted graph.",
+ "coach": {
+  "fn": "fewest_hops",
+  "gen": "({i: [j for j in (i - 1, i + 1) if 0 <= j < n] for i in range(n)}, 0, n - 1)",
+  "sizes": [
+   50,
+   100,
+   200,
+   400
+  ],
+  "brute": "O(n²)",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def fewest_hops(boats, a, b):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "fewest_hops({1: [2], 2: [1, 3], 3: [2]}, 1, 3)",
+     "expr": "fewest_hops({1: [2], 2: [1, 3], 3: [2]}, 1, 3)",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "fewest_hops({1: [2], 2: [1]}, 1, 9)",
+     "expr": "fewest_hops({1: [2], 2: [1]}, 1, 9)",
+     "expect": "-1"
+    },
+    {
+     "kind": "eval",
+     "label": "fewest_hops({4: []}, 4, 4)",
+     "expr": "fewest_hops({4: []}, 4, 4)",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "fewest_hops({}, 1, 2)",
+     "expect": "-1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "fewest_hops({1: [2, 3], 2: [1, 3], 3: [1, 2, 4], 4: [3]}, 1, 4)",
+     "expect": "2",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "fewest_hops({1: [2], 2: [1, 3], 3: [2], 5: [6], 6: [5]}, 3, 5)",
+     "expect": "-1",
+     "hidden": true
+    }
+   ],
+   "solution": "def fewest_hops(boats, a, b):\n    best = {a: 0}\n    changed = True\n    while changed:\n        changed = False\n        for x in list(best):\n            for y in boats.get(x, []):\n                if y not in best or best[y] > best[x] + 1:\n                    best[y] = best[x] + 1\n                    changed = True\n    return best.get(b, -1)\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def fewest_hops(boats, a, b):\n    best = {a: 0}\n    changed = True\n    while changed:\n        changed = False\n        for x in list(best):\n            for y in boats.get(x, []):\n                if y not in best or best[y] > best[x] + 1:\n                    best[y] = best[x] + 1\n                    changed = True\n    return best.get(b, -1)\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "fewest_hops({1: [2], 2: [1, 3], 3: [2]}, 1, 3)",
+     "expr": "fewest_hops({1: [2], 2: [1, 3], 3: [2]}, 1, 3)",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "fewest_hops({1: [2], 2: [1]}, 1, 9)",
+     "expr": "fewest_hops({1: [2], 2: [1]}, 1, 9)",
+     "expect": "-1"
+    },
+    {
+     "kind": "eval",
+     "label": "fewest_hops({4: []}, 4, 4)",
+     "expr": "fewest_hops({4: []}, 4, 4)",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "fewest_hops({}, 1, 2)",
+     "expect": "-1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "fewest_hops({1: [2, 3], 2: [1, 3], 3: [1, 2, 4], 4: [3]}, 1, 4)",
+     "expect": "2",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "fewest_hops({1: [2], 2: [1, 3], 3: [2], 5: [6], 6: [5]}, 3, 5)",
+     "expect": "-1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 300, within 20000 steps",
+     "expr": "fewest_hops(*(lambda n: ({i: [j for j in (i - 1, i + 1) if 0 <= j < n] for i in range(n)}, 0, n - 1))(300))",
+     "expect": "299",
+     "limit": 20000
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 225, within 15000 steps",
+     "expr": "fewest_hops(*(lambda n: ({i: [j for j in (i - 1, i + 1) if 0 <= j < n] for i in range(n)}, 0, n - 1))(225))",
+     "expect": "224",
+     "limit": 15000
+    }
+   ],
+   "solution": "def fewest_hops(boats, a, b):\n    dist = {a: 0}\n    queue = [a]\n    i = 0\n    while i < len(queue):\n        x = queue[i]\n        i += 1\n        if x == b:\n            return dist[x]\n        for y in boats.get(x, []):\n            if y not in dist:\n                dist[y] = dist[x] + 1\n                queue.append(y)\n    return -1\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "O(n²)",
+    "best": "O(n)",
+    "pattern": "graph-search"
+   }
+  }
+ ]
+}
