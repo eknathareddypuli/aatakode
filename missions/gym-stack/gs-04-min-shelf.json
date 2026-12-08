@@ -1,0 +1,205 @@
+{
+ "id": "gs-04-min-shelf",
+ "region": "gym-stack",
+ "order": 4,
+ "title": "Cheapest On The Pile",
+ "story": "Plates are stacked and removed from the top. The cook often asks: what is the cheapest plate on the pile right now?",
+ "goal": "Write run_ops(ops): ops are tuples ('push', x), ('pop',) or ('min',). Return a list with the answer to every 'min' (cheapest value on the pile now). Pops are never done on an empty pile and mins are never asked on an empty pile.",
+ "type": "ladder",
+ "starter": "def run_ops(ops):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "run_ops([('push', 5), ('push', 2), ('min',), ('pop',), ('min',)])",
+   "expr": "run_ops([('push', 5), ('push', 2), ('min',), ('pop',), ('min',)])",
+   "expect": "[2, 5]"
+  },
+  {
+   "kind": "eval",
+   "label": "run_ops([('push', 1), ('min',)])",
+   "expr": "run_ops([('push', 1), ('min',)])",
+   "expect": "[1]"
+  },
+  {
+   "kind": "eval",
+   "label": "run_ops([('push', 3), ('push', 3), ('pop',), ('min',)])",
+   "expr": "run_ops([('push', 3), ('push', 3), ('pop',), ('min',)])",
+   "expect": "[3]"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "run_ops([])",
+   "expect": "[]",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "run_ops([('push', 9), ('push', 4), ('push', 7), ('min',), ('pop',), ('pop',), ('min',)])",
+   "expect": "[4, 9]",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "run_ops([('push', -1), ('push', -5), ('min',), ('pop',), ('min',)])",
+   "expect": "[-5, -1]",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "Whenever something is pushed, you could also remember 'the cheapest so far at this height'.",
+  "Keep a second stack: for each plate, store the minimum of the pile up to and including it.",
+  "pile = []; lows = []; answers = []\n# push: pile.append(x); lows.append(min(x, lows[-1]) if lows else x)\n# pop: pile.pop(); lows.pop()\n# min: answers.append(lows[-1])"
+ ],
+ "socratic": [
+  "When you pop a plate, how do you know the new minimum?",
+  "What could you store with each plate so you never search the pile?",
+  "Does popping break that stored value?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "stack"
+ ],
+ "requires": [
+  "gs-03-unpack"
+ ],
+ "solution": "def run_ops(ops):\n    pile = []\n    lows = []\n    answers = []\n    for op in ops:\n        if op[0] == 'push':\n            pile.append(op[1])\n            lows.append(op[1] if not lows else min(lows[-1], op[1]))\n        elif op[0] == 'pop':\n            pile.pop()\n            lows.pop()\n        else:\n            answers.append(lows[-1])\n    return answers\n",
+ "pattern": "stack",
+ "why": "Storing the running minimum beside every plate means the answer is always on top of a second stack, and popping removes it together with its plate. No search is needed.",
+ "spot": "Support push, pop and 'what is the minimum right now' on a stack.",
+ "coach": {
+  "fn": "run_ops",
+  "gen": "([('push', i) for i in range(n)] + [('min',)] * n,)",
+  "sizes": [
+   50,
+   100,
+   200,
+   400
+  ],
+  "brute": "O(n²)",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def run_ops(ops):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "run_ops([('push', 5), ('push', 2), ('min',), ('pop',), ('min',)])",
+     "expr": "run_ops([('push', 5), ('push', 2), ('min',), ('pop',), ('min',)])",
+     "expect": "[2, 5]"
+    },
+    {
+     "kind": "eval",
+     "label": "run_ops([('push', 1), ('min',)])",
+     "expr": "run_ops([('push', 1), ('min',)])",
+     "expect": "[1]"
+    },
+    {
+     "kind": "eval",
+     "label": "run_ops([('push', 3), ('push', 3), ('pop',), ('min',)])",
+     "expr": "run_ops([('push', 3), ('push', 3), ('pop',), ('min',)])",
+     "expect": "[3]"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "run_ops([])",
+     "expect": "[]",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "run_ops([('push', 9), ('push', 4), ('push', 7), ('min',), ('pop',), ('pop',), ('min',)])",
+     "expect": "[4, 9]",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "run_ops([('push', -1), ('push', -5), ('min',), ('pop',), ('min',)])",
+     "expect": "[-5, -1]",
+     "hidden": true
+    }
+   ],
+   "solution": "def run_ops(ops):\n    pile = []\n    answers = []\n    for op in ops:\n        if op[0] == 'push':\n            pile.append(op[1])\n        elif op[0] == 'pop':\n            pile.pop()\n        else:\n            low = pile[0]\n            for x in pile:\n                if x < low:\n                    low = x\n            answers.append(low)\n    return answers\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def run_ops(ops):\n    pile = []\n    answers = []\n    for op in ops:\n        if op[0] == 'push':\n            pile.append(op[1])\n        elif op[0] == 'pop':\n            pile.pop()\n        else:\n            low = pile[0]\n            for x in pile:\n                if x < low:\n                    low = x\n            answers.append(low)\n    return answers\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "run_ops([('push', 5), ('push', 2), ('min',), ('pop',), ('min',)])",
+     "expr": "run_ops([('push', 5), ('push', 2), ('min',), ('pop',), ('min',)])",
+     "expect": "[2, 5]"
+    },
+    {
+     "kind": "eval",
+     "label": "run_ops([('push', 1), ('min',)])",
+     "expr": "run_ops([('push', 1), ('min',)])",
+     "expect": "[1]"
+    },
+    {
+     "kind": "eval",
+     "label": "run_ops([('push', 3), ('push', 3), ('pop',), ('min',)])",
+     "expr": "run_ops([('push', 3), ('push', 3), ('pop',), ('min',)])",
+     "expect": "[3]"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "run_ops([])",
+     "expect": "[]",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "run_ops([('push', 9), ('push', 4), ('push', 7), ('min',), ('pop',), ('pop',), ('min',)])",
+     "expect": "[4, 9]",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "run_ops([('push', -1), ('push', -5), ('min',), ('pop',), ('min',)])",
+     "expect": "[-5, -1]",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 400, within 19500 steps",
+     "expr": "run_ops(*(lambda n: ([('push', i) for i in range(n)] + [('min',)] * n,))(400))",
+     "expect": "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+     "limit": 19500
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 300, within 14500 steps",
+     "expr": "run_ops(*(lambda n: ([('push', i) for i in range(n)] + [('min',)] * n,))(300))",
+     "expect": "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+     "limit": 14500
+    }
+   ],
+   "solution": "def run_ops(ops):\n    pile = []\n    lows = []\n    answers = []\n    for op in ops:\n        if op[0] == 'push':\n            pile.append(op[1])\n            lows.append(op[1] if not lows else min(lows[-1], op[1]))\n        elif op[0] == 'pop':\n            pile.pop()\n            lows.pop()\n        else:\n            answers.append(lows[-1])\n    return answers\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "O(n²)",
+    "best": "O(n)",
+    "pattern": "stack"
+   }
+  }
+ ]
+}

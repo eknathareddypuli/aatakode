@@ -1,0 +1,77 @@
+{
+  "id": "gtw-01-topic",
+  "region": "git-teamwork",
+  "order": 1,
+  "title": "Topic Branch",
+  "story": "Never fix things straight on main. Start a branch named for the job.",
+  "goal": "Create and switch to a branch called fix/typo, change notes.txt to say fixed, and commit it there with a message mentioning typo.",
+  "type": "terminal",
+  "starter": {
+    "cwd": "/home/oncall/repo",
+    "files": {},
+    "git": {
+      "root": "/home/oncall/repo",
+      "commits": [
+        {
+          "msg": "base",
+          "files": {
+            "notes.txt": "teh plan\n"
+          },
+          "author": "Asha"
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "kind": "git",
+      "check": "branch-is",
+      "label": "You are on fix/typo",
+      "value": "fix/typo"
+    },
+    {
+      "kind": "git",
+      "check": "file-at-head",
+      "label": "The fix is committed",
+      "path": "notes.txt",
+      "text": "fixed"
+    },
+    {
+      "kind": "git",
+      "check": "msg-contains",
+      "label": "Message mentions typo",
+      "value": "typo"
+    },
+    {
+      "kind": "git",
+      "check": "clean",
+      "label": "Nothing left uncommitted"
+    }
+  ],
+  "hints": [
+    "git switch -c makes a branch and moves you onto it.",
+    "Branch first, then edit, add and commit.",
+    "Run:\ngit switch -c fix/typo\necho 'fixed' > notes.txt\ngit add notes.txt\ngit commit -m \"fix typo in notes\""
+  ],
+  "socratic": [
+    "What state is the repository in right now?",
+    "Which command changes exactly that, and nothing more?",
+    "How can you check it worked?"
+  ],
+  "explain": "In one sentence: what did the command do to the history?",
+  "xp": 30,
+  "skills": [
+    "git",
+    "teamwork"
+  ],
+  "requires": [],
+  "solution": {
+    "commands": [
+      "git switch -c fix/typo",
+      "echo 'fixed' > notes.txt",
+      "git add notes.txt",
+      "git commit -m \"fix typo in notes\""
+    ]
+  },
+  "tool": "git"
+}

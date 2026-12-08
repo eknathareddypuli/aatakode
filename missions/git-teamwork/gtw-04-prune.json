@@ -1,0 +1,91 @@
+{
+  "id": "gtw-04-prune",
+  "region": "git-teamwork",
+  "order": 4,
+  "title": "Sweep the Branches",
+  "story": "Merged branches pile up. Delete the finished ones, keep the work in progress.",
+  "goal": "Delete old-a and old-b (already merged). Keep wip.",
+  "type": "terminal",
+  "starter": {
+    "cwd": "/home/oncall/repo",
+    "files": {},
+    "git": {
+      "root": "/home/oncall/repo",
+      "commits": [
+        {
+          "msg": "base",
+          "files": {
+            "app.py": "x\n"
+          },
+          "author": "Asha"
+        }
+      ],
+      "branches": [
+        {
+          "name": "old-a"
+        },
+        {
+          "name": "old-b"
+        },
+        {
+          "name": "wip",
+          "commits": [
+            {
+              "msg": "wip",
+              "files": {
+                "wip.py": "z\n"
+              },
+              "author": "Kiran"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "kind": "git",
+      "check": "no-branch",
+      "label": "old-a is gone",
+      "value": "old-a"
+    },
+    {
+      "kind": "git",
+      "check": "no-branch",
+      "label": "old-b is gone",
+      "value": "old-b"
+    },
+    {
+      "kind": "git",
+      "check": "has-branch",
+      "label": "wip is kept",
+      "value": "wip"
+    }
+  ],
+  "hints": [
+    "git branch -d deletes a branch that is already merged.",
+    "Delete the two merged ones by name.",
+    "Run:\ngit branch -d old-a\ngit branch -d old-b"
+  ],
+  "socratic": [
+    "What state is the repository in right now?",
+    "Which command changes exactly that, and nothing more?",
+    "How can you check it worked?"
+  ],
+  "explain": "In one sentence: what did the command do to the history?",
+  "xp": 30,
+  "skills": [
+    "git",
+    "teamwork"
+  ],
+  "requires": [
+    "gtw-03-park"
+  ],
+  "solution": {
+    "commands": [
+      "git branch -d old-a",
+      "git branch -d old-b"
+    ]
+  },
+  "tool": "git"
+}

@@ -1,0 +1,205 @@
+{
+ "id": "gs-03-unpack",
+ "region": "gym-stack",
+ "order": 3,
+ "title": "Unpack the Scroll",
+ "story": "A scroll writes repeats like 3[ab], meaning ababab. Repeats can be nested, like 2[a2[b]].",
+ "goal": "Write unpack(code): expand every k[...] (k is a whole number, may have several digits) and return the final text. Letters stand for themselves.",
+ "type": "ladder",
+ "starter": "def unpack(code):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "unpack('3[ab]')",
+   "expr": "unpack('3[ab]')",
+   "expect": "'ababab'"
+  },
+  {
+   "kind": "eval",
+   "label": "unpack('2[a2[b]]c')",
+   "expr": "unpack('2[a2[b]]c')",
+   "expect": "'abbabbc'"
+  },
+  {
+   "kind": "eval",
+   "label": "unpack('xyz')",
+   "expr": "unpack('xyz')",
+   "expect": "'xyz'"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "unpack('')",
+   "expect": "''",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "unpack('10[a]')",
+   "expect": "'aaaaaaaaaa'",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "unpack('2[3[x]y]')",
+   "expect": "'xxxyxxxy'",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "An opening bracket starts a fresh piece of text. A closing bracket finishes it and repeats it.",
+  "On '[' save the text so far and the number on a stack. On ']' pop them and join.",
+  "stack = []; cur = ''; num = 0\nfor ch in code:\n    if ch.isdigit(): num = num * 10 + int(ch)\n    elif ch == '[':\n        stack.append((cur, num)); cur, num = '', 0\n    elif ch == ']':\n        prev, k = stack.pop(); cur = prev + cur * k\n    else: cur += ch\nreturn cur"
+ ],
+ "socratic": [
+  "What must you remember when you meet a '['?",
+  "What do you do when you meet a ']'?",
+  "Why is a stack a natural fit for nesting?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "stack"
+ ],
+ "requires": [
+  "gs-02-cancel-pairs"
+ ],
+ "solution": "def unpack(code):\n    stack = []\n    cur = ''\n    num = 0\n    for ch in code:\n        if ch.isdigit():\n            num = num * 10 + int(ch)\n        elif ch == '[':\n            stack.append((cur, num))\n            cur, num = '', 0\n        elif ch == ']':\n            prev, k = stack.pop()\n            cur = prev + cur * k\n        else:\n            cur += ch\n    return cur\n",
+ "pattern": "stack",
+ "why": "Nesting means the most recent '[' closes first, which is last-in first-out. A stack remembers the outer text and count while you build the inner piece.",
+ "spot": "Expand nested repeat markers like 2[a3[b]] into a long string.",
+ "coach": {
+  "fn": "unpack",
+  "gen": "('1[' * n + 'a' + ']' * n,)",
+  "sizes": [
+   50,
+   100,
+   200,
+   400
+  ],
+  "brute": "O(n²)",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def unpack(code):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "unpack('3[ab]')",
+     "expr": "unpack('3[ab]')",
+     "expect": "'ababab'"
+    },
+    {
+     "kind": "eval",
+     "label": "unpack('2[a2[b]]c')",
+     "expr": "unpack('2[a2[b]]c')",
+     "expect": "'abbabbc'"
+    },
+    {
+     "kind": "eval",
+     "label": "unpack('xyz')",
+     "expr": "unpack('xyz')",
+     "expect": "'xyz'"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "unpack('')",
+     "expect": "''",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "unpack('10[a]')",
+     "expect": "'aaaaaaaaaa'",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "unpack('2[3[x]y]')",
+     "expect": "'xxxyxxxy'",
+     "hidden": true
+    }
+   ],
+   "solution": "def unpack(code):\n    while True:\n        close = 0\n        while close < len(code) and code[close] != ']':\n            close += 1\n        if close == len(code):\n            return code\n        open_ = close\n        while code[open_] != '[':\n            open_ -= 1\n        start = open_\n        while start > 0 and code[start - 1].isdigit():\n            start -= 1\n        count = int(code[start:open_])\n        code = code[:start] + code[open_ + 1:close] * count + code[close + 1:]\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def unpack(code):\n    while True:\n        close = 0\n        while close < len(code) and code[close] != ']':\n            close += 1\n        if close == len(code):\n            return code\n        open_ = close\n        while code[open_] != '[':\n            open_ -= 1\n        start = open_\n        while start > 0 and code[start - 1].isdigit():\n            start -= 1\n        count = int(code[start:open_])\n        code = code[:start] + code[open_ + 1:close] * count + code[close + 1:]\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "unpack('3[ab]')",
+     "expr": "unpack('3[ab]')",
+     "expect": "'ababab'"
+    },
+    {
+     "kind": "eval",
+     "label": "unpack('2[a2[b]]c')",
+     "expr": "unpack('2[a2[b]]c')",
+     "expect": "'abbabbc'"
+    },
+    {
+     "kind": "eval",
+     "label": "unpack('xyz')",
+     "expr": "unpack('xyz')",
+     "expect": "'xyz'"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "unpack('')",
+     "expect": "''",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "unpack('10[a]')",
+     "expect": "'aaaaaaaaaa'",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "unpack('2[3[x]y]')",
+     "expect": "'xxxyxxxy'",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 300, within 25500 steps",
+     "expr": "unpack(*(lambda n: ('1[' * n + 'a' + ']' * n,))(300))",
+     "expect": "'a'",
+     "limit": 25500
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 225, within 19000 steps",
+     "expr": "unpack(*(lambda n: ('1[' * n + 'a' + ']' * n,))(225))",
+     "expect": "'a'",
+     "limit": 19000
+    }
+   ],
+   "solution": "def unpack(code):\n    stack = []\n    cur = ''\n    num = 0\n    for ch in code:\n        if ch.isdigit():\n            num = num * 10 + int(ch)\n        elif ch == '[':\n            stack.append((cur, num))\n            cur, num = '', 0\n        elif ch == ']':\n            prev, k = stack.pop()\n            cur = prev + cur * k\n        else:\n            cur += ch\n    return cur\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "O(n²)",
+    "best": "O(n)",
+    "pattern": "stack"
+   }
+  }
+ ]
+}

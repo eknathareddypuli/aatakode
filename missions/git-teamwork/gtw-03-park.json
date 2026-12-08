@@ -1,0 +1,73 @@
+{
+  "id": "gtw-03-park",
+  "region": "git-teamwork",
+  "order": 3,
+  "title": "Park Your Work",
+  "story": "A teammate needs you to look at something now, and your edits are half done.",
+  "goal": "Put your uncommitted change to app.py on the stash so the working tree is clean.",
+  "type": "terminal",
+  "starter": {
+    "cwd": "/home/oncall/repo",
+    "files": {},
+    "git": {
+      "root": "/home/oncall/repo",
+      "commits": [
+        {
+          "msg": "base",
+          "files": {
+            "app.py": "v1\n"
+          },
+          "author": "Asha"
+        }
+      ],
+      "work": {
+        "app.py": "v1\nhalf done\n"
+      }
+    }
+  },
+  "tests": [
+    {
+      "kind": "git",
+      "check": "stash",
+      "label": "One entry on the stash",
+      "n": 1
+    },
+    {
+      "kind": "git",
+      "check": "clean",
+      "label": "Working tree is clean"
+    },
+    {
+      "kind": "git",
+      "check": "file-equals",
+      "label": "app.py is back to the committed text",
+      "path": "app.py",
+      "text": "v1"
+    }
+  ],
+  "hints": [
+    "There is a command that saves unfinished work aside and cleans the tree.",
+    "git stash",
+    "Run:\ngit stash"
+  ],
+  "socratic": [
+    "What state is the repository in right now?",
+    "Which command changes exactly that, and nothing more?",
+    "How can you check it worked?"
+  ],
+  "explain": "In one sentence: what did the command do to the history?",
+  "xp": 30,
+  "skills": [
+    "git",
+    "teamwork"
+  ],
+  "requires": [
+    "gtw-02-catch-up"
+  ],
+  "solution": {
+    "commands": [
+      "git stash"
+    ]
+  },
+  "tool": "git"
+}

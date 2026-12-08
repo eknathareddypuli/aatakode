@@ -1,0 +1,205 @@
+{
+ "id": "gs-02-cancel-pairs",
+ "region": "gym-stack",
+ "order": 2,
+ "title": "Cancel the Twins",
+ "story": "Two identical neighbouring tiles cancel each other out. Cancel until nothing more can.",
+ "goal": "Write cancel(tiles): repeatedly remove two identical adjacent characters until none remain. Return what is left (a string).",
+ "type": "ladder",
+ "starter": "def cancel(tiles):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "cancel('abbaca')",
+   "expr": "cancel('abbaca')",
+   "expect": "'ca'"
+  },
+  {
+   "kind": "eval",
+   "label": "cancel('azxxzy')",
+   "expr": "cancel('azxxzy')",
+   "expect": "'ay'"
+  },
+  {
+   "kind": "eval",
+   "label": "cancel('abc')",
+   "expr": "cancel('abc')",
+   "expect": "'abc'"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "cancel('')",
+   "expect": "''",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "cancel('aa')",
+   "expect": "''",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "cancel('abba')",
+   "expect": "''",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "After a pair cancels, its neighbours may become a new pair.",
+  "The last tile you kept is the one a new tile can cancel with. That is a stack.",
+  "stack = []\nfor ch in tiles:\n    if stack and stack[-1] == ch:\n        stack.pop()\n    else:\n        stack.append(ch)\nreturn ''.join(stack)"
+ ],
+ "socratic": [
+  "After removing a pair, which two tiles become neighbours?",
+  "Which tile do you compare the new one with?",
+  "Can you do it in one pass?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "stack"
+ ],
+ "requires": [
+  "gs-01-warmer-days"
+ ],
+ "solution": "def cancel(tiles):\n    stack = []\n    for ch in tiles:\n        if stack and stack[-1] == ch:\n            stack.pop()\n        else:\n            stack.append(ch)\n    return ''.join(stack)\n",
+ "pattern": "stack",
+ "why": "The top of the stack is always the last surviving tile, which is exactly what the next tile may cancel with. One pass handles every chain reaction.",
+ "spot": "Repeatedly remove adjacent identical pairs from a string until none are left.",
+ "coach": {
+  "fn": "cancel",
+  "gen": "('ab' * (n // 2) + 'ba' * (n // 2),)",
+  "sizes": [
+   50,
+   100,
+   200,
+   400
+  ],
+  "brute": "O(n²)",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def cancel(tiles):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "cancel('abbaca')",
+     "expr": "cancel('abbaca')",
+     "expect": "'ca'"
+    },
+    {
+     "kind": "eval",
+     "label": "cancel('azxxzy')",
+     "expr": "cancel('azxxzy')",
+     "expect": "'ay'"
+    },
+    {
+     "kind": "eval",
+     "label": "cancel('abc')",
+     "expr": "cancel('abc')",
+     "expect": "'abc'"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "cancel('')",
+     "expect": "''",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "cancel('aa')",
+     "expect": "''",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "cancel('abba')",
+     "expect": "''",
+     "hidden": true
+    }
+   ],
+   "solution": "def cancel(tiles):\n    changed = True\n    while changed:\n        changed = False\n        for i in range(len(tiles) - 1):\n            if tiles[i] == tiles[i + 1]:\n                tiles = tiles[:i] + tiles[i + 2:]\n                changed = True\n                break\n    return tiles\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def cancel(tiles):\n    changed = True\n    while changed:\n        changed = False\n        for i in range(len(tiles) - 1):\n            if tiles[i] == tiles[i + 1]:\n                tiles = tiles[:i] + tiles[i + 2:]\n                changed = True\n                break\n    return tiles\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "cancel('abbaca')",
+     "expr": "cancel('abbaca')",
+     "expect": "'ca'"
+    },
+    {
+     "kind": "eval",
+     "label": "cancel('azxxzy')",
+     "expr": "cancel('azxxzy')",
+     "expect": "'ay'"
+    },
+    {
+     "kind": "eval",
+     "label": "cancel('abc')",
+     "expr": "cancel('abc')",
+     "expect": "'abc'"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "cancel('')",
+     "expect": "''",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "cancel('aa')",
+     "expect": "''",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "cancel('abba')",
+     "expect": "''",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 300, within 11000 steps",
+     "expr": "cancel(*(lambda n: ('ab' * (n // 2) + 'ba' * (n // 2),))(300))",
+     "expect": "''",
+     "limit": 11000
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 225, within 8500 steps",
+     "expr": "cancel(*(lambda n: ('ab' * (n // 2) + 'ba' * (n // 2),))(225))",
+     "expect": "''",
+     "limit": 8500
+    }
+   ],
+   "solution": "def cancel(tiles):\n    stack = []\n    for ch in tiles:\n        if stack and stack[-1] == ch:\n            stack.pop()\n        else:\n            stack.append(ch)\n    return ''.join(stack)\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "O(n²)",
+    "best": "O(n)",
+    "pattern": "stack"
+   }
+  }
+ ]
+}

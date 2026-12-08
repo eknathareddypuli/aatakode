@@ -1,0 +1,71 @@
+{
+  "id": "gtw-05-release",
+  "region": "git-teamwork",
+  "order": 5,
+  "title": "Cut the Release",
+  "story": "A release is a tag with a message that says what it is.",
+  "goal": "Create an annotated tag v2.0 on the current commit with a message mentioning release.",
+  "type": "terminal",
+  "starter": {
+    "cwd": "/home/oncall/repo",
+    "files": {},
+    "git": {
+      "root": "/home/oncall/repo",
+      "commits": [
+        {
+          "msg": "base",
+          "files": {
+            "app.py": "x\n"
+          },
+          "author": "Asha"
+        },
+        {
+          "msg": "ready",
+          "files": {
+            "app.py": "x2\n"
+          },
+          "author": "Asha"
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "kind": "git",
+      "check": "tag",
+      "label": "Tag v2.0 exists",
+      "name": "v2.0"
+    },
+    {
+      "kind": "git",
+      "check": "branch-is",
+      "label": "Still on main",
+      "value": "main"
+    }
+  ],
+  "hints": [
+    "git tag has an option for an annotated tag with a message.",
+    "git tag -a v2.0 -m \"...\"",
+    "Run:\ngit tag -a v2.0 -m \"release 2.0\""
+  ],
+  "socratic": [
+    "What state is the repository in right now?",
+    "Which command changes exactly that, and nothing more?",
+    "How can you check it worked?"
+  ],
+  "explain": "In one sentence: what did the command do to the history?",
+  "xp": 30,
+  "skills": [
+    "git",
+    "teamwork"
+  ],
+  "requires": [
+    "gtw-04-prune"
+  ],
+  "solution": {
+    "commands": [
+      "git tag -a v2.0 -m \"release 2.0\""
+    ]
+  },
+  "tool": "git"
+}
