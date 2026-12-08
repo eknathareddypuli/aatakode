@@ -1,0 +1,49 @@
+{
+  "id": "gtr-05-restore",
+  "region": "git-read",
+  "order": 5,
+  "title": "What does this command do?",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Choose what this code does.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "git"
+  ],
+  "lang": "git",
+  "mode": "purpose",
+  "code": "git restore --staged notes.txt",
+  "demo": "git log --oneline | wc -l",
+  "demo_out": "1",
+  "options": [
+    "Takes notes.txt out of the staging area but keeps your edits",
+    "Deletes notes.txt",
+    "Throws away your edits to notes.txt",
+    "Commits notes.txt"
+  ],
+  "answer": 0,
+  "solution": "Takes notes.txt out of the staging area but keeps your edits",
+  "why": "`git restore --staged` un-stages a file. Your changes stay in the working folder.",
+  "hints": [
+    "Try the code with a tiny input and trace it.",
+    "Ignore the names and watch what changes.",
+    "It: Takes notes.txt out of the staging area but keeps your edits"
+  ],
+  "socratic": [
+    "What does the first line do?",
+    "What is the result at the end?",
+    "Say it in plain words before you choose."
+  ],
+  "requires": [
+    "gtr-04-newfile"
+  ]
+}

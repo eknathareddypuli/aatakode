@@ -1,0 +1,47 @@
+{
+  "id": "gtr-02-branch",
+  "region": "git-read",
+  "order": 2,
+  "title": "Which file wins?",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "git"
+  ],
+  "lang": "git",
+  "mode": "output",
+  "code": "git init -q\necho 1 > f\ngit add f\ngit commit -qm first\ngit checkout -q -b feature\necho 2 >> f\ngit commit -qam second\ngit checkout -q main\ncat f",
+  "options": [
+    "1",
+    "1\n2",
+    "2",
+    "error"
+  ],
+  "answer": 0,
+  "solution": "1",
+  "why": "The second commit lives only on the feature branch. Back on main the file still has its first content.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of what changes.",
+    "Which line changes something, and which only reads it?",
+    "The output is:\n1"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what really happens there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": [
+    "gtr-01-status"
+  ]
+}

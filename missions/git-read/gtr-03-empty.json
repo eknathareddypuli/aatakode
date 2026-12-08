@@ -1,0 +1,50 @@
+{
+  "id": "gtr-03-empty",
+  "region": "git-read",
+  "order": 3,
+  "title": "The empty commit",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Click the line you would change to fix the program.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "git"
+  ],
+  "lang": "git",
+  "mode": "bug",
+  "code": "git init -q\necho hi > a.txt\ngit commit -qm first\ngit log --format=%s",
+  "options": [
+    "Line 1",
+    "Line 2",
+    "Line 3",
+    "Line 4"
+  ],
+  "answer": 2,
+  "bugline": 3,
+  "fixed_line": "git add a.txt && git commit -qm first",
+  "expect": "first",
+  "solution": "Line 3",
+  "why": "A commit saves only what is staged. With nothing added, git says there is nothing to commit.",
+  "hints": [
+    "Read the result you would expect. Where does it first go wrong?",
+    "Compare what the line does with what you wanted.",
+    "The bug is on line 3."
+  ],
+  "socratic": [
+    "What should this program do?",
+    "Run it in your head. Where does it first go wrong?",
+    "Which single line would you change?"
+  ],
+  "requires": [
+    "gtr-02-branch"
+  ]
+}

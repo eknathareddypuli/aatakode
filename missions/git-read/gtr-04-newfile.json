@@ -1,0 +1,53 @@
+{
+  "id": "gtr-04-newfile",
+  "region": "git-read",
+  "order": 4,
+  "title": "Where did b.txt go?",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Click the line you would change to fix the program.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "git"
+  ],
+  "lang": "git",
+  "mode": "bug",
+  "code": "git init -q\necho 1 > a.txt\ngit add a.txt\ngit commit -qm first\necho 2 > b.txt\ngit commit -qam second\ngit ls-files",
+  "options": [
+    "Line 1",
+    "Line 2",
+    "Line 3",
+    "Line 4",
+    "Line 5",
+    "Line 6",
+    "Line 7"
+  ],
+  "answer": 5,
+  "bugline": 6,
+  "fixed_line": "git add b.txt && git commit -qm second",
+  "expect": "a.txt\nb.txt",
+  "solution": "Line 6",
+  "why": "`git commit -a` only picks up files git already tracks. A brand new file must be added first.",
+  "hints": [
+    "Read the result you would expect. Where does it first go wrong?",
+    "Compare what the line does with what you wanted.",
+    "The bug is on line 6."
+  ],
+  "socratic": [
+    "What should this program do?",
+    "Run it in your head. Where does it first go wrong?",
+    "Which single line would you change?"
+  ],
+  "requires": [
+    "gtr-03-empty"
+  ]
+}

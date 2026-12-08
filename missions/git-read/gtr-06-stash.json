@@ -1,0 +1,47 @@
+{
+  "id": "gtr-06-stash",
+  "region": "git-read",
+  "order": 6,
+  "title": "Stash and pop",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "git"
+  ],
+  "lang": "git",
+  "mode": "output",
+  "code": "git init -q\necho 1 > f\ngit add f\ngit commit -qm base\necho 2 > f\ngit stash -q\ncat f\ngit stash pop -q\ncat f",
+  "options": [
+    "1\n2",
+    "2\n1",
+    "1\n1",
+    "2\n2"
+  ],
+  "answer": 0,
+  "solution": "1\n2",
+  "why": "Stash shelves the edit, so the file shows 1. Pop brings the edit back, so it shows 2.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of what changes.",
+    "Which line changes something, and which only reads it?",
+    "The output is:\n1\n2"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what really happens there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": [
+    "gtr-05-restore"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "gtr-01-status",
+  "region": "git-read",
+  "order": 1,
+  "title": "Staged, then edited",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "git"
+  ],
+  "lang": "git",
+  "mode": "output",
+  "code": "git init -q\necho one > a.txt\ngit add a.txt\necho two >> a.txt\ngit status -s",
+  "options": [
+    "AM a.txt",
+    "A  a.txt",
+    "?? a.txt",
+    "M  a.txt"
+  ],
+  "answer": 0,
+  "solution": "AM a.txt",
+  "why": "The file is staged as Added (A), and then it changed again in the working folder (M). The two columns show both.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of what changes.",
+    "Which line changes something, and which only reads it?",
+    "The output is:\nAM a.txt"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what really happens there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": []
+}
