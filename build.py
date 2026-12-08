@@ -20,17 +20,17 @@ for m in ms:
 data = {"tracks": reg["tracks"], "regions": reg["regions"], "missions": ms}
 if os.path.exists(os.path.join(R, "missions", "placement.json")):
     data["placement"] = json.loads(rd("missions/placement.json"))
-for k in ("arena", "arena2", "clash", "learn", "story", "boss", "misconceptions"):
+for k in ("arena", "arena2", "clash", "learn", "story", "boss", "misconceptions", "spot", "quick", "viz"):
     if os.path.exists(os.path.join(R, "missions", k + ".json")):
         data[k] = json.loads(rd("missions/" + k + ".json"))
 html = rd("src/template.html")
 ENGINE = "\n".join(rd("src/" + f) for f in ("engine.js", "term_extra.js", "git.js", "play.js", "more.js", "more2.js", "more3.js", "goeval.js", "rusteval.js", "rusteval2.js", "web.js", "shell.js"))
-UI = "\n".join(rd("src/" + f) for f in ("fx.js", "city.js", "modes.js", "ext.js", "feel.js", "ext2.js", "ext3.js", "feel2.js", "ext4.js", "ext5.js", "ext6.js", "ext7.js", "ext8.js", "feel3.js", "feel4.js", "city2.js", "v9.js", "v10.js") if os.path.exists(os.path.join(R, "src", f)))
+UI = "\n".join(rd("src/" + f) for f in ("fx.js", "city.js", "modes.js", "ext.js", "feel.js", "ext2.js", "ext3.js", "feel2.js", "ext4.js", "ext5.js", "ext6.js", "ext7.js", "ext8.js", "feel3.js", "feel4.js", "city2.js", "v9.js", "v10.js", "v101.js", "v11.js", "v11viz.js") if os.path.exists(os.path.join(R, "src", f)))
 parts = {"/*@CSS@*/": rd("src/styles.css"), "/*@ENGINE@*/": safe(ENGINE), "/*@UI@*/": safe(UI),
          "/*@DATA@*/": safe(json.dumps(data, ensure_ascii=False, separators=(",", ":"))),
          "/*@RUNNER@*/": safe(json.dumps(rd("src/runner.py"))), "/*@APP@*/": safe(rd("src/app.js"))}
 for k, v in parts.items(): html = html.replace(k, v)
 open(os.path.join(R, "index.html"), "w", encoding="utf-8").write(html)
-h = hashlib.sha256((html + rd("manifest.webmanifest") + rd("icon.svg")).encode()).hexdigest()[:10]
+h = hashlib.sha256((html + rd("manifest.webmanifest") + rd("icon.svg") + rd("src/sw.template.js")).encode()).hexdigest()[:10]
 open(os.path.join(R, "sw.js"), "w").write(rd("src/sw.template.js").replace("/*@HASH@*/", h))
 print(f"built index.html ({len(html)//1024} KB), {len(ms)} missions, cache aatakode-{h}")

@@ -99,3 +99,27 @@ Real Go execution, Web Basics, SQL windows and CTEs plus capstone, track-level T
 - **More read-and-debug missions:** Git (6, checked with real git), Python (10), Go (5, checked with real go), Shell (4, checked with bash).
 - **Code review mode** (`review` mission type, 10 missions): flag the risky line, then choose the most useful review comment.
 - **Backup nudge:** after 8 solves, and then weekly or every 15 solves, Home offers to export your progress.
+
+## v10.1: installable app feel
+- Icons: 192/512 PNG, maskable 512, Apple touch 180, favicon, 11 iOS splash screens (`python3 tools/make_assets.py` regenerates them from `icon.svg`).
+- Manifest: id, scope, categories, shortcuts (Today, Map, Parcel Run); `viewport-fit=cover`, safe-area padding, theme-colour meta follows light/dark.
+- Install: sheet after the first solved mission (snooze 7 days or never), manual "Install app" and iOS Share → Add to Home Screen help in Profile → App.
+- Motion: directional page transitions (transform/opacity only, off under reduced motion), edge-swipe back, pull-to-refresh on Home, bottom-sheet modals on touch, boot skeleton.
+- Native feel: daily reminder + streak nudge (local timer, Periodic Background Sync where the browser allows), app badge for due rewrites, "Available offline" chip, Download offline pack (Python engine + persistent storage), quiet "Updated" toast.
+- Trust: text size A−/A+ (85–150%), 44px touch targets, focus rings, plain "Everything stays on your device" card on the privacy page.
+- Not done: hand-drawn illustrations (artist task), bundled web fonts (system stack with Telugu fallbacks), true lazy engines (inlined in one HTML), Play Store wrapper (Bubblewrap/TWA).
+
+## v10.1 security pass
+- Fixed: stored XSS from a hostile imported backup (quest goal icons, parrot path/trait/crest reached markup unescaped). Added `AK.cleanState` (drops `__proto__`/`constructor`/`prototype`, caps depth, forces safe shapes) on import and load, plus escaping at the render sites. `tests/e2e_security.py` guards it.
+- Known, accepted: CSP needs `unsafe-inline`/`unsafe-eval` (single-file build, Pyodide, web-mission runner); Pyodide comes from jsDelivr without SRI (self-host it to remove that trust); web-mission results are not source-checked, so a learner can forge their own pass (self-cheating only); no `frame-ancestors` on GitHub Pages (meta CSP ignores it).
+
+## v11: Interview Gym, visual lab, reading comfort
+Built: Interview Gym (`#/gym`) with 32 original problems in 8 pattern regions. Each is a three-rung **ladder**: brute force, make it fast (a line-event step budget the brute force cannot meet), then explain (name both complexities and the pattern). **Complexity coach** (`#/coach` and a tab in every ladder) runs code on growing inputs and reports how steps grow. **Spot the pattern** game (64 cards, per-pattern accuracy). 17 **two-minute lessons** (`#/quick`) with resume and a closing question. **Call stack visualiser** (`#/stack`), **memory boxes** (`#/memory`), **data-structure playground** (`#/ds`: stack, queue, linked list, hash map, search tree). New regions: Python Data & Automation (11), SQL Practice Lab (8), Git for Teams (5), Command-Line Power Tools (5). **Reading comfort** (Profile): OpenDyslexic and Atkinson Hyperlegible fonts, high-contrast theme (follows the device setting by default). `tests/a11y_contrast.py` checks WCAG ratios for all four palettes; `tests/e2e_v11.py` runs the whole flow in a real browser with real Python.
+
+Honest limits:
+- The step budget counts lines of the learner's own code. Cost hidden inside built-ins (`x in a_list`, `sorted`, slicing) is not counted, so a brute force that leans on them can slip under the budget and the coach under-reports. The UI says so.
+- 32 problems is a starting set, not hundreds. They are original, but a person who interviews should review them for realism.
+- The dyslexia fonts change Latin text only. Code stays monospace; Telugu keeps the system font.
+- Presets in the visual lab work offline; "your own code" needs the Python engine.
+- SQL, Git and shell tracks already existed; v11 extends them rather than creating them.
+- Telugu strings and privacy text still need native and legal review. Hand-drawn illustrations remain an artist task.

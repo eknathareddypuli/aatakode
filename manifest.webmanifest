@@ -1,1 +1,27 @@
-{"name":"AataKode","short_name":"AataKode","description":"Free, offline-first gamified coding academy.","start_url":"./","display":"standalone","background_color":"#15123a","theme_color":"#15123a","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "id": "./",
+  "name": "AataKode",
+  "short_name": "AataKode",
+  "description": "Free, offline-first gamified coding academy.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#15123a",
+  "theme_color": "#15123a",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ],
+  "shortcuts": [
+    {"name": "Today", "short_name": "Today", "description": "Home and today's set", "url": "./#/home", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Continue", "short_name": "Map", "description": "Open the quest map", "url": "./#/map", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Parcel Run", "short_name": "Parcel", "description": "Play Parcel Run", "url": "./#/parcel", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]}
+  ]
+}
