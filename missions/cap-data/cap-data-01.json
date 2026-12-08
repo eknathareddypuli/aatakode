@@ -1,0 +1,58 @@
+{
+  "id": "cap-data-01",
+  "region": "cap-data",
+  "order": 1,
+  "title": "Step 1: Read the CSV",
+  "story": "Text in, rows out.",
+  "goal": "Write parse_csv(text): the first line is the header; return a list of dicts. Values made only of digits become ints.",
+  "type": "write-code",
+  "starter": "def parse_csv(text):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "two rows",
+      "expr": "parse_csv('item,qty\\ntea,2\\nchai,3')",
+      "expect": "[{'item': 'tea', 'qty': 2}, {'item': 'chai', 'qty': 3}]"
+    },
+    {
+      "kind": "eval",
+      "label": "header only",
+      "expr": "parse_csv('item,qty')",
+      "expect": "[]"
+    },
+    {
+      "kind": "eval",
+      "label": "keeps words",
+      "expr": "parse_csv('a,b\\nx,y')",
+      "expect": "[{'a': 'x', 'b': 'y'}]"
+    },
+    {
+      "kind": "eval",
+      "label": "blank lines hidden",
+      "expr": "parse_csv('item,qty\\n\\ntea,5\\n')",
+      "expect": "[{'item': 'tea', 'qty': 5}]",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Split the text into lines, then the first line into column names.",
+    "zip pairs each name with its value.",
+    "def parse_csv(text):\n    lines = [l for l in text.strip().split(\"\\n\") if l.strip()]\n    head = lines[0].split(\",\")\n    rows = []\n    for l in lines[1:]:\n        row = {}\n        for k, v in zip(head, l.split(\",\")):\n            row[k] = int(v) if v.isdigit() else v\n        rows.append(row)\n    return rows\n"
+  ],
+  "socratic": [
+    "What should this new piece take in, and give back?",
+    "Which earlier piece can you reuse?",
+    "Compare your output with the goal. What differs?"
+  ],
+  "explain": "In one sentence: how does this checkpoint build on the last one?",
+  "xp": 35,
+  "skills": [
+    "project",
+    "functions"
+  ],
+  "requires": [
+    "cap-web-03"
+  ],
+  "solution": "def parse_csv(text):\n    lines = [l for l in text.strip().split(\"\\n\") if l.strip()]\n    head = lines[0].split(\",\")\n    rows = []\n    for l in lines[1:]:\n        row = {}\n        for k, v in zip(head, l.split(\",\")):\n            row[k] = int(v) if v.isdigit() else v\n        rows.append(row)\n    return rows\n",
+  "project_step": true
+}
