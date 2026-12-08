@@ -1,0 +1,205 @@
+{
+ "id": "gh-03-anagram-club",
+ "region": "gym-hash",
+ "order": 3,
+ "title": "The Anagram Club",
+ "story": "Word-lovers sit together when their words use the same letters. Which table is the biggest?",
+ "goal": "Write biggest_club(words): return the size of the largest group of words that are anagrams of each other (0 for an empty list).",
+ "type": "ladder",
+ "starter": "def biggest_club(words):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "biggest_club(['listen', 'silent', 'enlist', 'google'])",
+   "expr": "biggest_club(['listen', 'silent', 'enlist', 'google'])",
+   "expect": "3"
+  },
+  {
+   "kind": "eval",
+   "label": "biggest_club(['ab', 'cd', 'ef'])",
+   "expr": "biggest_club(['ab', 'cd', 'ef'])",
+   "expect": "1"
+  },
+  {
+   "kind": "eval",
+   "label": "biggest_club(['rat', 'tar', 'art', 'tra', 'car'])",
+   "expr": "biggest_club(['rat', 'tar', 'art', 'tra', 'car'])",
+   "expect": "4"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "biggest_club([])",
+   "expect": "0",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "biggest_club(['a'])",
+   "expect": "1",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "biggest_club(['ab', 'ba', 'ab'])",
+   "expect": "3",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "Two words belong together when their sorted letters are identical.",
+  "Use the sorted letters as a dictionary key and count words per key.",
+  "groups = {}\nfor w in words:\n    key = ''.join(sorted(w))\n    groups[key] = groups.get(key, 0) + 1\nreturn max(groups.values()) if groups else 0"
+ ],
+ "socratic": [
+  "What do all anagrams of one word have in common?",
+  "If you turned that shared thing into a label, what could you do with the labels?",
+  "What should you return for an empty list?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "hash-map"
+ ],
+ "requires": [
+  "gh-02-count-pairs"
+ ],
+ "solution": "def biggest_club(words):\n    groups = {}\n    for w in words:\n        key = ''.join(sorted(w))\n        groups[key] = groups.get(key, 0) + 1\n    return max(groups.values()) if groups else 0\n",
+ "pattern": "hash-map",
+ "why": "A canonical key (the sorted letters) turns 'are these two alike?' into 'which bucket am I in?'. One pass fills the buckets, so you never compare every pair of words.",
+ "spot": "Group words that are rearrangements of each other and find the largest group.",
+ "coach": {
+  "fn": "biggest_club",
+  "gen": "(['w%d' % i for i in range(n)],)",
+  "sizes": [
+   50,
+   100,
+   200,
+   400
+  ],
+  "brute": "O(n²)",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def biggest_club(words):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "biggest_club(['listen', 'silent', 'enlist', 'google'])",
+     "expr": "biggest_club(['listen', 'silent', 'enlist', 'google'])",
+     "expect": "3"
+    },
+    {
+     "kind": "eval",
+     "label": "biggest_club(['ab', 'cd', 'ef'])",
+     "expr": "biggest_club(['ab', 'cd', 'ef'])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "biggest_club(['rat', 'tar', 'art', 'tra', 'car'])",
+     "expr": "biggest_club(['rat', 'tar', 'art', 'tra', 'car'])",
+     "expect": "4"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "biggest_club([])",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "biggest_club(['a'])",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "biggest_club(['ab', 'ba', 'ab'])",
+     "expect": "3",
+     "hidden": true
+    }
+   ],
+   "solution": "def biggest_club(words):\n    best = 0\n    for a in words:\n        size = 0\n        for b in words:\n            if sorted(a) == sorted(b):\n                size += 1\n        if size > best:\n            best = size\n    return best\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def biggest_club(words):\n    best = 0\n    for a in words:\n        size = 0\n        for b in words:\n            if sorted(a) == sorted(b):\n                size += 1\n        if size > best:\n            best = size\n    return best\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "biggest_club(['listen', 'silent', 'enlist', 'google'])",
+     "expr": "biggest_club(['listen', 'silent', 'enlist', 'google'])",
+     "expect": "3"
+    },
+    {
+     "kind": "eval",
+     "label": "biggest_club(['ab', 'cd', 'ef'])",
+     "expr": "biggest_club(['ab', 'cd', 'ef'])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "biggest_club(['rat', 'tar', 'art', 'tra', 'car'])",
+     "expr": "biggest_club(['rat', 'tar', 'art', 'tra', 'car'])",
+     "expect": "4"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "biggest_club([])",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "biggest_club(['a'])",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "biggest_club(['ab', 'ba', 'ab'])",
+     "expect": "3",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 600, within 11000 steps",
+     "expr": "biggest_club(*(lambda n: (['w%d' % i for i in range(n)],))(600))",
+     "expect": "6",
+     "limit": 11000
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 450, within 8500 steps",
+     "expr": "biggest_club(*(lambda n: (['w%d' % i for i in range(n)],))(450))",
+     "expect": "6",
+     "limit": 8500
+    }
+   ],
+   "solution": "def biggest_club(words):\n    groups = {}\n    for w in words:\n        key = ''.join(sorted(w))\n        groups[key] = groups.get(key, 0) + 1\n    return max(groups.values()) if groups else 0\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "O(n²)",
+    "best": "O(n)",
+    "pattern": "hash-map"
+   }
+  }
+ ]
+}

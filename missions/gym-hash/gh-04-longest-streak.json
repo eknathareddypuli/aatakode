@@ -1,0 +1,205 @@
+{
+ "id": "gh-04-longest-streak",
+ "region": "gym-hash",
+ "order": 4,
+ "title": "Festival Streak",
+ "story": "Lamps were lit on certain festival days, listed in any order. What is the longest run of back-to-back days?",
+ "goal": "Write longest_streak(days): the length of the longest run of consecutive integers that appear in the list (order does not matter, repeats allowed). Empty list gives 0.",
+ "type": "ladder",
+ "starter": "def longest_streak(days):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "longest_streak([100, 4, 200, 1, 3, 2])",
+   "expr": "longest_streak([100, 4, 200, 1, 3, 2])",
+   "expect": "4"
+  },
+  {
+   "kind": "eval",
+   "label": "longest_streak([5, 5, 5])",
+   "expr": "longest_streak([5, 5, 5])",
+   "expect": "1"
+  },
+  {
+   "kind": "eval",
+   "label": "longest_streak([10, 12, 14])",
+   "expr": "longest_streak([10, 12, 14])",
+   "expect": "1"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "longest_streak([])",
+   "expect": "0",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "longest_streak([1, 2, 3, 4, 5, 6])",
+   "expect": "6",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "longest_streak([9, 1, 4, 7, 3, 8, 2, 6, 5])",
+   "expect": "9",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "A run only needs to be counted from its first day: the day whose predecessor is missing.",
+  "Put the days in a set so 'is d + 1 here?' is instant.",
+  "s = set(days)\nbest = 0\nfor d in s:\n    if d - 1 not in s:\n        run = 1\n        while d + run in s:\n            run += 1\n        best = max(best, run)\nreturn best"
+ ],
+ "socratic": [
+  "From which day would counting a run be wasted work?",
+  "How could you tell a day starts a run?",
+  "How many times is each day touched if you only count from run starts?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "hash-map"
+ ],
+ "requires": [
+  "gh-03-anagram-club"
+ ],
+ "solution": "def longest_streak(days):\n    s = set(days)\n    best = 0\n    for d in s:\n        if d - 1 not in s:\n            run = 1\n            while d + run in s:\n                run += 1\n            best = max(best, run)\n    return best\n",
+ "pattern": "hash-map",
+ "why": "Starting a count only at run beginnings means every day is visited a constant number of times. The set makes each 'is the next day present?' check instant.",
+ "spot": "Find the longest sequence of consecutive numbers hiding in an unsorted list.",
+ "coach": {
+  "fn": "longest_streak",
+  "gen": "(list(range(n)),)",
+  "sizes": [
+   20,
+   40,
+   80,
+   160
+  ],
+  "brute": "O(n³)",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def longest_streak(days):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "longest_streak([100, 4, 200, 1, 3, 2])",
+     "expr": "longest_streak([100, 4, 200, 1, 3, 2])",
+     "expect": "4"
+    },
+    {
+     "kind": "eval",
+     "label": "longest_streak([5, 5, 5])",
+     "expr": "longest_streak([5, 5, 5])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "longest_streak([10, 12, 14])",
+     "expr": "longest_streak([10, 12, 14])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "longest_streak([])",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "longest_streak([1, 2, 3, 4, 5, 6])",
+     "expect": "6",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "longest_streak([9, 1, 4, 7, 3, 8, 2, 6, 5])",
+     "expect": "9",
+     "hidden": true
+    }
+   ],
+   "solution": "def longest_streak(days):\n    best = 0\n    for d in days:\n        run = 1\n        while True:\n            found = False\n            for x in days:\n                if x == d + run:\n                    found = True\n            if not found:\n                break\n            run += 1\n        if run > best:\n            best = run\n    return best\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def longest_streak(days):\n    best = 0\n    for d in days:\n        run = 1\n        while True:\n            found = False\n            for x in days:\n                if x == d + run:\n                    found = True\n            if not found:\n                break\n            run += 1\n        if run > best:\n            best = run\n    return best\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "longest_streak([100, 4, 200, 1, 3, 2])",
+     "expr": "longest_streak([100, 4, 200, 1, 3, 2])",
+     "expect": "4"
+    },
+    {
+     "kind": "eval",
+     "label": "longest_streak([5, 5, 5])",
+     "expr": "longest_streak([5, 5, 5])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "longest_streak([10, 12, 14])",
+     "expr": "longest_streak([10, 12, 14])",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "longest_streak([])",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "longest_streak([1, 2, 3, 4, 5, 6])",
+     "expect": "6",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "longest_streak([9, 1, 4, 7, 3, 8, 2, 6, 5])",
+     "expect": "9",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 300, within 7500 steps",
+     "expr": "longest_streak(*(lambda n: (list(range(n)),))(300))",
+     "expect": "300",
+     "limit": 7500
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 225, within 5500 steps",
+     "expr": "longest_streak(*(lambda n: (list(range(n)),))(225))",
+     "expect": "225",
+     "limit": 5500
+    }
+   ],
+   "solution": "def longest_streak(days):\n    s = set(days)\n    best = 0\n    for d in s:\n        if d - 1 not in s:\n            run = 1\n            while d + run in s:\n                run += 1\n            best = max(best, run)\n    return best\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "O(n³)",
+    "best": "O(n)",
+    "pattern": "hash-map"
+   }
+  }
+ ]
+}

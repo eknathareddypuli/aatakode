@@ -1,0 +1,205 @@
+{
+ "id": "gh-02-count-pairs",
+ "region": "gym-hash",
+ "order": 2,
+ "title": "Matching Pairs",
+ "story": "Two stall owners can team up when their prices add up to exactly the festival budget. How many teams are possible?",
+ "goal": "Write count_pairs(prices, budget): count the pairs of positions i < j where prices[i] + prices[j] == budget.",
+ "type": "ladder",
+ "starter": "def count_pairs(prices, budget):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "count_pairs([1, 5, 3, 3, 7], 6)",
+   "expr": "count_pairs([1, 5, 3, 3, 7], 6)",
+   "expect": "2"
+  },
+  {
+   "kind": "eval",
+   "label": "count_pairs([2, 2, 2], 4)",
+   "expr": "count_pairs([2, 2, 2], 4)",
+   "expect": "3"
+  },
+  {
+   "kind": "eval",
+   "label": "count_pairs([1, 2, 3], 10)",
+   "expr": "count_pairs([1, 2, 3], 10)",
+   "expect": "0"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "count_pairs([], 5)",
+   "expect": "0",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "count_pairs([3, 3, 3, 3], 6)",
+   "expect": "6",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "count_pairs([0, 5, -5, 5], 0)",
+   "expect": "2",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "Each item needs a partner worth budget - item. Do you have to search for it every time?",
+  "Keep a dictionary of how many times each value has appeared so far.",
+  "seen = {}\ntotal = 0\nfor p in prices:\n    total += seen.get(budget - p, 0)\n    seen[p] = seen.get(p, 0) + 1\nreturn total"
+ ],
+ "socratic": [
+  "For one price, what exact value would its partner have?",
+  "How could you find out how many of those you have already passed, without looping?",
+  "What should you do with the current price after counting?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "hash-map"
+ ],
+ "requires": [
+  "gh-01-first-repeat"
+ ],
+ "solution": "def count_pairs(prices, budget):\n    seen = {}\n    total = 0\n    for p in prices:\n        total += seen.get(budget - p, 0)\n        seen[p] = seen.get(p, 0) + 1\n    return total\n",
+ "pattern": "hash-map",
+ "why": "A dictionary of counts answers 'how many partners did I already pass?' instantly. Counting before adding the current price keeps i < j and stops a price pairing with itself.",
+ "spot": "Count how many pairs of numbers in a list add up to a target.",
+ "coach": {
+  "fn": "count_pairs",
+  "gen": "(list(range(n)), n)",
+  "sizes": [
+   100,
+   200,
+   400,
+   800
+  ],
+  "brute": "O(n²)",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def count_pairs(prices, budget):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "count_pairs([1, 5, 3, 3, 7], 6)",
+     "expr": "count_pairs([1, 5, 3, 3, 7], 6)",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "count_pairs([2, 2, 2], 4)",
+     "expr": "count_pairs([2, 2, 2], 4)",
+     "expect": "3"
+    },
+    {
+     "kind": "eval",
+     "label": "count_pairs([1, 2, 3], 10)",
+     "expr": "count_pairs([1, 2, 3], 10)",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "count_pairs([], 5)",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "count_pairs([3, 3, 3, 3], 6)",
+     "expect": "6",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "count_pairs([0, 5, -5, 5], 0)",
+     "expect": "2",
+     "hidden": true
+    }
+   ],
+   "solution": "def count_pairs(prices, budget):\n    total = 0\n    for i in range(len(prices)):\n        for j in range(i + 1, len(prices)):\n            if prices[i] + prices[j] == budget:\n                total += 1\n    return total\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def count_pairs(prices, budget):\n    total = 0\n    for i in range(len(prices)):\n        for j in range(i + 1, len(prices)):\n            if prices[i] + prices[j] == budget:\n                total += 1\n    return total\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "count_pairs([1, 5, 3, 3, 7], 6)",
+     "expr": "count_pairs([1, 5, 3, 3, 7], 6)",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "count_pairs([2, 2, 2], 4)",
+     "expr": "count_pairs([2, 2, 2], 4)",
+     "expect": "3"
+    },
+    {
+     "kind": "eval",
+     "label": "count_pairs([1, 2, 3], 10)",
+     "expr": "count_pairs([1, 2, 3], 10)",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "count_pairs([], 5)",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "count_pairs([3, 3, 3, 3], 6)",
+     "expect": "6",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "count_pairs([0, 5, -5, 5], 0)",
+     "expect": "2",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 1200, within 22000 steps",
+     "expr": "count_pairs(*(lambda n: (list(range(n)), n))(1200))",
+     "expect": "599",
+     "limit": 22000
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 900, within 16500 steps",
+     "expr": "count_pairs(*(lambda n: (list(range(n)), n))(900))",
+     "expect": "449",
+     "limit": 16500
+    }
+   ],
+   "solution": "def count_pairs(prices, budget):\n    seen = {}\n    total = 0\n    for p in prices:\n        total += seen.get(budget - p, 0)\n        seen[p] = seen.get(p, 0) + 1\n    return total\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "O(n²)",
+    "best": "O(n)",
+    "pattern": "hash-map"
+   }
+  }
+ ]
+}

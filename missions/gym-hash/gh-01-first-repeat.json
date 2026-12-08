@@ -1,0 +1,203 @@
+{
+ "id": "gh-01-first-repeat",
+ "region": "gym-hash",
+ "order": 1,
+ "title": "The Repeat Stamp",
+ "story": "The market clerk stamps each stall token as it arrives. One token turns up twice, and the clerk wants the first one to repeat.",
+ "goal": "Write first_repeat(tokens): return the first value that has already appeared earlier in the list, or None if every value is new.",
+ "type": "ladder",
+ "starter": "def first_repeat(tokens):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "first_repeat([4, 7, 1, 7, 4])",
+   "expr": "first_repeat([4, 7, 1, 7, 4])",
+   "expect": "7"
+  },
+  {
+   "kind": "eval",
+   "label": "first_repeat([1, 2, 3])",
+   "expr": "first_repeat([1, 2, 3])",
+   "expect": "None"
+  },
+  {
+   "kind": "eval",
+   "label": "first_repeat(['a', 'b', 'a'])",
+   "expr": "first_repeat(['a', 'b', 'a'])",
+   "expect": "'a'"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "first_repeat([])",
+   "expect": "None",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "first_repeat([5, 5])",
+   "expect": "5",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "first_repeat([9, 8, 7, 8, 9, 7])",
+   "expect": "8",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "For every item you need to know: have I seen this before? Checking the whole list each time is slow.",
+  "A set remembers what you have seen and answers 'is it in there?' in one step.",
+  "seen = set()\nfor t in tokens:\n    if t in seen:\n        return t\n    seen.add(t)\nreturn None"
+ ],
+ "socratic": [
+  "What does your code do for the 1000th item?",
+  "How many items does it re-read to answer that?",
+  "What could you store as you walk so you never re-read?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "hash-map"
+ ],
+ "requires": [],
+ "solution": "def first_repeat(tokens):\n    seen = set()\n    for t in tokens:\n        if t in seen:\n            return t\n        seen.add(t)\n    return None\n",
+ "pattern": "hash-map",
+ "why": "Looking something up in a set is a single step, so one pass is enough. The brute force re-reads earlier items for every new one, which is why it slows down fast as the list grows.",
+ "spot": "Return the first item in a list that has already been seen before.",
+ "coach": {
+  "fn": "first_repeat",
+  "gen": "(list(range(n)) + [n - 1],)",
+  "sizes": [
+   100,
+   200,
+   400,
+   800
+  ],
+  "brute": "O(n²)",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def first_repeat(tokens):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "first_repeat([4, 7, 1, 7, 4])",
+     "expr": "first_repeat([4, 7, 1, 7, 4])",
+     "expect": "7"
+    },
+    {
+     "kind": "eval",
+     "label": "first_repeat([1, 2, 3])",
+     "expr": "first_repeat([1, 2, 3])",
+     "expect": "None"
+    },
+    {
+     "kind": "eval",
+     "label": "first_repeat(['a', 'b', 'a'])",
+     "expr": "first_repeat(['a', 'b', 'a'])",
+     "expect": "'a'"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "first_repeat([])",
+     "expect": "None",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "first_repeat([5, 5])",
+     "expect": "5",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "first_repeat([9, 8, 7, 8, 9, 7])",
+     "expect": "8",
+     "hidden": true
+    }
+   ],
+   "solution": "def first_repeat(tokens):\n    for i in range(len(tokens)):\n        for j in range(i):\n            if tokens[j] == tokens[i]:\n                return tokens[i]\n    return None\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def first_repeat(tokens):\n    for i in range(len(tokens)):\n        for j in range(i):\n            if tokens[j] == tokens[i]:\n                return tokens[i]\n    return None\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "first_repeat([4, 7, 1, 7, 4])",
+     "expr": "first_repeat([4, 7, 1, 7, 4])",
+     "expect": "7"
+    },
+    {
+     "kind": "eval",
+     "label": "first_repeat([1, 2, 3])",
+     "expr": "first_repeat([1, 2, 3])",
+     "expect": "None"
+    },
+    {
+     "kind": "eval",
+     "label": "first_repeat(['a', 'b', 'a'])",
+     "expr": "first_repeat(['a', 'b', 'a'])",
+     "expect": "'a'"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "first_repeat([])",
+     "expect": "None",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "first_repeat([5, 5])",
+     "expect": "5",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "first_repeat([9, 8, 7, 8, 9, 7])",
+     "expect": "8",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 1500, within 27500 steps",
+     "expr": "first_repeat(*(lambda n: (list(range(n)) + [n - 1],))(1500))",
+     "expect": "1499",
+     "limit": 27500
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 1125, within 20500 steps",
+     "expr": "first_repeat(*(lambda n: (list(range(n)) + [n - 1],))(1125))",
+     "expect": "1124",
+     "limit": 20500
+    }
+   ],
+   "solution": "def first_repeat(tokens):\n    seen = set()\n    for t in tokens:\n        if t in seen:\n            return t\n        seen.add(t)\n    return None\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "O(n²)",
+    "best": "O(n)",
+    "pattern": "hash-map"
+   }
+  }
+ ]
+}
