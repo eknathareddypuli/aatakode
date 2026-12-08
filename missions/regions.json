@@ -94,6 +94,16 @@
       "id": "rust",
       "title": "Rust Reef",
       "blurb": "Learn Rust: ownership, borrowing and the compiler that has your back."
+    },
+    {
+      "id": "gym",
+      "title": "Interview Gym",
+      "blurb": "Learn the patterns behind interview problems: brute force first, then faster, then explain why."
+    },
+    {
+      "id": "automation",
+      "title": "Python for Data & Automation",
+      "blurb": "Files, CSV, JSON, dates and small scripts that save real time."
     }
   ],
   "regions": [
@@ -777,6 +787,114 @@
       "icon": "🏙️",
       "place": "The Control Room",
       "story": "The city sends you problems: a jam, a power cut, a leak. Each fix you write plays out on the city map."
+    },
+    {
+      "id": "gym-hash",
+      "track": "gym",
+      "title": "Hashing",
+      "blurb": "Dictionaries and sets turn slow searches into instant lookups.",
+      "icon": "🗂️",
+      "place": "The Ledger Hall",
+      "story": "Every ladder has three rungs: make it work, make it fast, then explain why it is fast."
+    },
+    {
+      "id": "gym-two",
+      "track": "gym",
+      "title": "Two Pointers",
+      "blurb": "Walk from both ends, or with two fingers, and never repeat work.",
+      "icon": "👉👈",
+      "place": "The Rope Bridge",
+      "story": "Every ladder has three rungs: make it work, make it fast, then explain why it is fast."
+    },
+    {
+      "id": "gym-window",
+      "track": "gym",
+      "title": "Sliding Window",
+      "blurb": "Slide a window along the data and update it instead of recounting.",
+      "icon": "🪟",
+      "place": "The Window Walk",
+      "story": "Every ladder has three rungs: make it work, make it fast, then explain why it is fast."
+    },
+    {
+      "id": "gym-stack",
+      "track": "gym",
+      "title": "Stack",
+      "blurb": "Last in, first out: the shape of nesting, undo and 'next bigger'.",
+      "icon": "🥞",
+      "place": "The Plate Pile",
+      "story": "Every ladder has three rungs: make it work, make it fast, then explain why it is fast."
+    },
+    {
+      "id": "gym-bsearch",
+      "track": "gym",
+      "title": "Binary Search",
+      "blurb": "Halve the search each step, on lists and on answers.",
+      "icon": "🔎",
+      "place": "The Sorted Shelf",
+      "story": "Every ladder has three rungs: make it work, make it fast, then explain why it is fast."
+    },
+    {
+      "id": "gym-graph",
+      "track": "gym",
+      "title": "Graph Search",
+      "blurb": "Explore mazes, networks and groups once each with BFS and DFS.",
+      "icon": "🕸️",
+      "place": "The Road Map",
+      "story": "Every ladder has three rungs: make it work, make it fast, then explain why it is fast."
+    },
+    {
+      "id": "gym-dp",
+      "track": "gym",
+      "title": "Dynamic Programming",
+      "blurb": "Solve each small question once and reuse the answer.",
+      "icon": "🧩",
+      "place": "The Memory Cellar",
+      "story": "Every ladder has three rungs: make it work, make it fast, then explain why it is fast."
+    },
+    {
+      "id": "gym-greedy",
+      "track": "gym",
+      "title": "Greedy",
+      "blurb": "Make the best local choice and prove it is enough.",
+      "icon": "🎯",
+      "place": "The Quick-Choice Market",
+      "story": "Every ladder has three rungs: make it work, make it fast, then explain why it is fast."
+    },
+    {
+      "id": "py-data",
+      "track": "automation",
+      "title": "Data & Automation Toolbox",
+      "blurb": "CSV, JSON, dates, regex, collections and file names: the scripts people actually write.",
+      "icon": "🧰",
+      "place": "The Automation Workshop",
+      "story": "Real jobs rarely start with a clean list. They start with a messy file."
+    },
+    {
+      "id": "sql-practice",
+      "track": "sql",
+      "title": "SQL Practice Lab",
+      "blurb": "CASE, COALESCE, dates, self joins, paging and subqueries.",
+      "icon": "🧪",
+      "place": "The Query Lab",
+      "story": "Extra practice on the queries that come up again and again."
+    },
+    {
+      "id": "git-teamwork",
+      "track": "git",
+      "title": "Git for Teams",
+      "blurb": "Topic branches, catching up with main, stashing, pruning and tagging.",
+      "icon": "🤝",
+      "place": "The Review Bridge",
+      "story": "How a team keeps one history tidy."
+    },
+    {
+      "id": "cli-power",
+      "track": "shell",
+      "title": "Command-Line Power Tools",
+      "blurb": "Arguments, loops, case and arithmetic in small scripts.",
+      "icon": "⚡",
+      "place": "The Power Station",
+      "story": "Small scripts that save big chunks of time."
     }
   ]
 }

@@ -1,0 +1,203 @@
+{
+ "id": "gd-01-stride-ways",
+ "region": "gym-dp",
+ "order": 1,
+ "title": "Ways Up the Temple Steps",
+ "story": "The temple has n steps. You may climb 1, 2 or 3 steps at a time. In how many different ways can you reach the top?",
+ "goal": "Write ways_up(n): the number of ordered ways to climb n steps using strides of 1, 2 or 3. ways_up(0) is 1.",
+ "type": "ladder",
+ "starter": "def ways_up(n):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "ways_up(0)",
+   "expr": "ways_up(0)",
+   "expect": "1"
+  },
+  {
+   "kind": "eval",
+   "label": "ways_up(3)",
+   "expr": "ways_up(3)",
+   "expect": "4"
+  },
+  {
+   "kind": "eval",
+   "label": "ways_up(5)",
+   "expr": "ways_up(5)",
+   "expect": "13"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "ways_up(1)",
+   "expect": "1",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "ways_up(2)",
+   "expect": "2",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "ways_up(10)",
+   "expect": "274",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "The ways to reach step i are the ways to reach i-1, i-2 and i-3 added together.",
+  "Many sub-answers repeat. Store them in a list as you go.",
+  "ways = [0] * (n + 1)\nways[0] = 1\nfor i in range(1, n + 1):\n    for stride in (1, 2, 3):\n        if i - stride >= 0:\n            ways[i] += ways[i - stride]\nreturn ways[n]"
+ ],
+ "socratic": [
+  "What is the last stride before reaching step i?",
+  "How many of the same sub-problems does plain recursion solve again and again?",
+  "Where could you keep an answer so you only compute it once?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "dynamic-programming"
+ ],
+ "requires": [],
+ "solution": "def ways_up(n):\n    ways = [0] * (n + 1)\n    ways[0] = 1\n    for i in range(1, n + 1):\n        for stride in (1, 2, 3):\n            if i - stride >= 0:\n                ways[i] += ways[i - stride]\n    return ways[n]\n",
+ "pattern": "dynamic-programming",
+ "why": "The answer for step i is built from three smaller answers. Saving each in a list means every step is solved once, instead of re-solving the same steps exponentially often.",
+ "spot": "Count the ways to reach a target using steps of fixed sizes.",
+ "coach": {
+  "fn": "ways_up",
+  "gen": "(n,)",
+  "sizes": [
+   6,
+   8,
+   10,
+   12
+  ],
+  "brute": "exponential",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def ways_up(n):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "ways_up(0)",
+     "expr": "ways_up(0)",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "ways_up(3)",
+     "expr": "ways_up(3)",
+     "expect": "4"
+    },
+    {
+     "kind": "eval",
+     "label": "ways_up(5)",
+     "expr": "ways_up(5)",
+     "expect": "13"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "ways_up(1)",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "ways_up(2)",
+     "expect": "2",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "ways_up(10)",
+     "expect": "274",
+     "hidden": true
+    }
+   ],
+   "solution": "def ways_up(n):\n    if n < 0:\n        return 0\n    if n == 0:\n        return 1\n    return ways_up(n - 1) + ways_up(n - 2) + ways_up(n - 3)\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def ways_up(n):\n    if n < 0:\n        return 0\n    if n == 0:\n        return 1\n    return ways_up(n - 1) + ways_up(n - 2) + ways_up(n - 3)\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "ways_up(0)",
+     "expr": "ways_up(0)",
+     "expect": "1"
+    },
+    {
+     "kind": "eval",
+     "label": "ways_up(3)",
+     "expr": "ways_up(3)",
+     "expect": "4"
+    },
+    {
+     "kind": "eval",
+     "label": "ways_up(5)",
+     "expr": "ways_up(5)",
+     "expect": "13"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "ways_up(1)",
+     "expect": "1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "ways_up(2)",
+     "expect": "2",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "ways_up(10)",
+     "expect": "274",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 25, within 2000 steps",
+     "expr": "ways_up(*(lambda n: (n,))(25))",
+     "expect": "2555757",
+     "limit": 2000
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 18, within 1500 steps",
+     "expr": "ways_up(*(lambda n: (n,))(18))",
+     "expect": "35890",
+     "limit": 1500
+    }
+   ],
+   "solution": "def ways_up(n):\n    ways = [0] * (n + 1)\n    ways[0] = 1\n    for i in range(1, n + 1):\n        for stride in (1, 2, 3):\n            if i - stride >= 0:\n                ways[i] += ways[i - stride]\n    return ways[n]\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "exponential",
+    "best": "O(n)",
+    "pattern": "dynamic-programming"
+   }
+  }
+ ]
+}
