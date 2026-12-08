@@ -1,0 +1,54 @@
+{
+  "id": "cr-05-goerr",
+  "region": "code-review",
+  "order": 5,
+  "title": "Ignoring the error",
+  "story": "A teammate sent you a pull request. You are the reviewer: find the risky line, then write the comment that helps most.",
+  "goal": "Click the line that worries you, then choose the best review comment.",
+  "type": "review",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "review-flag",
+      "label": "Flag the right line"
+    },
+    {
+      "kind": "review-comment",
+      "label": "Choose the most useful comment"
+    }
+  ],
+  "lang": "go",
+  "code": "func read(path string) []byte {\n\tf, _ := os.Open(path)\n\tdefer f.Close()\n\tdata, _ := io.ReadAll(f)\n\treturn data\n}",
+  "flag": [
+    2
+  ],
+  "options": [
+    "Check the error from os.Open. If it fails f is nil and the next lines will panic.",
+    "Rename f to file.",
+    "Move defer to the end of the function.",
+    "Return a string instead of bytes."
+  ],
+  "answer": 0,
+  "solution": "Line 2: Check the error from os.Open. If it fails f is nil and the next lines will panic.",
+  "why": "The blank identifier throws the error away. Go expects you to look at every error.",
+  "hints": [
+    "Read the code as if you will be on call when it breaks. Which line could hurt someone?",
+    "Think about what happens with bad input, an empty value or a second call.",
+    "Look at line 2."
+  ],
+  "socratic": [
+    "What is this code meant to do?",
+    "What is the worst input it could receive?",
+    "A good comment names the problem and the fix. Which option does both?"
+  ],
+  "explain": "In one sentence: what makes a review comment useful?",
+  "xp": 20,
+  "skills": [
+    "code review",
+    "go-basics"
+  ],
+  "requires": [
+    "cr-04-log"
+  ],
+  "learn": "try-except"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "cr-01-injection",
+  "region": "code-review",
+  "order": 1,
+  "title": "The query builder",
+  "story": "A teammate sent you a pull request. You are the reviewer: find the risky line, then write the comment that helps most.",
+  "goal": "Click the line that worries you, then choose the best review comment.",
+  "type": "review",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "review-flag",
+      "label": "Flag the right line"
+    },
+    {
+      "kind": "review-comment",
+      "label": "Choose the most useful comment"
+    }
+  ],
+  "lang": "python",
+  "code": "def find_user(db, name):\n    q = f\"SELECT * FROM users WHERE name = '{name}'\"\n    return db.execute(q).fetchall()",
+  "flag": [
+    2
+  ],
+  "options": [
+    "Use a parameterised query so the name can never change the SQL.",
+    "Rename q to query.",
+    "Add a docstring.",
+    "Use double quotes inside the f-string."
+  ],
+  "answer": 0,
+  "solution": "Line 2: Use a parameterised query so the name can never change the SQL.",
+  "why": "Putting user text straight into SQL lets an attacker rewrite the query. Placeholders keep data and code apart.",
+  "hints": [
+    "Read the code as if you will be on call when it breaks. Which line could hurt someone?",
+    "Think about what happens with bad input, an empty value or a second call.",
+    "Look at line 2."
+  ],
+  "socratic": [
+    "What is this code meant to do?",
+    "What is the worst input it could receive?",
+    "A good comment names the problem and the fix. Which option does both?"
+  ],
+  "explain": "In one sentence: what makes a review comment useful?",
+  "xp": 20,
+  "skills": [
+    "code review",
+    "python"
+  ],
+  "requires": [],
+  "learn": "str-format"
+}

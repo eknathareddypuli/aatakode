@@ -1,0 +1,65 @@
+{
+  "id": "cap-cli-03",
+  "region": "cap-cli",
+  "order": 3,
+  "title": "Step 3: Run the Tool",
+  "story": "Now join the pieces.",
+  "goal": "Write run(todo, line): 'add <text>' -> 'added N'; 'list' -> one 'N [ ] text' line per task ('x' when done), or 'nothing to do'; 'done N' -> 'ok' or 'no such task'; anything else -> 'unknown command'.",
+  "type": "write-code",
+  "starter": "def parse(line):\n    parts = line.strip().split()\n    if not parts:\n        return (\"\", [])\n    return (parts[0].lower(), parts[1:])\n\nclass Todo:\n    def __init__(self):\n        self.items = []\n\n    def add(self, text):\n        self.items.append([text, False])\n        return len(self.items)\n\n    def done(self, n):\n        if 1 <= n <= len(self.items):\n            self.items[n - 1][1] = True\n            return True\n        return False\n\ndef run(todo, line):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "add",
+      "expr": "run(Todo(), 'add buy milk')",
+      "expect": "'added 1'"
+    },
+    {
+      "kind": "eval",
+      "label": "list empty",
+      "expr": "run(Todo(), 'list')",
+      "expect": "'nothing to do'"
+    },
+    {
+      "kind": "eval",
+      "label": "list shows tasks",
+      "expr": "(lambda t: [run(t, 'add a'), run(t, 'add b'), run(t, 'done 1'), run(t, 'list')][3])(Todo())",
+      "expect": "'1 [x] a\\n2 [ ] b'"
+    },
+    {
+      "kind": "eval",
+      "label": "unknown",
+      "expr": "run(Todo(), 'dance')",
+      "expect": "'unknown command'"
+    },
+    {
+      "kind": "eval",
+      "label": "done missing hidden",
+      "expr": "run(Todo(), 'done 9')",
+      "expect": "'no such task'",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Use parse() to split the line, then choose by the command.",
+    "For list, build one string per task with % formatting and join them with a newline.",
+    "def parse(line):\n    parts = line.strip().split()\n    if not parts:\n        return (\"\", [])\n    return (parts[0].lower(), parts[1:])\n\nclass Todo:\n    def __init__(self):\n        self.items = []\n\n    def add(self, text):\n        self.items.append([text, False])\n        return len(self.items)\n\n    def done(self, n):\n        if 1 <= n <= len(self.items):\n            self.items[n - 1][1] = True\n            return True\n        return False\n\ndef run(todo, line):\n    cmd, args = parse(line)\n    if cmd == \"add\" and args:\n        return \"added %d\" % todo.add(\" \".join(args))\n    if cmd == \"list\":\n        rows = [\"%d [%s] %s\" % (i + 1, \"x\" if d else \" \", t) for i, (t, d) in enumerate(todo.items)]\n        return \"\\n\".join(rows) if rows else \"nothing to do\"\n    if cmd == \"done\" and args and args[0].isdigit():\n        return \"ok\" if todo.done(int(args[0])) else \"no such task\"\n    return \"unknown command\"\n"
+  ],
+  "socratic": [
+    "What should this new piece take in, and give back?",
+    "Which earlier piece can you reuse?",
+    "Compare your output with the goal. What differs?"
+  ],
+  "explain": "In one sentence: how does this checkpoint build on the last one?",
+  "xp": 35,
+  "skills": [
+    "project",
+    "functions"
+  ],
+  "requires": [
+    "cap-cli-02"
+  ],
+  "solution": "def parse(line):\n    parts = line.strip().split()\n    if not parts:\n        return (\"\", [])\n    return (parts[0].lower(), parts[1:])\n\nclass Todo:\n    def __init__(self):\n        self.items = []\n\n    def add(self, text):\n        self.items.append([text, False])\n        return len(self.items)\n\n    def done(self, n):\n        if 1 <= n <= len(self.items):\n            self.items[n - 1][1] = True\n            return True\n        return False\n\ndef run(todo, line):\n    cmd, args = parse(line)\n    if cmd == \"add\" and args:\n        return \"added %d\" % todo.add(\" \".join(args))\n    if cmd == \"list\":\n        rows = [\"%d [%s] %s\" % (i + 1, \"x\" if d else \" \", t) for i, (t, d) in enumerate(todo.items)]\n        return \"\\n\".join(rows) if rows else \"nothing to do\"\n    if cmd == \"done\" and args and args[0].isdigit():\n        return \"ok\" if todo.done(int(args[0])) else \"no such task\"\n    return \"unknown command\"\n",
+  "project_step": true,
+  "project": true
+}

@@ -1,0 +1,58 @@
+{
+  "id": "cap-cli-01",
+  "region": "cap-cli",
+  "order": 1,
+  "title": "Step 1: Read a Command",
+  "story": "Every tool starts by understanding a line of text.",
+  "goal": "Write parse(line) returning (command, args): the command in lower case, args as a list. An empty line gives ('', []).",
+  "type": "write-code",
+  "starter": "def parse(line):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "ADD buy milk",
+      "expr": "parse('ADD buy milk')",
+      "expect": "('add', ['buy', 'milk'])"
+    },
+    {
+      "kind": "eval",
+      "label": "empty line",
+      "expr": "parse('   ')",
+      "expect": "('', [])"
+    },
+    {
+      "kind": "eval",
+      "label": "list has no args",
+      "expr": "parse('list')",
+      "expect": "('list', [])"
+    },
+    {
+      "kind": "eval",
+      "label": "extra spaces hidden",
+      "expr": "parse('  done   2 ')",
+      "expect": "('done', ['2'])",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "split() with no argument splits on any spaces and drops the empty pieces.",
+    "Take the first piece as the command and the rest as args.",
+    "def parse(line):\n    parts = line.strip().split()\n    if not parts:\n        return (\"\", [])\n    return (parts[0].lower(), parts[1:])\n"
+  ],
+  "socratic": [
+    "What should this new piece take in, and give back?",
+    "Which earlier piece can you reuse?",
+    "Compare your output with the goal. What differs?"
+  ],
+  "explain": "In one sentence: how does this checkpoint build on the last one?",
+  "xp": 35,
+  "skills": [
+    "project",
+    "functions"
+  ],
+  "requires": [
+    "proj-kv-06"
+  ],
+  "solution": "def parse(line):\n    parts = line.strip().split()\n    if not parts:\n        return (\"\", [])\n    return (parts[0].lower(), parts[1:])\n",
+  "project_step": true
+}
