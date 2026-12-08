@@ -1,0 +1,59 @@
+{
+  "id": "cap-api-03",
+  "region": "cap-api",
+  "order": 3,
+  "title": "Step 3: Speak JSON",
+  "story": "Real APIs answer in JSON.",
+  "goal": "Write respond(router, method, path): call handle and return 'STATUS BODY' where BODY is json.dumps(body, sort_keys=True) for dicts and lists, or {\"message\": text} for plain strings.",
+  "type": "write-code",
+  "starter": "def match(pattern, path):\n    p = pattern.strip(\"/\").split(\"/\")\n    q = path.strip(\"/\").split(\"/\")\n    if len(p) != len(q):\n        return None\n    params = {}\n    for a, b in zip(p, q):\n        if a.startswith(\"<\") and a.endswith(\">\"):\n            params[a[1:-1]] = b\n        elif a != b:\n            return None\n    return params\n\nclass Router:\n    def __init__(self):\n        self.routes = []\n\n    def route(self, method, pattern, fn):\n        self.routes.append((method, pattern, fn))\n\n    def handle(self, method, path):\n        seen = False\n        for m, pattern, fn in self.routes:\n            params = match(pattern, path)\n            if params is None:\n                continue\n            seen = True\n            if m == method:\n                return (200, fn(**params))\n        return (405, \"method not allowed\") if seen else (404, \"not found\")\n\nimport json\n\ndef respond(router, method, path):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "dict body",
+      "expr": "(lambda r: [r.route('GET', '/u/<id>', lambda id: {'id': id}), respond(r, 'GET', '/u/4')][1])(Router())",
+      "expect": "'200 {\"id\": \"4\"}'"
+    },
+    {
+      "kind": "eval",
+      "label": "not found",
+      "expr": "respond(Router(), 'GET', '/x')",
+      "expect": "'404 {\"message\": \"not found\"}'"
+    },
+    {
+      "kind": "eval",
+      "label": "list body",
+      "expr": "(lambda r: [r.route('GET', '/l', lambda: [1, 2]), respond(r, 'GET', '/l')][1])(Router())",
+      "expect": "'200 [1, 2]'"
+    },
+    {
+      "kind": "eval",
+      "label": "405 hidden",
+      "expr": "(lambda r: [r.route('GET', '/a', lambda: 1), respond(r, 'PUT', '/a')][1])(Router())",
+      "expect": "'405 {\"message\": \"method not allowed\"}'",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "json.dumps turns dicts and lists into text.",
+    "A str body is wrapped: {\"message\": body}.",
+    "def match(pattern, path):\n    p = pattern.strip(\"/\").split(\"/\")\n    q = path.strip(\"/\").split(\"/\")\n    if len(p) != len(q):\n        return None\n    params = {}\n    for a, b in zip(p, q):\n        if a.startswith(\"<\") and a.endswith(\">\"):\n            params[a[1:-1]] = b\n        elif a != b:\n            return None\n    return params\n\nclass Router:\n    def __init__(self):\n        self.routes = []\n\n    def route(self, method, pattern, fn):\n        self.routes.append((method, pattern, fn))\n\n    def handle(self, method, path):\n        seen = False\n        for m, pattern, fn in self.routes:\n            params = match(pattern, path)\n            if params is None:\n                continue\n            seen = True\n            if m == method:\n                return (200, fn(**params))\n        return (405, \"method not allowed\") if seen else (404, \"not found\")\n\nimport json\n\ndef respond(router, method, path):\n    status, body = router.handle(method, path)\n    if not isinstance(body, str):\n        body = json.dumps(body, sort_keys=True)\n    else:\n        body = json.dumps({\"message\": body})\n    return \"%d %s\" % (status, body)\n"
+  ],
+  "socratic": [
+    "What should this new piece take in, and give back?",
+    "Which earlier piece can you reuse?",
+    "Compare your output with the goal. What differs?"
+  ],
+  "explain": "In one sentence: how does this checkpoint build on the last one?",
+  "xp": 35,
+  "skills": [
+    "project",
+    "functions"
+  ],
+  "requires": [
+    "cap-api-02"
+  ],
+  "solution": "def match(pattern, path):\n    p = pattern.strip(\"/\").split(\"/\")\n    q = path.strip(\"/\").split(\"/\")\n    if len(p) != len(q):\n        return None\n    params = {}\n    for a, b in zip(p, q):\n        if a.startswith(\"<\") and a.endswith(\">\"):\n            params[a[1:-1]] = b\n        elif a != b:\n            return None\n    return params\n\nclass Router:\n    def __init__(self):\n        self.routes = []\n\n    def route(self, method, pattern, fn):\n        self.routes.append((method, pattern, fn))\n\n    def handle(self, method, path):\n        seen = False\n        for m, pattern, fn in self.routes:\n            params = match(pattern, path)\n            if params is None:\n                continue\n            seen = True\n            if m == method:\n                return (200, fn(**params))\n        return (405, \"method not allowed\") if seen else (404, \"not found\")\n\nimport json\n\ndef respond(router, method, path):\n    status, body = router.handle(method, path)\n    if not isinstance(body, str):\n        body = json.dumps(body, sort_keys=True)\n    else:\n        body = json.dumps({\"message\": body})\n    return \"%d %s\" % (status, body)\n",
+  "project_step": true,
+  "project": true
+}

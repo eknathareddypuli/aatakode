@@ -1,0 +1,58 @@
+{
+  "id": "cap-api-01",
+  "region": "cap-api",
+  "order": 1,
+  "title": "Step 1: Match a URL",
+  "story": "A route has holes like <id>.",
+  "goal": "Write match(pattern, path): return a dict of the filled holes, or None if the path does not fit. '/users/<id>' matches '/users/7' with {'id': '7'}.",
+  "type": "write-code",
+  "starter": "def match(pattern, path):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "fills a hole",
+      "expr": "match('/users/<id>', '/users/7')",
+      "expect": "{'id': '7'}"
+    },
+    {
+      "kind": "eval",
+      "label": "plain match",
+      "expr": "match('/health', '/health')",
+      "expect": "{}"
+    },
+    {
+      "kind": "eval",
+      "label": "wrong word",
+      "expr": "match('/users/<id>', '/people/7')",
+      "expect": "None"
+    },
+    {
+      "kind": "eval",
+      "label": "wrong length hidden",
+      "expr": "match('/users/<id>', '/users/7/posts')",
+      "expect": "None",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Split both strings on '/'. They must have the same number of pieces.",
+    "A piece like <id> matches anything and saves it.",
+    "def match(pattern, path):\n    p = pattern.strip(\"/\").split(\"/\")\n    q = path.strip(\"/\").split(\"/\")\n    if len(p) != len(q):\n        return None\n    params = {}\n    for a, b in zip(p, q):\n        if a.startswith(\"<\") and a.endswith(\">\"):\n            params[a[1:-1]] = b\n        elif a != b:\n            return None\n    return params\n"
+  ],
+  "socratic": [
+    "What should this new piece take in, and give back?",
+    "Which earlier piece can you reuse?",
+    "Compare your output with the goal. What differs?"
+  ],
+  "explain": "In one sentence: how does this checkpoint build on the last one?",
+  "xp": 35,
+  "skills": [
+    "project",
+    "functions"
+  ],
+  "requires": [
+    "cap-cli-03"
+  ],
+  "solution": "def match(pattern, path):\n    p = pattern.strip(\"/\").split(\"/\")\n    q = path.strip(\"/\").split(\"/\")\n    if len(p) != len(q):\n        return None\n    params = {}\n    for a, b in zip(p, q):\n        if a.startswith(\"<\") and a.endswith(\">\"):\n            params[a[1:-1]] = b\n        elif a != b:\n            return None\n    return params\n",
+  "project_step": true
+}

@@ -1,0 +1,59 @@
+{
+  "id": "cap-web-03",
+  "region": "cap-web",
+  "order": 3,
+  "title": "Step 3: Fill a Template",
+  "story": "Templates keep layout and data apart.",
+  "goal": "Write render(template, data): replace each {{key}} with the escaped value from data; any {{key}} left without data becomes an empty string.",
+  "type": "write-code",
+  "starter": "def esc(s):\n    return str(s).replace(\"&\", \"&amp;\").replace(\"<\", \"&lt;\").replace(\">\", \"&gt;\").replace('\"', \"&quot;\")\n\ndef page(title, items):\n    lis = \"\".join(\"<li>%s</li>\" % esc(i) for i in items)\n    return \"<h1>%s</h1><ul>%s</ul>\" % (esc(title), lis)\n\ndef render(template, data):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "fills",
+      "expr": "render('Hi {{name}}!', {'name': 'Eka'})",
+      "expect": "'Hi Eka!'"
+    },
+    {
+      "kind": "eval",
+      "label": "escapes",
+      "expr": "render('<p>{{t}}</p>', {'t': '<b>'})",
+      "expect": "'<p>&lt;b&gt;</p>'"
+    },
+    {
+      "kind": "eval",
+      "label": "missing key",
+      "expr": "render('a{{x}}b', {})",
+      "expect": "'ab'"
+    },
+    {
+      "kind": "eval",
+      "label": "two keys hidden",
+      "expr": "render('{{a}}-{{b}}', {'a': 1, 'b': 2})",
+      "expect": "'1-2'",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Loop over the data and replace {{key}} with esc(value).",
+    "Afterwards, remove any {{word}} that is left, for example with re.sub.",
+    "def esc(s):\n    return str(s).replace(\"&\", \"&amp;\").replace(\"<\", \"&lt;\").replace(\">\", \"&gt;\").replace('\"', \"&quot;\")\n\ndef page(title, items):\n    lis = \"\".join(\"<li>%s</li>\" % esc(i) for i in items)\n    return \"<h1>%s</h1><ul>%s</ul>\" % (esc(title), lis)\n\ndef render(template, data):\n    out = template\n    for k, v in data.items():\n        out = out.replace(\"{{\" + k + \"}}\", esc(v))\n    import re\n    return re.sub(r\"\\{\\{\\w+\\}\\}\", \"\", out)\n"
+  ],
+  "socratic": [
+    "What should this new piece take in, and give back?",
+    "Which earlier piece can you reuse?",
+    "Compare your output with the goal. What differs?"
+  ],
+  "explain": "In one sentence: how does this checkpoint build on the last one?",
+  "xp": 35,
+  "skills": [
+    "project",
+    "functions"
+  ],
+  "requires": [
+    "cap-web-02"
+  ],
+  "solution": "def esc(s):\n    return str(s).replace(\"&\", \"&amp;\").replace(\"<\", \"&lt;\").replace(\">\", \"&gt;\").replace('\"', \"&quot;\")\n\ndef page(title, items):\n    lis = \"\".join(\"<li>%s</li>\" % esc(i) for i in items)\n    return \"<h1>%s</h1><ul>%s</ul>\" % (esc(title), lis)\n\ndef render(template, data):\n    out = template\n    for k, v in data.items():\n        out = out.replace(\"{{\" + k + \"}}\", esc(v))\n    import re\n    return re.sub(r\"\\{\\{\\w+\\}\\}\", \"\", out)\n",
+  "project_step": true,
+  "project": true
+}

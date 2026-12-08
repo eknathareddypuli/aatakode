@@ -1,0 +1,58 @@
+{
+  "id": "cap-api-02",
+  "region": "cap-api",
+  "order": 2,
+  "title": "Step 2: Pick a Handler",
+  "story": "Now answer requests.",
+  "goal": "Add class Router: route(method, pattern, fn) registers a handler; handle(method, path) returns (200, fn(**params)), (404, 'not found') if no pattern fits, or (405, 'method not allowed') if the path fits but the method does not.",
+  "type": "write-code",
+  "starter": "def match(pattern, path):\n    p = pattern.strip(\"/\").split(\"/\")\n    q = path.strip(\"/\").split(\"/\")\n    if len(p) != len(q):\n        return None\n    params = {}\n    for a, b in zip(p, q):\n        if a.startswith(\"<\") and a.endswith(\">\"):\n            params[a[1:-1]] = b\n        elif a != b:\n            return None\n    return params\n\nclass Router:\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "200",
+      "expr": "(lambda r: [r.route('GET', '/hi/<name>', lambda name: 'hi ' + name), r.handle('GET', '/hi/Eka')][1])(Router())",
+      "expect": "(200, 'hi Eka')"
+    },
+    {
+      "kind": "eval",
+      "label": "404",
+      "expr": "Router().handle('GET', '/x')",
+      "expect": "(404, 'not found')"
+    },
+    {
+      "kind": "eval",
+      "label": "405",
+      "expr": "(lambda r: [r.route('GET', '/a', lambda: 1), r.handle('POST', '/a')][1])(Router())",
+      "expect": "(405, 'method not allowed')"
+    },
+    {
+      "kind": "eval",
+      "label": "two routes hidden",
+      "expr": "(lambda r: [r.route('GET', '/a', lambda: 1), r.route('POST', '/a', lambda: 2), r.handle('POST', '/a')][2])(Router())",
+      "expect": "(200, 2)",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Loop over the routes, calling match for each one.",
+    "Remember if any pattern fitted, so you can tell 404 from 405.",
+    "def match(pattern, path):\n    p = pattern.strip(\"/\").split(\"/\")\n    q = path.strip(\"/\").split(\"/\")\n    if len(p) != len(q):\n        return None\n    params = {}\n    for a, b in zip(p, q):\n        if a.startswith(\"<\") and a.endswith(\">\"):\n            params[a[1:-1]] = b\n        elif a != b:\n            return None\n    return params\n\nclass Router:\n    def __init__(self):\n        self.routes = []\n\n    def route(self, method, pattern, fn):\n        self.routes.append((method, pattern, fn))\n\n    def handle(self, method, path):\n        seen = False\n        for m, pattern, fn in self.routes:\n            params = match(pattern, path)\n            if params is None:\n                continue\n            seen = True\n            if m == method:\n                return (200, fn(**params))\n        return (405, \"method not allowed\") if seen else (404, \"not found\")\n"
+  ],
+  "socratic": [
+    "What should this new piece take in, and give back?",
+    "Which earlier piece can you reuse?",
+    "Compare your output with the goal. What differs?"
+  ],
+  "explain": "In one sentence: how does this checkpoint build on the last one?",
+  "xp": 35,
+  "skills": [
+    "project",
+    "functions"
+  ],
+  "requires": [
+    "cap-api-01"
+  ],
+  "solution": "def match(pattern, path):\n    p = pattern.strip(\"/\").split(\"/\")\n    q = path.strip(\"/\").split(\"/\")\n    if len(p) != len(q):\n        return None\n    params = {}\n    for a, b in zip(p, q):\n        if a.startswith(\"<\") and a.endswith(\">\"):\n            params[a[1:-1]] = b\n        elif a != b:\n            return None\n    return params\n\nclass Router:\n    def __init__(self):\n        self.routes = []\n\n    def route(self, method, pattern, fn):\n        self.routes.append((method, pattern, fn))\n\n    def handle(self, method, path):\n        seen = False\n        for m, pattern, fn in self.routes:\n            params = match(pattern, path)\n            if params is None:\n                continue\n            seen = True\n            if m == method:\n                return (200, fn(**params))\n        return (405, \"method not allowed\") if seen else (404, \"not found\")\n",
+  "project_step": true
+}

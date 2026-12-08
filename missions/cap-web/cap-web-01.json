@@ -1,0 +1,58 @@
+{
+  "id": "cap-web-01",
+  "region": "cap-web",
+  "order": 1,
+  "title": "Step 1: Escape Text",
+  "story": "Never put raw user text in a page.",
+  "goal": "Write esc(s): replace & < > and the double quote with their HTML entities (& first!).",
+  "type": "write-code",
+  "starter": "def esc(s):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "plain text",
+      "expr": "esc('hello')",
+      "expect": "'hello'"
+    },
+    {
+      "kind": "eval",
+      "label": "tags",
+      "expr": "esc('<b>hi</b>')",
+      "expect": "'&lt;b&gt;hi&lt;/b&gt;'"
+    },
+    {
+      "kind": "eval",
+      "label": "ampersand first",
+      "expr": "esc('a & b < c')",
+      "expect": "'a &amp; b &lt; c'"
+    },
+    {
+      "kind": "eval",
+      "label": "quotes hidden",
+      "expr": "esc('say \"hi\"')",
+      "expect": "'say &quot;hi&quot;'",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Replace & before the others, or you will escape your own entities.",
+    "str(s) lets numbers work too.",
+    "def esc(s):\n    return str(s).replace(\"&\", \"&amp;\").replace(\"<\", \"&lt;\").replace(\">\", \"&gt;\").replace('\"', \"&quot;\")\n"
+  ],
+  "socratic": [
+    "What should this new piece take in, and give back?",
+    "Which earlier piece can you reuse?",
+    "Compare your output with the goal. What differs?"
+  ],
+  "explain": "In one sentence: how does this checkpoint build on the last one?",
+  "xp": 35,
+  "skills": [
+    "project",
+    "functions"
+  ],
+  "requires": [
+    "cap-api-03"
+  ],
+  "solution": "def esc(s):\n    return str(s).replace(\"&\", \"&amp;\").replace(\"<\", \"&lt;\").replace(\">\", \"&gt;\").replace('\"', \"&quot;\")\n",
+  "project_step": true
+}

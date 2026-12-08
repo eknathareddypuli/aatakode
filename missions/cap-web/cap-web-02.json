@@ -1,0 +1,58 @@
+{
+  "id": "cap-web-02",
+  "region": "cap-web",
+  "order": 2,
+  "title": "Step 2: Build a Page",
+  "story": "Join the pieces into HTML.",
+  "goal": "Write page(title, items): '<h1>TITLE</h1><ul><li>ITEM</li>...</ul>' with every value escaped.",
+  "type": "write-code",
+  "starter": "def esc(s):\n    return str(s).replace(\"&\", \"&amp;\").replace(\"<\", \"&lt;\").replace(\">\", \"&gt;\").replace('\"', \"&quot;\")\n\ndef page(title, items):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "two items",
+      "expr": "page('Menu', ['tea', 'chai'])",
+      "expect": "'<h1>Menu</h1><ul><li>tea</li><li>chai</li></ul>'"
+    },
+    {
+      "kind": "eval",
+      "label": "escapes",
+      "expr": "page('<x>', ['a&b'])",
+      "expect": "'<h1>&lt;x&gt;</h1><ul><li>a&amp;b</li></ul>'"
+    },
+    {
+      "kind": "eval",
+      "label": "empty list",
+      "expr": "page('Empty', [])",
+      "expect": "'<h1>Empty</h1><ul></ul>'"
+    },
+    {
+      "kind": "eval",
+      "label": "one item hidden",
+      "expr": "page('One', ['x'])",
+      "expect": "'<h1>One</h1><ul><li>x</li></ul>'",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Build the list items with a join, escaping each one.",
+    "Escape the title too.",
+    "def esc(s):\n    return str(s).replace(\"&\", \"&amp;\").replace(\"<\", \"&lt;\").replace(\">\", \"&gt;\").replace('\"', \"&quot;\")\n\ndef page(title, items):\n    lis = \"\".join(\"<li>%s</li>\" % esc(i) for i in items)\n    return \"<h1>%s</h1><ul>%s</ul>\" % (esc(title), lis)\n"
+  ],
+  "socratic": [
+    "What should this new piece take in, and give back?",
+    "Which earlier piece can you reuse?",
+    "Compare your output with the goal. What differs?"
+  ],
+  "explain": "In one sentence: how does this checkpoint build on the last one?",
+  "xp": 35,
+  "skills": [
+    "project",
+    "functions"
+  ],
+  "requires": [
+    "cap-web-01"
+  ],
+  "solution": "def esc(s):\n    return str(s).replace(\"&\", \"&amp;\").replace(\"<\", \"&lt;\").replace(\">\", \"&gt;\").replace('\"', \"&quot;\")\n\ndef page(title, items):\n    lis = \"\".join(\"<li>%s</li>\" % esc(i) for i in items)\n    return \"<h1>%s</h1><ul>%s</ul>\" % (esc(title), lis)\n",
+  "project_step": true
+}
