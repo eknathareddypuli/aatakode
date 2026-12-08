@@ -1,0 +1,47 @@
+{
+  "id": "gr-08-slice-share",
+  "region": "go-read",
+  "order": 8,
+  "title": "Slices share memory",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "go-basics"
+  ],
+  "lang": "go",
+  "mode": "output",
+  "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ta := []int{1, 2, 3}\n\tb := a[:2]\n\tb[0] = 9\n\tfmt.Println(a[0], len(b), cap(b))\n}",
+  "options": [
+    "1 2 2",
+    "9 2 3",
+    "9 2 2",
+    "1 2 3"
+  ],
+  "answer": 1,
+  "solution": "9 2 3",
+  "why": "b points at the same array as a, so b[0] changes a[0]. Its length is 2 and it can grow to 3.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of what changes.",
+    "Which line changes something, and which only reads it?",
+    "The output is:\n9 2 3"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what really happens there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": [
+    "gr-07-defer-loop"
+  ]
+}

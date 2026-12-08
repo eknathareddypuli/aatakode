@@ -1,0 +1,47 @@
+{
+  "id": "gr-07-defer-loop",
+  "region": "go-read",
+  "order": 7,
+  "title": "Defers pile up",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "go-basics"
+  ],
+  "lang": "go",
+  "mode": "output",
+  "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor i := 0; i < 3; i++ {\n\t\tdefer fmt.Print(i, \" \")\n\t}\n}",
+  "options": [
+    "2 1 0",
+    "0 1 2",
+    "3 2 1",
+    "nothing"
+  ],
+  "answer": 0,
+  "solution": "2 1 0",
+  "why": "Deferred calls run last in, first out, so the last i comes first.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of what changes.",
+    "Which line changes something, and which only reads it?",
+    "The output is:\n2 1 0"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what really happens there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": [
+    "gr-06-shadow"
+  ]
+}

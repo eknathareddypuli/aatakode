@@ -1,0 +1,59 @@
+{
+  "id": "cf-05-signal",
+  "region": "city-fix",
+  "order": 5,
+  "title": "The Stuck Signal",
+  "story": "A traffic light is stuck on red. Its controller must know which colour comes next.",
+  "goal": "Write next_light(c): green -> yellow -> red -> green. Any other value gives 'red'.",
+  "type": "write-code",
+  "starter": "def next_light(c):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "green",
+      "expect": "'yellow'",
+      "expr": "next_light('green')"
+    },
+    {
+      "kind": "eval",
+      "label": "yellow",
+      "expect": "'red'",
+      "expr": "next_light('yellow')"
+    },
+    {
+      "kind": "eval",
+      "label": "red",
+      "expect": "'green'",
+      "expr": "next_light('red')"
+    },
+    {
+      "kind": "eval",
+      "label": "unknown hidden",
+      "expect": "'red'",
+      "expr": "next_light('blue')",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "A dictionary maps each colour to the next one. dict.get gives a default.",
+    "Start with the example in the first check, then handle the edge cases the other checks show.",
+    "def next_light(c):\n    return {'green': 'yellow', 'yellow': 'red', 'red': 'green'}.get(c, 'red')\n"
+  ],
+  "socratic": [
+    "What does the city need this function to return?",
+    "Which input is the trickiest?",
+    "Compare your output with the goal. What differs?"
+  ],
+  "explain": "In one sentence: how did your code help the city?",
+  "xp": 30,
+  "skills": [
+    "functions",
+    "city stories"
+  ],
+  "requires": [
+    "cf-04-water"
+  ],
+  "solution": "def next_light(c):\n    return {'green': 'yellow', 'yellow': 'red', 'red': 'green'}.get(c, 'red')\n",
+  "alt": "def next_light(c):\n    if c == 'green':\n        return 'yellow'\n    if c == 'yellow':\n        return 'red'\n    if c == 'red':\n        return 'green'\n    return 'red'\n",
+  "city": "signal"
+}

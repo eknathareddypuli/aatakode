@@ -1,0 +1,55 @@
+{
+  "id": "gr-10-intdiv",
+  "region": "go-read",
+  "order": 10,
+  "title": "Integer division first",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Click the line you would change to fix the program.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "go-basics"
+  ],
+  "lang": "go",
+  "mode": "bug",
+  "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tsum, n := 5, 2\n\tavg := float64(sum / n)\n\tfmt.Println(avg)\n}",
+  "options": [
+    "Line 1",
+    "Line 2",
+    "Line 3",
+    "Line 4",
+    "Line 5",
+    "Line 6",
+    "Line 7",
+    "Line 8",
+    "Line 9"
+  ],
+  "answer": 6,
+  "bugline": 7,
+  "fixed_line": "\tavg := float64(sum) / float64(n)",
+  "expect": "2.5",
+  "solution": "Line 7",
+  "why": "sum / n is integer division and gives 2 before the conversion. Convert first, then divide.",
+  "hints": [
+    "Read the result you would expect. Where does it first go wrong?",
+    "Compare what the line does with what you wanted.",
+    "The bug is on line 7."
+  ],
+  "socratic": [
+    "What should this program do?",
+    "Run it in your head. Where does it first go wrong?",
+    "Which single line would you change?"
+  ],
+  "requires": [
+    "gr-09-nilmap"
+  ]
+}

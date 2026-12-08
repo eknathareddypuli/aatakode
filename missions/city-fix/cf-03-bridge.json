@@ -1,0 +1,59 @@
+{
+  "id": "cf-03-bridge",
+  "region": "city-fix",
+  "order": 3,
+  "title": "The Weak Bridge",
+  "story": "The old bridge can carry a limited weight per vehicle. The gate must tell trucks whether they may cross.",
+  "goal": "Write can_cross(weights, limit): True only if every vehicle weighs at most limit.",
+  "type": "write-code",
+  "starter": "def can_cross(weights, limit):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "all light",
+      "expect": "True",
+      "expr": "can_cross([3, 4], 5)"
+    },
+    {
+      "kind": "eval",
+      "label": "one heavy",
+      "expect": "False",
+      "expr": "can_cross([3, 9], 5)"
+    },
+    {
+      "kind": "eval",
+      "label": "exactly the limit",
+      "expect": "True",
+      "expr": "can_cross([5], 5)"
+    },
+    {
+      "kind": "eval",
+      "label": "no vehicles hidden",
+      "expect": "True",
+      "expr": "can_cross([], 1)",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "all() with a generator is short. Or return False inside a loop and True at the end.",
+    "Start with the example in the first check, then handle the edge cases the other checks show.",
+    "def can_cross(weights, limit):\n    return all(w <= limit for w in weights)\n"
+  ],
+  "socratic": [
+    "What does the city need this function to return?",
+    "Which input is the trickiest?",
+    "Compare your output with the goal. What differs?"
+  ],
+  "explain": "In one sentence: how did your code help the city?",
+  "xp": 30,
+  "skills": [
+    "functions",
+    "city stories"
+  ],
+  "requires": [
+    "cf-02-power"
+  ],
+  "solution": "def can_cross(weights, limit):\n    return all(w <= limit for w in weights)\n",
+  "alt": "def can_cross(weights, limit):\n    for w in weights:\n        if w > limit:\n            return False\n    return True\n",
+  "city": "bridge"
+}

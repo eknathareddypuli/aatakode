@@ -1,0 +1,59 @@
+{
+  "id": "cf-06-garden",
+  "region": "city-fix",
+  "order": 6,
+  "title": "The Rooftop Garden",
+  "story": "The rooftop garden keeps days since each plant was watered. Volunteers need the thirsty ones, in order.",
+  "goal": "Write thirsty(plants): plants is a dict of name -> days since watering. Return the names with 3 or more days, sorted.",
+  "type": "write-code",
+  "starter": "def thirsty(plants):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "two thirsty",
+      "expect": "['aloe', 'rose']",
+      "expr": "thirsty({'rose': 4, 'fern': 1, 'aloe': 3})"
+    },
+    {
+      "kind": "eval",
+      "label": "none",
+      "expect": "[]",
+      "expr": "thirsty({'a': 0})"
+    },
+    {
+      "kind": "eval",
+      "label": "empty",
+      "expect": "[]",
+      "expr": "thirsty({})"
+    },
+    {
+      "kind": "eval",
+      "label": "sorted hidden",
+      "expect": "['b', 'z']",
+      "expr": "thirsty({'z': 9, 'b': 5})",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Filter the items on days >= 3 and sort the names.",
+    "Start with the example in the first check, then handle the edge cases the other checks show.",
+    "def thirsty(plants):\n    return sorted(n for n, d in plants.items() if d >= 3)\n"
+  ],
+  "socratic": [
+    "What does the city need this function to return?",
+    "Which input is the trickiest?",
+    "Compare your output with the goal. What differs?"
+  ],
+  "explain": "In one sentence: how did your code help the city?",
+  "xp": 30,
+  "skills": [
+    "functions",
+    "city stories"
+  ],
+  "requires": [
+    "cf-05-signal"
+  ],
+  "solution": "def thirsty(plants):\n    return sorted(n for n, d in plants.items() if d >= 3)\n",
+  "alt": "def thirsty(plants):\n    out = []\n    for n, d in plants.items():\n        if d >= 3:\n            out.append(n)\n    out.sort()\n    return out\n",
+  "city": "garden"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "gr-09-nilmap",
+  "region": "go-read",
+  "order": 9,
+  "title": "Writing to a nil map",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Click the line you would change to fix the program.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "go-basics"
+  ],
+  "lang": "go",
+  "mode": "bug",
+  "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar m map[string]int\n\tm[\"a\"] = 1\n\tfmt.Println(m[\"a\"])\n}",
+  "options": [
+    "Line 1",
+    "Line 2",
+    "Line 3",
+    "Line 4",
+    "Line 5",
+    "Line 6",
+    "Line 7",
+    "Line 8",
+    "Line 9"
+  ],
+  "answer": 5,
+  "bugline": 6,
+  "fixed_line": "\tm := map[string]int{}",
+  "expect": "1",
+  "solution": "Line 6",
+  "why": "A nil map can be read but not written. Make it with a literal or make().",
+  "hints": [
+    "Read the result you would expect. Where does it first go wrong?",
+    "Compare what the line does with what you wanted.",
+    "The bug is on line 6."
+  ],
+  "socratic": [
+    "What should this program do?",
+    "Run it in your head. Where does it first go wrong?",
+    "Which single line would you change?"
+  ],
+  "requires": [
+    "gr-08-slice-share"
+  ]
+}

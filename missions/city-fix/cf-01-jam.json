@@ -1,0 +1,59 @@
+{
+  "id": "cf-01-jam",
+  "region": "city-fix",
+  "order": 1,
+  "title": "The Rush-Hour Jam",
+  "story": "Two lanes merge at the tunnel and the cars are stuck. The control room needs one list of arrival times in order.",
+  "goal": "Write merge_lanes(a, b): two sorted lists in, one sorted list out.",
+  "type": "write-code",
+  "starter": "def merge_lanes(a, b):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "interleaves",
+      "expect": "[1, 2, 3, 4]",
+      "expr": "merge_lanes([1, 4], [2, 3])"
+    },
+    {
+      "kind": "eval",
+      "label": "one empty",
+      "expect": "[5]",
+      "expr": "merge_lanes([], [5])"
+    },
+    {
+      "kind": "eval",
+      "label": "both empty",
+      "expect": "[]",
+      "expr": "merge_lanes([], [])"
+    },
+    {
+      "kind": "eval",
+      "label": "duplicates hidden",
+      "expect": "[1, 2, 2, 2, 3]",
+      "expr": "merge_lanes([1, 2, 2], [2, 3])",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Join the lists, then sort. Or walk both lists with two indexes.",
+    "Start with the example in the first check, then handle the edge cases the other checks show.",
+    "def merge_lanes(a, b):\n    return sorted(a + b)\n"
+  ],
+  "socratic": [
+    "What does the city need this function to return?",
+    "Which input is the trickiest?",
+    "Compare your output with the goal. What differs?"
+  ],
+  "explain": "In one sentence: how did your code help the city?",
+  "xp": 30,
+  "skills": [
+    "functions",
+    "city stories"
+  ],
+  "requires": [
+    "py-07-bugfix-2"
+  ],
+  "solution": "def merge_lanes(a, b):\n    return sorted(a + b)\n",
+  "alt": "def merge_lanes(a, b):\n    out, i, j = [], 0, 0\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            out.append(a[i]); i += 1\n        else:\n            out.append(b[j]); j += 1\n    return out + a[i:] + b[j:]\n",
+  "city": "jam"
+}

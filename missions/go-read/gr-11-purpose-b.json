@@ -1,0 +1,49 @@
+{
+  "id": "gr-11-purpose-b",
+  "region": "go-read",
+  "order": 11,
+  "title": "What does f do?",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Choose what this code does.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "go-basics"
+  ],
+  "lang": "go",
+  "mode": "purpose",
+  "code": "package main\n\nimport \"fmt\"\n\nfunc f(s string) bool {\n\tfor i, j := 0, len(s)-1; i < j; i, j = i+1, j-1 {\n\t\tif s[i] != s[j] {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}",
+  "demo": "func main() {\n\tfmt.Println(f(\"level\"), f(\"go\"))\n}",
+  "demo_out": "true false",
+  "options": [
+    "Checks whether a string reads the same backwards",
+    "Checks whether a string is empty",
+    "Counts the letters",
+    "Reverses a string"
+  ],
+  "answer": 0,
+  "solution": "Checks whether a string reads the same backwards",
+  "why": "Two indexes walk in from both ends. If any pair differs it returns false.",
+  "hints": [
+    "Try the code with a tiny input and trace it.",
+    "Ignore the names and watch what changes.",
+    "It: Checks whether a string reads the same backwards"
+  ],
+  "socratic": [
+    "What does the first line do?",
+    "What is the result at the end?",
+    "Say it in plain words before you choose."
+  ],
+  "requires": [
+    "gr-10-intdiv"
+  ]
+}
