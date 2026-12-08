@@ -268,7 +268,7 @@
     var q = AK.questsFor(S(), DATA, new Date());
     return '<div class="card questcard' + (q.chest ? " opened" : "") + '"><div class="row spread"><b>🎯 Daily Quests</b><span class="chip' + (q.chest ? " gold" : "") + '">' + (q.chest ? "🎁 Chest opened" : "🎁 Chest: +10 🌱 +20 XP") + '</span></div><div class="qgoals">' +
       q.goals.map(function (g) {
-        return '<a class="qgoal' + (g.done ? " done" : "") + '" href="' + (g.done ? "#/quests" : questLink(g)) + '"><span class="qico">' + (g.done ? "✔" : g.ico) + '</span><span class="grow"><span>' + esc(g.text) + '</span><span class="bar"><i style="width:' + Math.round(100 * g.have / g.need) + '%"></i></span></span><span class="muted mono">' + g.have + "/" + g.need + "</span></a>";
+        return '<a class="qgoal' + (g.done ? " done" : "") + '" href="' + (g.done ? "#/quests" : questLink(g)) + '"><span class="qico">' + (g.done ? "✔" : esc(g.ico)) + '</span><span class="grow"><span>' + esc(g.text) + '</span><span class="bar"><i style="width:' + Math.round(100 * g.have / g.need) + '%"></i></span></span><span class="muted mono">' + g.have + "/" + g.need + "</span></a>";
       }).join("") + "</div>" + (compact ? '<div class="muted" style="font-size:.85rem;margin-top:.4rem"><a href="#/quests">Open the quest board →</a></div>' : "") + "</div>";
   }
   VIEWS.quests = function (v) {

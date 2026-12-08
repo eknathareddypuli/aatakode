@@ -78,3 +78,9 @@ The Village is now a futuristic city with air taxis, maglev and pods. Places sho
 **v9** adds a language picker with a parrot flight, a Rust read-and-debug track, read/debug/explain missions in five languages, a code visualiser page, a shareable city card, Lite mode, ambience and Parcel Run.
 
 **v10** makes Rust runnable in the browser (a Rust-subset interpreter checked against real rustc), adds an error library, relight quizzes, rewrite-from-memory, a similar-solved-example helper, four capstone projects with city landmarks, six city-story missions, code review mode, more read-and-debug missions for Git, Python, Go and Shell, and a backup nudge.
+
+## v10.1: install it as an app
+Open the site, then use your browser's Install / Add to Home Screen (iOS: Share → Add to Home Screen). Profile → App has the install button, offline pack, text size and daily reminder. Run `python3 tools/make_assets.py` to rebuild icons and splash screens, `python3 build.py` to rebuild, `python3 tests/e2e_v101.py` for the PWA checks.
+
+## v11: Interview Gym and visual lab
+`#/gym` has 32 original interview problems as brute-force-to-optimal ladders with a step budget and a complexity coach. Also: `#/spot` (pattern spotting), `#/quick` (two-minute lessons), `#/stack`, `#/memory`, `#/ds` (visualisers), new Python data/automation, SQL, Git and shell regions, and Profile → Reading comfort (dyslexia-friendly font, high contrast). Checks: `node tests/verify.mjs`, `python3 tests/e2e_v11.py`, `python3 tests/a11y_contrast.py`. The step budget counts only your own lines, not work hidden inside built-ins.

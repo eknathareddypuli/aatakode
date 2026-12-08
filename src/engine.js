@@ -302,7 +302,25 @@
     return { bonus: bonus, newBadges: AK.checkBadges(S, data, now || new Date()) };
   };
 
+  /* Untrusted state (imported backup, or storage that was edited): drop prototype keys, cap depth, and force the few
+     fields that feed markup to a plain safe shape. Free text (code, names) stays as is and is escaped where it is shown. */
+  AK.cleanState = function (x, d) {
+    d = d || 0;
+    if (Array.isArray(x)) return d > 12 ? [] : x.map((y) => AK.cleanState(y, d + 1));
+    if (x && typeof x === "object") {
+      if (d > 12) return {};
+      const o = {};
+      for (const k of Object.keys(x)) { if (k === "__proto__" || k === "constructor" || k === "prototype") continue; o[k] = AK.cleanState(x[k], d + 1); }
+      if (d === 0) {
+        const pr = o.v5 && o.v5.parrot; if (pr && typeof pr === "object") for (const k of ["path", "trait", "crest"]) if (typeof pr[k] !== "string" || !/^[a-z0-9_-]{0,24}$/i.test(pr[k])) pr[k] = "";
+        const gl = o.quest && o.quest.goals; if (Array.isArray(gl)) gl.forEach((g) => { if (g && typeof g === "object" && (typeof g.ico !== "string" || g.ico.length > 8 || /[<>&"'`]/.test(g.ico))) g.ico = "⭐"; });
+      }
+      return o;
+    }
+    return x;
+  };
   AK.mergeState = function (cur, inc) {
+    inc = AK.cleanState(inc);
     const out = JSON.parse(JSON.stringify(cur));
     for (const id in inc.solved || {}) {
       if (!out.solved[id] || (inc.solved[id].xp || 0) > (out.solved[id].xp || 0)) out.solved[id] = inc.solved[id];
@@ -614,10 +632,11 @@
     setRunnerSource: function (src) { PY.runner = src; },
     init: function (pyodide) {
       pyodide.runPython(PY.runner);
-      PY.fns = { run: pyodide.globals.get("_run"), grade: pyodide.globals.get("_grade"), sqlGrade: pyodide.globals.get("_sql_grade"), sqlRun: pyodide.globals.get("_sql_run"), sqlSchema: pyodide.globals.get("_sql_schema"), gridRun: pyodide.globals.get("_grid_run"), arenaRun: pyodide.globals.get("_arena_run") };
+      PY.fns = { coach: pyodide.globals.get("_coach"), run: pyodide.globals.get("_run"), grade: pyodide.globals.get("_grade"), sqlGrade: pyodide.globals.get("_sql_grade"), sqlRun: pyodide.globals.get("_sql_run"), sqlSchema: pyodide.globals.get("_sql_schema"), gridRun: pyodide.globals.get("_grid_run"), arenaRun: pyodide.globals.get("_arena_run") };
     },
-    run: function (code, stdin, trace) { return JSON.parse(PY.fns.run(code, JSON.stringify(stdin || []), !!trace)); },
+    run: function (code, stdin, trace) { return JSON.parse(PY.fns.run(code, JSON.stringify(stdin || []), trace === 2 ? 2 : !!trace)); },
     grade: function (code, tests) { return JSON.parse(PY.fns.grade(code, JSON.stringify(tests))); },
+    coach: function (code, fn, gen, sizes) { return JSON.parse(PY.fns.coach(code, fn, gen, JSON.stringify(sizes))); },
     sqlGrade: function (query, setup, tests) { return JSON.parse(PY.fns.sqlGrade(query, setup, JSON.stringify(tests))); },
     sqlRun: function (query, setup) { return JSON.parse(PY.fns.sqlRun(query, setup)); },
     sqlSchema: function (setup) { return JSON.parse(PY.fns.sqlSchema(setup)); },

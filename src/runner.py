@@ -21,6 +21,21 @@ def _short(v, n=60):
     return r if len(r) <= n else r[: n - 1] + "…"
 
 
+def _kind(v):
+    t = type(v).__name__
+    return t if t in ("list", "dict", "set", "tuple", "int", "float", "str", "bool", "NoneType") else "obj"
+
+
+def _refs(d):
+    """name -> {k: kind, i: id as small stable number, r: short repr} for the memory-box view."""
+    res = {}
+    for k, v in list(d.items()):
+        if k.startswith("__") or callable(v) or type(v).__name__ == "module":
+            continue
+        res[k] = {"k": _kind(v), "i": id(v), "r": _short(v, 40)}
+    return res
+
+
 def _visible(d):
     res = {}
     for k, v in list(d.items()):
@@ -37,7 +52,7 @@ def _norm(s):
     return "\n".join(lines)
 
 
-def _exec(code, stdin=None, echo=False, trace=False, limit=150000, max_steps=300, inject=None):
+def _exec(code, stdin=None, echo=False, trace=False, limit=150000, max_steps=300, inject=None, returns=False):
     buf = io.StringIO()
     ns = {"__name__": "__main__"}
     if inject:
@@ -56,26 +71,50 @@ def _exec(code, stdin=None, echo=False, trace=False, limit=150000, max_steps=300
             buf.write(v + "\n")
         return v
 
+    def snap(frame, ret=None):
+        stack = []
+        frames = []
+        f = frame
+        while f is not None:
+            if f.f_code.co_filename == _FN:
+                name = f.f_code.co_name
+                stack.append("main" if name == "<module>" else name)
+                frames.append({"name": stack[-1], "line": f.f_lineno, "vars": _visible(f.f_locals), "refs": _refs(f.f_locals)})
+            f = f.f_back
+        stack.reverse()
+        frames.reverse()
+        d = {"line": frame.f_lineno, "vars": _visible(frame.f_locals), "stack": stack, "frames": frames, "out": len(buf.getvalue())}
+        if ret is not None:
+            d["ret"] = ret[0]
+        return d
+
     def tracer(frame, event, arg):
         if frame.f_code.co_filename != _FN:
             return None
+        if event == "return" and returns and trace and len(steps) < max_steps:
+            steps.append(snap(frame, (_short(arg),)))
+            return tracer
         if event == "line":
             count[0] += 1
             if count[0] > limit:
                 raise _Limit()
             if trace and len(steps) < max_steps:
                 stack = []
+                frames = []
                 f = frame
                 while f is not None:
                     if f.f_code.co_filename == _FN:
                         name = f.f_code.co_name
                         stack.append("main" if name == "<module>" else name)
+                        frames.append({"name": stack[-1], "line": f.f_lineno, "vars": _visible(f.f_locals), "refs": _refs(f.f_locals)})
                     f = f.f_back
                 stack.reverse()
+                frames.reverse()
                 steps.append({
                     "line": frame.f_lineno,
                     "vars": _visible(frame.f_locals),
                     "stack": stack,
+                    "frames": frames,
                     "out": len(buf.getvalue()),
                 })
         return tracer
@@ -135,8 +174,54 @@ def _guarded(fn, limit=150000):
         sys.stdout = old
 
 
+def _coach(code, fn, gen, sizes_json):
+    """Count how many learner-code lines run for growing input sizes. Deterministic, so it can be tested."""
+    sizes = json.loads(sizes_json)
+    ns = {"__name__": "__coach__"}
+    try:
+        exec(compile(code, _FN, "exec"), ns)
+    except BaseException as e:
+        return json.dumps({"err": type(e).__name__ + ": " + str(e)})
+    f = ns.get(fn)
+    if not callable(f):
+        return json.dumps({"err": "function " + fn + " not found"})
+    out = []
+    for n in sizes:
+        try:
+            args = eval(gen, {"n": n})
+        except BaseException as e:
+            return json.dumps({"err": "bad generator: " + str(e)})
+        count = [0]
+        cap = 600000
+
+        def tr(frame, event, arg):
+            if frame.f_code.co_filename != _FN:
+                return None
+            if event == "line":
+                count[0] += 1
+                if count[0] > cap:
+                    raise _Limit()
+            return tr
+
+        capped = False
+        sys.settrace(tr)
+        try:
+            f(*args)
+        except _Limit:
+            capped = True
+        except BaseException as e:
+            sys.settrace(None)
+            return json.dumps({"err": type(e).__name__ + ": " + str(e)})
+        finally:
+            sys.settrace(None)
+        out.append({"n": n, "lines": count[0], "capped": capped})
+        if capped:
+            break
+    return json.dumps({"rows": out})
+
+
 def _run(code, stdin_json, trace):
-    r = _exec(code, json.loads(stdin_json), echo=True, trace=bool(trace))
+    r = _exec(code, json.loads(stdin_json), echo=True, trace=bool(trace), returns=(trace == 2), max_steps=(500 if trace == 2 else 300))
     return json.dumps({"out": r["out"], "err": r["err"], "steps": r["steps"]})
 
 
@@ -188,10 +273,10 @@ def _grade(code, tests_json):
                 continue
             try:
                 expected = eval(t["expect"], {})
-                value = _guarded(lambda: eval(t["expr"], base["ns"]))
+                value = _guarded(lambda: eval(t["expr"], base["ns"]), t.get("limit", 150000))
                 results.append(_res(t, value == expected, got=_short(value, 80), expect=_short(expected, 80), expr=t["expr"]))
             except _Limit:
-                results.append(_res(t, False, err={"type": "Timeout", "msg": "ran for too long", "line": None}, expr=t["expr"]))
+                results.append(_res(t, False, err={"type": "Timeout", "msg": "ran for too long", "line": None}, expr=t["expr"], slow=True))
             except BaseException as e:
                 results.append(_res(t, False, err={"type": type(e).__name__, "msg": str(e), "line": None}, expr=t["expr"]))
         else:

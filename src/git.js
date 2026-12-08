@@ -424,7 +424,8 @@
         return "Saved working directory and index state WIP on " + G.head + ": " + entry.base;
       },
       tag(args) {
-        const rest = args.filter((x) => x[0] !== "-"), fl = flags(args);
+        const rest = [], fl = flags(args);
+        for (let i = 0; i < args.length; i++) { if (args[i] === "-m" || args[i] === "-F") { i++; continue; } if (args[i][0] !== "-") rest.push(args[i]); }
         if (fl.indexOf("-d") >= 0) { delete G.tags[rest[0]]; return "Deleted tag '" + rest[0] + "'"; }
         if (!rest.length) return Object.keys(G.tags).sort().join("\n");
         if (rest[0] in G.tags) return "fatal: tag '" + rest[0] + "' already exists";

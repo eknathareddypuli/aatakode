@@ -115,16 +115,17 @@
     { id: "functions", icon: "🧩", en: "Functions", regions: ["functions"], skills: ["functions", "return", "defaults", "default-args"] },
     { id: "classes", icon: "🏛", en: "Classes and objects", regions: ["objects"], skills: ["classes", "methods"] },
     { id: "errors", icon: "🐛", en: "Errors and debugging", regions: ["modules-debug", "pair-parrot"], skills: ["debugging", "try/except", "raise", "troubleshooting", "investigation"] },
+    { id: "automation", icon: "🧰", en: "Data and automation with Python", regions: ["py-data"], skills: ["csv", "json", "dates", "regex", "collections", "automation"] },
     { id: "files", icon: "📂", en: "Files, JSON and data", regions: ["files-errors"], skills: ["files", "json", "stdin"] },
     { id: "style", icon: "✨", en: "Clean code", regions: ["clean-code"], skills: ["style", "naming", "docstring"] },
     { id: "reading", icon: "📖", en: "Reading code", regions: ["read-code", "code-review"], skills: ["reading code", "code review"] },
     { id: "algo", icon: "🧭", en: "Searching, sorting and interviews", regions: ["problem-solving", "interview-prep"], skills: ["sorting", "search", "order", "interview"] },
-    { id: "sql", icon: "🗄", en: "SQL and databases", regions: ["sql-select", "sql-aggregate", "sql-joins", "sql-modify", "sql-advanced", "sql-capstone"], skills: ["sql", "group-by"] },
-    { id: "git", icon: "🌿", en: "Git", regions: ["git-basics", "git-branches", "git-undo", "git-read"], skills: ["git"] },
+    { id: "sql", icon: "🗄", en: "SQL and databases", regions: ["sql-select", "sql-aggregate", "sql-joins", "sql-modify", "sql-advanced", "sql-capstone", "sql-practice"], skills: ["sql", "group-by"] },
+    { id: "git", icon: "🌿", en: "Git", regions: ["git-basics", "git-branches", "git-undo", "git-read", "git-teamwork"], skills: ["git"] },
     { id: "shell", icon: "💻", en: "Linux and the shell", regions: ["debug-the-outage", "mystery-cases", "pipe-plumber"], skills: ["linux", "shell", "permissions", "processes", "pipes", "logs"] },
     { id: "go", icon: "🐹", en: "Go", regions: ["go-basics", "go-data", "go-flow", "go-write", "go-project"], skills: ["go-basics", "go-data", "go-flow"] },
     { id: "web", icon: "🌐", en: "Web basics", regions: ["web-html", "web-css", "web-js", "web-project"], skills: ["html", "css", "js"] },
-    { id: "bash", icon: "📜", en: "Shell scripting", regions: ["sh-basics", "sh-flow", "sh-scripts", "sh-project"], skills: ["shell", "echo", "variables", "arguments", "arithmetic", "if", "for", "while", "case", "functions", "arrays", "pipes", "exit-status", "robustness"] },
+    { id: "bash", icon: "📜", en: "Shell scripting", regions: ["sh-basics", "sh-flow", "sh-scripts", "sh-project", "cli-power"], skills: ["shell", "echo", "variables", "arguments", "arithmetic", "if", "for", "while", "case", "functions", "arrays", "pipes", "exit-status", "robustness"] },
     { id: "http", icon: "🌐", en: "HTTP and APIs", regions: ["http-curl", "api-python"], skills: ["http"] },
     { id: "security", icon: "🔐", en: "Security", regions: ["sec-spot", "sec-patch", "sec-ops"], skills: ["security"] },
     { id: "projects", icon: "🏗", en: "Projects and real jobs", regions: ["real-world", "python-devops", "proj-logs", "proj-kv", "proj-shortener", "micro-jobs"], skills: ["project", "real-world", "devops"] },
@@ -219,7 +220,7 @@
     if (!st || n < st.need || !st.opts.some((o) => o.id === id)) return false; AK.v5(S).parrot[key] = id; return true;
   };
   AK.growLook = function (S) {
-    const p = AK.v5(S).parrot, st = AK.growStage(S);
+    const p0 = AK.v5(S).parrot, ok = (x) => (typeof x === "string" && /^[a-z0-9_-]{1,24}$/i.test(x) ? x : ""), p = { path: ok(p0.path), trait: ok(p0.trait), crest: ok(p0.crest) }, st = AK.growStage(S);
     const path = AK.GROW_STEPS[0].opts.find((o) => o.id === p.path) || null;
     return { stage: st, name: ["Chick", "Fledgling", "Flyer", "Elder"][st], path: p.path, trait: p.trait, crest: p.crest, badge: path ? path.icon : "", cls: ["pg", "pg-s" + st, p.path && "pg-" + p.path, p.trait && "pg-t-" + p.trait, p.crest && "pg-c-" + p.crest].filter(Boolean).join(" ") };
   };

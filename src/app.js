@@ -36,7 +36,7 @@
     const base = AK.newState();
     try {
       const raw = store.get(KEY);
-      if (raw) { const s = JSON.parse(raw); return Object.assign(base, s, { settings: Object.assign(base.settings, s.settings || {}), streak: Object.assign(base.streak, s.streak || {}) }); }
+      if (raw) { const s = AK.cleanState(JSON.parse(raw)); return Object.assign(base, s, { settings: Object.assign(base.settings, s.settings || {}), streak: Object.assign(base.streak, s.streak || {}) }); }
     } catch (e) { /* fall through to fresh state */ }
     return base;
   }

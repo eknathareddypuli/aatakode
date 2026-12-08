@@ -31,7 +31,7 @@ const ok = () => { checks++; };
 // ---- structure
 const ids = new Set(missions.map((m) => m.id));
 const REQUIRED = ["id", "region", "order", "title", "story", "goal", "type", "starter", "tests", "hints", "socratic", "explain", "xp", "skills", "requires", "solution"];
-const TYPES = ["write-code", "fix-the-bug", "terminal", "predict", "fill", "order", "sql", "pair", "lesson", "go", "hunt", "grid", "pipe", "read", "gocode", "rustcode", "review", "web", "shell"];
+const TYPES = ["write-code", "fix-the-bug", "terminal", "predict", "fill", "order", "sql", "pair", "lesson", "go", "hunt", "grid", "pipe", "read", "gocode", "rustcode", "review", "web", "shell", "ladder"];
 const seen = new Set();
 for (const m of missions) {
   for (const k of REQUIRED) if (!(k in m)) bad(m, `missing field "${k}"`); else ok();
@@ -155,7 +155,7 @@ const place = JSON.parse(readFileSync(join(root, "missions", "placement.json"), 
   }
 }
 
-const NEWT = ["lesson", "go", "hunt", "grid", "pipe", "read", "gocode", "rustcode", "review", "web", "shell"];
+const NEWT = ["lesson", "go", "hunt", "grid", "pipe", "read", "gocode", "rustcode", "review", "web", "shell", "ladder"];
 for (const m of missions.filter((x) => x.type !== "terminal" && x.type !== "predict" && x.type !== "sql" && !NEWT.includes(x.type))) {
   if (typeof m.solution !== "string") { bad(m, "solution must be a string of code"); continue; }
   let res = AK.py.grade(m.solution, m.tests);
@@ -356,7 +356,7 @@ const A = (c, msg) => { if (c) ok(); else bad({ id: "engine" }, msg); };
 
 
 // ================================================================ v4
-const DATAFILES = Object.fromEntries(["arena", "arena2", "clash", "learn", "story", "boss", "misconceptions"].map((k) => [k, JSON.parse(readFileSync(join(root, "missions", k + ".json"), "utf8"))]));
+const DATAFILES = Object.fromEntries(["arena", "arena2", "clash", "learn", "story", "boss", "misconceptions", "spot", "quick", "viz"].map((k) => [k, JSON.parse(readFileSync(join(root, "missions", k + ".json"), "utf8"))]));
 const runPy = (code) => AK.py.run(code, [], false);
 
 // ---- code review missions: structure
@@ -700,6 +700,57 @@ const preds = missions.filter((m) => m.type === "predict").length;
 if (preds < 30) bad({ id: "daily" }, `needs 30+ predict missions for a varied Daily Quest, has ${preds}`); else ok();
 const ds = AK.dailySet(AK.newState(), data, new Date());
 if (ds.length === 3) ok(); else bad({ id: "daily" }, "daily set is not 3 items");
+
+// ---- v11: Interview Gym ladders, coach, spot cards, two-minute lessons, visual traces
+const PATS11 = ["hash-map", "two-pointers", "sliding-window", "stack", "binary-search", "graph-search", "dynamic-programming", "greedy"];
+const CX11 = ["O(1)", "O(log n)", "O(n)", "O(n log n)", "O(n²)", "O(n³)", "exponential"];
+const ladders = missions.filter((x) => x.type === "ladder");
+if (ladders.length < 32) bad({ id: "ladders" }, "expected at least 32 ladder missions, found " + ladders.length); else ok();
+const exps = (rows) => { const p = rows.filter((r) => !r.capped && r.lines > 0); if (p.length < 2) return rows.some((r) => r.capped) ? 9 : null; const e = Math.log(p[p.length - 1].lines / p[0].lines) / Math.log(p[p.length - 1].n / p[0].n); return rows.some((r) => r.capped) && e > 3.5 ? 9 : e; };
+for (const m of ladders) {
+  if (!PATS11.includes(m.pattern)) bad(m, "unknown pattern"); if (!m.why || !m.spot) bad(m, "ladder needs why and spot");
+  if (!Array.isArray(m.ladder) || m.ladder.length !== 3) { bad(m, "ladder needs exactly 3 rungs"); continue; }
+  const [r1, r2, r3] = m.ladder;
+  for (const r of [r1, r2]) if (!r.goal || typeof r.starter !== "string" || typeof r.solution !== "string" || !r.tests?.length) bad(m, "rung " + r.name + " incomplete");
+  let res = AK.py.grade(r1.solution, r1.tests); if (res.every((x) => x.ok)) ok(); else bad(m, "rung1 brute solution fails: " + summarize(res));
+  if (AK.py.grade(r1.starter, r1.tests).every((x) => x.ok)) bad(m, "rung1 starter already passes"); else ok();
+  res = AK.py.grade(r2.solution, r2.tests); if (res.every((x) => x.ok)) ok(); else bad(m, "rung2 fast solution fails: " + summarize(res));
+  if (!r2.tests.some((t) => t.limit)) bad(m, "rung2 needs step-budget tests");
+  res = AK.py.grade(r1.solution, r2.tests);
+  if (res.some((x) => !x.ok && x.slow) && res.filter((x) => !x.ok).every((x) => x.slow)) ok(); else bad(m, "brute force must be correct but too slow on the budget tests: " + summarize(res));
+  if (AK.py.grade(r2.starter, r2.tests).every((x) => x.ok)) bad(m, "rung2 starter already passes"); else ok();
+  res = AK.py.grade(m.solution, m.tests); if (res.every((x) => x.ok)) ok(); else bad(m, "top-level solution fails tests: " + summarize(res));
+  const q = r3.quiz || {}; if (!CX11.includes(q.brute) || !CX11.includes(q.best) || q.pattern !== m.pattern) bad(m, "rung3 quiz invalid"); else ok();
+  const co = m.coach || {};
+  const a = AK.py.coach(r1.solution, co.fn, co.gen, co.sizes), b = AK.py.coach(m.solution, co.fn, co.gen, co.sizes);
+  if (a.err || b.err) { bad(m, "coach error " + (a.err || b.err)); continue; }
+  const ea = exps(a.rows), eb = exps(b.rows);
+  if (ea == null || eb == null || ea - eb < 0.5) bad(m, `coach exponents too close: brute ${ea} vs best ${eb}`); else ok();
+}
+{
+  const spot = DATAFILES.spot.spot;
+  const per = {}; for (const c of spot) { per[c.p] = (per[c.p] || 0) + 1; if (!PATS11.includes(c.p) || !c.t) bad({ id: "spot" }, "bad spot card"); }
+  for (const p of PATS11) { const n = (per[p] || 0) + ladders.filter((m) => m.pattern === p).length; if (n < 8) bad({ id: "spot:" + p }, "needs at least 8 cards, has " + n); else ok(); }
+  const quick = DATAFILES.quick;
+  if (quick.length < 15) bad({ id: "quick" }, "expected 15+ lessons"); else ok();
+  for (const d of quick) {
+    if (!d.cards?.length || d.cards.length > 8) bad({ id: d.id }, "lesson size");
+    const last = d.cards[d.cards.length - 1];
+    if (!d.cards.some((c) => c.q)) bad({ id: d.id }, "lesson needs a question");
+    for (const c of d.cards) {
+      if (c.q) { if (!Number.isInteger(c.q.answer) || c.q.answer >= c.q.options.length || !c.q.why) bad({ id: d.id }, "bad question"); else ok(); }
+      if (c.code && c.out) { const r = AK.py.run(c.code, [], false); if (!r.err && r.out.trim() !== c.out.trim()) bad({ id: d.id }, `shown output "${c.out}" but code prints "${r.out.trim()}"`); else ok(); }
+    }
+    void last;
+  }
+  const viz = DATAFILES.viz;
+  for (const kind of ["stack", "memory"]) for (const p of viz[kind] || []) {
+    const r = AK.py.run(p.code, [], 2);
+    if (r.err) bad({ id: p.id }, "viz code errors"); else if (r.out !== p.out) bad({ id: p.id }, "viz output differs"); else if (r.steps.length !== p.steps.length) bad({ id: p.id }, "viz trace differs from live trace"); else ok();
+  }
+  if ((viz.stack || []).length < 4 || (viz.memory || []).length < 5) bad({ id: "viz" }, "too few presets"); else ok();
+}
+
 console.log("types:", Object.entries(missions.reduce((a, m) => ((a[m.type] = (a[m.type] || 0) + 1), a), {})).map((e) => e.join("=")).join(", "));
 
 console.log(`\n${missions.length} missions, ${checks} checks, total XP when finishing everything with no hints: ${totalXp}`);

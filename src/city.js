@@ -90,14 +90,14 @@ put("pods",pod("#f59e0b","ct-pod",-4,-130,1)+pod("#34d399","ct-podr",-9,-130,-1)
   var FOG = "<g class=\"ct-fog\" id=\"fogg\"><ellipse cx=\"560\" cy=\"250\" rx=\"90\" ry=\"34\" fill=\"#eef2f6\" opacity=\".92\"/><ellipse cx=\"630\" cy=\"236\" rx=\"70\" ry=\"38\" fill=\"#eef2f6\" opacity=\".95\"/><ellipse cx=\"520\" cy=\"270\" rx=\"70\" ry=\"22\" fill=\"#eef2f6\" opacity=\".85\"/><ellipse cx=\"610\" cy=\"276\" rx=\"80\" ry=\"22\" fill=\"#eef2f6\" opacity=\".85\"/></g>";
   var EXT = '<g fill="#fff" opacity=".75"><rect x="322" y="434" width="3" height="16"/><rect x="328" y="434" width="3" height="16"/><rect x="334" y="434" width="3" height="16"/><rect x="340" y="434" width="3" height="16"/></g><rect x="678" y="268" width="142" height="78" style="fill:var(--sea)"/><rect x="678" y="344" width="142" height="106" style="fill:var(--sand)"/><rect x="680" y="258" width="140" height="10" fill="#5b6270"/><path d="M680 343 Q720 334 760 345 Q790 352 820 342" stroke="#fff" stroke-width="3" fill="none" opacity=".85"/><g transform="translate(-90,300)"><rect x="-1.5" y="-62" width="3" height="62" fill="#e5e7eb"/><g transform="translate(0,-62)"><g class="ct-spin"><circle r="26" fill="none"/><path d="M0 0 V-26 M0 0 L22.5 13 M0 0 L-22.5 13" stroke="#f3f4f6" stroke-width="3" stroke-linecap="round"/></g><circle r="3" fill="#cbd5e1"/></g></g><g transform="translate(-45,300)"><rect x="-1.5" y="-48" width="3" height="48" fill="#e5e7eb"/><g transform="translate(0,-48)"><g class="ct-spin" style="animation-duration:9s"><circle r="20" fill="none"/><path d="M0 0 V-20 M0 0 L17 10 M0 0 L-17 10" stroke="#f3f4f6" stroke-width="3" stroke-linecap="round"/></g><circle r="2.4" fill="#cbd5e1"/></g></g><g><rect x="-120" y="316" width="3" height="20" fill="#7a5230"/><circle cx="-118" cy="310" r="12" fill="#3e8e41"/><rect x="-20" y="318" width="3" height="18" fill="#7a5230"/><circle cx="-18" cy="312" r="11" fill="#357f39"/><rect x="-80" y="326" width="3" height="16" fill="#7a5230"/><circle cx="-78" cy="320" r="10" fill="#4a9d4d"/></g><g transform="translate(290,16) scale(.9)" class="ct-sway">'+Z.palm+'</g>';
   var GROUPS = [
-    { id: "it", n: "Tech park", t: ["python"], x: 84, y: 104, tip: "Python and backend" },
+    { id: "it", n: "Tech park", t: ["python", "automation"], x: 84, y: 104, tip: "Python and backend" },
     { id: "mt", n: "Maglev", t: ["go", "rust"], x: 470, y: 202, tip: "Go and Rust, built for speed" },
     { id: "st", n: "Arena", t: ["arena", "games", "visual"], x: 325, y: 200, tip: "Arena, games and puzzles" },
     { id: "mk", n: "Market", t: ["sql"], x: 105, y: 290, tip: "SQL and data" },
     { id: "ca", n: "Cafe", t: ["shell", "ops"], x: 232, y: 282, tip: "Shell and ops" },
     { id: "lk", n: "Park lake", t: ["web", "http"], x: 372, y: 337, tip: "Web and HTTP" },
     { id: "bc", n: "Waterfront", t: ["git", "projects", "jobs"], x: 560, y: 360, tip: "Git, projects and jobs" },
-    { id: "hb", n: "Sky port", t: ["career", "security"], x: 610, y: 190, tip: "Career and security", fog: true }
+    { id: "hb", n: "Sky port", t: ["career", "security", "gym"], x: 610, y: 190, tip: "Career and security", fog: true }
   ];
   FX.CITY_GROUPS = GROUPS;
   FX.cityProgress = function (st) {
