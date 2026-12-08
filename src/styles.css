@@ -638,3 +638,10 @@ body.lite .ctown .ct-extras,body.lite .ctown .ctev{display:none}body.lite .ctown
 body.zen .lpick,body.lite .lpick{animation:none}
 @media(prefers-reduced-motion:reduce){.lpick,.lpick:hover .lic{animation:none}}
 .hline{white-space:pre-wrap}.hline .lt,.hline code{white-space:pre-wrap}
+
+/* v10 */
+.rvcode{margin:.4rem 0;border:2px solid var(--line);border-radius:8px;overflow:auto}
+.rvline{display:flex;gap:.6rem;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:.25rem .5rem;cursor:pointer;color:inherit;font:inherit}
+.rvline .ln{opacity:.55;min-width:1.6rem;text-align:right}.rvline code{white-space:pre;font-family:inherit}
+.rvline:hover{background:rgba(242,181,49,.12)}.rvline.on{background:rgba(242,181,49,.28);outline:2px solid #f2b531;outline-offset:-2px}
+.v10help{margin-top:.6rem;display:grid;gap:.5rem}.v10help details{border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem}.v10help .bridge{border:2px dashed #f2b531;border-radius:8px;padding:.5rem .7rem}.coach{border-top:1px dashed var(--line);padding-top:.3rem}

@@ -49,7 +49,7 @@
   /* the shared test renderer shows `expect/got`; for shell tests add the inputs so the learner can reproduce a failure */
 
   /* ---------------------------------------------------------------- worked -> faded -> solo scaffolds */
-  var CODE_TYPES = { "write-code": 1, gocode: 1, shell: 1, web: 1 };
+  var CODE_TYPES = { "write-code": 1, gocode: 1, rustcode: 1, shell: 1, web: 1 };
   var LEARNREG = null;
   function regionExample(m) {
     var lr = AK.learnOf ? AK.learnOf(m, DATA) : null;
@@ -89,7 +89,7 @@
       $$("[data-lv]", box).forEach(function (b) { b.onclick = function () { AK.setScaffold(S(), m.id, lv + (b.dataset.lv === "up" ? 1 : -1)); delete S().drafts[m.id]; C.save(); UI.mission[type](v, m, w); }; });
     };
   }
-  ["gocode", "shell", "web"].forEach(withFade);
+  ["gocode", "rustcode", "shell", "web"].forEach(withFade);
 
   /* ---------------------------------------------------------------- free "show me a similar example" */
   function similarFor(m) {

@@ -89,3 +89,13 @@ Real Go execution, Web Basics, SQL windows and CTEs plus capstone, track-level T
 - **Shareable city card**: a 1200x900 PNG made on-device with rank, streak, district progress and a watermark. Nothing is uploaded.
 - **Lite mode** (Profile): no heavy effects or city animation, Python never preloads, ink filter off. A toast offers it on slow or low-memory devices.
 - **City**: real-clock sun and moon arc, set-piece animations per district when you solve, optional ambience (hum and birds), and **Parcel Run**, a travelling-salesman route puzzle (+2 seeds a day for 2 or 3 stars).
+
+## v10 — runnable Rust, learning quality, capstones
+- **Rust runs in the browser.** `src/rusteval.js` (lexer, parser, static checker) and `src/rusteval2.js` (interpreter) run a Rust subset: functions, structs, enums, traits, closures, iterators, Vec, String, HashMap/HashSet, Option/Result, match, `println!` with width, precision and `{:?}`. Compile errors use real rustc codes (E0384, E0596, E0594, E0308, E0004, E0425, E0061, E0277, E0599) and moves are caught at run time (E0382). A corpus of 60 programs is compared byte for byte with the real `rustc`. New `rustcode` mission type and **Write Real Rust** (10 missions).
+- **Limits (honest):** no lifetimes checking, no two-reference conflict errors (E0499, E0502), no threads, no unsafe, no integer overflow checks, integers are exact only up to about 9 quadrillion. It is a teaching interpreter, not a compiler.
+- **Learning quality:** "Show me a similar solved example" and an adaptive step-back card after two failures, a "Why did it fail?" coach for Rust, Go and Shell, an **Error library** (`#/errors`, 25 entries), **Relight** quizzes for districts you have not visited for a week (`#/relight`), and **Rewrite from memory** the day after you solve a coding mission (`#/rewrite`). Due items appear in "Today's boosts" on Home.
+- **Capstones:** four 3-step projects (command-line tool, mini API router, tiny web page maker, data report), each raising a landmark that appears under the city.
+- **City stories:** six Python "City Fixers" missions; solving one plays a bespoke city scene (traffic clears, lights return, bridge opens...) and writes a line in the city log.
+- **More read-and-debug missions:** Git (6, checked with real git), Python (10), Go (5, checked with real go), Shell (4, checked with bash).
+- **Code review mode** (`review` mission type, 10 missions): flag the risky line, then choose the most useful review comment.
+- **Backup nudge:** after 8 solves, and then weekly or every 15 solves, Home offers to export your progress.

@@ -106,7 +106,7 @@
 
   /* ---------------------------------------------------------------- mastery map */
   AK.CONCEPTS = [
-    { id: "rust", icon: "🦀", en: "Rust: ownership and borrowing", regions: ["rust-basics", "rust-own", "rust-read"], skills: ["rust"] },
+    { id: "rust", icon: "🦀", en: "Rust: ownership and borrowing", regions: ["rust-basics", "rust-own", "rust-run", "rust-read"], skills: ["rust"] },
     { id: "basics", icon: "🔤", en: "Variables and printing", regions: ["first-steps"], skills: ["print", "variables", "input", "f-strings", "arithmetic", "math"] },
     { id: "decisions", icon: "🔀", en: "Decisions (if / else)", regions: ["decisions"], skills: ["if", "elif", "conditions"] },
     { id: "loops", icon: "🔁", en: "Loops", regions: ["loops"], skills: ["loops", "for", "while", "range"] },
@@ -117,10 +117,10 @@
     { id: "errors", icon: "🐛", en: "Errors and debugging", regions: ["modules-debug", "pair-parrot"], skills: ["debugging", "try/except", "raise", "troubleshooting", "investigation"] },
     { id: "files", icon: "📂", en: "Files, JSON and data", regions: ["files-errors"], skills: ["files", "json", "stdin"] },
     { id: "style", icon: "✨", en: "Clean code", regions: ["clean-code"], skills: ["style", "naming", "docstring"] },
-    { id: "reading", icon: "📖", en: "Reading code", regions: ["read-code"], skills: ["reading code"] },
+    { id: "reading", icon: "📖", en: "Reading code", regions: ["read-code", "code-review"], skills: ["reading code", "code review"] },
     { id: "algo", icon: "🧭", en: "Searching, sorting and interviews", regions: ["problem-solving", "interview-prep"], skills: ["sorting", "search", "order", "interview"] },
     { id: "sql", icon: "🗄", en: "SQL and databases", regions: ["sql-select", "sql-aggregate", "sql-joins", "sql-modify", "sql-advanced", "sql-capstone"], skills: ["sql", "group-by"] },
-    { id: "git", icon: "🌿", en: "Git", regions: ["git-basics", "git-branches", "git-undo"], skills: ["git"] },
+    { id: "git", icon: "🌿", en: "Git", regions: ["git-basics", "git-branches", "git-undo", "git-read"], skills: ["git"] },
     { id: "shell", icon: "💻", en: "Linux and the shell", regions: ["debug-the-outage", "mystery-cases", "pipe-plumber"], skills: ["linux", "shell", "permissions", "processes", "pipes", "logs"] },
     { id: "go", icon: "🐹", en: "Go", regions: ["go-basics", "go-data", "go-flow", "go-write", "go-project"], skills: ["go-basics", "go-data", "go-flow"] },
     { id: "web", icon: "🌐", en: "Web basics", regions: ["web-html", "web-css", "web-js", "web-project"], skills: ["html", "css", "js"] },

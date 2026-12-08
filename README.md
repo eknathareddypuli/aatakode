@@ -76,3 +76,5 @@ The Village is now a futuristic city with air taxis, maglev and pods. Places sho
 **v8.1** adds the living city: learning-triggered animations, daily city events, skins, pet care, place panels and accessibility.
 
 **v9** adds a language picker with a parrot flight, a Rust read-and-debug track, read/debug/explain missions in five languages, a code visualiser page, a shareable city card, Lite mode, ambience and Parcel Run.
+
+**v10** makes Rust runnable in the browser (a Rust-subset interpreter checked against real rustc), adds an error library, relight quizzes, rewrite-from-memory, a similar-solved-example helper, four capstone projects with city landmarks, six city-story missions, code review mode, more read-and-debug missions for Git, Python, Go and Shell, and a backup nudge.
