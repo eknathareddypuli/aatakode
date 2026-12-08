@@ -1,0 +1,60 @@
+{
+  "id": "rw-08-coin",
+  "region": "rust-run",
+  "order": 8,
+  "title": "Match a Coin",
+  "story": "An enum lists every case, and match must cover them all.",
+  "goal": "Write value(c: &Coin) -> u32 with Penny 1, Nickel 5, Dime 10, Quarter 25.",
+  "type": "rustcode",
+  "lang": "rust",
+  "starter": "#[derive(Debug)]\nenum Coin {\n    Penny,\n    Nickel,\n    Dime,\n    Quarter,\n}\n\nfn value(c: &Coin) -> u32 {\n    match c {\n        Coin::Penny => 1,\n    }\n}\n\nfn main() {\n    println!(\"{}\", value(&Coin::Quarter));\n}\n",
+  "tests": [
+    {
+      "kind": "rust-call",
+      "label": "Quarter is 25",
+      "expr": "value(&Coin::Quarter)",
+      "expect": "25"
+    },
+    {
+      "kind": "rust-call",
+      "label": "Penny is 1",
+      "expr": "value(&Coin::Penny)",
+      "expect": "1"
+    },
+    {
+      "kind": "rust-call",
+      "label": "Dime is 10",
+      "expr": "value(&Coin::Dime)",
+      "expect": "10",
+      "hidden": true
+    },
+    {
+      "kind": "rust-call",
+      "label": "Nickel is 5",
+      "expr": "value(&Coin::Nickel)",
+      "expect": "5",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "The compiler says the match is not exhaustive. Which variants are missing?",
+    "Add an arm for each missing coin.",
+    "match c {\n        Coin::Penny => 1,\n        Coin::Nickel => 5,\n        Coin::Dime => 10,\n        Coin::Quarter => 25,\n    }\n"
+  ],
+  "socratic": [
+    "Which variants are not covered?",
+    "What does each arm return?",
+    "Does the order of arms matter here?"
+  ],
+  "explain": "In one sentence: what did you learn from “Match a Coin”?",
+  "xp": 30,
+  "skills": [
+    "rust-own",
+    "enum",
+    "match"
+  ],
+  "requires": [
+    "rw-07-counter"
+  ],
+  "solution": "#[derive(Debug)]\nenum Coin {\n    Penny,\n    Nickel,\n    Dime,\n    Quarter,\n}\n\nfn value(c: &Coin) -> u32 {\n    match c {\n        Coin::Penny => 1,\n        Coin::Nickel => 5,\n        Coin::Dime => 10,\n        Coin::Quarter => 25,\n    }\n}\n\nfn main() {\n    println!(\"{}\", value(&Coin::Quarter));\n}\n"
+}

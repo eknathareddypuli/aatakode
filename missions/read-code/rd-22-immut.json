@@ -1,0 +1,47 @@
+{
+  "id": "rd-22-immut",
+  "region": "read-code",
+  "order": 22,
+  "title": "Strings do not change",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "python"
+  ],
+  "learn": "str-immutable",
+  "mode": "output",
+  "code": "s = \"cat\"\ns.upper()\nprint(s)",
+  "options": [
+    "CAT",
+    "cat",
+    "None",
+    "error"
+  ],
+  "answer": 1,
+  "solution": "cat",
+  "why": "upper() returns a new string. The original is untouched, and nobody kept the new one.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of what changes.",
+    "Which line changes something, and which only reads it?",
+    "The output is:\ncat"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what really happens there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": [
+    "rd-21-mutdef"
+  ]
+}

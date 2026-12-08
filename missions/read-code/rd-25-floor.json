@@ -1,0 +1,47 @@
+{
+  "id": "rd-25-floor",
+  "region": "read-code",
+  "order": 25,
+  "title": "Floor division goes down",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "python"
+  ],
+  "learn": "modulo-logic",
+  "mode": "output",
+  "code": "print(-7 // 2, -7 % 2)",
+  "options": [
+    "-3 -1",
+    "-4 1",
+    "-3 1",
+    "-4 -1"
+  ],
+  "answer": 1,
+  "solution": "-4 1",
+  "why": "// rounds toward minus infinity, so -7 // 2 is -4, and then -7 % 2 is 1.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of what changes.",
+    "Which line changes something, and which only reads it?",
+    "The output is:\n-4 1"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what really happens there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": [
+    "rd-24-zip"
+  ]
+}

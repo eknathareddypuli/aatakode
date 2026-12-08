@@ -1,0 +1,45 @@
+{
+  "id": "rw-03-mut",
+  "region": "rust-run",
+  "order": 3,
+  "title": "Let it Change",
+  "story": "Variables are fixed unless you say mut. The compiler will tell you.",
+  "goal": "Fix the program so it prints 15. Do not change the numbers.",
+  "type": "rustcode",
+  "lang": "rust",
+  "starter": "fn main() {\n    let total = 0;\n    for n in 1..=5 {\n        total += n;\n    }\n    println!(\"{}\", total);\n}\n",
+  "tests": [
+    {
+      "kind": "rust-out",
+      "label": "Prints 15",
+      "expect": "15"
+    },
+    {
+      "kind": "rust-out",
+      "label": "Output is exactly 15",
+      "expect": "15",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Read the error. It names the variable that cannot change.",
+    "Change `let total` to `let mut total`.",
+    "fn main() {\n    let mut total = 0;\n    for n in 1..=5 {\n        total += n;\n    }\n    println!(\"{}\", total);\n}\n"
+  ],
+  "socratic": [
+    "Which line does the compiler point at?",
+    "What word marks a variable as changeable?",
+    "Run it again after the change."
+  ],
+  "explain": "In one sentence: what did you learn from “Let it Change”?",
+  "xp": 25,
+  "skills": [
+    "rust-basics",
+    "mut",
+    "debug"
+  ],
+  "requires": [
+    "rw-02-add"
+  ],
+  "solution": "fn main() {\n    let mut total = 0;\n    for n in 1..=5 {\n        total += n;\n    }\n    println!(\"{}\", total);\n}\n"
+}

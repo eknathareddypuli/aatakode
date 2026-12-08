@@ -1,0 +1,49 @@
+{
+  "id": "rd-30-purpose-f",
+  "region": "read-code",
+  "order": 30,
+  "title": "What is this comparing?",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Choose what this code does.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "python"
+  ],
+  "learn": "str-index",
+  "mode": "purpose",
+  "code": "def g(s):\n    return s == s[::-1]",
+  "demo": "print(g(\"level\"), g(\"abc\"))",
+  "demo_out": "True False",
+  "options": [
+    "Whether a word reads the same backwards",
+    "Whether two words are equal",
+    "Whether a word is short",
+    "Whether a word is uppercase"
+  ],
+  "answer": 0,
+  "solution": "Whether a word reads the same backwards",
+  "why": "s[::-1] is the reversed string, so g is True for palindromes.",
+  "hints": [
+    "Try the code with a tiny input and trace it.",
+    "Ignore the names and watch what changes.",
+    "It: Whether a word reads the same backwards"
+  ],
+  "socratic": [
+    "What does the first line do?",
+    "What is the result at the end?",
+    "Say it in plain words before you choose."
+  ],
+  "requires": [
+    "rd-29-purpose-e"
+  ]
+}

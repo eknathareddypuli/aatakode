@@ -1,0 +1,47 @@
+{
+  "id": "hr-05-default",
+  "region": "sh-read",
+  "order": 5,
+  "title": "A default value",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "shell"
+  ],
+  "lang": "sh",
+  "mode": "output",
+  "code": "unset name\necho \"${name:-guest}\"",
+  "options": [
+    "guest",
+    "name",
+    "(empty line)",
+    "error"
+  ],
+  "answer": 0,
+  "solution": "guest",
+  "why": "${name:-guest} uses guest when name is unset or empty.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of what changes.",
+    "Which line changes something, and which only reads it?",
+    "The output is:\nguest"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what really happens there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": [
+    "hr-04-purpose"
+  ]
+}

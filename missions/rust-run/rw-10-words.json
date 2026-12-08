@@ -1,0 +1,45 @@
+{
+  "id": "rw-10-words",
+  "region": "rust-run",
+  "order": 10,
+  "title": "Count the Words",
+  "story": "HashMap counts things. Sort the keys so the output is steady.",
+  "goal": "Count how often each word appears in the text and print word: count lines, sorted by word.",
+  "type": "rustcode",
+  "lang": "rust",
+  "starter": "use std::collections::HashMap;\n\nfn main() {\n    let text = \"the cat and the hat and the bat\";\n    let mut counts: HashMap<&str, i32> = HashMap::new();\n    // count every word, then print them sorted\n}\n",
+  "tests": [
+    {
+      "kind": "rust-out",
+      "label": "Prints the sorted counts",
+      "expect": "and: 2\nbat: 1\ncat: 1\nhat: 1\nthe: 3"
+    },
+    {
+      "kind": "rust-out",
+      "label": "the appears 3 times",
+      "expect": "and: 2\nbat: 1\ncat: 1\nhat: 1\nthe: 3",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "split_whitespace gives the words. entry(w).or_insert(0) gives a counter you can add to.",
+    "Collect the keys into a Vec, sort it, then print each key with its count.",
+    "for w in text.split_whitespace() {\n        *counts.entry(w).or_insert(0) += 1;\n    }\n    let mut keys: Vec<&&str> = counts.keys().collect();\n    keys.sort();\n    for k in keys {\n        println!(\"{}: {}\", k, counts[*k]);\n    }\n"
+  ],
+  "socratic": [
+    "Why do we sort the keys before printing?",
+    "What does *counts.entry(w).or_insert(0) += 1 do?",
+    "What should the first line of output be?"
+  ],
+  "explain": "In one sentence: what did you learn from “Count the Words”?",
+  "xp": 35,
+  "skills": [
+    "rust-own",
+    "hashmap",
+    "strings"
+  ],
+  "requires": [
+    "rw-09-option"
+  ],
+  "solution": "use std::collections::HashMap;\n\nfn main() {\n    let text = \"the cat and the hat and the bat\";\n    let mut counts: HashMap<&str, i32> = HashMap::new();\n    for w in text.split_whitespace() {\n        *counts.entry(w).or_insert(0) += 1;\n    }\n    let mut keys: Vec<&&str> = counts.keys().collect();\n    keys.sort();\n    for k in keys {\n        println!(\"{}: {}\", k, counts[*k]);\n    }\n}\n"
+}

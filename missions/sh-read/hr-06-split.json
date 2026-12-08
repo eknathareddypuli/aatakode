@@ -1,0 +1,47 @@
+{
+  "id": "hr-06-split",
+  "region": "sh-read",
+  "order": 6,
+  "title": "Unquoted splitting",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "shell"
+  ],
+  "lang": "sh",
+  "mode": "output",
+  "code": "f=\"a b\"\nfor w in $f; do\n  echo \"[$w]\"\ndone",
+  "options": [
+    "[a b]",
+    "[a]\n[b]",
+    "[$w]",
+    "a\nb"
+  ],
+  "answer": 1,
+  "solution": "[a]\n[b]",
+  "why": "Without quotes the shell splits $f on the space, so the loop runs twice.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of what changes.",
+    "Which line changes something, and which only reads it?",
+    "The output is:\n[a]\n[b]"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what really happens there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": [
+    "hr-05-default"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "rw-07-counter",
+  "region": "rust-run",
+  "order": 7,
+  "title": "A Struct with Methods",
+  "story": "Bundle data with the code that changes it.",
+  "goal": "Finish Counter: new() starts at 0, inc() adds one, get() returns the count.",
+  "type": "rustcode",
+  "lang": "rust",
+  "starter": "struct Counter {\n    n: u32,\n}\n\nimpl Counter {\n    fn new() -> Counter {\n        Counter { n: 0 }\n    }\n    fn inc(&mut self) {\n    }\n    fn get(&self) -> u32 {\n        0\n    }\n}\n\nfn main() {\n    let mut c = Counter::new();\n    c.inc();\n    c.inc();\n    println!(\"{}\", c.get());\n}\n",
+  "tests": [
+    {
+      "kind": "rust-call",
+      "label": "two inc calls give 2",
+      "expr": "{ let mut c = Counter::new(); c.inc(); c.inc(); c.get() }",
+      "expect": "2"
+    },
+    {
+      "kind": "rust-call",
+      "label": "a new counter is 0",
+      "expr": "Counter::new().get()",
+      "expect": "0"
+    },
+    {
+      "kind": "rust-call",
+      "label": "five inc calls give 5",
+      "expr": "{ let mut c = Counter::new(); for _ in 0..5 { c.inc(); } c.get() }",
+      "expect": "5",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "inc takes &mut self, so it may change the fields.",
+    "self.n += 1; and self.n as the last expression of get.",
+    "fn inc(&mut self) {\n        self.n += 1;\n    }\n    fn get(&self) -> u32 {\n        self.n\n    }\n"
+  ],
+  "socratic": [
+    "Which method needs &mut self?",
+    "How do you read a field of self?",
+    "What does get return?"
+  ],
+  "explain": "In one sentence: what did you learn from “A Struct with Methods”?",
+  "xp": 30,
+  "skills": [
+    "rust-own",
+    "struct",
+    "methods"
+  ],
+  "requires": [
+    "rw-06-move"
+  ],
+  "solution": "struct Counter {\n    n: u32,\n}\n\nimpl Counter {\n    fn new() -> Counter {\n        Counter { n: 0 }\n    }\n    fn inc(&mut self) {\n        self.n += 1;\n    }\n    fn get(&self) -> u32 {\n        self.n\n    }\n}\n\nfn main() {\n    let mut c = Counter::new();\n    c.inc();\n    c.inc();\n    println!(\"{}\", c.get());\n}\n"
+}

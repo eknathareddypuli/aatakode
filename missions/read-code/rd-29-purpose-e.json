@@ -1,0 +1,49 @@
+{
+  "id": "rd-29-purpose-e",
+  "region": "read-code",
+  "order": 29,
+  "title": "What does this function check?",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Choose what this code does.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "python"
+  ],
+  "learn": "sets",
+  "mode": "purpose",
+  "code": "def f(xs):\n    seen = set()\n    for x in xs:\n        if x in seen:\n            return True\n        seen.add(x)\n    return False",
+  "demo": "print(f([1, 2, 3, 2]))",
+  "demo_out": "True",
+  "options": [
+    "Whether the list has a repeated item",
+    "Whether the list is sorted",
+    "How many items there are",
+    "The largest item"
+  ],
+  "answer": 0,
+  "solution": "Whether the list has a repeated item",
+  "why": "It remembers every item in a set and returns True the first time it meets one again.",
+  "hints": [
+    "Try the code with a tiny input and trace it.",
+    "Ignore the names and watch what changes.",
+    "It: Whether the list has a repeated item"
+  ],
+  "socratic": [
+    "What does the first line do?",
+    "What is the result at the end?",
+    "Say it in plain words before you choose."
+  ],
+  "requires": [
+    "rd-28-bug-none"
+  ]
+}

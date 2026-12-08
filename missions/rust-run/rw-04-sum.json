@@ -1,0 +1,53 @@
+{
+  "id": "rw-04-sum",
+  "region": "rust-run",
+  "order": 4,
+  "title": "Sum a Vec",
+  "story": "Borrow a list, add it up, and give nothing away.",
+  "goal": "Write sum(v: &Vec<i32>) -> i32 that adds every number.",
+  "type": "rustcode",
+  "lang": "rust",
+  "starter": "fn sum(v: &Vec<i32>) -> i32 {\n    0\n}\n\nfn main() {\n    let nums = vec![1, 2, 3, 4];\n    println!(\"{}\", sum(&nums));\n}\n",
+  "tests": [
+    {
+      "kind": "rust-call",
+      "label": "sum of 1, 2, 3 is 6",
+      "expr": "sum(&vec![1, 2, 3])",
+      "expect": "6"
+    },
+    {
+      "kind": "rust-call",
+      "label": "sum of an empty list is 0",
+      "expr": "sum(&vec![])",
+      "expect": "0"
+    },
+    {
+      "kind": "rust-call",
+      "label": "sum with negatives",
+      "expr": "sum(&vec![10, -4, 7])",
+      "expect": "13",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Loop with `for n in v`. Keep a running total in a `let mut` variable.",
+    "total += n; then write total as the last line.",
+    "fn sum(v: &Vec<i32>) -> i32 {\n    let mut total = 0;\n    for n in v {\n        total += n;\n    }\n    total\n}\n"
+  ],
+  "socratic": [
+    "What should the answer be for an empty list?",
+    "Which variable must be mut?",
+    "What is the last expression of the function?"
+  ],
+  "explain": "In one sentence: what did you learn from “Sum a Vec”?",
+  "xp": 25,
+  "skills": [
+    "rust-basics",
+    "vec",
+    "borrow"
+  ],
+  "requires": [
+    "rw-03-mut"
+  ],
+  "solution": "fn sum(v: &Vec<i32>) -> i32 {\n    let mut total = 0;\n    for n in v {\n        total += n;\n    }\n    total\n}\n\nfn main() {\n    let nums = vec![1, 2, 3, 4];\n    println!(\"{}\", sum(&nums));\n}\n"
+}

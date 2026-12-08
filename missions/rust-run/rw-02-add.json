@@ -1,0 +1,53 @@
+{
+  "id": "rw-02-add",
+  "region": "rust-run",
+  "order": 2,
+  "title": "Write a Function",
+  "story": "Functions in Rust name their types and return the last expression.",
+  "goal": "Write add(a: i32, b: i32) -> i32 that returns the sum.",
+  "type": "rustcode",
+  "lang": "rust",
+  "starter": "fn add(a: i32, b: i32) -> i32 {\n    0\n}\n\nfn main() {\n    println!(\"{}\", add(2, 3));\n}\n",
+  "tests": [
+    {
+      "kind": "rust-call",
+      "label": "add(2, 3) is 5",
+      "expr": "add(2, 3)",
+      "expect": "5"
+    },
+    {
+      "kind": "rust-call",
+      "label": "add(-4, 4) is 0",
+      "expr": "add(-4, 4)",
+      "expect": "0"
+    },
+    {
+      "kind": "rust-call",
+      "label": "add(100, 250) is 350",
+      "expr": "add(100, 250)",
+      "expect": "350",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "The last expression of a function is its value. Do not put a semicolon after it.",
+    "a + b",
+    "fn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n"
+  ],
+  "socratic": [
+    "What are the types of a and b?",
+    "What does the function promise to return?",
+    "Did you put a semicolon after the last line?"
+  ],
+  "explain": "In one sentence: what did you learn from “Write a Function”?",
+  "xp": 25,
+  "skills": [
+    "rust-basics",
+    "write",
+    "functions"
+  ],
+  "requires": [
+    "rw-01-hello"
+  ],
+  "solution": "fn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n\nfn main() {\n    println!(\"{}\", add(2, 3));\n}\n"
+}

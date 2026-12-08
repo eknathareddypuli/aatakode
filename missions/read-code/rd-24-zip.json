@@ -1,0 +1,47 @@
+{
+  "id": "rd-24-zip",
+  "region": "read-code",
+  "order": 24,
+  "title": "Zip stops early",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "python"
+  ],
+  "learn": "pairs",
+  "mode": "output",
+  "code": "a = [1, 2, 3]\nb = [\"x\", \"y\"]\nprint(list(zip(a, b)))",
+  "options": [
+    "[(1, 'x'), (2, 'y')]",
+    "[(1, 'x'), (2, 'y'), (3, None)]",
+    "error",
+    "[(1, 'x')]"
+  ],
+  "answer": 0,
+  "solution": "[(1, 'x'), (2, 'y')]",
+  "why": "zip stops at the shorter list, so 3 is left out.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of what changes.",
+    "Which line changes something, and which only reads it?",
+    "The output is:\n[(1, 'x'), (2, 'y')]"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what really happens there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": [
+    "rd-23-continue"
+  ]
+}

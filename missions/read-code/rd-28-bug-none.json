@@ -1,0 +1,50 @@
+{
+  "id": "rd-28-bug-none",
+  "region": "read-code",
+  "order": 28,
+  "title": "Printing None",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Click the line you would change to fix the program.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "python"
+  ],
+  "learn": "return-none",
+  "mode": "bug",
+  "code": "def double(n):\n    n * 2\n\nprint(double(4))",
+  "options": [
+    "Line 1",
+    "Line 2",
+    "Line 3",
+    "Line 4"
+  ],
+  "answer": 1,
+  "bugline": 2,
+  "fixed_line": "    return n * 2",
+  "expect": "8",
+  "solution": "Line 2",
+  "why": "Without return, a function gives back None. The result must be returned.",
+  "hints": [
+    "Read the result you would expect. Where does it first go wrong?",
+    "Compare what the line does with what you wanted.",
+    "The bug is on line 2."
+  ],
+  "socratic": [
+    "What should this program do?",
+    "Run it in your head. Where does it first go wrong?",
+    "Which single line would you change?"
+  ],
+  "requires": [
+    "rd-27-bug-slice"
+  ]
+}

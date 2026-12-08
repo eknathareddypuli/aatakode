@@ -1,0 +1,43 @@
+{
+  "id": "rw-01-hello",
+  "region": "rust-run",
+  "order": 1,
+  "title": "Say Hello in Rust",
+  "story": "Your first real Rust program. The compiler is strict, so every character counts.",
+  "goal": "Print exactly: Hello, Rust!",
+  "type": "rustcode",
+  "lang": "rust",
+  "starter": "fn main() {\n    // print Hello, Rust!\n}\n",
+  "tests": [
+    {
+      "kind": "rust-out",
+      "label": "Prints Hello, Rust!",
+      "expect": "Hello, Rust!"
+    },
+    {
+      "kind": "rust-out",
+      "label": "Output ends with a newline and has no extra text",
+      "expect": "Hello, Rust!",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "println! has an exclamation mark. It is a macro, not a plain function.",
+    "println!(\"Hello, Rust!\");",
+    "fn main() {\n    println!(\"Hello, Rust!\");\n}\n"
+  ],
+  "socratic": [
+    "Which line of main prints text?",
+    "What does the ! after println mean?",
+    "Is there a semicolon at the end?"
+  ],
+  "explain": "In one sentence: what did you learn from “Say Hello in Rust”?",
+  "xp": 15,
+  "skills": [
+    "rust-basics",
+    "write",
+    "println"
+  ],
+  "requires": [],
+  "solution": "fn main() {\n    println!(\"Hello, Rust!\");\n}\n"
+}

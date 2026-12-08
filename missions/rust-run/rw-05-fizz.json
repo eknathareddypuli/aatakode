@@ -1,0 +1,60 @@
+{
+  "id": "rw-05-fizz",
+  "region": "rust-run",
+  "order": 5,
+  "title": "Fizz or Buzz",
+  "story": "Use if, else if and String to decide what to say.",
+  "goal": "Write fizz(n: u32) -> String: \"Fizz\" for multiples of 3, \"Buzz\" for 5, \"FizzBuzz\" for both, otherwise the number.",
+  "type": "rustcode",
+  "lang": "rust",
+  "starter": "fn fizz(n: u32) -> String {\n    String::new()\n}\n\nfn main() {\n    for i in 1..=15 {\n        println!(\"{}\", fizz(i));\n    }\n}\n",
+  "tests": [
+    {
+      "kind": "rust-call",
+      "label": "fizz(3) is Fizz",
+      "expr": "fizz(3)",
+      "expect": "\"Fizz\""
+    },
+    {
+      "kind": "rust-call",
+      "label": "fizz(10) is Buzz",
+      "expr": "fizz(10)",
+      "expect": "\"Buzz\""
+    },
+    {
+      "kind": "rust-call",
+      "label": "fizz(15) is FizzBuzz",
+      "expr": "fizz(15)",
+      "expect": "\"FizzBuzz\"",
+      "hidden": true
+    },
+    {
+      "kind": "rust-call",
+      "label": "fizz(7) is 7",
+      "expr": "fizz(7)",
+      "expect": "\"7\"",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Check the multiple of 15 first, otherwise 3 would win.",
+    "Use n.to_string() for the plain number.",
+    "fn fizz(n: u32) -> String {\n    if n % 15 == 0 {\n        \"FizzBuzz\".to_string()\n    } else if n % 3 == 0 {\n        \"Fizz\".to_string()\n    } else if n % 5 == 0 {\n        \"Buzz\".to_string()\n    } else {\n        n.to_string()\n    }\n}\n"
+  ],
+  "socratic": [
+    "Which case must be tested first?",
+    "How do you turn a number into a String?",
+    "What does each branch return?"
+  ],
+  "explain": "In one sentence: what did you learn from “Fizz or Buzz”?",
+  "xp": 25,
+  "skills": [
+    "rust-basics",
+    "if",
+    "strings"
+  ],
+  "requires": [
+    "rw-04-sum"
+  ],
+  "solution": "fn fizz(n: u32) -> String {\n    if n % 15 == 0 {\n        \"FizzBuzz\".to_string()\n    } else if n % 3 == 0 {\n        \"Fizz\".to_string()\n    } else if n % 5 == 0 {\n        \"Buzz\".to_string()\n    } else {\n        n.to_string()\n    }\n}\n\nfn main() {\n    for i in 1..=15 {\n        println!(\"{}\", fizz(i));\n    }\n}\n"
+}

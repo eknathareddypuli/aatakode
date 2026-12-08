@@ -1,0 +1,47 @@
+{
+  "id": "rd-21-mutdef",
+  "region": "read-code",
+  "order": 21,
+  "title": "The shared default",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Predict the exact output.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "python"
+  ],
+  "learn": "mutable-arg",
+  "mode": "output",
+  "code": "def add(x, bag=[]):\n    bag.append(x)\n    return bag\n\nadd(1)\nprint(add(2))",
+  "options": [
+    "[2]",
+    "[1, 2]",
+    "[1]",
+    "error"
+  ],
+  "answer": 1,
+  "solution": "[1, 2]",
+  "why": "The default list is made once and shared by every call, so the second call sees the first call's 1.",
+  "hints": [
+    "Trace the code one line at a time and keep a note of what changes.",
+    "Which line changes something, and which only reads it?",
+    "The output is:\n[1, 2]"
+  ],
+  "socratic": [
+    "What does the first line set up?",
+    "Which line is the trickiest, and what really happens there?",
+    "Say the result out loud before you choose."
+  ],
+  "requires": [
+    "rd-20-purpose-d"
+  ]
+}

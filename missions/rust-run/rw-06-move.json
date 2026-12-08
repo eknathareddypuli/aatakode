@@ -1,0 +1,45 @@
+{
+  "id": "rw-06-move",
+  "region": "rust-run",
+  "order": 6,
+  "title": "Do Not Move It",
+  "story": "Passing a String to a function gives it away. Lend it instead.",
+  "goal": "Fix the program so the name is used twice. Do not clone it.",
+  "type": "rustcode",
+  "lang": "rust",
+  "starter": "fn shout(s: String) -> usize {\n    println!(\"{}!\", s);\n    s.len()\n}\n\nfn main() {\n    let name = String::from(\"Chilaka\");\n    let n = shout(name);\n    println!(\"{} {}\", name, n);\n}\n",
+  "tests": [
+    {
+      "kind": "rust-out",
+      "label": "Prints Chilaka! then Chilaka 7",
+      "expect": "Chilaka!\nChilaka 7"
+    },
+    {
+      "kind": "rust-out",
+      "label": "Name still usable after the call",
+      "expect": "Chilaka!\nChilaka 7",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "The error says the value moved. A reference lets a function look without taking.",
+    "Change the parameter to &String and call shout(&name).",
+    "fn shout(s: &String) -> usize {\n    println!(\"{}!\", s);\n    s.len()\n}\n\nfn main() {\n    let name = String::from(\"Chilaka\");\n    let n = shout(&name);\n    println!(\"{} {}\", name, n);\n}\n"
+  ],
+  "socratic": [
+    "Who owns name after the call?",
+    "What symbol lends a value?",
+    "Change both the function and the call."
+  ],
+  "explain": "In one sentence: what did you learn from “Do Not Move It”?",
+  "xp": 30,
+  "skills": [
+    "rust-own",
+    "borrow",
+    "debug"
+  ],
+  "requires": [
+    "rw-05-fizz"
+  ],
+  "solution": "fn shout(s: &String) -> usize {\n    println!(\"{}!\", s);\n    s.len()\n}\n\nfn main() {\n    let name = String::from(\"Chilaka\");\n    let n = shout(&name);\n    println!(\"{} {}\", name, n);\n}\n"
+}

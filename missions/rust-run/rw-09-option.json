@@ -1,0 +1,60 @@
+{
+  "id": "rw-09-option",
+  "region": "rust-run",
+  "order": 9,
+  "title": "Maybe an Answer",
+  "story": "Option says there may be no value. Handle both cases.",
+  "goal": "Write first_even(v: &[i32]) -> Option<i32> returning the first even number, or None.",
+  "type": "rustcode",
+  "lang": "rust",
+  "starter": "fn first_even(v: &[i32]) -> Option<i32> {\n    None\n}\n\nfn main() {\n    println!(\"{:?}\", first_even(&[1, 3, 4, 6]));\n    println!(\"{:?}\", first_even(&[1, 3]));\n}\n",
+  "tests": [
+    {
+      "kind": "rust-call",
+      "label": "first even of 1, 3, 4, 6 is Some(4)",
+      "expr": "first_even(&[1, 3, 4, 6])",
+      "expect": "Some(4)"
+    },
+    {
+      "kind": "rust-call",
+      "label": "no even number gives None",
+      "expr": "first_even(&[1, 3])",
+      "expect": "None"
+    },
+    {
+      "kind": "rust-call",
+      "label": "an empty list gives None",
+      "expr": "first_even(&[])",
+      "expect": "None",
+      "hidden": true
+    },
+    {
+      "kind": "rust-call",
+      "label": "negative evens count",
+      "expr": "first_even(&[5, -2, 8])",
+      "expect": "Some(-2)",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Loop over the numbers and return Some(n) as soon as one is even.",
+    "After the loop, the last line is None.",
+    "fn first_even(v: &[i32]) -> Option<i32> {\n    for &n in v {\n        if n % 2 == 0 {\n            return Some(n);\n        }\n    }\n    None\n}\n"
+  ],
+  "socratic": [
+    "What does the function return if the loop finds nothing?",
+    "How do you leave a function early?",
+    "What is -2 % 2 in Rust?"
+  ],
+  "explain": "In one sentence: what did you learn from “Maybe an Answer”?",
+  "xp": 30,
+  "skills": [
+    "rust-own",
+    "option",
+    "loops"
+  ],
+  "requires": [
+    "rw-08-coin"
+  ],
+  "solution": "fn first_even(v: &[i32]) -> Option<i32> {\n    for &n in v {\n        if n % 2 == 0 {\n            return Some(n);\n        }\n    }\n    None\n}\n\nfn main() {\n    println!(\"{:?}\", first_even(&[1, 3, 4, 6]));\n    println!(\"{:?}\", first_even(&[1, 3]));\n}\n"
+}

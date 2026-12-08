@@ -1,0 +1,50 @@
+{
+  "id": "hr-07-test",
+  "region": "sh-read",
+  "order": 7,
+  "title": "Spaces inside [ ]",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Click the line you would change to fix the program.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "shell"
+  ],
+  "lang": "sh",
+  "mode": "bug",
+  "code": "n=5\nif [$n -gt 3 ]; then\n  echo big\nfi",
+  "options": [
+    "Line 1",
+    "Line 2",
+    "Line 3",
+    "Line 4"
+  ],
+  "answer": 1,
+  "bugline": 2,
+  "fixed_line": "if [ $n -gt 3 ]; then",
+  "expect": "big",
+  "solution": "Line 2",
+  "why": "[ is a command, so it needs a space after it. `[5` is not a command.",
+  "hints": [
+    "Read the result you would expect. Where does it first go wrong?",
+    "Compare what the line does with what you wanted.",
+    "The bug is on line 2."
+  ],
+  "socratic": [
+    "What should this program do?",
+    "Run it in your head. Where does it first go wrong?",
+    "Which single line would you change?"
+  ],
+  "requires": [
+    "hr-06-split"
+  ]
+}

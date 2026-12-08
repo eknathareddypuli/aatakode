@@ -1,0 +1,51 @@
+{
+  "id": "rd-26-bug-acc",
+  "region": "read-code",
+  "order": 26,
+  "title": "The forgotten plus",
+  "story": "No typing today. Read the code like a detective and decide what is true.",
+  "goal": "Click the line you would change to fix the program.",
+  "type": "read",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "choice",
+      "label": "Choose your answer"
+    }
+  ],
+  "explain": "In one sentence: how did you know?",
+  "xp": 15,
+  "skills": [
+    "reading code",
+    "python"
+  ],
+  "learn": "accumulator",
+  "mode": "bug",
+  "code": "nums = [3, 5, 8]\ntotal = 0\nfor n in nums:\n    total = n\nprint(total / len(nums))",
+  "options": [
+    "Line 1",
+    "Line 2",
+    "Line 3",
+    "Line 4",
+    "Line 5"
+  ],
+  "answer": 3,
+  "bugline": 4,
+  "fixed_line": "    total += n",
+  "expect": "5.333333333333333",
+  "solution": "Line 4",
+  "why": "`total = n` throws the old total away. `+=` adds to it.",
+  "hints": [
+    "Read the result you would expect. Where does it first go wrong?",
+    "Compare what the line does with what you wanted.",
+    "The bug is on line 4."
+  ],
+  "socratic": [
+    "What should this program do?",
+    "Run it in your head. Where does it first go wrong?",
+    "Which single line would you change?"
+  ],
+  "requires": [
+    "rd-25-floor"
+  ]
+}
