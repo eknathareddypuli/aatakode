@@ -895,6 +895,15 @@
       "icon": "⚡",
       "place": "The Power Station",
       "story": "Small scripts that save big chunks of time."
+    },
+    {
+      "id": "real-bugs",
+      "track": "automation",
+      "title": "Fix a Real Bug",
+      "blurb": "Ten bugs that ship to production: empty slices, shared defaults, float money, leap years, aliasing and more.",
+      "icon": "🪲",
+      "place": "The Postmortem Room",
+      "story": "These are the bugs that real teams write postmortems about. Find the trigger, then fix it."
     }
   ]
 }

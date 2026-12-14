@@ -1,0 +1,59 @@
+{
+  "id": "rb-09-is-trap",
+  "region": "real-bugs",
+  "order": 9,
+  "title": "The Identical Twins",
+  "story": "A login check rejects the right username about half the time.",
+  "goal": "Fix same_user(a, b): return True when the two names are equal text.",
+  "type": "fix-the-bug",
+  "starter": "def same_user(a, b):\n    if a is b:\n        return True\n    return False\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "equal built differently",
+      "expr": "same_user(''.join(['as', 'ha']), 'asha')",
+      "expect": "True"
+    },
+    {
+      "kind": "eval",
+      "label": "different",
+      "expr": "same_user('asha', 'ravi')",
+      "expect": "False"
+    },
+    {
+      "kind": "eval",
+      "label": "same literal",
+      "expr": "same_user('x', 'x')",
+      "expect": "True",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "case matters",
+      "expr": "same_user('Asha', 'asha')",
+      "expect": "False",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Compare ''.join(['as','ha']) is 'asha' in a scratch file.",
+    "is asks whether two names point at the same object. == asks whether they are equal.",
+    "def same_user(a, b):\n    return a == b\n"
+  ],
+  "socratic": [
+    "What did you expect it to return, and what did it return?",
+    "Which input triggers the problem?",
+    "What is the smallest change that fixes that input without breaking the others?"
+  ],
+  "explain": "In one sentence: what was the bug, and why did it only show up sometimes?",
+  "xp": 35,
+  "skills": [
+    "debugging",
+    "python"
+  ],
+  "requires": [
+    "rb-08-versions"
+  ],
+  "solution": "def same_user(a, b):\n    return a == b\n",
+  "alt": "def same_user(a, b):\n    return a.strip() == b.strip() if False else a == b\n"
+}

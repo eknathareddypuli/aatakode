@@ -1,0 +1,59 @@
+{
+  "id": "rb-03-money",
+  "region": "real-bugs",
+  "order": 3,
+  "title": "The Missing Cent",
+  "story": "Totals in cents are off by one for some prices.",
+  "goal": "Fix total_cents(prices): prices are strings like '19.99'. Return the total in whole cents as an int.",
+  "type": "fix-the-bug",
+  "starter": "def total_cents(prices):\n    total = 0\n    for p in prices:\n        total += int(float(p) * 100)\n    return total\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "simple",
+      "expr": "total_cents(['19.99', '0.10'])",
+      "expect": "2009"
+    },
+    {
+      "kind": "eval",
+      "label": "one price",
+      "expr": "total_cents(['4.35'])",
+      "expect": "435"
+    },
+    {
+      "kind": "eval",
+      "label": "empty",
+      "expr": "total_cents([])",
+      "expect": "0",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "tricky",
+      "expr": "total_cents(['1.15', '2.30', '0.29'])",
+      "expect": "374",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Try total_cents(['19.99']). Is the answer 1999?",
+    "19.99 * 100 is 1998.9999999999998 in floating point, and int() cuts it off.",
+    "def total_cents(prices):\n    total = 0\n    for p in prices:\n        total += round(float(p) * 100)\n    return total\n"
+  ],
+  "socratic": [
+    "What did you expect it to return, and what did it return?",
+    "Which input triggers the problem?",
+    "What is the smallest change that fixes that input without breaking the others?"
+  ],
+  "explain": "In one sentence: what was the bug, and why did it only show up sometimes?",
+  "xp": 35,
+  "skills": [
+    "debugging",
+    "python"
+  ],
+  "requires": [
+    "rb-02-shared-default"
+  ],
+  "solution": "def total_cents(prices):\n    total = 0\n    for p in prices:\n        total += round(float(p) * 100)\n    return total\n",
+  "alt": "from decimal import Decimal\n\ndef total_cents(prices):\n    return int(sum(Decimal(p) for p in prices) * 100)\n"
+}

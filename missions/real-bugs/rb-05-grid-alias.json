@@ -1,0 +1,59 @@
+{
+  "id": "rb-05-grid-alias",
+  "region": "real-bugs",
+  "order": 5,
+  "title": "The Row That Copied Itself",
+  "story": "Setting one cell in the game board changes a whole column.",
+  "goal": "Fix make_grid(rows, cols): return a rows x cols grid of 0s where every row is its own list.",
+  "type": "fix-the-bug",
+  "starter": "def make_grid(rows, cols):\n    row = [0] * cols\n    grid = [row] * rows\n    return grid\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "shape",
+      "expr": "make_grid(2, 3)",
+      "expect": "[[0, 0, 0], [0, 0, 0]]"
+    },
+    {
+      "kind": "eval",
+      "label": "independent rows",
+      "expr": "(lambda g: (g.__setitem__(0, [9, 9]), g)[1])(make_grid(2, 2))",
+      "expect": "[[9, 9], [0, 0]]"
+    },
+    {
+      "kind": "eval",
+      "label": "one cell",
+      "expr": "(lambda g: (g[0].__setitem__(0, 7), g)[1])(make_grid(3, 2))",
+      "expect": "[[7, 0], [0, 0], [0, 0]]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "empty",
+      "expr": "make_grid(0, 4)",
+      "expect": "[]",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Set grid[0][0] = 5 and print the grid.",
+    "[row] * rows repeats the same list object.",
+    "def make_grid(rows, cols):\n    return [[0] * cols for _ in range(rows)]\n"
+  ],
+  "socratic": [
+    "What did you expect it to return, and what did it return?",
+    "Which input triggers the problem?",
+    "What is the smallest change that fixes that input without breaking the others?"
+  ],
+  "explain": "In one sentence: what was the bug, and why did it only show up sometimes?",
+  "xp": 35,
+  "skills": [
+    "debugging",
+    "python"
+  ],
+  "requires": [
+    "rb-04-leap"
+  ],
+  "solution": "def make_grid(rows, cols):\n    return [[0] * cols for _ in range(rows)]\n",
+  "alt": "def make_grid(rows, cols):\n    grid = []\n    for _ in range(rows):\n        grid.append([0] * cols)\n    return grid\n"
+}

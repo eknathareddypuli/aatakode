@@ -1,0 +1,59 @@
+{
+  "id": "rb-02-shared-default",
+  "region": "real-bugs",
+  "order": 2,
+  "title": "The Tag That Stayed",
+  "story": "Every new user seems to inherit the previous user's tags.",
+  "goal": "Fix add_tag(tag, tags=None): return a list with tag added. A call without tags must start from a fresh empty list every time.",
+  "type": "fix-the-bug",
+  "starter": "def add_tag(tag, tags=[]):\n    tags.append(tag)\n    return tags\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "first call",
+      "expr": "add_tag('a')",
+      "expect": "['a']"
+    },
+    {
+      "kind": "eval",
+      "label": "second call is fresh",
+      "expr": "(add_tag('a'), add_tag('b'))",
+      "expect": "(['a'], ['b'])"
+    },
+    {
+      "kind": "eval",
+      "label": "own list",
+      "expr": "add_tag('x', ['y'])",
+      "expect": "['y', 'x']",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "three calls",
+      "expr": "[add_tag('p'), add_tag('q'), add_tag('r')]",
+      "expect": "[['p'], ['q'], ['r']]",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Call add_tag twice with no list and print both results.",
+    "A default list is created once, when the function is defined, and shared by every call.",
+    "def add_tag(tag, tags=None):\n    if tags is None:\n        tags = []\n    tags.append(tag)\n    return tags\n"
+  ],
+  "socratic": [
+    "What did you expect it to return, and what did it return?",
+    "Which input triggers the problem?",
+    "What is the smallest change that fixes that input without breaking the others?"
+  ],
+  "explain": "In one sentence: what was the bug, and why did it only show up sometimes?",
+  "xp": 35,
+  "skills": [
+    "debugging",
+    "python"
+  ],
+  "requires": [
+    "rb-01-last-n"
+  ],
+  "solution": "def add_tag(tag, tags=None):\n    if tags is None:\n        tags = []\n    tags.append(tag)\n    return tags\n",
+  "alt": "def add_tag(tag, tags=None):\n    return (tags or []) + [tag] if tags is None or tags == [] else tags + [tag]\n"
+}

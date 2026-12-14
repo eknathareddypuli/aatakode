@@ -1,0 +1,57 @@
+{
+  "id": "rb-01-last-n",
+  "region": "real-bugs",
+  "order": 1,
+  "title": "The Empty Tail",
+  "story": "A log viewer shows the last n lines. With n = 0 it shows everything.",
+  "goal": "Fix last_n(items, n): return the last n items as a list. n = 0 must give an empty list.",
+  "type": "fix-the-bug",
+  "starter": "def last_n(items, n):\n    # last n items\n    return items[-n:]\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "two",
+      "expr": "last_n([1, 2, 3, 4], 2)",
+      "expect": "[3, 4]"
+    },
+    {
+      "kind": "eval",
+      "label": "zero",
+      "expr": "last_n([1, 2, 3], 0)",
+      "expect": "[]"
+    },
+    {
+      "kind": "eval",
+      "label": "more than length",
+      "expr": "last_n([1, 2], 5)",
+      "expect": "[1, 2]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "one",
+      "expr": "last_n(['a', 'b', 'c'], 1)",
+      "expect": "['c']",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Run it with n = 0 and read the answer. What does items[-0:] mean?",
+    "-0 is the same as 0, so the slice starts at the beginning. Handle n = 0 on its own.",
+    "def last_n(items, n):\n    if n <= 0:\n        return []\n    return items[-n:]\n"
+  ],
+  "socratic": [
+    "What did you expect it to return, and what did it return?",
+    "Which input triggers the problem?",
+    "What is the smallest change that fixes that input without breaking the others?"
+  ],
+  "explain": "In one sentence: what was the bug, and why did it only show up sometimes?",
+  "xp": 35,
+  "skills": [
+    "debugging",
+    "python"
+  ],
+  "requires": [],
+  "solution": "def last_n(items, n):\n    if n <= 0:\n        return []\n    return items[-n:]\n",
+  "alt": "def last_n(items, n):\n    return items[len(items) - n:] if n > 0 else []\n"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "rb-08-versions",
+  "region": "real-bugs",
+  "order": 8,
+  "title": "The Version That Lost",
+  "story": "The release script says 1.9 is newer than 1.10.",
+  "goal": "Fix newest(versions): versions are strings like '1.10.2'. Return the newest one.",
+  "type": "fix-the-bug",
+  "starter": "def newest(versions):\n    best = versions[0]\n    for v in versions:\n        if v > best:\n            best = v\n    return best\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "simple",
+      "expr": "newest(['1.2.0', '1.10.0', '1.9.3'])",
+      "expect": "'1.10.0'"
+    },
+    {
+      "kind": "eval",
+      "label": "patch",
+      "expr": "newest(['2.0.1', '2.0.10', '2.0.9'])",
+      "expect": "'2.0.10'"
+    },
+    {
+      "kind": "eval",
+      "label": "one",
+      "expr": "newest(['0.1.0'])",
+      "expect": "'0.1.0'",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "major",
+      "expr": "newest(['9.9.9', '10.0.0'])",
+      "expect": "'10.0.0'",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Compare '1.9' > '1.10' in Python. What do you get, and why?",
+    "Strings compare letter by letter. Compare the numbers instead.",
+    "def newest(versions):\n    return max(versions, key=lambda v: tuple(int(x) for x in v.split('.')))\n"
+  ],
+  "socratic": [
+    "What did you expect it to return, and what did it return?",
+    "Which input triggers the problem?",
+    "What is the smallest change that fixes that input without breaking the others?"
+  ],
+  "explain": "In one sentence: what was the bug, and why did it only show up sometimes?",
+  "xp": 35,
+  "skills": [
+    "debugging",
+    "python"
+  ],
+  "requires": [
+    "rb-07-empty-average"
+  ],
+  "solution": "def newest(versions):\n    return max(versions, key=lambda v: tuple(int(x) for x in v.split('.')))\n",
+  "alt": "def newest(versions):\n    def key(v):\n        return [int(x) for x in v.split('.')]\n    best = versions[0]\n    for v in versions:\n        if key(v) > key(best):\n            best = v\n    return best\n"
+}
