@@ -43,6 +43,7 @@ with sync_playwright() as p:
     pg.evaluate("location.hash='#/viz/go-loop'");pg.wait_for_selector('.watchbar');pg.click('[data-w=next]');chk('go visualiser live',pg.locator('.vbox').count()>=1)
     pg.evaluate("location.hash='#/viz/rust-borrow'");pg.wait_for_selector('.watchbar');pg.click('[data-w=next]');pg.click('[data-w=next]');chk('rust trace',"borrow" in pg.inner_text('.vboxes'))
     pg.evaluate("location.hash='#/parcel'");pg.wait_for_selector('.pcstop');
+    pg.evaluate("document.querySelectorAll('.toast').forEach(e=>e.remove())")  # daily quests add toasts that can cover a stop
     for i in range(5): pg.click('.pcstop[data-k="%d"]'%i,force=True)
     pg.click('#pcSend');pg.wait_for_selector('#pcMsg b',timeout=15000);chk('parcel result',"⭐" in pg.inner_text('#pcMsg'))
     # share card

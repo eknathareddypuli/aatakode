@@ -123,3 +123,13 @@ Honest limits:
 - Presets in the visual lab work offline; "your own code" needs the Python engine.
 - SQL, Git and shell tracks already existed; v11 extends them rather than creating them.
 - Telugu strings and privacy text still need native and legal review. Hand-drawn illustrations remain an artist task.
+
+## v12: practise like it counts
+Built: **Why did that fail?** replay (steps the learner's own failing check, line by line, with variables). **Adaptive help**: after two failures a warm-up mission is offered; three clean solves in a row put a fast-lane suggestion on Home. **Region test-out** (`#/skip`): beat two harder missions to open a region. **Mock interview** (`#/mock`): 45-minute timer, one easier and one medium Gym problem, no hints, debrief with pattern, complexity, your measured growth and the reference. **Fix a Real Bug** pack (10 missions: empty slice, shared default, float money, leap years, aliasing, mutating while looping, divide by zero, version compare, `is` vs `==`, off-by-one paging). **Hint cost, not hint shame**: a hint never lowers base XP; it only trims the independence bonus (10, then 5, then 0). **XP pacing**: past 10 first-solves in a day XP is halved; a small coming-back bonus rewards streak days. **Juice at three moments only** (passed check list, streak milestone, region cleared) with a Quiet setting; none under reduced motion. **Parrot poses**: breathing, head tilt while you type, sleepy after midnight. **Region reveal** overlay (fog lifts, sting, vibration). **Sound design**: one pentatonic ladder for passing checks, six sounds, master volume. **Haptics** respect the existing switch. **Phones**: safe areas, short-landscape layout, keyboard-aware layout, no scroll chaining in editors, autocorrect off in code boxes, `color-scheme` follows the theme. **Manifest**: 6 shortcuts, 5 screenshots, `launch_handler` navigate-existing. Regenerate screenshots with `python3 tools/make_screens.py`. Checks: `tests/e2e_v12.py`.
+
+Honest limits:
+- Parrot poses are CSS transforms on the existing drawing; there are no new illustrations or eye-blink art.
+- The keyboard-aware layout and `launchQueue` rely on browser support (`visualViewport` widely; launch handler Chromium only) and were not tested on a physical phone. Landscape and keyboard states were checked by emulation.
+- Region test-out unlocks a region; it does not mark the skipped missions solved, so their XP and stars still have to be earned.
+- Changing hint XP and adding pacing changes earned XP slightly for existing learners going forward; past XP is unchanged.
+- Mock interview scores are an estimate (tests plus step budget), not a real interviewer.
