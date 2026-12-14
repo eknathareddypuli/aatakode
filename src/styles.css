@@ -771,3 +771,43 @@ body{min-height:100vh;min-height:100dvh;padding-left:env(safe-area-inset-left);p
 @media (prefers-reduced-motion:reduce){.frame.enter,.pop-in,.mobj.flash{animation:none}}
 :root.zen .frame.enter,:root.zen .pop-in,:root.zen .mobj.flash{animation:none}
 :root[data-theme="light"] .chip.gold{color:#6b4500;border-color:#a06800}
+
+/* ===== v12: juice, parrot poses, reveals, replay, mock, platform polish ===== */
+.v12-pass{animation:v12pass .7s ease-out both}
+@keyframes v12pass{0%{transform:translateX(-6px);opacity:.4}60%{transform:translateX(2px);opacity:1}100%{transform:none}}
+.v12-note{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:90;padding:.5rem 1.1rem;border:3px solid var(--gold);border-radius:999px;background:var(--panel);font:800 1.3rem var(--mono);box-shadow:var(--shadow);animation:v12note 2.6s ease-out both;pointer-events:none}
+@keyframes v12note{0%{transform:translate(-50%,16px);opacity:0}15%{transform:translate(-50%,0);opacity:1}80%{opacity:1}100%{transform:translate(-50%,-26px);opacity:0}}
+.v12-shake{animation:v12shake .3s}
+@keyframes v12shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.v12-reveal{position:fixed;inset:0;z-index:95;display:grid;place-items:start center;padding-top:9vh;background:rgba(10,8,30,.28);pointer-events:none}
+.v12-reveal .v12-card{pointer-events:auto}
+.v12-reveal .fog{position:absolute;top:0;bottom:0;width:55%;background:radial-gradient(ellipse at center,rgba(240,235,255,.85),rgba(240,235,255,.35) 60%,transparent 75%);pointer-events:none}
+.v12-reveal .fl{left:-5%;animation:v12fl 1.8s ease-out .15s both}.v12-reveal .fr{right:-5%;animation:v12fr 1.8s ease-out .15s both}
+@keyframes v12fl{to{transform:translateX(-70%);opacity:0}}@keyframes v12fr{to{transform:translateX(70%);opacity:0}}
+.v12-reveal.calm .fog{display:none}
+.v12-card{position:relative;background:var(--panel);border:3px solid var(--gold);border-radius:12px;padding:1.2rem 1.6rem;text-align:center;max-width:min(92vw,440px);box-shadow:var(--shadow);animation:v12card .5s ease-out both}
+.v12-card.wide{text-align:left;max-width:min(96vw,860px);max-height:90dvh;overflow:auto;width:96vw}
+.v12-reveal.calm .v12-card{animation:none}
+@keyframes v12card{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.rv-ico{font-size:3rem;line-height:1}
+.v12-modal{position:fixed;inset:0;z-index:92;display:grid;place-items:center;background:rgba(10,8,30,.7);padding:.5rem}
+.v12-bridge{margin-top:.6rem;border-color:var(--sky)}
+.buddy.listening .bpar{transform:rotate(-7deg) translateY(1px)}
+.buddy .bpar svg{transform-origin:50% 90%;animation:v12breathe 4.5s ease-in-out infinite}
+@keyframes v12breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03,.985)}}
+.buddy[data-pose="sleepy"] .bpar svg{animation:none;transform:translateY(4px) scaleY(.95);filter:saturate(.7)}
+body.zen .buddy .bpar svg,:root.zen .buddy .bpar svg{animation:none}
+@media (prefers-reduced-motion:reduce){.v12-pass,.v12-note,.v12-shake,.v12-card,.v12-reveal .fog,.buddy .bpar svg{animation:none!important}.v12-note{opacity:1}}
+:root[data-contrast="high"] .v12-reveal .fog{display:none}
+/* phones */
+#code,.vizcode,.cpcode,#sqlcode,#tin{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+:root.kb-open #mgrid,:root.kb-open #view{padding-bottom:var(--kb,0)}
+:root.kb-open .ftr,:root.kb-open .buddy{display:none}
+:root.kb-open #midpane .row:has(#runBtn){position:sticky;bottom:0;z-index:5;background:var(--bg);padding:.4rem 0;border-top:2px solid var(--line)}
+@media (max-height:480px) and (orientation:landscape){
+  .hdr{position:static}.ftr,.buddy{display:none}
+  #mgrid{grid-template-columns:1fr 1fr!important}
+  .v12-card.wide{max-height:96dvh}
+  #code{min-height:9rem}
+}
+@media (pointer:coarse){.rung,.spotbtn,.btn.small{min-height:44px}}

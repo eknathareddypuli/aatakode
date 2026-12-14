@@ -219,18 +219,29 @@
     return earned;
   };
 
-  /* Awards XP for a first solve. Hints cost 5 XP each (never below half the base). */
+  /* Awards XP for a first solve. A hint never lowers the base XP: it only reduces the independence bonus (10 for none, 5 for one, 0 after that).
+     Pacing: past 10 first-solves in one day (only when the app asks for it with opts.pace) XP is halved, so volume does not beat consistency;
+     a small streak bonus rewards coming back (+2 per streak day, up to +10 at day 5+, once per day). */
   AK.applySolve = function (S, data, m, opts) {
     const now = opts.now || new Date();
     if (S.solved[m.id]) return { repeat: true, gained: 0, breakdown: [], newBadges: [], rankUp: false };
     const hints = opts.hintsUsed || 0;
     const before = AK.rankFor(S.xp).index;
     const base = m.xp || 20;
-    const main = Math.max(Math.round(base / 2), base - hints * 5);
-    const breakdown = [{ label: "Mission", xp: main }];
-    if (hints > 0) breakdown.push({ label: "Hints used: " + hints, xp: 0 });
+    const today = AK.dateKey(now);
+    const doneToday = opts.pace ? Object.keys(S.solved).filter((id) => S.solved[id] && S.solved[id].at === today).length : 0;
+    const paced = doneToday >= 10;
+    const main = paced ? Math.max(1, Math.round(base / 2)) : base;
+    const breakdown = [{ label: paced ? "Mission (pacing: past 10 today, so half. Rest helps memory)" : "Mission", xp: main }];
     let total = main;
-    if (hints === 0) { breakdown.push({ label: "No-hints bonus", xp: 10 }); total += 10; }
+    const indep = hints === 0 ? 10 : hints === 1 ? 5 : 0;
+    if (hints > 0) breakdown.push({ label: "Hints used: " + hints + " (they never lower the base XP)", xp: 0 });
+    if (indep) { breakdown.push({ label: hints === 0 ? "Independence bonus" : "Independence bonus (one hint)", xp: indep }); total += indep; }
+    if (opts.pace && S.streak && S.streak.last !== today) {
+      const nextCount = S.streak.last && AK.daysBetween(today, S.streak.last) <= 2 ? (S.streak.count || 0) + 1 : 1;
+      const sb = Math.min(10, 2 * Math.max(0, nextCount - 1));
+      if (sb > 0) { breakdown.push({ label: "Coming back bonus (day " + nextCount + ")", xp: sb }); total += sb; }
+    }
     const stars = starsFor(m, hints, opts);
     if (stars === 3) { breakdown.push({ label: "Mastery star bonus", xp: 5 }); total += 5; }
     let seeds = 2 + stars + (m.boss ? 3 : 0);

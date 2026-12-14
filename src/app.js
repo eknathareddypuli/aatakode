@@ -303,7 +303,7 @@
   }
   /* Solving for the first time awards XP; re-checking a solved mission can upgrade stars. */
   function finishMission(m, w, o) {
-    const now = new Date(), common = { now: now, cleanPass: o.cleanPass, firstTry: !tries[m.id], dayId: dayMode === m.id ? m.id : undefined, diagFirst: m.type === "pair" ? !!diag[m.id] : undefined };
+    const now = new Date(), common = { now: now, pace: true, cleanPass: o.cleanPass, firstTry: !tries[m.id], dayId: dayMode === m.id ? m.id : undefined, diagFirst: m.type === "pair" ? !!diag[m.id] : undefined };
     H("passed", m, o);
     if (!S.solved[m.id]) {
       afterSolve(m, AK.applySolve(S, DATA, m, Object.assign({ hintsUsed: S.hintLvl[m.id] || 0, code: o.code, weeklyId: w && w.id }, common)), $("#rewardSlot"));
@@ -326,7 +326,7 @@
   function bindHints(m) {
     const box = $("#hintSlot"); box.innerHTML = hintsHtml(m);
     $("#askBtn").onclick = () => { S.askLvl = S.askLvl || {}; S.askLvl[m.id] = Math.min(3, (S.askLvl[m.id] || 0) + 1); save(); bindHints(m); };
-    $("#hintBtn").onclick = () => { const hc = AK.takeHint(S, m.id, new Date()); S.hintLvl[m.id] = Math.min(3, (S.hintLvl[m.id] || 0) + 1); save(); renderHeader("mission"); toast(hc.free ? "💡 Today's free hint" : hc.cost ? "💡 Hint: −1 seed (never XP)" : "💡 Hint is free for you"); bindHints(m); H("hint", m); };
+    $("#hintBtn").onclick = () => { const hc = AK.takeHint(S, m.id, new Date()); S.hintLvl[m.id] = Math.min(3, (S.hintLvl[m.id] || 0) + 1); save(); renderHeader("mission"); toast(hc.free ? "💡 Today's free hint" : hc.cost ? "💡 Hint: −1 seed (base XP is safe)" : "💡 Hint is free for you"); bindHints(m); H("hint", m); };
   }
 
   /* compare tab */

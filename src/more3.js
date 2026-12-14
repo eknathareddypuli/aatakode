@@ -115,7 +115,7 @@
     { id: "functions", icon: "🧩", en: "Functions", regions: ["functions"], skills: ["functions", "return", "defaults", "default-args"] },
     { id: "classes", icon: "🏛", en: "Classes and objects", regions: ["objects"], skills: ["classes", "methods"] },
     { id: "errors", icon: "🐛", en: "Errors and debugging", regions: ["modules-debug", "pair-parrot"], skills: ["debugging", "try/except", "raise", "troubleshooting", "investigation"] },
-    { id: "automation", icon: "🧰", en: "Data and automation with Python", regions: ["py-data"], skills: ["csv", "json", "dates", "regex", "collections", "automation"] },
+    { id: "automation", icon: "🧰", en: "Data and automation with Python", regions: ["py-data", "real-bugs"], skills: ["csv", "json", "dates", "regex", "collections", "automation"] },
     { id: "files", icon: "📂", en: "Files, JSON and data", regions: ["files-errors"], skills: ["files", "json", "stdin"] },
     { id: "style", icon: "✨", en: "Clean code", regions: ["clean-code"], skills: ["style", "naming", "docstring"] },
     { id: "reading", icon: "📖", en: "Reading code", regions: ["read-code", "code-review"], skills: ["reading code", "code review"] },

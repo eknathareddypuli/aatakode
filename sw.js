@@ -1,4 +1,4 @@
-const CACHE = "aatakode-9b4e52ae0e";
+const CACHE = "aatakode-020befad14";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "fonts/atkinson-400.woff2", "fonts/atkinson-700.woff2", "fonts/opendyslexic-400.woff2", "fonts/opendyslexic-700.woff2"];
 const META = "aatakode-meta";
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });

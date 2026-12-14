@@ -143,9 +143,9 @@
     const gold0 = AK.golden(S, data, now);
     const res = baseSolve(S, data, m, opts);
     if (res.repeat) return res;
-    /* hints cost seeds, not XP: give back the XP the base engine took off */
-    const hints = opts.hintsUsed || 0, base = m.xp || 20;
-    if (hints > 0) { const lost = base - Math.max(Math.round(base / 2), base - hints * 5); if (lost > 0) { res.gained += lost; if (S.solved[m.id]) S.solved[m.id].xp += lost; AK.recomputeXp(S); } if (Array.isArray(res.breakdown)) res.breakdown.forEach((b) => { if (/^Hints used/.test(b.label)) { b.label = "Hints used: " + hints + " (they cost seeds, never XP)"; } }); }
+    /* hints cost a seed (or nothing), never base XP; v12: they only trim the independence bonus */
+    const hints = opts.hintsUsed || 0;
+    if (hints > 0 && Array.isArray(res.breakdown)) res.breakdown.forEach((b) => { if (/^Hints used/.test(b.label)) b.label = "Hints used: " + hints + " (a hint costs a seed or nothing, never base XP)"; });
     const fails = v.fails[m.id] || 0, firstTry = fails === 0;
     if (firstTry) v.stats.first += 1; else { v.stats.retry += 1; res.effort = { tries: fails + 1 }; }
     if (m.type === "fix-the-bug" || m.type === "hunt" || m.type === "pair") v.stats.fixes += 1;

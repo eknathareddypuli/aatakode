@@ -84,3 +84,6 @@ Open the site, then use your browser's Install / Add to Home Screen (iOS: Share 
 
 ## v11: Interview Gym and visual lab
 `#/gym` has 32 original interview problems as brute-force-to-optimal ladders with a step budget and a complexity coach. Also: `#/spot` (pattern spotting), `#/quick` (two-minute lessons), `#/stack`, `#/memory`, `#/ds` (visualisers), new Python data/automation, SQL, Git and shell regions, and Profile → Reading comfort (dyslexia-friendly font, high contrast). Checks: `node tests/verify.mjs`, `python3 tests/e2e_v11.py`, `python3 tests/a11y_contrast.py`. The step budget counts only your own lines, not work hidden inside built-ins.
+
+## v12
+Replay failed checks (`Why did that fail?`), mock interview (`#/mock`), region test-out (`#/skip`), the Fix a Real Bug pack, region reveals, sound ladder, parrot poses, phone polish, manifest screenshots and shortcuts. Hints never lower base XP; XP is paced after 10 first-solves a day. Checks: `python3 tests/e2e_v12.py`; rebuild screenshots with `python3 tools/make_screens.py`.
