@@ -1,0 +1,64 @@
+{
+  "id": "adv-18-assert",
+  "region": "py-test",
+  "order": 2,
+  "title": "Assertions",
+  "story": "assert checks that something you believe is true.",
+  "goal": "Write average(nums): return the mean, using assert to require a non-empty list (the assertion message must be 'need data').",
+  "type": "write-code",
+  "starter": "def average(nums):\n    return sum(nums) / len(nums)\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "mean",
+      "expr": "average([2, 4, 9])",
+      "expect": "5.0"
+    },
+    {
+      "kind": "eval",
+      "label": "single",
+      "expr": "average([5])",
+      "expect": "5.0",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "floats",
+      "expr": "average([0.5, 1.5])",
+      "expect": "1.0",
+      "hidden": true
+    },
+    {
+      "kind": "raises",
+      "expr": "average([])",
+      "exc": "AssertionError",
+      "label": "An empty list fails the assert"
+    },
+    {
+      "kind": "source",
+      "pattern": "\\bassert\\b",
+      "label": "Uses assert"
+    }
+  ],
+  "hints": [
+    "assert condition, 'message' raises AssertionError when the condition is false.",
+    "The condition can be just the list itself: an empty list is false.",
+    "def average(nums):\n    assert len(nums) > 0, 'need data'\n    return sum(nums) / len(nums)\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 30,
+  "skills": [
+    "errors",
+    "assert"
+  ],
+  "requires": [
+    "adv-17-raise"
+  ],
+  "solution": "def average(nums):\n    assert len(nums) > 0, 'need data'\n    return sum(nums) / len(nums)\n",
+  "alt": "def average(nums):\n    assert nums, 'need data'\n    return sum(nums) / len(nums)\n"
+}

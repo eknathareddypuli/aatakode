@@ -1,0 +1,56 @@
+{
+  "id": "j-01-commas",
+  "region": "cfg-json",
+  "order": 1,
+  "title": "Commas and Quotes",
+  "story": "A teammate pasted a config from a JavaScript file.",
+  "goal": "Make this valid JSON with name Asha and age 30. Keys and text need double quotes, and the last item has no comma.",
+  "type": "cfg",
+  "lang": "json",
+  "starter": "{'name': 'Asha', \"age\": 30,}\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "path",
+      "path": "name",
+      "equals": "Asha",
+      "label": "name is \"Asha\""
+    },
+    {
+      "kind": "path",
+      "path": "age",
+      "equals": 30,
+      "label": "age is 30"
+    },
+    {
+      "kind": "only",
+      "path": "",
+      "keys": [
+        "name",
+        "age"
+      ],
+      "label": "exactly the keys name and age"
+    }
+  ],
+  "hints": [
+    "JSON only allows double quotes, never single quotes.",
+    "No comma is allowed after the last item.",
+    "{\"name\": \"Asha\", \"age\": 30}\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 15,
+  "skills": [
+    "config",
+    "json"
+  ],
+  "requires": [],
+  "solution": "{\"name\": \"Asha\", \"age\": 30}\n"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "j-06-missing-commas",
+  "region": "cfg-json",
+  "order": 6,
+  "title": "Find the Missing Commas",
+  "story": "A list of three users, with commas missing.",
+  "goal": "Fix the document so it holds three users, each with id and name.",
+  "type": "cfg",
+  "lang": "json",
+  "starter": "[\n  {\"id\": 1, \"name\": \"A\"}\n  {\"id\": 2 \"name\": \"B\"},\n  {\"id\": 3, \"name\": \"C\"}\n]\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "len",
+      "path": "",
+      "label": " has the right size",
+      "eq": 3
+    },
+    {
+      "kind": "each",
+      "path": "",
+      "label": "every user has an id and a name",
+      "has": [
+        "id",
+        "name"
+      ]
+    },
+    {
+      "kind": "path",
+      "path": "[1].name",
+      "equals": "B",
+      "label": "[1].name is \"B\"",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Items in a list are separated by commas, and so are pairs in an object.",
+    "Two places need a comma: after the first object, and between id and name of the second.",
+    "[{\"id\": 1, \"name\": \"A\"}, {\"id\": 2, \"name\": \"B\"}, {\"id\": 3, \"name\": \"C\"}]\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 20,
+  "skills": [
+    "config",
+    "json"
+  ],
+  "requires": [
+    "j-01-commas"
+  ],
+  "solution": "[{\"id\": 1, \"name\": \"A\"}, {\"id\": 2, \"name\": \"B\"}, {\"id\": 3, \"name\": \"C\"}]\n"
+}

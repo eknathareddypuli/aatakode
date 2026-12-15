@@ -1,0 +1,49 @@
+{
+  "id": "j-05-escapes",
+  "region": "cfg-json",
+  "order": 5,
+  "title": "Escaping Text",
+  "story": "Quotes and backslashes inside text need escaping.",
+  "goal": "Write {\"quote\": ..., \"path\": ...} where quote is He said \"hi\" and path is C:\\temp (one backslash in the real text).",
+  "type": "cfg",
+  "lang": "json",
+  "starter": "{\n  \"quote\": \"He said hi\",\n  \"path\": \"C:temp\"\n}\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "path",
+      "path": "quote",
+      "equals": "He said \"hi\"",
+      "label": "quote is \"He said \\\"hi\\\"\""
+    },
+    {
+      "kind": "path",
+      "path": "path",
+      "equals": "C:\\temp",
+      "label": "path is \"C:\\\\temp\""
+    }
+  ],
+  "hints": [
+    "Put a backslash before an inner double quote: \\\"",
+    "A real backslash is written as two: \\\\",
+    "{\"quote\": \"He said \\\"hi\\\"\", \"path\": \"C:\\\\temp\"}\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 20,
+  "skills": [
+    "config",
+    "json"
+  ],
+  "requires": [
+    "j-02-types"
+  ],
+  "solution": "{\"quote\": \"He said \\\"hi\\\"\", \"path\": \"C:\\\\temp\"}\n"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "j-03-nested",
+  "region": "cfg-json",
+  "order": 3,
+  "title": "Nested Objects",
+  "story": "An address belongs inside the user.",
+  "goal": "Write {user: {name: \"Meena\", address: {city: \"Pune\", zip: \"411001\"}, roles: [\"admin\", \"dev\"]}}. The zip is text, not a number.",
+  "type": "cfg",
+  "lang": "json",
+  "starter": "{\n  \"user\": {\n    \"name\": \"Meena\",\n    \"address\": \"Pune\"\n  }\n}\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "path",
+      "path": "user.address.city",
+      "equals": "Pune",
+      "label": "user.address.city is \"Pune\""
+    },
+    {
+      "kind": "path",
+      "path": "user.address.zip",
+      "equals": "411001",
+      "label": "user.address.zip is \"411001\""
+    },
+    {
+      "kind": "type",
+      "path": "user.address.zip",
+      "is": "string",
+      "label": "user.address.zip is a string"
+    },
+    {
+      "kind": "path",
+      "path": "user.roles",
+      "equals": [
+        "admin",
+        "dev"
+      ],
+      "label": "user.roles is [\"admin\", \"dev\"]"
+    },
+    {
+      "kind": "path",
+      "path": "user.name",
+      "equals": "Meena",
+      "label": "user.name is \"Meena\"",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "address must become an object, with its own braces.",
+    "The zip needs double quotes so it stays text.",
+    "{\"user\": {\"name\": \"Meena\", \"address\": {\"city\": \"Pune\", \"zip\": \"411001\"}, \"roles\": [\"admin\", \"dev\"]}}\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 20,
+  "skills": [
+    "config",
+    "json"
+  ],
+  "requires": [
+    "j-02-types"
+  ],
+  "solution": "{\"user\": {\"name\": \"Meena\", \"address\": {\"city\": \"Pune\", \"zip\": \"411001\"}, \"roles\": [\"admin\", \"dev\"]}}\n"
+}

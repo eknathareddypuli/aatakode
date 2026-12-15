@@ -1,0 +1,81 @@
+{
+  "id": "mg-02-life",
+  "region": "mini-games",
+  "order": 2,
+  "title": "Game of Life",
+  "story": "A cell lives, dies or is born, depending only on its eight neighbours.",
+  "goal": "A grid is a list of strings of '.' (empty) and '#' (alive). Write step(grid) returning the next generation: a living cell with 2 or 3 living neighbours survives; a dead cell with exactly 3 becomes alive; everything else is dead. The edges are walls (no wrapping). Write is_still(grid): True when step(grid) equals grid.",
+  "type": "write-code",
+  "starter": "def step(grid):\n    pass\n\ndef is_still(grid):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "A blinker flips",
+      "expr": "step(['.....', '..#..', '..#..', '..#..', '.....'])",
+      "expect": "['.....', '.....', '.###.', '.....', '.....']"
+    },
+    {
+      "kind": "eval",
+      "label": "A block stays put",
+      "expr": "[is_still(['....', '.##.', '.##.', '....']), is_still(['.....', '..#..', '..#..', '..#..', '.....'])]",
+      "expect": "[True, False]"
+    },
+    {
+      "kind": "eval",
+      "label": "A glider moves",
+      "expr": "step(['.#...', '..#..', '###..', '.....', '.....'])",
+      "expect": "['.....', '#.#..', '.##..', '.#...', '.....']"
+    },
+    {
+      "kind": "eval",
+      "label": "Empty stays empty",
+      "expr": "step(['...', '...'])",
+      "expect": "['...', '...']"
+    },
+    {
+      "kind": "eval",
+      "label": "Two blinker steps return home",
+      "expr": "step(step(['.....', '..#..', '..#..', '..#..', '.....'])) == ['.....', '..#..', '..#..', '..#..', '.....']",
+      "expect": "True",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "A lonely cell dies",
+      "expr": "step(['...', '.#.', '...'])",
+      "expect": "['...', '...', '...']",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Corners count their neighbours",
+      "expr": "step(['##', '#.'])",
+      "expect": "['##', '##']",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Count the neighbours of one cell first and test that function on its own.",
+    "Loop dr and dc over -1, 0, 1 but skip (0, 0), and check the bounds before reading grid[r + dr][c + dc].",
+    "def step(grid):\n    rows, cols = len(grid), len(grid[0])\n    out = []\n    for r in range(rows):\n        line = \"\"\n        for c in range(cols):\n            n = 0\n            for dr in (-1, 0, 1):\n                for dc in (-1, 0, 1):\n                    if (dr or dc) and 0 <= r + dr < rows and 0 <= c + dc < cols and grid[r + dr][c + dc] == \"#\":\n                        n += 1\n            alive = grid[r][c] == \"#\"\n            line += \"#\" if (n == 3 or (alive and n == 2)) else \".\"\n        out.append(line)\n    return out\n\ndef is_still(grid):\n    return step(grid) == list(grid)\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 50,
+  "skills": [
+    "project",
+    "games",
+    "grids",
+    "simulation"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def step(grid):\n    rows, cols = len(grid), len(grid[0])\n    out = []\n    for r in range(rows):\n        line = \"\"\n        for c in range(cols):\n            n = 0\n            for dr in (-1, 0, 1):\n                for dc in (-1, 0, 1):\n                    if (dr or dc) and 0 <= r + dr < rows and 0 <= c + dc < cols and grid[r + dr][c + dc] == \"#\":\n                        n += 1\n            alive = grid[r][c] == \"#\"\n            line += \"#\" if (n == 3 or (alive and n == 2)) else \".\"\n        out.append(line)\n    return out\n\ndef is_still(grid):\n    return step(grid) == list(grid)\n",
+  "alt": "def step(grid):\n    h, w = len(grid), len(grid[0])\n    def alive(r, c):\n        return 0 <= r < h and 0 <= c < w and grid[r][c] == \"#\"\n    new = []\n    for r in range(h):\n        row = []\n        for c in range(w):\n            n = sum(alive(r + a, c + b) for a in (-1, 0, 1) for b in (-1, 0, 1)) - alive(r, c)\n            row.append(\"#\" if n == 3 or (n == 2 and alive(r, c)) else \".\")\n        new.append(\"\".join(row))\n    return new\n\ndef is_still(grid):\n    return list(grid) == step(grid)\n",
+  "project": true
+}

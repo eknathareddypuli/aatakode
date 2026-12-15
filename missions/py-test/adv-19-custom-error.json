@@ -1,0 +1,58 @@
+{
+  "id": "adv-19-custom-error",
+  "region": "py-test",
+  "order": 3,
+  "title": "Your Own Exception",
+  "story": "Different failures deserve different error types.",
+  "goal": "Write class InsufficientFunds(Exception) that stores the missing amount in .short, and withdraw(balance, amount) that returns the new balance or raises InsufficientFunds with short = amount - balance.",
+  "type": "write-code",
+  "starter": "def withdraw(balance, amount):\n    return balance - amount\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "ok",
+      "expr": "withdraw(100, 30)",
+      "expect": "70"
+    },
+    {
+      "kind": "eval",
+      "label": "exact",
+      "expr": "withdraw(50, 50)",
+      "expect": "0",
+      "hidden": true
+    },
+    {
+      "kind": "raises",
+      "expr": "withdraw(10, 25)",
+      "exc": "InsufficientFunds",
+      "label": "Overdrawing raises InsufficientFunds"
+    },
+    {
+      "kind": "eval",
+      "label": "the shortfall is stored",
+      "expr": "(lambda: [e.short for e in [__import__('builtins').next(iter([InsufficientFunds(15)]))]])()",
+      "expect": "[15]"
+    }
+  ],
+  "hints": [
+    "Subclass Exception and keep extra details as attributes.",
+    "Compute the shortfall as amount - balance before raising.",
+    "class InsufficientFunds(Exception):\n    def __init__(self, short):\n        super().__init__(f'short by {short}')\n        self.short = short\n\n\ndef withdraw(balance, amount):\n    if amount > balance:\n        raise InsufficientFunds(amount - balance)\n    return balance - amount\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 40,
+  "skills": [
+    "errors",
+    "classes"
+  ],
+  "requires": [
+    "adv-18-assert"
+  ],
+  "solution": "class InsufficientFunds(Exception):\n    def __init__(self, short):\n        super().__init__(f'short by {short}')\n        self.short = short\n\n\ndef withdraw(balance, amount):\n    if amount > balance:\n        raise InsufficientFunds(amount - balance)\n    return balance - amount\n",
+  "alt": "class InsufficientFunds(Exception):\n    def __init__(self, short):\n        self.short = short\n        Exception.__init__(self, short)\n\n\ndef withdraw(balance, amount):\n    if balance < amount:\n        raise InsufficientFunds(amount - balance)\n    return balance - amount\n"
+}

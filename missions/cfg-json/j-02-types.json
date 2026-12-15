@@ -1,0 +1,86 @@
+{
+  "id": "j-02-types",
+  "region": "cfg-json",
+  "order": 2,
+  "title": "Six Value Types",
+  "story": "Every value in JSON is one of six kinds.",
+  "goal": "Write an object: name (text \"Ravi\"), age (number 28), student (true or false: false), address (null), scores (a list of numbers 90 and 85), contact (an object with email \"ravi@example.com\").",
+  "type": "cfg",
+  "lang": "json",
+  "starter": "{}\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "type",
+      "path": "name",
+      "is": "string",
+      "label": "name is a string"
+    },
+    {
+      "kind": "type",
+      "path": "age",
+      "is": "number",
+      "label": "age is a number"
+    },
+    {
+      "kind": "type",
+      "path": "student",
+      "is": "boolean",
+      "label": "student is a boolean"
+    },
+    {
+      "kind": "type",
+      "path": "address",
+      "is": "null",
+      "label": "address is a null"
+    },
+    {
+      "kind": "type",
+      "path": "scores",
+      "is": "array",
+      "label": "scores is a array"
+    },
+    {
+      "kind": "path",
+      "path": "scores",
+      "equals": [
+        90,
+        85
+      ],
+      "label": "scores is [90, 85]"
+    },
+    {
+      "kind": "type",
+      "path": "contact",
+      "is": "object",
+      "label": "contact is a object"
+    },
+    {
+      "kind": "path",
+      "path": "contact.email",
+      "equals": "ravi@example.com",
+      "label": "contact.email is \"ravi@example.com\""
+    }
+  ],
+  "hints": [
+    "true, false and null are written without quotes.",
+    "A list uses [ ] and an object uses { }.",
+    "{\"name\": \"Ravi\", \"age\": 28, \"student\": false, \"address\": null, \"scores\": [90, 85], \"contact\": {\"email\": \"ravi@example.com\"}}\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 20,
+  "skills": [
+    "config",
+    "json"
+  ],
+  "requires": [],
+  "solution": "{\"name\": \"Ravi\", \"age\": 28, \"student\": false, \"address\": null, \"scores\": [90, 85], \"contact\": {\"email\": \"ravi@example.com\"}}\n"
+}

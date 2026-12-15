@@ -1,0 +1,74 @@
+{
+  "id": "mg-03-maze",
+  "region": "mini-games",
+  "order": 3,
+  "title": "Maze Solver",
+  "story": "Breadth-first search finds the shortest way out. Write it from scratch.",
+  "goal": "The maze is a list of strings: 'S' start, 'E' exit, '#' wall, '.' floor. You move up, down, left or right. Write solve(maze): the number of steps on a shortest path from S to E, or -1 when there is none. Write reachable(maze): how many cells (including S) can be reached from S.",
+  "type": "write-code",
+  "starter": "def solve(maze):\n    pass\n\ndef reachable(maze):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "The sample maze",
+      "expr": "solve(['S.#....', '..#.##.', '..#..#.', '....#E.', '#.....#'])",
+      "expect": "10"
+    },
+    {
+      "kind": "eval",
+      "label": "Walled off",
+      "expr": "[solve(['S#E', '.#.', '.#.']), reachable(['S#E', '.#.', '.#.'])]",
+      "expect": "[-1, 3]"
+    },
+    {
+      "kind": "eval",
+      "label": "Start next to the exit",
+      "expr": "solve(['SE'])",
+      "expect": "1"
+    },
+    {
+      "kind": "eval",
+      "label": "Reachable cells",
+      "expr": "reachable(['S.#....', '..#.##.', '..#..#.', '....#E.', '#.....#'])",
+      "expect": "26"
+    },
+    {
+      "kind": "eval",
+      "label": "A long corridor",
+      "expr": "solve(['S' + '.' * 30 + 'E'])",
+      "expect": "31",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "A detour is needed",
+      "expr": "solve(['S.#E', '..#.', '....'])",
+      "expect": "7",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "BFS: a queue of cells plus a dict from cell to distance. The first time you reach E is the shortest way.",
+    "Mark cells as seen when you ADD them to the queue, not when you take them out, or the same cell is queued many times.",
+    "from collections import deque\n\ndef find(maze, ch):\n    for r, row in enumerate(maze):\n        if ch in row:\n            return (r, row.index(ch))\n\ndef bfs(maze):\n    start = find(maze, \"S\")\n    dist = {start: 0}\n    q = deque([start])\n    while q:\n        r, c = q.popleft()\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < len(maze) and 0 <= nc < len(maze[0]) and maze[nr][nc] != \"#\" and (nr, nc) not in dist:\n                dist[(nr, nc)] = dist[(r, c)] + 1\n                q.append((nr, nc))\n    return dist\n\ndef solve(maze):\n    dist = bfs(maze)\n    return dist.get(find(maze, \"E\"), -1)\n\ndef reachable(maze):\n    return len(bfs(maze))\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 55,
+  "skills": [
+    "project",
+    "games",
+    "graphs",
+    "bfs"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "from collections import deque\n\ndef find(maze, ch):\n    for r, row in enumerate(maze):\n        if ch in row:\n            return (r, row.index(ch))\n\ndef bfs(maze):\n    start = find(maze, \"S\")\n    dist = {start: 0}\n    q = deque([start])\n    while q:\n        r, c = q.popleft()\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < len(maze) and 0 <= nc < len(maze[0]) and maze[nr][nc] != \"#\" and (nr, nc) not in dist:\n                dist[(nr, nc)] = dist[(r, c)] + 1\n                q.append((nr, nc))\n    return dist\n\ndef solve(maze):\n    dist = bfs(maze)\n    return dist.get(find(maze, \"E\"), -1)\n\ndef reachable(maze):\n    return len(bfs(maze))\n",
+  "alt": "def solve(maze):\n    H, W = len(maze), len(maze[0])\n    for r in range(H):\n        for c in range(W):\n            if maze[r][c] == \"S\":\n                start = (r, c)\n    seen = {start}\n    frontier = [start]\n    steps = 0\n    while frontier:\n        nxt = []\n        for r, c in frontier:\n            if maze[r][c] == \"E\":\n                return steps\n            for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= nr < H and 0 <= nc < W and maze[nr][nc] != \"#\" and (nr, nc) not in seen:\n                    seen.add((nr, nc))\n                    nxt.append((nr, nc))\n        frontier = nxt\n        steps += 1\n    return -1\n\ndef reachable(maze):\n    H, W = len(maze), len(maze[0])\n    start = next((r, c) for r in range(H) for c in range(W) if maze[r][c] == \"S\")\n    seen, stack = {start}, [start]\n    while stack:\n        r, c = stack.pop()\n        for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n            if 0 <= nr < H and 0 <= nc < W and maze[nr][nc] != \"#\" and (nr, nc) not in seen:\n                seen.add((nr, nc))\n                stack.append((nr, nc))\n    return len(seen)\n",
+  "project": true
+}

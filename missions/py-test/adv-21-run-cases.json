@@ -1,0 +1,59 @@
+{
+  "id": "adv-21-run-cases",
+  "region": "py-test",
+  "order": 5,
+  "title": "A Tiny Test Runner",
+  "story": "This is the idea behind pytest.",
+  "goal": "Write run_cases(fn, cases): cases is a list of (args_tuple, expected). Return the list of case indexes (0-based) where fn(*args) != expected, and treat an exception as a failure too.",
+  "type": "write-code",
+  "starter": "def run_cases(fn, cases):\n    return []\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "two failures",
+      "expr": "run_cases(lambda a, b: a + b, [((1, 2), 3), ((2, 2), 5), ((0, 0), 0), ((1, 1), 3)])",
+      "expect": "[1, 3]"
+    },
+    {
+      "kind": "eval",
+      "label": "all pass",
+      "expr": "run_cases(abs, [((-1,), 1), ((2,), 2)])",
+      "expect": "[]"
+    },
+    {
+      "kind": "eval",
+      "label": "exceptions fail",
+      "expr": "run_cases(lambda x: 1 / x, [((0,), 1), ((1,), 1)])",
+      "expect": "[0]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "empty",
+      "expr": "run_cases(abs, [])",
+      "expect": "[]",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Loop over the cases with enumerate to get the index.",
+    "Wrap the call in try/except so one crash does not stop the run.",
+    "def run_cases(fn, cases):\n    bad = []\n    for i, (args, expected) in enumerate(cases):\n        try:\n            if fn(*args) != expected:\n                bad.append(i)\n        except Exception:\n            bad.append(i)\n    return bad\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 50,
+  "skills": [
+    "testing",
+    "functions"
+  ],
+  "requires": [
+    "adv-19-custom-error"
+  ],
+  "solution": "def run_cases(fn, cases):\n    bad = []\n    for i, (args, expected) in enumerate(cases):\n        try:\n            if fn(*args) != expected:\n                bad.append(i)\n        except Exception:\n            bad.append(i)\n    return bad\n",
+  "alt": "def run_cases(fn, cases):\n    def ok(args, expected):\n        try:\n            return fn(*args) == expected\n        except Exception:\n            return False\n    return [i for i, (a, e) in enumerate(cases) if not ok(a, e)]\n"
+}

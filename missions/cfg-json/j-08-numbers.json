@@ -1,0 +1,67 @@
+{
+  "id": "j-08-numbers",
+  "region": "cfg-json",
+  "order": 8,
+  "title": "Numbers Are Not Text",
+  "story": "A shop sends its prices as text, which breaks the math.",
+  "goal": "Fix the order: price must be the number 9.99, quantity the integer 3, and paid the boolean true.",
+  "type": "cfg",
+  "lang": "json",
+  "starter": "{\"item\": \"tea\", \"price\": \"9.99\", \"quantity\": \"3\", \"paid\": \"true\"}\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "path",
+      "path": "price",
+      "equals": 9.99,
+      "label": "price is 9.99"
+    },
+    {
+      "kind": "type",
+      "path": "quantity",
+      "is": "integer",
+      "label": "quantity is a integer"
+    },
+    {
+      "kind": "path",
+      "path": "quantity",
+      "equals": 3,
+      "label": "quantity is 3"
+    },
+    {
+      "kind": "path",
+      "path": "paid",
+      "equals": true,
+      "label": "paid is true"
+    },
+    {
+      "kind": "path",
+      "path": "item",
+      "equals": "tea",
+      "label": "item is \"tea\""
+    }
+  ],
+  "hints": [
+    "Remove the quotes around numbers and booleans.",
+    "9.99 is a number, 3 is an integer, true is a boolean.",
+    "{\"item\": \"tea\", \"price\": 9.99, \"quantity\": 3, \"paid\": true}\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 20,
+  "skills": [
+    "config",
+    "json"
+  ],
+  "requires": [
+    "j-02-types"
+  ],
+  "solution": "{\"item\": \"tea\", \"price\": 9.99, \"quantity\": 3, \"paid\": true}\n"
+}

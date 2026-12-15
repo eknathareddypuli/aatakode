@@ -1,0 +1,59 @@
+{
+  "id": "adv-17-raise",
+  "region": "py-test",
+  "order": 1,
+  "title": "Raise a Clear Error",
+  "story": "A bad input should stop the program with a clear message.",
+  "goal": "Write safe_div(a, b): return a / b, but raise ValueError('b must not be zero') when b is 0.",
+  "type": "write-code",
+  "starter": "def safe_div(a, b):\n    return a / b\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "normal",
+      "expr": "safe_div(10, 4)",
+      "expect": "2.5"
+    },
+    {
+      "kind": "eval",
+      "label": "negative",
+      "expr": "safe_div(-9, 3)",
+      "expect": "-3.0",
+      "hidden": true
+    },
+    {
+      "kind": "raises",
+      "expr": "safe_div(1, 0)",
+      "exc": "ValueError",
+      "label": "Zero raises ValueError"
+    },
+    {
+      "kind": "raises",
+      "expr": "safe_div(0, 0)",
+      "exc": "ValueError",
+      "label": "Zero over zero raises too",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Check the bad case first and raise before dividing.",
+    "raise ValueError('message') stops the function right there.",
+    "def safe_div(a, b):\n    if b == 0:\n        raise ValueError('b must not be zero')\n    return a / b\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 30,
+  "skills": [
+    "errors",
+    "raise"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def safe_div(a, b):\n    if b == 0:\n        raise ValueError('b must not be zero')\n    return a / b\n",
+  "alt": "def safe_div(a, b):\n    if not b:\n        raise ValueError('b must not be zero')\n    return a / b\n"
+}

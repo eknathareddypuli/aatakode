@@ -1,0 +1,76 @@
+{
+  "id": "j-10-app-config",
+  "region": "cfg-json",
+  "order": 10,
+  "title": "A Safe App Config",
+  "story": "Config files get committed. Secrets must not be in them.",
+  "goal": "Write app config with port 8080 (number), database {host, port 5432, name} and features {darkMode: true}. Do not include a password key, and give the database url as text starting with postgres://.",
+  "type": "cfg",
+  "lang": "json",
+  "starter": "{\n  \"port\": \"8080\",\n  \"database\": {\"host\": \"db\", \"password\": \"hunter2\"}\n}\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "path",
+      "path": "port",
+      "equals": 8080,
+      "label": "port is 8080"
+    },
+    {
+      "kind": "path",
+      "path": "database.port",
+      "equals": 5432,
+      "label": "database.port is 5432"
+    },
+    {
+      "kind": "has",
+      "path": "database",
+      "keys": [
+        "host",
+        "name",
+        "url"
+      ],
+      "label": "database has host, name, url"
+    },
+    {
+      "kind": "match",
+      "path": "database.url",
+      "regex": "^postgres://",
+      "label": "database.url looks right"
+    },
+    {
+      "kind": "path",
+      "path": "features.darkMode",
+      "equals": true,
+      "label": "features.darkMode is true"
+    },
+    {
+      "kind": "absent",
+      "path": "database.password",
+      "label": "no password in the file"
+    }
+  ],
+  "hints": [
+    "Passwords belong in environment variables, never in a committed file.",
+    "port must be a number, and database needs port, name and url.",
+    "{\"port\": 8080, \"database\": {\"host\": \"db\", \"port\": 5432, \"name\": \"app\", \"url\": \"postgres://db:5432/app\"}, \"features\": {\"darkMode\": true}}\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 30,
+  "skills": [
+    "config",
+    "json"
+  ],
+  "requires": [
+    "j-07-package"
+  ],
+  "solution": "{\"port\": 8080, \"database\": {\"host\": \"db\", \"port\": 5432, \"name\": \"app\", \"url\": \"postgres://db:5432/app\"}, \"features\": {\"darkMode\": true}}\n"
+}

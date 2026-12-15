@@ -1,0 +1,64 @@
+{
+  "id": "j-09-products",
+  "region": "cfg-json",
+  "order": 9,
+  "title": "A Product List",
+  "story": "Build the data a shop page needs.",
+  "goal": "Write a list of 3 products with different integer ids. Each has a text name and a list of text tags (at least one tag).",
+  "type": "cfg",
+  "lang": "json",
+  "starter": "[]\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "len",
+      "path": "",
+      "label": " has the right size",
+      "eq": 3
+    },
+    {
+      "kind": "each",
+      "path": "",
+      "label": "each product has id, name and tags",
+      "has": [
+        "id",
+        "name",
+        "tags"
+      ],
+      "types": {
+        "id": "integer",
+        "name": "string",
+        "tags": "array"
+      }
+    },
+    {
+      "kind": "unique",
+      "path": "",
+      "by": "id",
+      "label": "ids are all different"
+    }
+  ],
+  "hints": [
+    "A list of objects looks like [{...}, {...}, {...}].",
+    "Give each object id, name and tags.",
+    "[{\"id\": 1, \"name\": \"Tea\", \"tags\": [\"hot\"]}, {\"id\": 2, \"name\": \"Mug\", \"tags\": [\"kitchen\", \"gift\"]}, {\"id\": 3, \"name\": \"Jar\", \"tags\": [\"kitchen\"]}]\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 25,
+  "skills": [
+    "config",
+    "json"
+  ],
+  "requires": [
+    "j-06-missing-commas"
+  ],
+  "solution": "[{\"id\": 1, \"name\": \"Tea\", \"tags\": [\"hot\"]}, {\"id\": 2, \"name\": \"Mug\", \"tags\": [\"kitchen\", \"gift\"]}, {\"id\": 3, \"name\": \"Jar\", \"tags\": [\"kitchen\"]}]\n"
+}

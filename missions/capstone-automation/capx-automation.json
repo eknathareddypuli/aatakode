@@ -1,0 +1,81 @@
+{
+  "id": "capx-automation",
+  "region": "capstone-automation",
+  "order": 1,
+  "title": "Lint the Config",
+  "story": "A config is a nested dict. Rules: 'port' must be an int from 1 to 65535, 'name' a non-empty string, 'replicas' an int of at least 1, 'env' one of dev, staging, prod, and in prod 'debug' must not be true.",
+  "goal": "Write lint(cfg) returning a sorted list of problem strings 'KEY: reason' for every broken rule: missing keys give 'KEY: missing'; wrong values give 'KEY: invalid'; prod with debug true gives 'debug: not allowed in prod'. A bool is not an int. Return [] when everything is fine.",
+  "type": "write-code",
+  "starter": "def lint(cfg):\n    return []\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "a good config",
+      "expr": "lint({'port': 8080, 'name': 'api', 'replicas': 2, 'env': 'dev'})",
+      "expect": "[]"
+    },
+    {
+      "kind": "eval",
+      "label": "missing keys",
+      "expr": "lint({'port': 80})",
+      "expect": "['env: missing', 'name: missing', 'replicas: missing']"
+    },
+    {
+      "kind": "eval",
+      "label": "bad values",
+      "expr": "lint({'port': 70000, 'name': '', 'replicas': 0, 'env': 'test'})",
+      "expect": "['env: invalid', 'name: invalid', 'port: invalid', 'replicas: invalid']"
+    },
+    {
+      "kind": "eval",
+      "label": "debug in prod",
+      "expr": "lint({'port': 1, 'name': 'a', 'replicas': 1, 'env': 'prod', 'debug': True})",
+      "expect": "['debug: not allowed in prod']"
+    },
+    {
+      "kind": "eval",
+      "label": "bool is not an int",
+      "expr": "lint({'port': True, 'name': 'a', 'replicas': 1, 'env': 'dev'})",
+      "expect": "['port: invalid']",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "debug is fine in dev",
+      "expr": "lint({'port': 1, 'name': 'a', 'replicas': 1, 'env': 'dev', 'debug': True})",
+      "expect": "[]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "wrong types",
+      "expr": "lint({'port': '80', 'name': 5, 'replicas': 1.5, 'env': None})",
+      "expect": "['env: invalid', 'name: invalid', 'port: invalid', 'replicas: invalid']",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "One small check per rule, each adding a message. Sort at the end so the order is stable.",
+    "isinstance(True, int) is True in Python, so test for bool separately. Only add the prod rule when env is exactly 'prod'.",
+    "def lint(cfg):\n    p = []\n    def isint(x):\n        return isinstance(x, int) and not isinstance(x, bool)\n    for k, ok in (('port', lambda v: isint(v) and 1 <= v <= 65535), ('name', lambda v: isinstance(v, str) and v != ''), ('replicas', lambda v: isint(v) and v >= 1), ('env', lambda v: v in ('dev', 'staging', 'prod'))):\n        if k not in cfg:\n            p.append(k + ': missing')\n        else:\n            try:\n                good = ok(cfg[k])\n            except TypeError:\n                good = False\n            if not good:\n                p.append(k + ': invalid')\n    if cfg.get('env') == 'prod' and cfg.get('debug') is True:\n        p.append('debug: not allowed in prod')\n    return sorted(p)\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 140,
+  "skills": [
+    "project",
+    "validation",
+    "config"
+  ],
+  "requires": [
+    "rb-10-page"
+  ],
+  "solution": "def lint(cfg):\n    p = []\n    def isint(x):\n        return isinstance(x, int) and not isinstance(x, bool)\n    for k, ok in (('port', lambda v: isint(v) and 1 <= v <= 65535), ('name', lambda v: isinstance(v, str) and v != ''), ('replicas', lambda v: isint(v) and v >= 1), ('env', lambda v: v in ('dev', 'staging', 'prod'))):\n        if k not in cfg:\n            p.append(k + ': missing')\n        else:\n            try:\n                good = ok(cfg[k])\n            except TypeError:\n                good = False\n            if not good:\n                p.append(k + ': invalid')\n    if cfg.get('env') == 'prod' and cfg.get('debug') is True:\n        p.append('debug: not allowed in prod')\n    return sorted(p)\n",
+  "alt": "def lint(cfg):\n    out = []\n    port = cfg.get('port', None)\n    if 'port' not in cfg:\n        out.append('port: missing')\n    elif type(port) is not int or not 1 <= port <= 65535:\n        out.append('port: invalid')\n    nm = cfg.get('name')\n    if 'name' not in cfg:\n        out.append('name: missing')\n    elif not isinstance(nm, str) or not nm:\n        out.append('name: invalid')\n    r = cfg.get('replicas')\n    if 'replicas' not in cfg:\n        out.append('replicas: missing')\n    elif type(r) is not int or r < 1:\n        out.append('replicas: invalid')\n    e = cfg.get('env')\n    if 'env' not in cfg:\n        out.append('env: missing')\n    elif e not in ['dev', 'staging', 'prod']:\n        out.append('env: invalid')\n    if e == 'prod' and cfg.get('debug') is True:\n        out.append('debug: not allowed in prod')\n    return sorted(out)\n",
+  "project": true,
+  "capstone": true
+}

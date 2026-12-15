@@ -1,0 +1,69 @@
+{
+  "id": "capx-career",
+  "region": "capstone-career",
+  "order": 1,
+  "title": "Order the Review Queue",
+  "story": "Urgent fixes first, then the smallest changes (quick wins), then the oldest. Drafts are not ready and wait out of the queue.",
+  "goal": "Write review_order(prs). Each pr is a dict with title, urgent (bool), lines (int), age_days (int), draft (bool). Return the titles of the non-draft prs ordered by: urgent first, then fewer lines, then older (higher age_days) first, then title.",
+  "type": "write-code",
+  "starter": "def review_order(prs):\n    return []\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "a mixed queue",
+      "expr": "review_order([{'title':'a','urgent':False,'lines':50,'age_days':2,'draft':False},{'title':'b','urgent':True,'lines':400,'age_days':1,'draft':False},{'title':'c','urgent':False,'lines':5,'age_days':9,'draft':False},{'title':'d','urgent':False,'lines':1,'age_days':1,'draft':True}])",
+      "expect": "['b', 'c', 'a']"
+    },
+    {
+      "kind": "eval",
+      "label": "ties: older first",
+      "expr": "review_order([{'title':'x','urgent':False,'lines':10,'age_days':1,'draft':False},{'title':'y','urgent':False,'lines':10,'age_days':5,'draft':False}])",
+      "expect": "['y', 'x']"
+    },
+    {
+      "kind": "eval",
+      "label": "final tie: title",
+      "expr": "review_order([{'title':'q','urgent':False,'lines':3,'age_days':2,'draft':False},{'title':'p','urgent':False,'lines':3,'age_days':2,'draft':False}])",
+      "expect": "['p', 'q']",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "only drafts",
+      "expr": "review_order([{'title':'z','urgent':True,'lines':1,'age_days':1,'draft':True}])",
+      "expect": "[]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "empty",
+      "expr": "review_order([])",
+      "expect": "[]",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Build one sort key that is a tuple. Python compares tuples left to right.",
+    "not p['urgent'] puts urgent ones first (False sorts before True). Use -p['age_days'] for oldest first.",
+    "def review_order(prs):\n    ready = [p for p in prs if not p['draft']]\n    ready.sort(key=lambda p: (not p['urgent'], p['lines'], -p['age_days'], p['title']))\n    return [p['title'] for p in ready]\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 120,
+  "skills": [
+    "project",
+    "sorting",
+    "dicts"
+  ],
+  "requires": [
+    "ip-boss-bsearch"
+  ],
+  "solution": "def review_order(prs):\n    ready = [p for p in prs if not p['draft']]\n    ready.sort(key=lambda p: (not p['urgent'], p['lines'], -p['age_days'], p['title']))\n    return [p['title'] for p in ready]\n",
+  "alt": "def review_order(prs):\n    out = []\n    for p in sorted(prs, key=lambda p: p['title']):\n        if not p['draft']:\n            out.append(p)\n    out.sort(key=lambda p: -p['age_days'])\n    out.sort(key=lambda p: p['lines'])\n    out.sort(key=lambda p: 0 if p['urgent'] else 1)\n    return [p['title'] for p in out]\n",
+  "project": true,
+  "capstone": true
+}

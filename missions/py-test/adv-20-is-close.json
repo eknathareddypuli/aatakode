@@ -1,0 +1,59 @@
+{
+  "id": "adv-20-is-close",
+  "region": "py-test",
+  "order": 4,
+  "title": "Comparing Floats",
+  "story": "0.1 + 0.2 is not exactly 0.3, and tests must know that.",
+  "goal": "Write is_close(a, b, tol=1e-9) returning True when a and b differ by less than tol.",
+  "type": "write-code",
+  "starter": "def is_close(a, b, tol=1e-9):\n    return a == b\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "floating point",
+      "expr": "is_close(0.1 + 0.2, 0.3)",
+      "expect": "True"
+    },
+    {
+      "kind": "eval",
+      "label": "far apart",
+      "expr": "is_close(1.0, 1.1)",
+      "expect": "False"
+    },
+    {
+      "kind": "eval",
+      "label": "custom tolerance",
+      "expr": "is_close(100, 101, tol=2)",
+      "expect": "True",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "negative numbers",
+      "expr": "is_close(-0.1 - 0.2, -0.3)",
+      "expect": "True",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Never compare floats with ==. Compare how far apart they are.",
+    "abs(a - b) is the distance between them.",
+    "def is_close(a, b, tol=1e-9):\n    return abs(a - b) < tol\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 30,
+  "skills": [
+    "testing",
+    "floats"
+  ],
+  "requires": [
+    "adv-17-raise"
+  ],
+  "solution": "def is_close(a, b, tol=1e-9):\n    return abs(a - b) < tol\n",
+  "alt": "import math\n\n\ndef is_close(a, b, tol=1e-9):\n    return math.fabs(a - b) < tol\n"
+}

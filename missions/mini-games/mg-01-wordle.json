@@ -1,0 +1,88 @@
+{
+  "id": "mg-01-wordle",
+  "region": "mini-games",
+  "order": 1,
+  "title": "Wordle Scorer",
+  "story": "Repeated letters are where everyone gets Wordle scoring wrong.",
+  "goal": "Write score(guess, answer) for two 5-letter words, returning 5 characters: 'G' if the letter is right and in the right place, 'Y' if it is in the answer elsewhere AND that copy of the letter is not already used up, otherwise '-'. Exact matches (greens) are decided first and use up their letters; then yellows are handed out left to right while copies remain.",
+  "type": "write-code",
+  "starter": "def score(guess, answer):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "All green",
+      "expr": "score('crane', 'crane')",
+      "expect": "'GGGGG'"
+    },
+    {
+      "kind": "eval",
+      "label": "No matches",
+      "expr": "score('fuzzy', 'abide')",
+      "expect": "'-----'"
+    },
+    {
+      "kind": "eval",
+      "label": "Yellows",
+      "expr": "score('trace', 'crate')",
+      "expect": "'YGGYG'"
+    },
+    {
+      "kind": "eval",
+      "label": "Repeated letters in the guess",
+      "expr": "score('allow', 'local')",
+      "expect": "'YYYY-'"
+    },
+    {
+      "kind": "eval",
+      "label": "A letter that appears once in the answer",
+      "expr": "score('eerie', 'crane')",
+      "expect": "'--Y-G'",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Green uses up the letter",
+      "expr": "score('speed', 'abide')",
+      "expect": "'--Y-Y'",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Double letters both right",
+      "expr": "score('hello', 'hello')",
+      "expect": "'GGGGG'",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Double letters, one copy",
+      "expr": "score('geese', 'delve')",
+      "expect": "'-G--G'",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Make two passes. First mark the greens and count the answer's letters that were NOT matched.",
+    "In the second pass, give a 'Y' only while that letter's spare count is above zero, and subtract one each time.",
+    "def score(guess, answer):\n    result = [\"-\"] * 5\n    left = {}\n    for i in range(5):\n        if guess[i] == answer[i]:\n            result[i] = \"G\"\n        else:\n            left[answer[i]] = left.get(answer[i], 0) + 1\n    for i in range(5):\n        if result[i] == \"-\" and left.get(guess[i], 0) > 0:\n            result[i] = \"Y\"\n            left[guess[i]] -= 1\n    return \"\".join(result)\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 50,
+  "skills": [
+    "project",
+    "games",
+    "strings",
+    "counting"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def score(guess, answer):\n    result = [\"-\"] * 5\n    left = {}\n    for i in range(5):\n        if guess[i] == answer[i]:\n            result[i] = \"G\"\n        else:\n            left[answer[i]] = left.get(answer[i], 0) + 1\n    for i in range(5):\n        if result[i] == \"-\" and left.get(guess[i], 0) > 0:\n            result[i] = \"Y\"\n            left[guess[i]] -= 1\n    return \"\".join(result)\n",
+  "alt": "from collections import Counter\n\ndef score(guess, answer):\n    out = list(\"-----\")\n    spare = Counter(a for g, a in zip(guess, answer) if g != a)\n    for i, (g, a) in enumerate(zip(guess, answer)):\n        if g == a:\n            out[i] = \"G\"\n    for i, g in enumerate(guess):\n        if out[i] != \"G\" and spare[g]:\n            out[i] = \"Y\"\n            spare[g] -= 1\n    return \"\".join(out)\n",
+  "project": true
+}

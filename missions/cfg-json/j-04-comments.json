@@ -1,0 +1,61 @@
+{
+  "id": "j-04-comments",
+  "region": "cfg-json",
+  "order": 4,
+  "title": "No Comments Allowed",
+  "story": "JSON has no comments and no unquoted keys.",
+  "goal": "Make this valid JSON with the same data (port 8080, debug true, host localhost).",
+  "type": "cfg",
+  "lang": "json",
+  "starter": "{\n  // server settings\n  port: 8080,\n  debug: true,\n  \"host\": \"localhost\"\n}\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "path",
+      "path": "port",
+      "equals": 8080,
+      "label": "port is 8080"
+    },
+    {
+      "kind": "path",
+      "path": "debug",
+      "equals": true,
+      "label": "debug is true"
+    },
+    {
+      "kind": "path",
+      "path": "host",
+      "equals": "localhost",
+      "label": "host is \"localhost\""
+    },
+    {
+      "kind": "source",
+      "pattern": "//",
+      "label": "No comments left",
+      "absent": true
+    }
+  ],
+  "hints": [
+    "Delete the comment line. JSON cannot hold one.",
+    "Every key needs double quotes, including port and debug.",
+    "{\"port\": 8080, \"debug\": true, \"host\": \"localhost\"}\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 20,
+  "skills": [
+    "config",
+    "json"
+  ],
+  "requires": [
+    "j-01-commas"
+  ],
+  "solution": "{\"port\": 8080, \"debug\": true, \"host\": \"localhost\"}\n"
+}

@@ -1,0 +1,75 @@
+{
+  "id": "mg-04-hangman",
+  "region": "mini-games",
+  "order": 4,
+  "title": "Hangman Engine",
+  "story": "No screen, no input(): just a class that holds the game and says what happened.",
+  "goal": "Write class Hangman(word, max_wrong=6). guess(letter) (case-insensitive) returns 'hit' when the letter is in the word, 'miss' when it is not, and 'repeat' when the letter was guessed before (a repeat never costs anything). display() shows the word as letters and underscores separated by single spaces, like 'a _ _ l e'. status() is 'won' when every letter is found, 'lost' when wrong guesses reach max_wrong, otherwise 'playing'.",
+  "type": "write-code",
+  "starter": "class Hangman:\n    def __init__(self, word, max_wrong=6):\n        pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "A game in progress",
+      "expr": "(lambda g: [g.guess(c) for c in 'aexa'] + [g.display(), g.status()])(Hangman('apple', 3))",
+      "expect": "['hit', 'hit', 'miss', 'repeat', 'a _ _ _ e', 'playing']"
+    },
+    {
+      "kind": "eval",
+      "label": "Winning",
+      "expr": "(lambda g: [g.guess(c) for c in 'cat'] + [g.display(), g.status()])(Hangman('cat'))",
+      "expect": "['hit', 'hit', 'hit', 'c a t', 'won']"
+    },
+    {
+      "kind": "eval",
+      "label": "Losing",
+      "expr": "(lambda g: [g.guess(c) for c in 'xy'] + [g.display(), g.status()])(Hangman('cat', 2))",
+      "expect": "['miss', 'miss', '_ _ _', 'lost']"
+    },
+    {
+      "kind": "eval",
+      "label": "Repeated misses are free",
+      "expr": "(lambda g: [g.guess('x'), g.guess('x'), g.guess('X'), g.status()])(Hangman('cat', 2))",
+      "expect": "['miss', 'repeat', 'repeat', 'playing']",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Upper case words and guesses",
+      "expr": "(lambda g: [g.guess('r'), g.guess('E'), g.display()])(Hangman('REED'))",
+      "expect": "['hit', 'hit', 'r e e _']",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Won beats lost on the last letter",
+      "expr": "(lambda g: [g.guess(c) for c in 'xyz'] + [g.status()])(Hangman('ab', 3))",
+      "expect": "['miss', 'miss', 'miss', 'lost']",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Keep a set of letters tried and a counter of wrong guesses.",
+    "display() joins letters with spaces: ' '.join(c if c in tried else '_' for c in word). status() checks 'won' first.",
+    "class Hangman:\n    def __init__(self, word, max_wrong=6):\n        self.word = word.lower()\n        self.max_wrong = max_wrong\n        self.tried = set()\n        self.wrong = 0\n\n    def guess(self, letter):\n        letter = letter.lower()\n        if letter in self.tried:\n            return 'repeat'\n        self.tried.add(letter)\n        if letter in self.word:\n            return 'hit'\n        self.wrong += 1\n        return 'miss'\n\n    def display(self):\n        return ' '.join(c if c in self.tried else '_' for c in self.word)\n\n    def status(self):\n        if all(c in self.tried for c in self.word):\n            return 'won'\n        if self.wrong >= self.max_wrong:\n            return 'lost'\n        return 'playing'\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 50,
+  "skills": [
+    "project",
+    "games",
+    "classes",
+    "state"
+  ],
+  "requires": [
+    "ob-boss"
+  ],
+  "solution": "class Hangman:\n    def __init__(self, word, max_wrong=6):\n        self.word = word.lower()\n        self.max_wrong = max_wrong\n        self.tried = set()\n        self.wrong = 0\n\n    def guess(self, letter):\n        letter = letter.lower()\n        if letter in self.tried:\n            return 'repeat'\n        self.tried.add(letter)\n        if letter in self.word:\n            return 'hit'\n        self.wrong += 1\n        return 'miss'\n\n    def display(self):\n        return ' '.join(c if c in self.tried else '_' for c in self.word)\n\n    def status(self):\n        if all(c in self.tried for c in self.word):\n            return 'won'\n        if self.wrong >= self.max_wrong:\n            return 'lost'\n        return 'playing'\n",
+  "alt": "class Hangman:\n    def __init__(self, word, max_wrong=6):\n        self.secret = word.lower()\n        self.limit = max_wrong\n        self.hits = []\n        self.misses = []\n\n    def guess(self, letter):\n        ch = letter.lower()\n        if ch in self.hits or ch in self.misses:\n            return 'repeat'\n        if ch in self.secret:\n            self.hits.append(ch)\n            return 'hit'\n        self.misses.append(ch)\n        return 'miss'\n\n    def display(self):\n        return ' '.join(ch if ch in self.hits else '_' for ch in self.secret)\n\n    def status(self):\n        if len(self.misses) >= self.limit:\n            return 'lost'\n        if set(self.secret) <= set(self.hits):\n            return 'won'\n        return 'playing'\n",
+  "project": true
+}
