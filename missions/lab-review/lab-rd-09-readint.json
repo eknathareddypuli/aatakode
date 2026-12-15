@@ -1,0 +1,92 @@
+{
+  "id": "lab-rd-09-readint",
+  "region": "lab-review",
+  "order": 9,
+  "title": "Read a number",
+  "story": "Kiran made read_int 'more robust'. The contract is: bad text must raise ValueError.",
+  "goal": "Pull request: Read a number. Tap the line or lines that carry the mistake. A bad added (+) line counts, and so does a removed (-) line when removing it was the mistake. Harmless changes are traps.",
+  "type": "diffreview",
+  "lang": "python",
+  "starter": "",
+  "diff": [
+    {
+      "t": " ",
+      "s": "def read_int(text):"
+    },
+    {
+      "t": "-",
+      "s": "    return int(text)"
+    },
+    {
+      "t": "+",
+      "s": "    try:"
+    },
+    {
+      "t": "+",
+      "s": "        return int(text)"
+    },
+    {
+      "t": "+",
+      "s": "    except:"
+    },
+    {
+      "t": "+",
+      "s": "        return 0"
+    }
+  ],
+  "bad": [
+    5,
+    6
+  ],
+  "notes": {
+    "5": "A bare except hides every error.",
+    "6": "Bad input now silently becomes 0 instead of raising ValueError."
+  },
+  "buggy": "def read_int(text):\n    try:\n        return int(text)\n    except:\n        return 0\n",
+  "fixed": "def read_int(text):\n    return int(text)\n",
+  "probes": [
+    {
+      "kind": "eval",
+      "expr": "read_int('42')",
+      "expect": "42",
+      "label": "read_int('42')"
+    },
+    {
+      "kind": "raises",
+      "expr": "read_int('forty')",
+      "exc": "ValueError",
+      "label": "read_int('forty')"
+    }
+  ],
+  "tests": [
+    {
+      "kind": "flags",
+      "label": "Every problem line is flagged"
+    },
+    {
+      "kind": "flags",
+      "label": "No harmless line is flagged"
+    }
+  ],
+  "hints": [
+    "There are 2 problem lines in this diff. Ignore the context lines that did not change.",
+    "Ask of each changed line: what did the code do before, and what does it do now? Try one tricky input in your head.",
+    "The problem lines are number 5 and 6 in the diff."
+  ],
+  "socratic": [
+    "Which lines did this pull request actually change?",
+    "For each changed line, what behaviour was true before and is different now?",
+    "Can you name an input that would show the problem?"
+  ],
+  "explain": "In one sentence: what would you write as the review comment?",
+  "xp": 30,
+  "skills": [
+    "code review",
+    "reading code",
+    "edge cases"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "flag lines 5, 6"
+}

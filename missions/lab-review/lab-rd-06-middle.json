@@ -1,0 +1,78 @@
+{
+  "id": "lab-rd-06-middle",
+  "region": "lab-review",
+  "order": 6,
+  "title": "Binary search middle",
+  "story": "Asha changed how the middle index is computed in a search helper.",
+  "goal": "Pull request: Binary search middle. Tap the line or lines that carry the mistake. A bad added (+) line counts, and so does a removed (-) line when removing it was the mistake. Harmless changes are traps.",
+  "type": "diffreview",
+  "lang": "python",
+  "starter": "",
+  "diff": [
+    {
+      "t": " ",
+      "s": "def middle(lo, hi):"
+    },
+    {
+      "t": "-",
+      "s": "    return (lo + hi) // 2"
+    },
+    {
+      "t": "+",
+      "s": "    return (lo + hi) / 2"
+    }
+  ],
+  "bad": [
+    3
+  ],
+  "notes": {
+    "3": "A single slash gives a decimal, which cannot be a list index."
+  },
+  "buggy": "def middle(lo, hi):\n    return (lo + hi) / 2\n",
+  "fixed": "def middle(lo, hi):\n    return (lo + hi) // 2\n",
+  "probes": [
+    {
+      "kind": "eval",
+      "expr": "middle(0, 5)",
+      "expect": "2",
+      "label": "middle(0, 5)"
+    },
+    {
+      "kind": "eval",
+      "expr": "middle(4, 4)",
+      "expect": "4",
+      "label": "middle(4, 4)"
+    }
+  ],
+  "tests": [
+    {
+      "kind": "flags",
+      "label": "Every problem line is flagged"
+    },
+    {
+      "kind": "flags",
+      "label": "No harmless line is flagged"
+    }
+  ],
+  "hints": [
+    "There is 1 problem line in this diff. Ignore the context lines that did not change.",
+    "Ask of each changed line: what did the code do before, and what does it do now? Try one tricky input in your head.",
+    "The problem lines are number 3 in the diff."
+  ],
+  "socratic": [
+    "Which lines did this pull request actually change?",
+    "For each changed line, what behaviour was true before and is different now?",
+    "Can you name an input that would show the problem?"
+  ],
+  "explain": "In one sentence: what would you write as the review comment?",
+  "xp": 30,
+  "skills": [
+    "code review",
+    "reading code",
+    "edge cases"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "flag lines 3"
+}

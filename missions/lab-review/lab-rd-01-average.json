@@ -1,0 +1,84 @@
+{
+  "id": "lab-rd-01-average",
+  "region": "lab-review",
+  "order": 1,
+  "title": "Simplify average",
+  "story": "Maya tidied up the scores helper. 'Same behaviour, fewer lines,' she says.",
+  "goal": "Pull request: Simplify average. Tap the line or lines that carry the mistake. A bad added (+) line counts, and so does a removed (-) line when removing it was the mistake. Harmless changes are traps.",
+  "type": "diffreview",
+  "lang": "python",
+  "starter": "",
+  "diff": [
+    {
+      "t": " ",
+      "s": "def average(scores):"
+    },
+    {
+      "t": "-",
+      "s": "    if not scores:"
+    },
+    {
+      "t": "-",
+      "s": "        return 0"
+    },
+    {
+      "t": " ",
+      "s": "    return sum(scores) / len(scores)"
+    }
+  ],
+  "bad": [
+    2,
+    3
+  ],
+  "notes": {
+    "2": "The empty-list guard was deleted. average([]) now divides by zero.",
+    "3": "The fallback value went with it."
+  },
+  "buggy": "def average(scores):\n    return sum(scores) / len(scores)\n",
+  "fixed": "def average(scores):\n    if not scores:\n        return 0\n    return sum(scores) / len(scores)\n",
+  "probes": [
+    {
+      "kind": "eval",
+      "expr": "average([2, 4])",
+      "expect": "3.0",
+      "label": "average([2, 4])"
+    },
+    {
+      "kind": "eval",
+      "expr": "average([])",
+      "expect": "0",
+      "label": "average([])"
+    }
+  ],
+  "tests": [
+    {
+      "kind": "flags",
+      "label": "Every problem line is flagged"
+    },
+    {
+      "kind": "flags",
+      "label": "No harmless line is flagged"
+    }
+  ],
+  "hints": [
+    "There are 2 problem lines in this diff. Ignore the context lines that did not change.",
+    "Ask of each changed line: what did the code do before, and what does it do now? Try one tricky input in your head.",
+    "The problem lines are number 2 and 3 in the diff."
+  ],
+  "socratic": [
+    "Which lines did this pull request actually change?",
+    "For each changed line, what behaviour was true before and is different now?",
+    "Can you name an input that would show the problem?"
+  ],
+  "explain": "In one sentence: what would you write as the review comment?",
+  "xp": 30,
+  "skills": [
+    "code review",
+    "reading code",
+    "edge cases"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "flag lines 2, 3"
+}

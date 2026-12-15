@@ -1,0 +1,72 @@
+{
+  "id": "lab-rd-08-vote",
+  "region": "lab-review",
+  "order": 8,
+  "title": "Voting age",
+  "story": "Bhavya fixed a typo in the voting check. The rule is: 18 and over may vote.",
+  "goal": "Pull request: Voting age. Tap the line or lines that carry the mistake. A bad added (+) line counts, and so does a removed (-) line when removing it was the mistake. Harmless changes are traps.",
+  "type": "diffreview",
+  "lang": "python",
+  "starter": "",
+  "diff": [
+    {
+      "t": " ",
+      "s": "def can_vote(age):"
+    },
+    {
+      "t": "-",
+      "s": "    return age >= 18"
+    },
+    {
+      "t": "+",
+      "s": "    return age > 18"
+    }
+  ],
+  "bad": [
+    3
+  ],
+  "notes": {
+    "3": "Someone who is exactly 18 can no longer vote."
+  },
+  "buggy": "def can_vote(age):\n    return age > 18\n",
+  "fixed": "def can_vote(age):\n    return age >= 18\n",
+  "probes": [
+    {
+      "kind": "eval",
+      "expr": "[can_vote(17), can_vote(18), can_vote(40)]",
+      "expect": "[False, True, True]",
+      "label": "[can_vote(17), can_vote(18), can_vote(40)]"
+    }
+  ],
+  "tests": [
+    {
+      "kind": "flags",
+      "label": "Every problem line is flagged"
+    },
+    {
+      "kind": "flags",
+      "label": "No harmless line is flagged"
+    }
+  ],
+  "hints": [
+    "There is 1 problem line in this diff. Ignore the context lines that did not change.",
+    "Ask of each changed line: what did the code do before, and what does it do now? Try one tricky input in your head.",
+    "The problem lines are number 3 in the diff."
+  ],
+  "socratic": [
+    "Which lines did this pull request actually change?",
+    "For each changed line, what behaviour was true before and is different now?",
+    "Can you name an input that would show the problem?"
+  ],
+  "explain": "In one sentence: what would you write as the review comment?",
+  "xp": 30,
+  "skills": [
+    "code review",
+    "reading code",
+    "edge cases"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "flag lines 3"
+}

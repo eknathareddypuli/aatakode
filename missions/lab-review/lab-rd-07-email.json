@@ -1,0 +1,76 @@
+{
+  "id": "lab-rd-07-email",
+  "region": "lab-review",
+  "order": 7,
+  "title": "Normalize emails",
+  "story": "Zoya cleaned up the email helper used before looking users up.",
+  "goal": "Pull request: Normalize emails. Tap the line or lines that carry the mistake. A bad added (+) line counts, and so does a removed (-) line when removing it was the mistake. Harmless changes are traps.",
+  "type": "diffreview",
+  "lang": "python",
+  "starter": "",
+  "diff": [
+    {
+      "t": " ",
+      "s": "def normalize(email):"
+    },
+    {
+      "t": "-",
+      "s": "    return email.strip().lower()"
+    },
+    {
+      "t": "+",
+      "s": "    clean = email.strip()"
+    },
+    {
+      "t": "+",
+      "s": "    return clean"
+    }
+  ],
+  "bad": [
+    3
+  ],
+  "notes": {
+    "3": "The .lower() call was dropped, so A@B.com and a@b.com now look different."
+  },
+  "buggy": "def normalize(email):\n    clean = email.strip()\n    return clean\n",
+  "fixed": "def normalize(email):\n    clean = email.strip().lower()\n    return clean\n",
+  "probes": [
+    {
+      "kind": "eval",
+      "expr": "normalize('  A@B.Com ')",
+      "expect": "'a@b.com'",
+      "label": "normalize('  A@B.Com ')"
+    }
+  ],
+  "tests": [
+    {
+      "kind": "flags",
+      "label": "Every problem line is flagged"
+    },
+    {
+      "kind": "flags",
+      "label": "No harmless line is flagged"
+    }
+  ],
+  "hints": [
+    "There is 1 problem line in this diff. Ignore the context lines that did not change.",
+    "Ask of each changed line: what did the code do before, and what does it do now? Try one tricky input in your head.",
+    "The problem lines are number 3 in the diff."
+  ],
+  "socratic": [
+    "Which lines did this pull request actually change?",
+    "For each changed line, what behaviour was true before and is different now?",
+    "Can you name an input that would show the problem?"
+  ],
+  "explain": "In one sentence: what would you write as the review comment?",
+  "xp": 30,
+  "skills": [
+    "code review",
+    "reading code",
+    "edge cases"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "flag lines 3"
+}

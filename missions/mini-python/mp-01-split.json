@@ -1,0 +1,86 @@
+{
+  "id": "mp-01-split",
+  "region": "mini-python",
+  "order": 1,
+  "title": "Split the Bill",
+  "story": "Three friends, one bill of Rs 10.00. Floats would lose a paisa, so we count in whole paise.",
+  "goal": "Write split_bill(total, weights) that splits total paise by weights and always adds up exactly (leftover paise go to the first people, one each). Also write fmt(p) that turns paise into text like 'Rs 3.34'.",
+  "type": "write-code",
+  "starter": "def split_bill(total, weights):\n    pass\n\ndef fmt(p):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "Three equal shares",
+      "expr": "split_bill(1000, [1, 1, 1])",
+      "expect": "[334, 333, 333]"
+    },
+    {
+      "kind": "eval",
+      "label": "Even split",
+      "expr": "split_bill(100, [1, 1])",
+      "expect": "[50, 50]"
+    },
+    {
+      "kind": "eval",
+      "label": "Uneven weights",
+      "expr": "split_bill(100, [2, 1])",
+      "expect": "[67, 33]"
+    },
+    {
+      "kind": "eval",
+      "label": "Always adds up",
+      "expr": "sum(split_bill(9999, [3, 5, 7])) == 9999",
+      "expect": "True"
+    },
+    {
+      "kind": "eval",
+      "label": "Formats paise",
+      "expr": "[fmt(334), fmt(5), fmt(100000)]",
+      "expect": "['Rs 3.34', 'Rs 0.05', 'Rs 1000.00']"
+    },
+    {
+      "kind": "eval",
+      "label": "Zero total",
+      "expr": "split_bill(0, [1, 2])",
+      "expect": "[0, 0]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "One person",
+      "expr": "split_bill(7, [1])",
+      "expect": "[7]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Leftover spread",
+      "expr": "split_bill(10, [1] * 7)",
+      "expect": "[2, 2, 2, 1, 1, 1, 1]",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Floor each share with total * w // sum(weights). What is left over?",
+    "The leftover is always smaller than the number of people, so add one paisa to the first few shares.",
+    "def split_bill(total, weights):\n    s = sum(weights)\n    parts = [total * w // s for w in weights]\n    for i in range(total - sum(parts)):\n        parts[i] += 1\n    return parts\n\ndef fmt(p):\n    return f\"Rs {p // 100}.{p % 100:02d}\"\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 40,
+  "skills": [
+    "project",
+    "integers",
+    "money"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def split_bill(total, weights):\n    s = sum(weights)\n    parts = [total * w // s for w in weights]\n    for i in range(total - sum(parts)):\n        parts[i] += 1\n    return parts\n\ndef fmt(p):\n    return f\"Rs {p // 100}.{p % 100:02d}\"\n",
+  "alt": "def split_bill(total, weights):\n    s = sum(weights)\n    out = []\n    owed = 0\n    for w in weights:\n        out.append(0)\n    for i, w in enumerate(weights):\n        out[i] = total * w // s\n    left = total - sum(out)\n    i = 0\n    while left:\n        out[i] += 1\n        left -= 1\n        i += 1\n    return out\n\ndef fmt(p):\n    rupees, paise = divmod(p, 100)\n    return \"Rs \" + str(rupees) + \".\" + str(paise).zfill(2)\n",
+  "project": true
+}

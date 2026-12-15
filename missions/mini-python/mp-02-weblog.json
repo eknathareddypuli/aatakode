@@ -1,0 +1,81 @@
+{
+  "id": "mp-02-weblog",
+  "region": "mini-python",
+  "order": 2,
+  "title": "Log Digest",
+  "story": "The morning report: busiest pages, how many requests failed, and the slowest minute.",
+  "goal": "Each line is 'ip HH:MM:SS METHOD /path status ms'. Write top_paths(lines, n) (list of (path, count), most hits first, ties by path), error_rate(lines) (percent of 5xx responses, one decimal, 0.0 if empty) and slowest_minute(lines) ('HH:MM' with the highest average ms, earliest on ties).",
+  "type": "write-code",
+  "starter": "def top_paths(lines, n):\n    pass\n\ndef error_rate(lines):\n    pass\n\ndef slowest_minute(lines):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "Top two pages",
+      "expr": "top_paths(['10.0.0.1 12:01:05 GET /home 200 35', '10.0.0.2 12:01:20 GET /api 500 120', '10.0.0.1 12:01:45 GET /home 200 25', '10.0.0.3 12:02:10 POST /api 200 80', '10.0.0.2 12:02:30 GET /home 200 45', '10.0.0.4 12:02:55 GET /about 404 15', '10.0.0.3 12:03:05 GET /api 502 300', '10.0.0.5 12:03:40 GET /home 200 30'], 2)",
+      "expect": "[('/home', 4), ('/api', 3)]"
+    },
+    {
+      "kind": "eval",
+      "label": "Error rate",
+      "expr": "error_rate(['10.0.0.1 12:01:05 GET /home 200 35', '10.0.0.2 12:01:20 GET /api 500 120', '10.0.0.1 12:01:45 GET /home 200 25', '10.0.0.3 12:02:10 POST /api 200 80', '10.0.0.2 12:02:30 GET /home 200 45', '10.0.0.4 12:02:55 GET /about 404 15', '10.0.0.3 12:03:05 GET /api 502 300', '10.0.0.5 12:03:40 GET /home 200 30'])",
+      "expect": "25.0"
+    },
+    {
+      "kind": "eval",
+      "label": "Slowest minute",
+      "expr": "slowest_minute(['10.0.0.1 12:01:05 GET /home 200 35', '10.0.0.2 12:01:20 GET /api 500 120', '10.0.0.1 12:01:45 GET /home 200 25', '10.0.0.3 12:02:10 POST /api 200 80', '10.0.0.2 12:02:30 GET /home 200 45', '10.0.0.4 12:02:55 GET /about 404 15', '10.0.0.3 12:03:05 GET /api 502 300', '10.0.0.5 12:03:40 GET /home 200 30'])",
+      "expect": "'12:03'"
+    },
+    {
+      "kind": "eval",
+      "label": "Empty log",
+      "expr": "error_rate([])",
+      "expect": "0.0"
+    },
+    {
+      "kind": "eval",
+      "label": "Ties sorted by path",
+      "expr": "top_paths(['1.1.1.1 09:00:00 GET /a 200 10', '1.1.1.1 09:00:30 GET /b 200 20', '1.1.1.2 09:01:00 GET /b 200 20', '1.1.1.2 09:01:10 GET /c 200 20'], 3)",
+      "expect": "[('/b', 2), ('/a', 1), ('/c', 1)]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "No errors at all",
+      "expr": "error_rate(['1.1.1.1 09:00:00 GET /a 200 10', '1.1.1.1 09:00:30 GET /b 200 20', '1.1.1.2 09:01:00 GET /b 200 20', '1.1.1.2 09:01:10 GET /c 200 20'])",
+      "expect": "0.0",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Tie goes to the earlier minute",
+      "expr": "slowest_minute(['1.1.1.1 09:00:00 GET /a 200 10', '1.1.1.1 09:00:30 GET /b 200 20', '1.1.1.2 09:01:00 GET /b 200 20', '1.1.1.2 09:01:10 GET /c 200 20'])",
+      "expect": "'09:01'",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Split each line with .split(): the path is field 3, the status field 4, the milliseconds field 5.",
+    "For ties, sort with key=lambda kv: (-kv[1], kv[0]). For the slowest minute keep a total and a count per minute.",
+    "def top_paths(lines, n):\n    counts = {}\n    for line in lines:\n        path = line.split()[3]\n        counts[path] = counts.get(path, 0) + 1\n    ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))\n    return ranked[:n]\n\ndef error_rate(lines):\n    if not lines:\n        return 0.0\n    bad = sum(1 for l in lines if int(l.split()[4]) >= 500)\n    return round(100 * bad / len(lines), 1)\n\ndef slowest_minute(lines):\n    sums = {}\n    for l in lines:\n        p = l.split()\n        minute = p[1][:5]\n        tot, cnt = sums.get(minute, (0, 0))\n        sums[minute] = (tot + int(p[5]), cnt + 1)\n    best = None\n    for minute in sorted(sums):\n        avg = sums[minute][0] / sums[minute][1]\n        if best is None or avg > best[0]:\n            best = (avg, minute)\n    return best[1]\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 40,
+  "skills": [
+    "project",
+    "dicts",
+    "sorting",
+    "logs"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def top_paths(lines, n):\n    counts = {}\n    for line in lines:\n        path = line.split()[3]\n        counts[path] = counts.get(path, 0) + 1\n    ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))\n    return ranked[:n]\n\ndef error_rate(lines):\n    if not lines:\n        return 0.0\n    bad = sum(1 for l in lines if int(l.split()[4]) >= 500)\n    return round(100 * bad / len(lines), 1)\n\ndef slowest_minute(lines):\n    sums = {}\n    for l in lines:\n        p = l.split()\n        minute = p[1][:5]\n        tot, cnt = sums.get(minute, (0, 0))\n        sums[minute] = (tot + int(p[5]), cnt + 1)\n    best = None\n    for minute in sorted(sums):\n        avg = sums[minute][0] / sums[minute][1]\n        if best is None or avg > best[0]:\n            best = (avg, minute)\n    return best[1]\n",
+  "alt": "from collections import Counter\n\ndef top_paths(lines, n):\n    c = Counter(l.split()[3] for l in lines)\n    return sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[:n]\n\ndef error_rate(lines):\n    codes = [int(l.split()[4]) for l in lines]\n    return round(100 * sum(c >= 500 for c in codes) / len(codes), 1) if codes else 0.0\n\ndef slowest_minute(lines):\n    by = {}\n    for l in lines:\n        p = l.split()\n        by.setdefault(p[1][:5], []).append(int(p[5]))\n    return max(sorted(by), key=lambda m: sum(by[m]) / len(by[m]))\n",
+  "project": true
+}

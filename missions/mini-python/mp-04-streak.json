@@ -1,0 +1,87 @@
+{
+  "id": "mp-04-streak",
+  "region": "mini-python",
+  "order": 4,
+  "title": "Streak Keeper",
+  "story": "Habit apps live and die on streaks. Count them honestly.",
+  "goal": "Write streaks(dates, today): dates is a list of 'YYYY-MM-DD' strings (unsorted, may repeat), today is a string. Return (current, longest). longest is the longest run of consecutive days. current is the run that ends on the last date, but only if that date is today or yesterday; otherwise 0. No dates gives (0, 0).",
+  "type": "write-code",
+  "starter": "from datetime import date\n\ndef streaks(dates, today):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "Three days ending today",
+      "expr": "streaks(['2026-03-01', '2026-03-02', '2026-03-03'], '2026-03-03')",
+      "expect": "(3, 3)"
+    },
+    {
+      "kind": "eval",
+      "label": "Yesterday still counts",
+      "expr": "streaks(['2026-03-01', '2026-03-02'], '2026-03-03')",
+      "expect": "(2, 2)"
+    },
+    {
+      "kind": "eval",
+      "label": "A broken streak",
+      "expr": "streaks(['2026-03-01', '2026-03-02', '2026-03-05'], '2026-03-05')",
+      "expect": "(1, 2)"
+    },
+    {
+      "kind": "eval",
+      "label": "Old streak is over",
+      "expr": "streaks(['2026-03-01', '2026-03-02'], '2026-03-09')",
+      "expect": "(0, 2)"
+    },
+    {
+      "kind": "eval",
+      "label": "Unsorted with repeats",
+      "expr": "streaks(['2026-03-03', '2026-03-01', '2026-03-02', '2026-03-02'], '2026-03-03')",
+      "expect": "(3, 3)",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Across a month end",
+      "expr": "streaks(['2026-01-31', '2026-02-01', '2026-02-02'], '2026-02-02')",
+      "expect": "(3, 3)",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Leap day",
+      "expr": "streaks(['2028-02-28', '2028-02-29', '2028-03-01'], '2028-03-01')",
+      "expect": "(3, 3)",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "No dates",
+      "expr": "streaks([], '2026-03-01')",
+      "expect": "(0, 0)",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "date.fromisoformat turns a string into a date. Subtracting two dates gives a timedelta with .days.",
+    "Use a set to drop repeats, then sort. Walk through neighbours with zip(days, days[1:]) and reset the run when the gap is not 1.",
+    "from datetime import date\n\ndef streaks(dates, today):\n    days = sorted({date.fromisoformat(d) for d in dates})\n    if not days:\n        return (0, 0)\n    longest = run = 1\n    for a, b in zip(days, days[1:]):\n        run = run + 1 if (b - a).days == 1 else 1\n        longest = max(longest, run)\n    gap = (date.fromisoformat(today) - days[-1]).days\n    return (run if gap in (0, 1) else 0, longest)\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 40,
+  "skills": [
+    "project",
+    "dates",
+    "sets"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "from datetime import date\n\ndef streaks(dates, today):\n    days = sorted({date.fromisoformat(d) for d in dates})\n    if not days:\n        return (0, 0)\n    longest = run = 1\n    for a, b in zip(days, days[1:]):\n        run = run + 1 if (b - a).days == 1 else 1\n        longest = max(longest, run)\n    gap = (date.fromisoformat(today) - days[-1]).days\n    return (run if gap in (0, 1) else 0, longest)\n",
+  "alt": "from datetime import date, timedelta\n\ndef streaks(dates, today):\n    have = {date.fromisoformat(d) for d in dates}\n    if not have:\n        return (0, 0)\n    longest = 0\n    for d in have:\n        if d - timedelta(days=1) not in have:\n            n = 1\n            while d + timedelta(days=n) in have:\n                n += 1\n            longest = max(longest, n)\n    last = max(have)\n    t = date.fromisoformat(today)\n    if (t - last).days not in (0, 1):\n        return (0, longest)\n    cur = 1\n    while last - timedelta(days=cur) in have:\n        cur += 1\n    return (cur, longest)\n",
+  "project": true
+}

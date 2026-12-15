@@ -1,0 +1,94 @@
+{
+  "id": "lab-rd-10-order",
+  "region": "lab-review",
+  "order": 10,
+  "title": "Order total",
+  "story": "Meena removed 'unneeded' checks while tidying the order total.",
+  "goal": "Pull request: Order total. Tap the line or lines that carry the mistake. A bad added (+) line counts, and so does a removed (-) line when removing it was the mistake. Harmless changes are traps.",
+  "type": "diffreview",
+  "lang": "python",
+  "starter": "",
+  "diff": [
+    {
+      "t": " ",
+      "s": "def total(qty, price):"
+    },
+    {
+      "t": "-",
+      "s": "    if qty <= 0:"
+    },
+    {
+      "t": "-",
+      "s": "        raise ValueError('qty must be positive')"
+    },
+    {
+      "t": "+",
+      "s": "    # multiply"
+    },
+    {
+      "t": " ",
+      "s": "    return qty * price"
+    }
+  ],
+  "bad": [
+    2,
+    3
+  ],
+  "notes": {
+    "2": "This validation line was deleted.",
+    "3": "Without it, zero or negative quantities give a zero or negative total."
+  },
+  "buggy": "def total(qty, price):\n    # multiply\n    return qty * price\n",
+  "fixed": "def total(qty, price):\n    if qty <= 0:\n        raise ValueError('qty must be positive')\n    return qty * price\n",
+  "probes": [
+    {
+      "kind": "eval",
+      "expr": "total(2, 5)",
+      "expect": "10",
+      "label": "total(2, 5)"
+    },
+    {
+      "kind": "raises",
+      "expr": "total(0, 5)",
+      "exc": "ValueError",
+      "label": "total(0, 5)"
+    },
+    {
+      "kind": "raises",
+      "expr": "total(-1, 5)",
+      "exc": "ValueError",
+      "label": "total(-1, 5)"
+    }
+  ],
+  "tests": [
+    {
+      "kind": "flags",
+      "label": "Every problem line is flagged"
+    },
+    {
+      "kind": "flags",
+      "label": "No harmless line is flagged"
+    }
+  ],
+  "hints": [
+    "There are 2 problem lines in this diff. Ignore the context lines that did not change.",
+    "Ask of each changed line: what did the code do before, and what does it do now? Try one tricky input in your head.",
+    "The problem lines are number 2 and 3 in the diff."
+  ],
+  "socratic": [
+    "Which lines did this pull request actually change?",
+    "For each changed line, what behaviour was true before and is different now?",
+    "Can you name an input that would show the problem?"
+  ],
+  "explain": "In one sentence: what would you write as the review comment?",
+  "xp": 30,
+  "skills": [
+    "code review",
+    "reading code",
+    "edge cases"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "flag lines 2, 3"
+}

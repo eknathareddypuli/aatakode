@@ -1,0 +1,82 @@
+{
+  "id": "lab-rd-03-close",
+  "region": "lab-review",
+  "order": 3,
+  "title": "Compare prices",
+  "story": "Meena replaced a tolerance check with a simpler comparison.",
+  "goal": "Pull request: Compare prices. Tap the line or lines that carry the mistake. A bad added (+) line counts, and so does a removed (-) line when removing it was the mistake. Harmless changes are traps.",
+  "type": "diffreview",
+  "lang": "python",
+  "starter": "",
+  "diff": [
+    {
+      "t": " ",
+      "s": "def same_price(a, b):"
+    },
+    {
+      "t": "-",
+      "s": "    return abs(a - b) < 1e-9"
+    },
+    {
+      "t": "+",
+      "s": "    # compare the two prices"
+    },
+    {
+      "t": "+",
+      "s": "    return a == b"
+    }
+  ],
+  "bad": [
+    4
+  ],
+  "notes": {
+    "4": "Floats such as 0.1 + 0.2 and 0.3 are not exactly equal. The tolerance check was lost."
+  },
+  "buggy": "def same_price(a, b):\n    # compare the two prices\n    return a == b\n",
+  "fixed": "def same_price(a, b):\n    # compare the two prices\n    return abs(a - b) < 1e-9\n",
+  "probes": [
+    {
+      "kind": "eval",
+      "expr": "same_price(0.1 + 0.2, 0.3)",
+      "expect": "True",
+      "label": "same_price(0.1 + 0.2, 0.3)"
+    },
+    {
+      "kind": "eval",
+      "expr": "same_price(1, 2)",
+      "expect": "False",
+      "label": "same_price(1, 2)"
+    }
+  ],
+  "tests": [
+    {
+      "kind": "flags",
+      "label": "Every problem line is flagged"
+    },
+    {
+      "kind": "flags",
+      "label": "No harmless line is flagged"
+    }
+  ],
+  "hints": [
+    "There is 1 problem line in this diff. Ignore the context lines that did not change.",
+    "Ask of each changed line: what did the code do before, and what does it do now? Try one tricky input in your head.",
+    "The problem lines are number 4 in the diff."
+  ],
+  "socratic": [
+    "Which lines did this pull request actually change?",
+    "For each changed line, what behaviour was true before and is different now?",
+    "Can you name an input that would show the problem?"
+  ],
+  "explain": "In one sentence: what would you write as the review comment?",
+  "xp": 30,
+  "skills": [
+    "code review",
+    "reading code",
+    "edge cases"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "flag lines 4"
+}

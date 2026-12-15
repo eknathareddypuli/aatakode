@@ -1,0 +1,86 @@
+{
+  "id": "mp-05-todo",
+  "region": "mini-python",
+  "order": 5,
+  "title": "Tiny To-Do",
+  "story": "A command-line to-do list, tested without a keyboard: feed it commands, read the screen.",
+  "goal": "Write run(commands) that starts with an empty list and applies each command: 'add TEXT' (new task, ids count up from 1 and are never reused), 'done ID', 'del ID', 'clear' (removes finished tasks). Unknown ids and blank text are ignored. Return the screen: one line per task like '1. [ ] buy milk' or '2. [x] call mum', joined with newlines, or '(nothing to do)' when empty.",
+  "type": "write-code",
+  "starter": "def run(commands):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "Add two",
+      "expr": "run(['add buy milk', 'add call mum'])",
+      "expect": "'1. [ ] buy milk\\n2. [ ] call mum'"
+    },
+    {
+      "kind": "eval",
+      "label": "Mark one done",
+      "expr": "run(['add buy milk', 'add call mum', 'done 2'])",
+      "expect": "'1. [ ] buy milk\\n2. [x] call mum'"
+    },
+    {
+      "kind": "eval",
+      "label": "Delete",
+      "expr": "run(['add a', 'add b', 'del 1'])",
+      "expect": "'2. [ ] b'"
+    },
+    {
+      "kind": "eval",
+      "label": "Nothing at all",
+      "expr": "run([])",
+      "expect": "'(nothing to do)'"
+    },
+    {
+      "kind": "eval",
+      "label": "Clear finished",
+      "expr": "run(['add a', 'add b', 'done 1', 'clear'])",
+      "expect": "'2. [ ] b'"
+    },
+    {
+      "kind": "eval",
+      "label": "Ids are never reused",
+      "expr": "run(['add a', 'del 1', 'add b'])",
+      "expect": "'2. [ ] b'",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Bad ids and blank text are ignored",
+      "expr": "run(['add x', 'done 9', 'del 7', 'add ', 'done abc'])",
+      "expect": "'1. [ ] x'",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Everything cleared",
+      "expr": "run(['add a', 'done 1', 'clear'])",
+      "expect": "'(nothing to do)'",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "str.partition(' ') splits a command into the verb and the rest in one go.",
+    "Keep a counter for the next id instead of using len(tasks)+1, so deleted ids are not reused.",
+    "def run(commands):\n    tasks, nxt = [], 1\n    for c in commands:\n        cmd, _, arg = c.partition(\" \")\n        arg = arg.strip()\n        if cmd == \"add\" and arg:\n            tasks.append({\"id\": nxt, \"text\": arg, \"done\": False})\n            nxt += 1\n        elif cmd in (\"done\", \"del\") and arg.isdigit():\n            n = int(arg)\n            for t in tasks:\n                if t[\"id\"] == n:\n                    if cmd == \"done\":\n                        t[\"done\"] = True\n                    else:\n                        tasks.remove(t)\n                    break\n        elif cmd == \"clear\":\n            tasks = [t for t in tasks if not t[\"done\"]]\n    if not tasks:\n        return \"(nothing to do)\"\n    return \"\\n\".join(f\"{t['id']}. [{'x' if t['done'] else ' '}] {t['text']}\" for t in tasks)\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 40,
+  "skills": [
+    "project",
+    "dicts",
+    "state"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def run(commands):\n    tasks, nxt = [], 1\n    for c in commands:\n        cmd, _, arg = c.partition(\" \")\n        arg = arg.strip()\n        if cmd == \"add\" and arg:\n            tasks.append({\"id\": nxt, \"text\": arg, \"done\": False})\n            nxt += 1\n        elif cmd in (\"done\", \"del\") and arg.isdigit():\n            n = int(arg)\n            for t in tasks:\n                if t[\"id\"] == n:\n                    if cmd == \"done\":\n                        t[\"done\"] = True\n                    else:\n                        tasks.remove(t)\n                    break\n        elif cmd == \"clear\":\n            tasks = [t for t in tasks if not t[\"done\"]]\n    if not tasks:\n        return \"(nothing to do)\"\n    return \"\\n\".join(f\"{t['id']}. [{'x' if t['done'] else ' '}] {t['text']}\" for t in tasks)\n",
+  "alt": "def run(commands):\n    ids, texts, done = [], {}, set()\n    nxt = 1\n    for c in commands:\n        parts = c.split(None, 1)\n        if not parts:\n            continue\n        cmd = parts[0]\n        arg = parts[1].strip() if len(parts) > 1 else \"\"\n        if cmd == \"add\" and arg:\n            ids.append(nxt); texts[nxt] = arg; nxt += 1\n        elif cmd == \"done\" and arg.isdigit() and int(arg) in texts:\n            done.add(int(arg))\n        elif cmd == \"del\" and arg.isdigit() and int(arg) in texts:\n            ids.remove(int(arg)); del texts[int(arg)]; done.discard(int(arg))\n        elif cmd == \"clear\":\n            ids = [i for i in ids if i not in done]\n            done = set()\n    if not ids:\n        return \"(nothing to do)\"\n    return \"\\n\".join(str(i) + \". [\" + (\"x\" if i in done else \" \") + \"] \" + texts[i] for i in ids)\n",
+  "project": true
+}

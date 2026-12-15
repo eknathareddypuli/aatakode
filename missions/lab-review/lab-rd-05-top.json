@@ -1,0 +1,82 @@
+{
+  "id": "lab-rd-05-top",
+  "region": "lab-review",
+  "order": 5,
+  "title": "Top scores",
+  "story": "Divya added a function that returns the best n scores from a sorted list.",
+  "goal": "Pull request: Top scores. Tap the line or lines that carry the mistake. A bad added (+) line counts, and so does a removed (-) line when removing it was the mistake. Harmless changes are traps.",
+  "type": "diffreview",
+  "lang": "python",
+  "starter": "",
+  "diff": [
+    {
+      "t": " ",
+      "s": "def top(scores, n):"
+    },
+    {
+      "t": "-",
+      "s": "    return scores[:n]"
+    },
+    {
+      "t": "+",
+      "s": "    count = n - 1"
+    },
+    {
+      "t": "+",
+      "s": "    return scores[:count]"
+    }
+  ],
+  "bad": [
+    3
+  ],
+  "notes": {
+    "3": "Taking n - 1 items returns one score too few."
+  },
+  "buggy": "def top(scores, n):\n    count = n - 1\n    return scores[:count]\n",
+  "fixed": "def top(scores, n):\n    count = n\n    return scores[:count]\n",
+  "probes": [
+    {
+      "kind": "eval",
+      "expr": "top([9, 8, 7, 6], 2)",
+      "expect": "[9, 8]",
+      "label": "top([9, 8, 7, 6], 2)"
+    },
+    {
+      "kind": "eval",
+      "expr": "top([5], 1)",
+      "expect": "[5]",
+      "label": "top([5], 1)"
+    }
+  ],
+  "tests": [
+    {
+      "kind": "flags",
+      "label": "Every problem line is flagged"
+    },
+    {
+      "kind": "flags",
+      "label": "No harmless line is flagged"
+    }
+  ],
+  "hints": [
+    "There is 1 problem line in this diff. Ignore the context lines that did not change.",
+    "Ask of each changed line: what did the code do before, and what does it do now? Try one tricky input in your head.",
+    "The problem lines are number 3 in the diff."
+  ],
+  "socratic": [
+    "Which lines did this pull request actually change?",
+    "For each changed line, what behaviour was true before and is different now?",
+    "Can you name an input that would show the problem?"
+  ],
+  "explain": "In one sentence: what would you write as the review comment?",
+  "xp": 30,
+  "skills": [
+    "code review",
+    "reading code",
+    "edge cases"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "flag lines 3"
+}

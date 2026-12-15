@@ -1,0 +1,86 @@
+{
+  "id": "mp-07-ttt",
+  "region": "mini-python",
+  "order": 7,
+  "title": "Tic-Tac-Toe Referee",
+  "story": "The board is three strings. You are the referee.",
+  "goal": "The board is a list of 3 strings of 3 characters each, using 'X', 'O' and '.'. Write winner(board): 'X' or 'O' if that player has three in a row (any row, column or diagonal), 'draw' if the board is full with no winner, otherwise None. Write next_player(board): X moves first, so it is 'X' when both have the same number of marks and 'O' otherwise.",
+  "type": "write-code",
+  "starter": "def winner(board):\n    pass\n\ndef next_player(board):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "Row win",
+      "expr": "winner(['XXX', 'OO.', '...'])",
+      "expect": "'X'"
+    },
+    {
+      "kind": "eval",
+      "label": "Column win",
+      "expr": "winner(['XO.', 'XO.', 'X..'])",
+      "expect": "'X'"
+    },
+    {
+      "kind": "eval",
+      "label": "Diagonal win",
+      "expr": "winner(['XO.', 'OXO', '..X'])",
+      "expect": "'X'"
+    },
+    {
+      "kind": "eval",
+      "label": "Game still on",
+      "expr": "winner(['XO.', '...', '...'])",
+      "expect": "None"
+    },
+    {
+      "kind": "eval",
+      "label": "A full board with no winner",
+      "expr": "winner(['XOX', 'XOO', 'OXX'])",
+      "expect": "'draw'"
+    },
+    {
+      "kind": "eval",
+      "label": "Other diagonal",
+      "expr": "winner(['..O', '.OX', 'OXX'])",
+      "expect": "'O'",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Empty board",
+      "expr": "winner(['...', '...', '...'])",
+      "expect": "None",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Whose turn",
+      "expr": "[next_player(['...', '...', '...']), next_player(['X..', '...', '...']), next_player(['XO.', '...', '...'])]",
+      "expect": "['X', 'O', 'X']",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "List the eight winning lines once (3 rows, 3 columns, 2 diagonals) and check each one.",
+    "A line wins only if its cells are equal and not '.'. Check for a draw only after you have checked every line.",
+    "LINES = [\n    [(0, 0), (0, 1), (0, 2)], [(1, 0), (1, 1), (1, 2)], [(2, 0), (2, 1), (2, 2)],\n    [(0, 0), (1, 0), (2, 0)], [(0, 1), (1, 1), (2, 1)], [(0, 2), (1, 2), (2, 2)],\n    [(0, 0), (1, 1), (2, 2)], [(0, 2), (1, 1), (2, 0)],\n]\n\ndef winner(board):\n    for line in LINES:\n        a, b, c = (board[r][k] for r, k in line)\n        if a != \".\" and a == b == c:\n            return a\n    if all(\".\" not in row for row in board):\n        return \"draw\"\n    return None\n\ndef next_player(board):\n    flat = \"\".join(board)\n    return \"X\" if flat.count(\"X\") == flat.count(\"O\") else \"O\"\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 40,
+  "skills": [
+    "project",
+    "grids",
+    "games"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "LINES = [\n    [(0, 0), (0, 1), (0, 2)], [(1, 0), (1, 1), (1, 2)], [(2, 0), (2, 1), (2, 2)],\n    [(0, 0), (1, 0), (2, 0)], [(0, 1), (1, 1), (2, 1)], [(0, 2), (1, 2), (2, 2)],\n    [(0, 0), (1, 1), (2, 2)], [(0, 2), (1, 1), (2, 0)],\n]\n\ndef winner(board):\n    for line in LINES:\n        a, b, c = (board[r][k] for r, k in line)\n        if a != \".\" and a == b == c:\n            return a\n    if all(\".\" not in row for row in board):\n        return \"draw\"\n    return None\n\ndef next_player(board):\n    flat = \"\".join(board)\n    return \"X\" if flat.count(\"X\") == flat.count(\"O\") else \"O\"\n",
+  "alt": "def winner(board):\n    rows = list(board)\n    cols = [\"\".join(board[r][c] for r in range(3)) for c in range(3)]\n    diags = [\"\".join(board[i][i] for i in range(3)), \"\".join(board[i][2 - i] for i in range(3))]\n    for line in rows + cols + diags:\n        if line in (\"XXX\", \"OOO\"):\n            return line[0]\n    if \".\" not in \"\".join(board):\n        return \"draw\"\n    return None\n\ndef next_player(board):\n    s = \"\".join(board)\n    return \"O\" if s.count(\"X\") > s.count(\"O\") else \"X\"\n",
+  "project": true
+}

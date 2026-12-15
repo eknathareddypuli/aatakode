@@ -1,0 +1,81 @@
+{
+  "id": "mp-06-adventure",
+  "region": "mini-python",
+  "order": 6,
+  "title": "Text Adventure Engine",
+  "story": "Games are mostly data plus a small engine. The data is given; you write the engine.",
+  "goal": "Write play(world, commands) returning a list of output lines. world has 'start', 'rooms' (each with 'exits' and 'items') and optional 'locks' (room name to the item needed to enter it). Commands: 'go DIR' -> 'You are in the ROOM.' / \"You can't go that way.\" / 'The ROOM is locked.'; 'take ITEM' -> 'Taken: ITEM.' / 'No ITEM here.' (taken items leave the room); 'inv' -> 'You carry: a, b' or 'You carry nothing.'; anything else -> 'Unknown command.' Do not change the world you were given.",
+  "type": "write-code",
+  "starter": "def play(world, commands):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "Walk and look around",
+      "expr": "play({'start': 'hall', 'locks': {'vault': 'key'}, 'rooms': {'hall': {'exits': {'north': 'lab', 'east': 'vault'}, 'items': ['key', 'lamp']}, 'lab': {'exits': {'south': 'hall'}, 'items': ['map']}, 'vault': {'exits': {'west': 'hall'}, 'items': ['gold']}}}, ['go north', 'go south', 'go west'])",
+      "expect": "['You are in the lab.', 'You are in the hall.', \"You can't go that way.\"]"
+    },
+    {
+      "kind": "eval",
+      "label": "Pick things up",
+      "expr": "play({'start': 'hall', 'locks': {'vault': 'key'}, 'rooms': {'hall': {'exits': {'north': 'lab', 'east': 'vault'}, 'items': ['key', 'lamp']}, 'lab': {'exits': {'south': 'hall'}, 'items': ['map']}, 'vault': {'exits': {'west': 'hall'}, 'items': ['gold']}}}, ['take key', 'take key', 'inv'])",
+      "expect": "['Taken: key.', 'No key here.', 'You carry: key']"
+    },
+    {
+      "kind": "eval",
+      "label": "Locked door",
+      "expr": "play({'start': 'hall', 'locks': {'vault': 'key'}, 'rooms': {'hall': {'exits': {'north': 'lab', 'east': 'vault'}, 'items': ['key', 'lamp']}, 'lab': {'exits': {'south': 'hall'}, 'items': ['map']}, 'vault': {'exits': {'west': 'hall'}, 'items': ['gold']}}}, ['go east', 'take key', 'go east', 'take gold', 'inv'])",
+      "expect": "['The vault is locked.', 'Taken: key.', 'You are in the vault.', 'Taken: gold.', 'You carry: key, gold']"
+    },
+    {
+      "kind": "eval",
+      "label": "Empty bag",
+      "expr": "play({'start': 'hall', 'locks': {'vault': 'key'}, 'rooms': {'hall': {'exits': {'north': 'lab', 'east': 'vault'}, 'items': ['key', 'lamp']}, 'lab': {'exits': {'south': 'hall'}, 'items': ['map']}, 'vault': {'exits': {'west': 'hall'}, 'items': ['gold']}}}, ['inv'])",
+      "expect": "['You carry nothing.']"
+    },
+    {
+      "kind": "eval",
+      "label": "Unknown command",
+      "expr": "play({'start': 'hall', 'locks': {'vault': 'key'}, 'rooms': {'hall': {'exits': {'north': 'lab', 'east': 'vault'}, 'items': ['key', 'lamp']}, 'lab': {'exits': {'south': 'hall'}, 'items': ['map']}, 'vault': {'exits': {'west': 'hall'}, 'items': ['gold']}}}, ['dance'])",
+      "expect": "['Unknown command.']",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "World is not changed",
+      "expr": "(lambda w: (play(w, ['take key']), w['rooms']['hall']['items']))(__import__('copy').deepcopy({'start': 'hall', 'locks': {'vault': 'key'}, 'rooms': {'hall': {'exits': {'north': 'lab', 'east': 'vault'}, 'items': ['key', 'lamp']}, 'lab': {'exits': {'south': 'hall'}, 'items': ['map']}, 'vault': {'exits': {'west': 'hall'}, 'items': ['gold']}}}))",
+      "expect": "(['Taken: key.'], ['key', 'lamp'])",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Items stay where you leave them",
+      "expr": "play({'start': 'hall', 'locks': {'vault': 'key'}, 'rooms': {'hall': {'exits': {'north': 'lab', 'east': 'vault'}, 'items': ['key', 'lamp']}, 'lab': {'exits': {'south': 'hall'}, 'items': ['map']}, 'vault': {'exits': {'west': 'hall'}, 'items': ['gold']}}}, ['go north', 'take map', 'take map', 'go south', 'go north', 'take map'])",
+      "expect": "['You are in the lab.', 'Taken: map.', 'No map here.', 'You are in the hall.', 'You are in the lab.', 'No map here.']",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Keep three pieces of state: where you are, what you carry, and what is left in each room.",
+    "A lock is checked only when the destination room is in world['locks'] and its item is not in the bag.",
+    "import copy\n\ndef play(world, commands):\n    rooms = copy.deepcopy(world[\"rooms\"])\n    locks = world.get(\"locks\", {})\n    here, bag, out = world[\"start\"], [], []\n    for c in commands:\n        verb, _, arg = c.partition(\" \")\n        if verb == \"go\":\n            dest = rooms[here][\"exits\"].get(arg)\n            if dest is None:\n                out.append(\"You can't go that way.\")\n            elif dest in locks and locks[dest] not in bag:\n                out.append(f\"The {dest} is locked.\")\n            else:\n                here = dest\n                out.append(f\"You are in the {here}.\")\n        elif verb == \"take\":\n            if arg in rooms[here][\"items\"]:\n                rooms[here][\"items\"].remove(arg)\n                bag.append(arg)\n                out.append(f\"Taken: {arg}.\")\n            else:\n                out.append(f\"No {arg} here.\")\n        elif verb == \"inv\":\n            out.append(\"You carry: \" + \", \".join(bag) if bag else \"You carry nothing.\")\n        else:\n            out.append(\"Unknown command.\")\n    return out\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 50,
+  "skills": [
+    "project",
+    "dicts",
+    "state",
+    "games"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "import copy\n\ndef play(world, commands):\n    rooms = copy.deepcopy(world[\"rooms\"])\n    locks = world.get(\"locks\", {})\n    here, bag, out = world[\"start\"], [], []\n    for c in commands:\n        verb, _, arg = c.partition(\" \")\n        if verb == \"go\":\n            dest = rooms[here][\"exits\"].get(arg)\n            if dest is None:\n                out.append(\"You can't go that way.\")\n            elif dest in locks and locks[dest] not in bag:\n                out.append(f\"The {dest} is locked.\")\n            else:\n                here = dest\n                out.append(f\"You are in the {here}.\")\n        elif verb == \"take\":\n            if arg in rooms[here][\"items\"]:\n                rooms[here][\"items\"].remove(arg)\n                bag.append(arg)\n                out.append(f\"Taken: {arg}.\")\n            else:\n                out.append(f\"No {arg} here.\")\n        elif verb == \"inv\":\n            out.append(\"You carry: \" + \", \".join(bag) if bag else \"You carry nothing.\")\n        else:\n            out.append(\"Unknown command.\")\n    return out\n",
+  "alt": "def play(world, commands):\n    items = {r: list(v[\"items\"]) for r, v in world[\"rooms\"].items()}\n    here = world[\"start\"]\n    bag = []\n    lines = []\n    for c in commands:\n        words = c.split()\n        if len(words) == 2 and words[0] == \"go\":\n            nxt = world[\"rooms\"][here][\"exits\"].get(words[1])\n            need = world.get(\"locks\", {}).get(nxt)\n            if nxt is None:\n                lines.append(\"You can't go that way.\")\n            elif need and need not in bag:\n                lines.append(\"The \" + nxt + \" is locked.\")\n            else:\n                here = nxt\n                lines.append(\"You are in the \" + here + \".\")\n        elif len(words) == 2 and words[0] == \"take\":\n            if words[1] in items[here]:\n                items[here].remove(words[1]); bag.append(words[1])\n                lines.append(\"Taken: \" + words[1] + \".\")\n            else:\n                lines.append(\"No \" + words[1] + \" here.\")\n        elif words == [\"inv\"]:\n            lines.append(\"You carry: \" + \", \".join(bag) if bag else \"You carry nothing.\")\n        else:\n            lines.append(\"Unknown command.\")\n    return lines\n",
+  "project": true
+}

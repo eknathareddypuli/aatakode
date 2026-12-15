@@ -1,0 +1,82 @@
+{
+  "id": "lab-rd-02-pages",
+  "region": "lab-review",
+  "order": 2,
+  "title": "Page numbers",
+  "story": "Ravi added a helper that lists the page numbers for a book with a given number of pages.",
+  "goal": "Pull request: Page numbers. Tap the line or lines that carry the mistake. A bad added (+) line counts, and so does a removed (-) line when removing it was the mistake. Harmless changes are traps.",
+  "type": "diffreview",
+  "lang": "python",
+  "starter": "",
+  "diff": [
+    {
+      "t": " ",
+      "s": "def page_numbers(total):"
+    },
+    {
+      "t": "-",
+      "s": "    return list(range(1, total + 1))"
+    },
+    {
+      "t": "+",
+      "s": "    pages = list(range(1, total))"
+    },
+    {
+      "t": "+",
+      "s": "    return pages"
+    }
+  ],
+  "bad": [
+    3
+  ],
+  "notes": {
+    "3": "range stops before total, so the last page is missing."
+  },
+  "buggy": "def page_numbers(total):\n    pages = list(range(1, total))\n    return pages\n",
+  "fixed": "def page_numbers(total):\n    pages = list(range(1, total + 1))\n    return pages\n",
+  "probes": [
+    {
+      "kind": "eval",
+      "expr": "page_numbers(3)",
+      "expect": "[1, 2, 3]",
+      "label": "page_numbers(3)"
+    },
+    {
+      "kind": "eval",
+      "expr": "page_numbers(1)",
+      "expect": "[1]",
+      "label": "page_numbers(1)"
+    }
+  ],
+  "tests": [
+    {
+      "kind": "flags",
+      "label": "Every problem line is flagged"
+    },
+    {
+      "kind": "flags",
+      "label": "No harmless line is flagged"
+    }
+  ],
+  "hints": [
+    "There is 1 problem line in this diff. Ignore the context lines that did not change.",
+    "Ask of each changed line: what did the code do before, and what does it do now? Try one tricky input in your head.",
+    "The problem lines are number 3 in the diff."
+  ],
+  "socratic": [
+    "Which lines did this pull request actually change?",
+    "For each changed line, what behaviour was true before and is different now?",
+    "Can you name an input that would show the problem?"
+  ],
+  "explain": "In one sentence: what would you write as the review comment?",
+  "xp": 30,
+  "skills": [
+    "code review",
+    "reading code",
+    "edge cases"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "flag lines 3"
+}
