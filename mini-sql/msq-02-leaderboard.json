@@ -1,0 +1,122 @@
+{
+  "id": "msq-02-leaderboard",
+  "region": "mini-sql",
+  "order": 2,
+  "title": "Leaderboard with Ties",
+  "story": "Two players on 70 points should both be rank 1. A plain row number would put one of them second.",
+  "goal": "Show player, total (sum of points) and rank, where players with the same total share a rank and the next rank is skipped (1, 2, 2, 4). Order by rank, then player.",
+  "type": "sql",
+  "starter": "SELECT ;",
+  "tests": [
+    {
+      "kind": "rows",
+      "label": "Returns the right rows",
+      "expect": [
+        [
+          "Kiran",
+          90,
+          1
+        ],
+        [
+          "Asha",
+          70,
+          2
+        ],
+        [
+          "Ravi",
+          70,
+          2
+        ],
+        [
+          "Meena",
+          60,
+          4
+        ],
+        [
+          "Divya",
+          25,
+          5
+        ]
+      ],
+      "ordered": true,
+      "cols": [
+        "player",
+        "total",
+        "rank"
+      ]
+    },
+    {
+      "kind": "source",
+      "label": "Counts better players or uses RANK",
+      "pattern": "RANK\\s*\\(|COUNT\\s*\\(\\s*\\*\\s*\\)"
+    },
+    {
+      "kind": "rows",
+      "label": "Hidden check on other data",
+      "hidden": true,
+      "setup": "CREATE TABLE scores (id INTEGER PRIMARY KEY, player TEXT, game TEXT, points INTEGER);\nINSERT INTO scores VALUES (1,'Asha','quiz',40),(2,'Asha','maze',30),(3,'Ravi','quiz',50),(4,'Ravi','maze',20),(5,'Meena','quiz',35),(6,'Meena','maze',25),(7,'Kiran','quiz',90),(8,'Divya','maze',10),(9,'Divya','quiz',15);\nINSERT INTO scores VALUES (10,'Zoya','quiz',70),(11,'Bhavya','maze',60),(12,'Bhavya','quiz',10),(13,'Kiran','maze',5);",
+      "expect": [
+        [
+          "Kiran",
+          95,
+          1
+        ],
+        [
+          "Asha",
+          70,
+          2
+        ],
+        [
+          "Bhavya",
+          70,
+          2
+        ],
+        [
+          "Ravi",
+          70,
+          2
+        ],
+        [
+          "Zoya",
+          70,
+          2
+        ],
+        [
+          "Meena",
+          60,
+          6
+        ],
+        [
+          "Divya",
+          25,
+          7
+        ]
+      ],
+      "ordered": true
+    }
+  ],
+  "hints": [
+    "Sum the points per player first (GROUP BY), then rank those totals.",
+    "RANK() OVER (ORDER BY total DESC) gives ties the same number and skips the next one. DENSE_RANK would not skip.",
+    "SELECT player, total, RANK() OVER (ORDER BY total DESC) AS rank\nFROM (SELECT player, SUM(points) AS total FROM scores GROUP BY player)\nORDER BY rank, player;"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 50,
+  "skills": [
+    "project",
+    "sql",
+    "reporting"
+  ],
+  "requires": [
+    "sqa-07-partition"
+  ],
+  "solution": "SELECT player, total, RANK() OVER (ORDER BY total DESC) AS rank\nFROM (SELECT player, SUM(points) AS total FROM scores GROUP BY player)\nORDER BY rank, player;",
+  "alt": "WITH totals AS (\n  SELECT player, SUM(points) AS total FROM scores GROUP BY player\n)\nSELECT t.player, t.total,\n       1 + (SELECT COUNT(*) FROM totals u WHERE u.total > t.total) AS rank\nFROM totals t\nORDER BY rank, t.player;",
+  "project": true,
+  "setup": "CREATE TABLE scores (id INTEGER PRIMARY KEY, player TEXT, game TEXT, points INTEGER);\nINSERT INTO scores VALUES (1,'Asha','quiz',40),(2,'Asha','maze',30),(3,'Ravi','quiz',50),(4,'Ravi','maze',20),(5,'Meena','quiz',35),(6,'Meena','maze',25),(7,'Kiran','quiz',90),(8,'Divya','maze',10),(9,'Divya','quiz',15);"
+}

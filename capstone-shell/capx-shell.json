@@ -1,0 +1,68 @@
+{
+  "id": "capx-shell",
+  "region": "capstone-shell",
+  "order": 1,
+  "title": "Rotate the Backups",
+  "story": "Names look like kind-YYYY-MM-DD.tgz. Keep the newest 2 of each kind.",
+  "goal": "Print the paths of the backups that should be deleted (everything except the newest 2 of each kind, among files ending in .tgz in backups), sorted. Do not delete anything.",
+  "type": "shell",
+  "starter": "# write your script here\n",
+  "tests": [
+    {
+      "label": "two kinds",
+      "kind": "sh-out",
+      "expect": "backups/db-2026-11-01.tgz\nbackups/db-2026-11-05.tgz\n"
+    },
+    {
+      "label": "fewer than two",
+      "files": {
+        "backups/solo-2026-01-01.tgz": "x"
+      },
+      "hidden": true,
+      "kind": "sh-out",
+      "expect": "backups/db-2026-11-01.tgz\nbackups/db-2026-11-05.tgz\n"
+    },
+    {
+      "label": "another set",
+      "files": {
+        "backups/db-2026-12-01.tgz": "z"
+      },
+      "hidden": true,
+      "kind": "sh-out",
+      "expect": "backups/db-2026-11-01.tgz\nbackups/db-2026-11-05.tgz\nbackups/db-2026-11-09.tgz\n"
+    }
+  ],
+  "hints": [
+    "Group by the part of the name before the date. After sorting, the newest are last in each group.",
+    "Within one kind the dates sort correctly as plain text. Print every entry except the last two.",
+    "find backups -name '*.tgz' | sort -r | awk -F'/' '{ k = $2; sub(/-[0-9-]+\\.tgz$/, \"\", k); c[k]++; if (c[k] > 2) print $0 }' | sort\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 150,
+  "skills": [
+    "project",
+    "shell",
+    "automation"
+  ],
+  "requires": [
+    "sp-04-boss"
+  ],
+  "solution": "find backups -name '*.tgz' | sort -r | awk -F'/' '{ k = $2; sub(/-[0-9-]+\\.tgz$/, \"\", k); c[k]++; if (c[k] > 2) print $0 }' | sort\n",
+  "project": true,
+  "lang": "bash",
+  "files": {
+    "backups/db-2026-11-01.tgz": "a",
+    "backups/db-2026-11-05.tgz": "b",
+    "backups/db-2026-11-09.tgz": "c",
+    "backups/db-2026-11-12.tgz": "d",
+    "backups/web-2026-11-02.tgz": "e",
+    "backups/web-2026-11-10.tgz": "f",
+    "backups/notes.txt": "n"
+  },
+  "capstone": true
+}

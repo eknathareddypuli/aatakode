@@ -1,0 +1,205 @@
+{
+ "id": "gd-03-max-loot",
+ "region": "gym-dp",
+ "order": 3,
+ "title": "Skip a House",
+ "story": "A festival singer visits a row of houses and collects a gift at each, but neighbouring houses are offended if both are visited. What is the most gifts she can collect?",
+ "goal": "Write max_gifts(gifts): the largest total from a set of houses where no two chosen houses are neighbours. Empty list gives 0.",
+ "type": "ladder",
+ "starter": "def max_gifts(gifts):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "max_gifts([2, 7, 9, 3, 1])",
+   "expr": "max_gifts([2, 7, 9, 3, 1])",
+   "expect": "12"
+  },
+  {
+   "kind": "eval",
+   "label": "max_gifts([5, 1, 1, 5])",
+   "expr": "max_gifts([5, 1, 1, 5])",
+   "expect": "10"
+  },
+  {
+   "kind": "eval",
+   "label": "max_gifts([4])",
+   "expr": "max_gifts([4])",
+   "expect": "4"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "max_gifts([])",
+   "expect": "0",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "max_gifts([3, 3, 3])",
+   "expect": "6",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "max_gifts([1, 20, 1, 1, 20, 1])",
+   "expect": "40",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "At each house you either take its gift (and skip the next) or skip it.",
+  "You only need two numbers: the best total if you took the previous house, and the best if you skipped it.",
+  "take, skip = 0, 0\nfor g in gifts:\n    take, skip = skip + g, max(take, skip)\nreturn max(take, skip)"
+ ],
+ "socratic": [
+  "What are the two choices at a house?",
+  "What do you need to remember about the previous house?",
+  "How many numbers must you carry forward?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "dynamic-programming"
+ ],
+ "requires": [
+  "gd-02-fewest-coins"
+ ],
+ "solution": "def max_gifts(gifts):\n    take, skip = 0, 0\n    for g in gifts:\n        take, skip = skip + g, max(take, skip)\n    return max(take, skip)\n",
+ "pattern": "dynamic-programming",
+ "why": "Each house has just two states: taken or skipped. Carrying the best total for each state forward uses constant memory and one pass, instead of exploring every combination.",
+ "spot": "Choose non-adjacent items to maximise the total.",
+ "coach": {
+  "fn": "max_gifts",
+  "gen": "([3] * n,)",
+  "sizes": [
+   10,
+   14,
+   18,
+   22
+  ],
+  "brute": "exponential",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def max_gifts(gifts):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "max_gifts([2, 7, 9, 3, 1])",
+     "expr": "max_gifts([2, 7, 9, 3, 1])",
+     "expect": "12"
+    },
+    {
+     "kind": "eval",
+     "label": "max_gifts([5, 1, 1, 5])",
+     "expr": "max_gifts([5, 1, 1, 5])",
+     "expect": "10"
+    },
+    {
+     "kind": "eval",
+     "label": "max_gifts([4])",
+     "expr": "max_gifts([4])",
+     "expect": "4"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "max_gifts([])",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "max_gifts([3, 3, 3])",
+     "expect": "6",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "max_gifts([1, 20, 1, 1, 20, 1])",
+     "expect": "40",
+     "hidden": true
+    }
+   ],
+   "solution": "def max_gifts(gifts):\n    def go(i):\n        if i >= len(gifts):\n            return 0\n        return max(gifts[i] + go(i + 2), go(i + 1))\n    return go(0)\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def max_gifts(gifts):\n    def go(i):\n        if i >= len(gifts):\n            return 0\n        return max(gifts[i] + go(i + 2), go(i + 1))\n    return go(0)\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "max_gifts([2, 7, 9, 3, 1])",
+     "expr": "max_gifts([2, 7, 9, 3, 1])",
+     "expect": "12"
+    },
+    {
+     "kind": "eval",
+     "label": "max_gifts([5, 1, 1, 5])",
+     "expr": "max_gifts([5, 1, 1, 5])",
+     "expect": "10"
+    },
+    {
+     "kind": "eval",
+     "label": "max_gifts([4])",
+     "expr": "max_gifts([4])",
+     "expect": "4"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "max_gifts([])",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "max_gifts([3, 3, 3])",
+     "expect": "6",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "max_gifts([1, 20, 1, 1, 20, 1])",
+     "expect": "40",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 30, within 1500 steps",
+     "expr": "max_gifts(*(lambda n: ([3] * n,))(30))",
+     "expect": "45",
+     "limit": 1500
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 22, within 1500 steps",
+     "expr": "max_gifts(*(lambda n: ([3] * n,))(22))",
+     "expect": "33",
+     "limit": 1500
+    }
+   ],
+   "solution": "def max_gifts(gifts):\n    take, skip = 0, 0\n    for g in gifts:\n        take, skip = skip + g, max(take, skip)\n    return max(take, skip)\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "exponential",
+    "best": "O(n)",
+    "pattern": "dynamic-programming"
+   }
+  }
+ ]
+}

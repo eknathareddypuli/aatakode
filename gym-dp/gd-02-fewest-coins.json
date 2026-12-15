@@ -1,0 +1,205 @@
+{
+ "id": "gd-02-fewest-coins",
+ "region": "gym-dp",
+ "order": 2,
+ "title": "Fewest Coins",
+ "story": "A shopkeeper has coins of certain values, with unlimited coins of each. What is the fewest coins that make an exact amount?",
+ "goal": "Write fewest_coins(coins, amount): the minimum number of coins summing to amount, or -1 if impossible. amount 0 needs 0 coins.",
+ "type": "ladder",
+ "starter": "def fewest_coins(coins, amount):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "fewest_coins([1, 5, 10], 12)",
+   "expr": "fewest_coins([1, 5, 10], 12)",
+   "expect": "3"
+  },
+  {
+   "kind": "eval",
+   "label": "fewest_coins([4, 6], 7)",
+   "expr": "fewest_coins([4, 6], 7)",
+   "expect": "-1"
+  },
+  {
+   "kind": "eval",
+   "label": "fewest_coins([2], 0)",
+   "expr": "fewest_coins([2], 0)",
+   "expect": "0"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "fewest_coins([1], 9)",
+   "expect": "9",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "fewest_coins([5, 10], 3)",
+   "expect": "-1",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "fewest_coins([3, 7], 14)",
+   "expect": "2",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "Think of the answer for amount a as 1 + the best answer for a - coin, over all coins.",
+  "Compute answers for 0, 1, 2 ... amount in order and store them in a list.",
+  "INF = amount + 1\nbest = [0] + [INF] * amount\nfor a in range(1, amount + 1):\n    for c in coins:\n        if c <= a and best[a - c] + 1 < best[a]:\n            best[a] = best[a - c] + 1\nreturn best[amount] if best[amount] != INF else -1"
+ ],
+ "socratic": [
+  "If you pay with one coin c, what amount remains?",
+  "Will the same remaining amount come up from different coin orders?",
+  "What order lets you always have the smaller answers ready?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "dynamic-programming"
+ ],
+ "requires": [
+  "gd-01-stride-ways"
+ ],
+ "solution": "def fewest_coins(coins, amount):\n    INF = amount + 1\n    best = [0] + [INF] * amount\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a and best[a - c] + 1 < best[a]:\n                best[a] = best[a - c] + 1\n    return best[amount] if best[amount] != INF else -1\n",
+ "pattern": "dynamic-programming",
+ "why": "The best answer for an amount uses the best answers for smaller amounts. Filling a table from small to large solves each amount once, whereas recursion re-solves the same amounts over and over.",
+ "spot": "Find the minimum number of items needed to reach an exact total.",
+ "coach": {
+  "fn": "fewest_coins",
+  "gen": "([1, 2, 5], n)",
+  "sizes": [
+   10,
+   14,
+   18,
+   22
+  ],
+  "brute": "exponential",
+  "best": "O(n)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def fewest_coins(coins, amount):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "fewest_coins([1, 5, 10], 12)",
+     "expr": "fewest_coins([1, 5, 10], 12)",
+     "expect": "3"
+    },
+    {
+     "kind": "eval",
+     "label": "fewest_coins([4, 6], 7)",
+     "expr": "fewest_coins([4, 6], 7)",
+     "expect": "-1"
+    },
+    {
+     "kind": "eval",
+     "label": "fewest_coins([2], 0)",
+     "expr": "fewest_coins([2], 0)",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "fewest_coins([1], 9)",
+     "expect": "9",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "fewest_coins([5, 10], 3)",
+     "expect": "-1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "fewest_coins([3, 7], 14)",
+     "expect": "2",
+     "hidden": true
+    }
+   ],
+   "solution": "def fewest_coins(coins, amount):\n    if amount == 0:\n        return 0\n    best = -1\n    for c in coins:\n        if c <= amount:\n            sub = fewest_coins(coins, amount - c)\n            if sub != -1 and (best == -1 or sub + 1 < best):\n                best = sub + 1\n    return best\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def fewest_coins(coins, amount):\n    if amount == 0:\n        return 0\n    best = -1\n    for c in coins:\n        if c <= amount:\n            sub = fewest_coins(coins, amount - c)\n            if sub != -1 and (best == -1 or sub + 1 < best):\n                best = sub + 1\n    return best\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "fewest_coins([1, 5, 10], 12)",
+     "expr": "fewest_coins([1, 5, 10], 12)",
+     "expect": "3"
+    },
+    {
+     "kind": "eval",
+     "label": "fewest_coins([4, 6], 7)",
+     "expr": "fewest_coins([4, 6], 7)",
+     "expect": "-1"
+    },
+    {
+     "kind": "eval",
+     "label": "fewest_coins([2], 0)",
+     "expr": "fewest_coins([2], 0)",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "fewest_coins([1], 9)",
+     "expect": "9",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "fewest_coins([5, 10], 3)",
+     "expect": "-1",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "fewest_coins([3, 7], 14)",
+     "expect": "2",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 40, within 2500 steps",
+     "expr": "fewest_coins(*(lambda n: ([1, 2, 5], n))(40))",
+     "expect": "8",
+     "limit": 2500
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 30, within 2000 steps",
+     "expr": "fewest_coins(*(lambda n: ([1, 2, 5], n))(30))",
+     "expect": "6",
+     "limit": 2000
+    }
+   ],
+   "solution": "def fewest_coins(coins, amount):\n    INF = amount + 1\n    best = [0] + [INF] * amount\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a and best[a - c] + 1 < best[a]:\n                best[a] = best[a - c] + 1\n    return best[amount] if best[amount] != INF else -1\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "exponential",
+    "best": "O(n)",
+    "pattern": "dynamic-programming"
+   }
+  }
+ ]
+}

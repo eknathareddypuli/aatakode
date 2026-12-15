@@ -1,0 +1,59 @@
+{
+  "id": "rb-07-empty-average",
+  "region": "real-bugs",
+  "order": 7,
+  "title": "The Divide by Zero",
+  "story": "The dashboard crashes on a day with no sales.",
+  "goal": "Fix average(nums): return the mean rounded to 2 decimals, or None when the list is empty.",
+  "type": "fix-the-bug",
+  "starter": "def average(nums):\n    total = sum(nums)\n    return round(total / len(nums), 2)\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "normal",
+      "expr": "average([1, 2, 4])",
+      "expect": "2.33"
+    },
+    {
+      "kind": "eval",
+      "label": "empty",
+      "expr": "average([])",
+      "expect": "None"
+    },
+    {
+      "kind": "eval",
+      "label": "one",
+      "expr": "average([5])",
+      "expect": "5.0",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "rounding",
+      "expr": "average([1, 1, 2])",
+      "expect": "1.33",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Run average([]) and read the error.",
+    "Dividing by len([]) is dividing by zero. Check for an empty list first.",
+    "def average(nums):\n    if not nums:\n        return None\n    return round(sum(nums) / len(nums), 2)\n"
+  ],
+  "socratic": [
+    "What did you expect it to return, and what did it return?",
+    "Which input triggers the problem?",
+    "What is the smallest change that fixes that input without breaking the others?"
+  ],
+  "explain": "In one sentence: what was the bug, and why did it only show up sometimes?",
+  "xp": 35,
+  "skills": [
+    "debugging",
+    "python"
+  ],
+  "requires": [
+    "rb-06-skip"
+  ],
+  "solution": "def average(nums):\n    if not nums:\n        return None\n    return round(sum(nums) / len(nums), 2)\n",
+  "alt": "def average(nums):\n    return round(sum(nums) / len(nums), 2) if len(nums) else None\n"
+}

@@ -1,0 +1,107 @@
+{
+  "id": "msq-03-funnel",
+  "region": "mini-sql",
+  "order": 3,
+  "title": "Signup Funnel",
+  "story": "Of everyone who signed up, how many verified, ordered once and came back? Where do we lose people?",
+  "goal": "Show step, users (DISTINCT users who reached the step) and pct (users as a percent of the signup users, rounded to 1 decimal). One row for every step in the steps table, in funnel order (its pos), even if nobody reached it.",
+  "type": "sql",
+  "starter": "SELECT ;",
+  "tests": [
+    {
+      "kind": "rows",
+      "label": "Returns the right rows",
+      "expect": [
+        [
+          "signup",
+          6,
+          100.0
+        ],
+        [
+          "verify",
+          5,
+          83.3
+        ],
+        [
+          "first_order",
+          3,
+          50.0
+        ],
+        [
+          "repeat_order",
+          2,
+          33.3
+        ]
+      ],
+      "ordered": true,
+      "cols": [
+        "step",
+        "users",
+        "pct"
+      ]
+    },
+    {
+      "kind": "source",
+      "label": "Counts DISTINCT users",
+      "pattern": "DISTINCT"
+    },
+    {
+      "kind": "rows",
+      "label": "Hidden check on other data",
+      "hidden": true,
+      "setup": "CREATE TABLE steps (step TEXT PRIMARY KEY, pos INTEGER);\nINSERT INTO steps VALUES ('signup',1),('verify',2),('first_order',3),('repeat_order',4);\nCREATE TABLE events (id INTEGER PRIMARY KEY, user_id INTEGER, step TEXT, ts TEXT);\nINSERT INTO events VALUES (1,1,'signup','2026-03-01'),(2,2,'signup','2026-03-01'),(3,3,'signup','2026-03-02'),(4,4,'signup','2026-03-02'),(5,5,'signup','2026-03-03'),(6,6,'signup','2026-03-03'),\n(7,1,'verify','2026-03-01'),(8,2,'verify','2026-03-02'),(9,3,'verify','2026-03-02'),(10,4,'verify','2026-03-03'),(11,5,'verify','2026-03-03'),\n(12,1,'first_order','2026-03-02'),(13,2,'first_order','2026-03-04'),(14,3,'first_order','2026-03-05'),\n(15,1,'repeat_order','2026-03-09'),(16,1,'repeat_order','2026-03-12'),(17,3,'repeat_order','2026-03-10');\nINSERT INTO steps VALUES ('review',5); INSERT INTO events VALUES (18,7,'signup','2026-03-04'),(19,7,'verify','2026-03-04'),(20,2,'repeat_order','2026-03-11');",
+      "expect": [
+        [
+          "signup",
+          7,
+          100.0
+        ],
+        [
+          "verify",
+          6,
+          85.7
+        ],
+        [
+          "first_order",
+          3,
+          42.9
+        ],
+        [
+          "repeat_order",
+          3,
+          42.9
+        ],
+        [
+          "review",
+          0,
+          0.0
+        ]
+      ],
+      "ordered": true
+    }
+  ],
+  "hints": [
+    "One user can appear on a step more than once (see repeat_order). COUNT(DISTINCT user_id) counts each user once.",
+    "Compute the signup total in a subquery or CTE and divide by it. Use 100.0 (not 100) so the division is not whole-number division.",
+    "SELECT s.step,\n       COUNT(DISTINCT e.user_id) AS users,\n       ROUND(100.0 * COUNT(DISTINCT e.user_id) / (SELECT COUNT(DISTINCT user_id) FROM events WHERE step = 'signup'), 1) AS pct\nFROM steps s LEFT JOIN events e ON e.step = s.step\nGROUP BY s.step, s.pos\nORDER BY s.pos;"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 55,
+  "skills": [
+    "project",
+    "sql",
+    "reporting"
+  ],
+  "requires": [
+    "sqa-04-cte"
+  ],
+  "solution": "SELECT s.step,\n       COUNT(DISTINCT e.user_id) AS users,\n       ROUND(100.0 * COUNT(DISTINCT e.user_id) / (SELECT COUNT(DISTINCT user_id) FROM events WHERE step = 'signup'), 1) AS pct\nFROM steps s LEFT JOIN events e ON e.step = s.step\nGROUP BY s.step, s.pos\nORDER BY s.pos;",
+  "alt": "WITH base AS (SELECT COUNT(DISTINCT user_id) AS n FROM events WHERE step = 'signup'),\nreached AS (SELECT step, COUNT(DISTINCT user_id) AS users FROM events GROUP BY step)\nSELECT s.step, COALESCE(r.users, 0) AS users,\n       ROUND(100.0 * COALESCE(r.users, 0) / base.n, 1) AS pct\nFROM steps s LEFT JOIN reached r ON r.step = s.step, base\nORDER BY s.pos;",
+  "project": true,
+  "setup": "CREATE TABLE steps (step TEXT PRIMARY KEY, pos INTEGER);\nINSERT INTO steps VALUES ('signup',1),('verify',2),('first_order',3),('repeat_order',4);\nCREATE TABLE events (id INTEGER PRIMARY KEY, user_id INTEGER, step TEXT, ts TEXT);\nINSERT INTO events VALUES (1,1,'signup','2026-03-01'),(2,2,'signup','2026-03-01'),(3,3,'signup','2026-03-02'),(4,4,'signup','2026-03-02'),(5,5,'signup','2026-03-03'),(6,6,'signup','2026-03-03'),\n(7,1,'verify','2026-03-01'),(8,2,'verify','2026-03-02'),(9,3,'verify','2026-03-02'),(10,4,'verify','2026-03-03'),(11,5,'verify','2026-03-03'),\n(12,1,'first_order','2026-03-02'),(13,2,'first_order','2026-03-04'),(14,3,'first_order','2026-03-05'),\n(15,1,'repeat_order','2026-03-09'),(16,1,'repeat_order','2026-03-12'),(17,3,'repeat_order','2026-03-10');"
+}

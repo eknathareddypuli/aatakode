@@ -1,0 +1,59 @@
+{
+  "id": "rb-06-skip",
+  "region": "real-bugs",
+  "order": 6,
+  "title": "The Skipped Item",
+  "story": "Removing negatives from a list leaves some behind.",
+  "goal": "Fix remove_negatives(nums): return a list with every negative number removed. Do not change the order.",
+  "type": "fix-the-bug",
+  "starter": "def remove_negatives(nums):\n    for n in nums:\n        if n < 0:\n            nums.remove(n)\n    return nums\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "mixed",
+      "expr": "remove_negatives([3, -1, -2, 5])",
+      "expect": "[3, 5]"
+    },
+    {
+      "kind": "eval",
+      "label": "none",
+      "expr": "remove_negatives([1, 2])",
+      "expect": "[1, 2]"
+    },
+    {
+      "kind": "eval",
+      "label": "all",
+      "expr": "remove_negatives([-1, -2, -3])",
+      "expect": "[]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "keeps order",
+      "expr": "remove_negatives([4, -4, 0, 9])",
+      "expect": "[4, 0, 9]",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Try [-1, -2, -3]. Which numbers are left?",
+    "Removing from a list while looping over it makes the loop skip the next item.",
+    "def remove_negatives(nums):\n    return [n for n in nums if n >= 0]\n"
+  ],
+  "socratic": [
+    "What did you expect it to return, and what did it return?",
+    "Which input triggers the problem?",
+    "What is the smallest change that fixes that input without breaking the others?"
+  ],
+  "explain": "In one sentence: what was the bug, and why did it only show up sometimes?",
+  "xp": 35,
+  "skills": [
+    "debugging",
+    "python"
+  ],
+  "requires": [
+    "rb-05-grid-alias"
+  ],
+  "solution": "def remove_negatives(nums):\n    return [n for n in nums if n >= 0]\n",
+  "alt": "def remove_negatives(nums):\n    out = []\n    for n in nums:\n        if n >= 0:\n            out.append(n)\n    return out\n"
+}

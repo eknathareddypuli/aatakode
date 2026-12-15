@@ -1,0 +1,59 @@
+{
+  "id": "rb-10-page",
+  "region": "real-bugs",
+  "order": 10,
+  "title": "The Page Off By One",
+  "story": "Page 1 of the results shows the second page of items.",
+  "goal": "Fix page(items, page_no, size): page numbers start at 1. Return the items for that page.",
+  "type": "fix-the-bug",
+  "starter": "def page(items, page_no, size):\n    start = page_no * size\n    return items[start:start + size]\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "page one",
+      "expr": "page([1, 2, 3, 4, 5, 6, 7], 1, 3)",
+      "expect": "[1, 2, 3]"
+    },
+    {
+      "kind": "eval",
+      "label": "last partial page",
+      "expr": "page([1, 2, 3, 4, 5, 6, 7], 3, 3)",
+      "expect": "[7]"
+    },
+    {
+      "kind": "eval",
+      "label": "past the end",
+      "expr": "page([1, 2, 3], 5, 2)",
+      "expect": "[]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "page two",
+      "expr": "page(list('abcdef'), 2, 2)",
+      "expect": "['c', 'd']",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Ask for page 1. Which items come back?",
+    "If page 1 starts at index 0, how does the start index depend on page_no?",
+    "def page(items, page_no, size):\n    start = (page_no - 1) * size\n    return items[start:start + size]\n"
+  ],
+  "socratic": [
+    "What did you expect it to return, and what did it return?",
+    "Which input triggers the problem?",
+    "What is the smallest change that fixes that input without breaking the others?"
+  ],
+  "explain": "In one sentence: what was the bug, and why did it only show up sometimes?",
+  "xp": 35,
+  "skills": [
+    "debugging",
+    "python"
+  ],
+  "requires": [
+    "rb-09-is-trap"
+  ],
+  "solution": "def page(items, page_no, size):\n    start = (page_no - 1) * size\n    return items[start:start + size]\n",
+  "alt": "def page(items, page_no, size):\n    return items[size * (page_no - 1):size * page_no]\n"
+}

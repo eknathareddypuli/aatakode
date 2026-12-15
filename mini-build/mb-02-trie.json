@@ -1,0 +1,75 @@
+{
+  "id": "mb-02-trie",
+  "region": "mini-build",
+  "order": 2,
+  "title": "Autocomplete Trie",
+  "story": "Type 'ca' and see 'car', 'cart', 'cat'. A trie is the structure behind that.",
+  "goal": "Write class Trie with insert(word), contains(word) (whole word present), starts_with(prefix) (True if any inserted word begins with prefix), and autocomplete(prefix, limit) (up to limit inserted words that start with prefix, in alphabetical order). The empty prefix matches every word.",
+  "type": "write-code",
+  "starter": "class Trie:\n    def __init__(self):\n        pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "Whole words and prefixes",
+      "expr": "(lambda t: [t.insert(w) for w in ('car', 'cart', 'cat')] and [t.contains('car'), t.contains('ca'), t.starts_with('ca'), t.starts_with('d')])(Trie())",
+      "expect": "[True, False, True, False]"
+    },
+    {
+      "kind": "eval",
+      "label": "Autocomplete",
+      "expr": "(lambda t: [t.insert(w) for w in ('cart', 'cat', 'car', 'dog')] and t.autocomplete('ca', 2))(Trie())",
+      "expect": "['car', 'cart']"
+    },
+    {
+      "kind": "eval",
+      "label": "No matches",
+      "expr": "(lambda t: [t.insert('dog')] and t.autocomplete('x', 5))(Trie())",
+      "expect": "[]"
+    },
+    {
+      "kind": "eval",
+      "label": "Empty prefix",
+      "expr": "(lambda t: [t.insert(w) for w in ('b', 'a', 'c')] and t.autocomplete('', 10))(Trie())",
+      "expect": "['a', 'b', 'c']",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "A word that is also a prefix",
+      "expr": "(lambda t: [t.insert(w) for w in ('car', 'carpet')] and [t.autocomplete('car', 5), t.contains('carp')])(Trie())",
+      "expect": "[['car', 'carpet'], False]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Inserting twice is harmless",
+      "expr": "(lambda t: [t.insert('a'), t.insert('a')] and t.autocomplete('', 5))(Trie())",
+      "expect": "['a']",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "A trie node can be a dict from a letter to the next node. Mark where a word ends, for example with a '$' key.",
+    "For autocomplete, walk down to the prefix node, then do a depth-first walk visiting the children in sorted order and collect the nodes marked as word ends.",
+    "class Trie:\n    def __init__(self):\n        self.root = {}\n\n    def insert(self, word):\n        node = self.root\n        for ch in word:\n            node = node.setdefault(ch, {})\n        node['$'] = True\n\n    def _find(self, prefix):\n        node = self.root\n        for ch in prefix:\n            if ch not in node:\n                return None\n            node = node[ch]\n        return node\n\n    def contains(self, word):\n        node = self._find(word)\n        return bool(node and '$' in node)\n\n    def starts_with(self, prefix):\n        return self._find(prefix) is not None\n\n    def autocomplete(self, prefix, limit):\n        node = self._find(prefix)\n        out = []\n        def walk(n, path):\n            if len(out) >= limit:\n                return\n            if '$' in n:\n                out.append(path)\n            for ch in sorted(k for k in n if k != '$'):\n                walk(n[ch], path + ch)\n        if node is not None:\n            walk(node, prefix)\n        return out[:limit]\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 55,
+  "skills": [
+    "project",
+    "design",
+    "trie",
+    "recursion"
+  ],
+  "requires": [
+    "ob-boss"
+  ],
+  "solution": "class Trie:\n    def __init__(self):\n        self.root = {}\n\n    def insert(self, word):\n        node = self.root\n        for ch in word:\n            node = node.setdefault(ch, {})\n        node['$'] = True\n\n    def _find(self, prefix):\n        node = self.root\n        for ch in prefix:\n            if ch not in node:\n                return None\n            node = node[ch]\n        return node\n\n    def contains(self, word):\n        node = self._find(word)\n        return bool(node and '$' in node)\n\n    def starts_with(self, prefix):\n        return self._find(prefix) is not None\n\n    def autocomplete(self, prefix, limit):\n        node = self._find(prefix)\n        out = []\n        def walk(n, path):\n            if len(out) >= limit:\n                return\n            if '$' in n:\n                out.append(path)\n            for ch in sorted(k for k in n if k != '$'):\n                walk(n[ch], path + ch)\n        if node is not None:\n            walk(node, prefix)\n        return out[:limit]\n",
+  "alt": "class Trie:\n    def __init__(self):\n        self.words = set()\n\n    def insert(self, word):\n        self.words.add(word)\n\n    def contains(self, word):\n        return word in self.words\n\n    def starts_with(self, prefix):\n        return any(w.startswith(prefix) for w in self.words)\n\n    def autocomplete(self, prefix, limit):\n        return sorted(w for w in self.words if w.startswith(prefix))[:limit]\n",
+  "project": true
+}

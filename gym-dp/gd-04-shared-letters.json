@@ -1,0 +1,205 @@
+{
+ "id": "gd-04-shared-letters",
+ "region": "gym-dp",
+ "order": 4,
+ "title": "Shared Letters",
+ "story": "Two village chants share a hidden tune: letters appearing in the same order in both, not necessarily next to each other. How long is the longest shared tune?",
+ "goal": "Write shared_tune(a, b): the length of the longest common subsequence of strings a and b.",
+ "type": "ladder",
+ "starter": "def shared_tune(a, b):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+ "tests": [
+  {
+   "kind": "eval",
+   "label": "shared_tune('abcde', 'ace')",
+   "expr": "shared_tune('abcde', 'ace')",
+   "expect": "3"
+  },
+  {
+   "kind": "eval",
+   "label": "shared_tune('abc', 'xyz')",
+   "expr": "shared_tune('abc', 'xyz')",
+   "expect": "0"
+  },
+  {
+   "kind": "eval",
+   "label": "shared_tune('aab', 'ab')",
+   "expr": "shared_tune('aab', 'ab')",
+   "expect": "2"
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "shared_tune('', 'abc')",
+   "expect": "0",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "shared_tune('abc', 'abc')",
+   "expect": "3",
+   "hidden": true
+  },
+  {
+   "kind": "eval",
+   "label": "Hidden check",
+   "expr": "shared_tune('agcat', 'gac')",
+   "expect": "2",
+   "hidden": true
+  }
+ ],
+ "hints": [
+  "Compare the first letters. If they match, that letter is in the tune. If not, drop one letter from either string and take the better result.",
+  "The answer for the remaining parts of both strings is reused many times. Store it in a table.",
+  "grid = (len(a)+1) x (len(b)+1) of zeros\nfor i from the end down to 0:\n    for j from the end down to 0:\n        if a[i] == b[j]: grid[i][j] = 1 + grid[i+1][j+1]\n        else: grid[i][j] = max(grid[i+1][j], grid[i][j+1])\nreturn grid[0][0]"
+ ],
+ "socratic": [
+  "What do you know when the first letters match?",
+  "What are your two options when they do not?",
+  "How many different (i, j) pairs exist in total?"
+ ],
+ "explain": "In one sentence: how did your fast version avoid the repeated work of the brute force?",
+ "xp": 60,
+ "skills": [
+  "interview",
+  "dynamic-programming"
+ ],
+ "requires": [
+  "gd-03-max-loot"
+ ],
+ "solution": "def shared_tune(a, b):\n    grid = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\n    for i in range(len(a) - 1, -1, -1):\n        for j in range(len(b) - 1, -1, -1):\n            if a[i] == b[j]:\n                grid[i][j] = 1 + grid[i + 1][j + 1]\n            else:\n                grid[i][j] = max(grid[i + 1][j], grid[i][j + 1])\n    return grid[0][0]\n",
+ "pattern": "dynamic-programming",
+ "why": "There are only len(a) times len(b) different sub-questions, but plain recursion asks many of them again and again. A table answers each once.",
+ "spot": "Find the longest sequence of letters appearing in the same order in two strings.",
+ "coach": {
+  "fn": "shared_tune",
+  "gen": "('a' * n, 'b' * n)",
+  "sizes": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "brute": "exponential",
+  "best": "O(n²)"
+ },
+ "ladder": [
+  {
+   "name": "Brute force",
+   "goal": "Make it work. Any correct approach is fine, even a slow one.",
+   "starter": "def shared_tune(a, b):\n    # Step 1: any correct way is fine. Make it work first.\n    pass\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "shared_tune('abcde', 'ace')",
+     "expr": "shared_tune('abcde', 'ace')",
+     "expect": "3"
+    },
+    {
+     "kind": "eval",
+     "label": "shared_tune('abc', 'xyz')",
+     "expr": "shared_tune('abc', 'xyz')",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "shared_tune('aab', 'ab')",
+     "expr": "shared_tune('aab', 'ab')",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "shared_tune('', 'abc')",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "shared_tune('abc', 'abc')",
+     "expect": "3",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "shared_tune('agcat', 'gac')",
+     "expect": "2",
+     "hidden": true
+    }
+   ],
+   "solution": "def shared_tune(a, b):\n    def go(i, j):\n        if i == len(a) or j == len(b):\n            return 0\n        if a[i] == b[j]:\n            return 1 + go(i + 1, j + 1)\n        return max(go(i + 1, j), go(i, j + 1))\n    return go(0, 0)\n"
+  },
+  {
+   "name": "Make it fast",
+   "goal": "Same function, but it must stay within the step budget on big inputs. Your brute force will run out of steps.",
+   "starter": "def shared_tune(a, b):\n    def go(i, j):\n        if i == len(a) or j == len(b):\n            return 0\n        if a[i] == b[j]:\n            return 1 + go(i + 1, j + 1)\n        return max(go(i + 1, j), go(i, j + 1))\n    return go(0, 0)\n",
+   "tests": [
+    {
+     "kind": "eval",
+     "label": "shared_tune('abcde', 'ace')",
+     "expr": "shared_tune('abcde', 'ace')",
+     "expect": "3"
+    },
+    {
+     "kind": "eval",
+     "label": "shared_tune('abc', 'xyz')",
+     "expr": "shared_tune('abc', 'xyz')",
+     "expect": "0"
+    },
+    {
+     "kind": "eval",
+     "label": "shared_tune('aab', 'ab')",
+     "expr": "shared_tune('aab', 'ab')",
+     "expect": "2"
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "shared_tune('', 'abc')",
+     "expect": "0",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "shared_tune('abc', 'abc')",
+     "expect": "3",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Hidden check",
+     "expr": "shared_tune('agcat', 'gac')",
+     "expect": "2",
+     "hidden": true
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 9, within 2000 steps",
+     "expr": "shared_tune(*(lambda n: ('a' * n, 'b' * n))(9))",
+     "expect": "0",
+     "limit": 2000
+    },
+    {
+     "kind": "eval",
+     "label": "Fast: size 6, within 1500 steps",
+     "expr": "shared_tune(*(lambda n: ('a' * n, 'b' * n))(6))",
+     "expect": "0",
+     "limit": 1500
+    }
+   ],
+   "solution": "def shared_tune(a, b):\n    grid = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\n    for i in range(len(a) - 1, -1, -1):\n        for j in range(len(b) - 1, -1, -1):\n            if a[i] == b[j]:\n                grid[i][j] = 1 + grid[i + 1][j + 1]\n            else:\n                grid[i][j] = max(grid[i + 1][j], grid[i][j + 1])\n    return grid[0][0]\n"
+  },
+  {
+   "name": "Explain",
+   "goal": "Name the pattern and the cost of both versions.",
+   "quiz": {
+    "brute": "exponential",
+    "best": "O(n²)",
+    "pattern": "dynamic-programming"
+   }
+  }
+ ]
+}

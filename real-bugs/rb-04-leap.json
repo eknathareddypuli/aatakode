@@ -1,0 +1,59 @@
+{
+  "id": "rb-04-leap",
+  "region": "real-bugs",
+  "order": 4,
+  "title": "The Century Bug",
+  "story": "A calendar app thinks 1900 was a leap year.",
+  "goal": "Fix is_leap(year): leap years are divisible by 4, except century years, which must be divisible by 400.",
+  "type": "fix-the-bug",
+  "starter": "def is_leap(year):\n    # every 4th year\n    return year % 4 == 0\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "normal leap",
+      "expr": "is_leap(2024)",
+      "expect": "True"
+    },
+    {
+      "kind": "eval",
+      "label": "not leap",
+      "expr": "is_leap(2023)",
+      "expect": "False"
+    },
+    {
+      "kind": "eval",
+      "label": "century",
+      "expr": "is_leap(1900)",
+      "expect": "False",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "400 year",
+      "expr": "is_leap(2000)",
+      "expect": "True",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Test 1900 and 2000. What should each give?",
+    "Century years need another rule.",
+    "def is_leap(year):\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n"
+  ],
+  "socratic": [
+    "What did you expect it to return, and what did it return?",
+    "Which input triggers the problem?",
+    "What is the smallest change that fixes that input without breaking the others?"
+  ],
+  "explain": "In one sentence: what was the bug, and why did it only show up sometimes?",
+  "xp": 35,
+  "skills": [
+    "debugging",
+    "python"
+  ],
+  "requires": [
+    "rb-03-money"
+  ],
+  "solution": "def is_leap(year):\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n",
+  "alt": "def is_leap(year):\n    if year % 400 == 0:\n        return True\n    if year % 100 == 0:\n        return False\n    return year % 4 == 0\n"
+}

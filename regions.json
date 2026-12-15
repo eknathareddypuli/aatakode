@@ -1,0 +1,1215 @@
+{
+  "tracks": [
+    {
+      "id": "python",
+      "title": "Python Quest",
+      "title_te": "పైథాన్ యాత్ర",
+      "blurb": "From your first print() to writing your own functions."
+    },
+    {
+      "id": "ops",
+      "title": "Debug the Outage",
+      "title_te": "అంతరాయ పరిష్కారం",
+      "blurb": "Fix broken servers in a simulated terminal."
+    },
+    {
+      "id": "career",
+      "title": "Career Boost",
+      "title_te": "కెరీర్ బూస్ట్",
+      "blurb": "Python for DevOps and interview practice."
+    },
+    {
+      "id": "sql",
+      "title": "SQL Market",
+      "title_te": "SQL సంత",
+      "blurb": "Ask databases questions in the Aata Market."
+    },
+    {
+      "id": "git",
+      "title": "Git Garden",
+      "title_te": "Git తోట",
+      "blurb": "Save, branch, merge and undo like a pro."
+    },
+    {
+      "id": "arena",
+      "title": "Arena",
+      "title_te": "అరేనా",
+      "blurb": "Golf, pair debugging, speed and the endless dungeon."
+    },
+    {
+      "id": "go",
+      "title": "Go Grove",
+      "title_te": "గో వనం",
+      "blurb": "Learn Go, the language behind Docker and Kubernetes."
+    },
+    {
+      "id": "http",
+      "title": "API Bazaar",
+      "title_te": "API సంత",
+      "blurb": "Talk to web APIs with curl and Python."
+    },
+    {
+      "id": "security",
+      "title": "Security Hunt",
+      "title_te": "భద్రతా వేట",
+      "blurb": "Spot the hole, then patch it."
+    },
+    {
+      "id": "visual",
+      "title": "Puzzle Park",
+      "title_te": "పజిల్ పార్కు",
+      "blurb": "Steer a robot and plumb pipelines."
+    },
+    {
+      "id": "projects",
+      "title": "Build Real Things",
+      "title_te": "నిజమైన నిర్మాణాలు",
+      "blurb": "Multi-step projects that grow as you code."
+    },
+    {
+      "id": "games",
+      "title": "Game Workshop",
+      "title_te": "ఆటల పనిశాల",
+      "blurb": "Build tiny games: guessing, rooms, snake, tic-tac-toe and a text adventure."
+    },
+    {
+      "id": "jobs",
+      "title": "Micro-Jobs",
+      "title_te": "చిన్న పనులు",
+      "blurb": "Short real-world jobs: school fees, ledgers, fares and bills."
+    },
+    {
+      "id": "web",
+      "title": "Web Basics",
+      "title_te": "వెబ్ ప్రాథమికాలు",
+      "blurb": "HTML, CSS and JavaScript: build a real page and a small quiz app."
+    },
+    {
+      "id": "shell",
+      "title": "Shell Scripting",
+      "title_te": "షెల్ స్క్రిప్టింగ్",
+      "blurb": "Write real bash scripts: variables, loops, functions and a log report you can run every night."
+    },
+    {
+      "id": "rust",
+      "title": "Rust Reef",
+      "blurb": "Learn Rust: ownership, borrowing and the compiler that has your back."
+    },
+    {
+      "id": "gym",
+      "title": "Interview Gym",
+      "blurb": "Learn the patterns behind interview problems: brute force first, then faster, then explain why."
+    },
+    {
+      "id": "automation",
+      "title": "Python for Data & Automation",
+      "blurb": "Files, CSV, JSON, dates and small scripts that save real time."
+    }
+  ],
+  "regions": [
+    {
+      "id": "first-steps",
+      "track": "python",
+      "title": "First Steps",
+      "title_te": "మొదటి అడుగులు",
+      "blurb": "Say hello, remember things, read input.",
+      "icon": "🌱",
+      "place": "The Welcome Gate",
+      "story": "Chilaka's village, Aata-gram, lost its welcome gate. Learn print, variables and input to rebuild it."
+    },
+    {
+      "id": "decisions",
+      "track": "python",
+      "title": "Decisions",
+      "title_te": "నిర్ణయాలు",
+      "blurb": "Teach your program to choose.",
+      "icon": "🔀",
+      "place": "The Crossroads",
+      "story": "The signposts at the crossroads are tangled. Use if, elif and else to point every traveller the right way."
+    },
+    {
+      "id": "loops",
+      "track": "python",
+      "title": "Loops",
+      "title_te": "పునరావృతాలు",
+      "blurb": "Repeat work without repeating code.",
+      "icon": "🔁",
+      "place": "The Water Wheel",
+      "story": "The village water wheel has stopped. Loops keep it turning without writing the same line a hundred times."
+    },
+    {
+      "id": "strings",
+      "track": "python",
+      "title": "Strings",
+      "title_te": "అక్షరాల సంత",
+      "blurb": "Slice, search and tidy text.",
+      "icon": "🔤",
+      "place": "The Market of Words",
+      "story": "The market stalls sell words, and the labels are jumbled. Text tools will sort them out."
+    },
+    {
+      "id": "collections",
+      "track": "python",
+      "title": "Collections",
+      "title_te": "గ్రంథాలయం",
+      "blurb": "Lists, tuples, sets and dictionaries.",
+      "icon": "📚",
+      "place": "The Library",
+      "story": "The library shelves have collapsed. Collections hold many things in an order you choose."
+    },
+    {
+      "id": "functions",
+      "track": "python",
+      "title": "Functions",
+      "title_te": "పనిశాల",
+      "blurb": "Build reusable machines.",
+      "icon": "🛠️",
+      "place": "The Workshop",
+      "story": "The workshop needs tools that can be used again and again. Build your own functions."
+    },
+    {
+      "id": "files-errors",
+      "track": "python",
+      "title": "Files and Errors",
+      "title_te": "తపాలా కార్యాలయం",
+      "blurb": "Read, write and survive mistakes.",
+      "icon": "📮",
+      "place": "The Post Office",
+      "story": "Letters are piling up at the post office. Files store them, and error handling keeps one bad letter from stopping everything."
+    },
+    {
+      "id": "modules-debug",
+      "track": "python",
+      "title": "Modules and Debugging",
+      "title_te": "పనిముట్ల గది",
+      "blurb": "Borrow tools, then hunt bugs.",
+      "icon": "🧰",
+      "place": "The Toolshed",
+      "story": "The toolshed is full of ready-made tools. Learn to import them, and to track down bugs when something breaks."
+    },
+    {
+      "id": "objects",
+      "track": "python",
+      "title": "Objects",
+      "title_te": "వస్తు మందిరం",
+      "blurb": "Bundle data and behaviour in classes.",
+      "icon": "🏛️",
+      "place": "The Guild Hall",
+      "story": "The guild hall keeps records of every member. Classes let you model real things in code."
+    },
+    {
+      "id": "clean-code",
+      "track": "python",
+      "title": "Clean Code",
+      "title_te": "శుభ్రత గోపురం",
+      "blurb": "Write code people enjoy reading.",
+      "icon": "🧹",
+      "place": "The Tidy Tower",
+      "story": "The tower is messy. Names, tests and small functions make code clear for the next reader."
+    },
+    {
+      "id": "problem-solving",
+      "track": "python",
+      "title": "Problem Solving",
+      "title_te": "పజిల్ తోట",
+      "blurb": "Think in steps, search, sort, solve.",
+      "icon": "🧩",
+      "place": "The Maze Garden",
+      "story": "The garden maze hides the way out. Algorithms are how you find it quickly."
+    },
+    {
+      "id": "real-world",
+      "track": "python",
+      "title": "Real-World Python",
+      "title_te": "నియంత్రణ గది",
+      "blurb": "Parse logs, read APIs, build tools.",
+      "icon": "📡",
+      "place": "The Control Room",
+      "story": "The control room watches the whole village. Use Python to read logs, parse data and build command-line tools."
+    },
+    {
+      "id": "read-code",
+      "track": "python",
+      "title": "Code Reading Hut",
+      "title_te": "కోడ్ చదివే గుడిసె",
+      "blurb": "Read real-style snippets. Predict, spot the bug, explain the purpose.",
+      "icon": "📖",
+      "place": "The Reading Hut",
+      "story": "Chilaka's grandmother says: before you write a story, read many. Today you only read code and decide what is true."
+    },
+    {
+      "id": "code-review",
+      "track": "career",
+      "title": "Review Alley",
+      "title_te": "సమీక్ష వీధి",
+      "blurb": "Be the reviewer: flag the risky line and write the comment that helps.",
+      "icon": "🧐",
+      "place": "Review Alley",
+      "story": "Teammates leave pull requests on the notice board. Read them like someone who will be on call when they break."
+    },
+    {
+      "id": "debug-the-outage",
+      "track": "ops",
+      "title": "Debug the Outage",
+      "title_te": "అంతరాయ పరిష్కారం",
+      "blurb": "Linux troubleshooting, one outage at a time.",
+      "icon": "🚨",
+      "place": "The Pager",
+      "story": "A pager buzzes at 3 a.m. Fix the broken server before the village wakes."
+    },
+    {
+      "id": "sql-select",
+      "track": "sql",
+      "title": "Select and Filter",
+      "title_te": "ఎంచుకో, వడపోయి",
+      "blurb": "SELECT, WHERE, ORDER BY, LIMIT.",
+      "icon": "🔎",
+      "place": "The Ledger Hall",
+      "story": "The Aata Market keeps its records in tables. Learn to ask for exactly the rows you need."
+    },
+    {
+      "id": "sql-aggregate",
+      "track": "sql",
+      "title": "Count and Group",
+      "title_te": "లెక్కించు, సమూహం",
+      "blurb": "COUNT, SUM, AVG, GROUP BY, HAVING.",
+      "icon": "📊",
+      "place": "The Counting House",
+      "story": "The owner wants totals, averages and shelf reports. Let the database do the arithmetic."
+    },
+    {
+      "id": "sql-joins",
+      "track": "sql",
+      "title": "Join Tables",
+      "title_te": "పట్టికలు కలుపు",
+      "blurb": "JOIN, LEFT JOIN, subqueries.",
+      "icon": "🔗",
+      "place": "The Crossroads Bridge",
+      "story": "Customers, orders and products live apart. Build bridges between them."
+    },
+    {
+      "id": "sql-modify",
+      "track": "sql",
+      "title": "Change the Data",
+      "title_te": "డేటా మార్చు",
+      "blurb": "INSERT, UPDATE, DELETE, CREATE.",
+      "icon": "✏️",
+      "place": "The Library Desk",
+      "story": "The village library needs books added, repriced and removed. Careful: DELETE has no undo."
+    },
+    {
+      "id": "sql-advanced",
+      "track": "sql",
+      "title": "Subqueries, CTEs and Windows",
+      "title_te": "సబ్‌క్వెరీలు, CTEలు, విండోలు",
+      "blurb": "Subqueries, WITH, ROW_NUMBER, RANK, LAG, running totals.",
+      "icon": "🪟",
+      "place": "The Market Tower",
+      "story": "From one-shot queries to the tools analysts use every day."
+    },
+    {
+      "id": "sql-capstone",
+      "track": "sql",
+      "title": "SQL Capstone",
+      "title_te": "SQL క్యాప్‌స్టోన్",
+      "blurb": "A real report built in four steps.",
+      "icon": "🏆",
+      "place": "The Owner's Office",
+      "story": "The owner wants a report. Build it from monthly revenue to a per-city ranking."
+    },
+    {
+      "id": "git-basics",
+      "track": "git",
+      "title": "Git Basics",
+      "title_te": "Git ప్రాథమికాలు",
+      "blurb": "init, add, commit, log, blame.",
+      "icon": "🌱",
+      "place": "The Seed Shed",
+      "story": "Every great garden keeps a diary. Learn to save snapshots of your work."
+    },
+    {
+      "id": "git-branches",
+      "track": "git",
+      "title": "Branches and Merges",
+      "title_te": "శాఖలు, విలీనం",
+      "blurb": "branch, switch, merge, conflicts.",
+      "icon": "🌿",
+      "place": "The Branching Orchard",
+      "story": "Grow new ideas on their own branches, then graft them back safely."
+    },
+    {
+      "id": "git-undo",
+      "track": "git",
+      "title": "Undo Anything",
+      "title_te": "ఏదైనా వెనక్కి",
+      "blurb": "restore, amend, revert, reflog, stash.",
+      "icon": "⏪",
+      "place": "The Time Well",
+      "story": "Mistakes happen. Git remembers where you have been."
+    },
+    {
+      "id": "git-read",
+      "track": "git",
+      "title": "Read Git",
+      "blurb": "Predict what git will do and fix the broken command.",
+      "icon": "🔍",
+      "place": "The Commit Reading Room",
+      "story": "No typing here. Read the git commands like a detective and say what the repo looks like after."
+    },
+    {
+      "id": "python-devops",
+      "track": "career",
+      "title": "Python for DevOps",
+      "title_te": "DevOps కోసం Python",
+      "blurb": "Logs, configs, JSON, retries, reports.",
+      "icon": "🛠️",
+      "place": "The Night-Shift Workshop",
+      "story": "Real operators automate the boring parts. Parse logs, read configs and build small tools."
+    },
+    {
+      "id": "interview-prep",
+      "track": "career",
+      "title": "Interview Prep",
+      "title_te": "ఇంటర్వ్యూ సిద్ధత",
+      "blurb": "Classic questions, solved the Python way.",
+      "icon": "🎯",
+      "place": "The Interview Tent",
+      "story": "Two Sum, brackets, intervals: the questions every interviewer loves."
+    },
+    {
+      "id": "mystery-cases",
+      "track": "ops",
+      "title": "Mystery Cases",
+      "title_te": "రహస్య కేసులు",
+      "blurb": "Solve cases from clues in files and logs.",
+      "icon": "🕵️",
+      "place": "The Detective Hut",
+      "story": "Six cases, many witnesses. Follow the evidence with grep, sort, diff and cat."
+    },
+    {
+      "id": "golf-shrine",
+      "track": "arena",
+      "title": "Code Golf Shrine",
+      "title_te": "కోడ్ గోల్ఫ్ మందిరం",
+      "blurb": "Fewest characters wins.",
+      "icon": "⛳",
+      "place": "The Golf Shrine",
+      "story": "Eight holes. Solve first, then shrink your code and beat par."
+    },
+    {
+      "id": "pair-parrot",
+      "track": "arena",
+      "title": "Pair Parrot",
+      "title_te": "జత చిలుక",
+      "blurb": "Review a confident parrot's buggy code.",
+      "icon": "🦜",
+      "place": "The Pair Perch",
+      "story": "Chilaka wrote some code and is sure it is perfect. Work out what is wrong, then fix it."
+    },
+    {
+      "id": "go-basics",
+      "track": "go",
+      "title": "Go Basics",
+      "title_te": "గో ప్రాథమికాలు",
+      "blurb": "Packages, variables, types.",
+      "icon": "🐹",
+      "place": "The Gopher Gate",
+      "story": "Chilaka met a gopher at the edge of the grove. Go is small, fast and strict, and the compiler is a patient teacher."
+    },
+    {
+      "id": "go-data",
+      "track": "go",
+      "title": "Go Data",
+      "title_te": "గో డేటా",
+      "blurb": "Slices, maps and structs.",
+      "icon": "🧺",
+      "place": "The Seed Baskets",
+      "story": "The grove keeps seeds in baskets of every shape. Slices, maps and structs hold them."
+    },
+    {
+      "id": "go-flow",
+      "track": "go",
+      "title": "Go Flow",
+      "title_te": "గో ప్రవాహం",
+      "blurb": "Loops, functions, errors.",
+      "icon": "🌊",
+      "place": "The Mill Stream",
+      "story": "The mill needs steady flow. Control it with loops, functions and errors."
+    },
+    {
+      "id": "go-write",
+      "track": "go",
+      "title": "Write Real Go",
+      "title_te": "నిజమైన గో రాయి",
+      "blurb": "Whole programs: structs, methods, maps, errors.",
+      "icon": "✍️",
+      "place": "The Grove Workshop",
+      "story": "Stop reading Go and start writing it: full programs, checked like real Go."
+    },
+    {
+      "id": "go-project",
+      "track": "go",
+      "title": "Go Projects",
+      "title_te": "గో ప్రాజెక్టులు",
+      "blurb": "Three small programs that grow step by step.",
+      "icon": "🏗",
+      "place": "The Grove Foundry",
+      "story": "Build a book list, a library and a report, a step at a time."
+    },
+    {
+      "id": "http-curl",
+      "track": "http",
+      "title": "Talk with curl",
+      "title_te": "curl తో మాట్లాడు",
+      "blurb": "GET, POST, headers, auth, redirects.",
+      "icon": "📡",
+      "place": "The Signal Tower",
+      "story": "The bazaar's API answers anyone who asks politely. Learn to ask with curl."
+    },
+    {
+      "id": "api-python",
+      "track": "http",
+      "title": "APIs in Python",
+      "title_te": "Python తో API",
+      "blurb": "JSON, status codes, retries, pages.",
+      "icon": "🧾",
+      "place": "The Ledger Stall",
+      "story": "Write Python that talks to APIs, and copes when they misbehave."
+    },
+    {
+      "id": "sec-spot",
+      "track": "security",
+      "title": "Spot the Hole",
+      "title_te": "లోపం కనుక్కో",
+      "blurb": "Read code like an attacker.",
+      "icon": "🔍",
+      "place": "The Watchtower",
+      "story": "A watchtower sees what the village cannot. Learn to read code the way attackers do."
+    },
+    {
+      "id": "sec-patch",
+      "track": "security",
+      "title": "Patch the Hole",
+      "title_te": "లోపం మూసివేయి",
+      "blurb": "Fix real flaws, tested with attacks.",
+      "icon": "🩹",
+      "place": "The Repair Hut",
+      "story": "Finding a flaw is half the job. Fix it so the attack no longer works."
+    },
+    {
+      "id": "sec-ops",
+      "track": "security",
+      "title": "Lock the Server",
+      "title_te": "సర్వర్ తాళం",
+      "blurb": "Secrets, permissions, SSH.",
+      "icon": "🔐",
+      "place": "The Vault Door",
+      "story": "The vault door needs better locks. Harden a server from the terminal."
+    },
+    {
+      "id": "maze-basics",
+      "track": "visual",
+      "title": "Robot Maze",
+      "title_te": "రోబో చిక్కుదారి",
+      "blurb": "Guide a parrot with loops and decisions.",
+      "icon": "🦜",
+      "place": "The Hedge Maze",
+      "story": "Gilaka the parrot follows your code through the hedge maze. Make loops and decisions do the walking."
+    },
+    {
+      "id": "pipe-plumber",
+      "track": "visual",
+      "title": "Pipeline Plumber",
+      "title_te": "పైప్ ప్లంబర్",
+      "blurb": "Connect small tools into pipelines.",
+      "icon": "🔧",
+      "place": "The Pipe Works",
+      "story": "Water, or text, flows through the pipes. Connect the parts so it comes out right."
+    },
+    {
+      "id": "proj-logs",
+      "track": "projects",
+      "title": "Project: Log Analyzer",
+      "title_te": "ప్రాజెక్ట్: లాగ్ విశ్లేషణ",
+      "blurb": "Build a real log analysis tool in 6 steps.",
+      "icon": "📈",
+      "place": "The Log Barn",
+      "story": "Turn a pile of log lines into a clear report, one checkpoint at a time.",
+      "capstone": true
+    },
+    {
+      "id": "proj-kv",
+      "track": "projects",
+      "title": "Project: Key-Value Store",
+      "title_te": "ప్రాజెక్ట్: కీ-వాల్యూ స్టోర్",
+      "blurb": "Build a tiny database in 6 steps.",
+      "icon": "🗄️",
+      "place": "The Storehouse",
+      "story": "Build the heart of every cache: a store that remembers, forgets and speaks commands.",
+      "capstone": true
+    },
+    {
+      "id": "proj-shortener",
+      "track": "projects",
+      "title": "Project: Link Shortener",
+      "title_te": "ప్రాజెక్ట్: లింక్ షార్ట్నర్",
+      "blurb": "Build a safe URL shortener in 6 steps.",
+      "icon": "🔗",
+      "place": "The Link Loft",
+      "story": "Short links, base 62, and a security check, built step by step.",
+      "capstone": true
+    },
+    {
+      "id": "game-workshop",
+      "track": "games",
+      "title": "Game Workshop",
+      "title_te": "ఆటల పనిశాల",
+      "blurb": "Small functions that power real games.",
+      "icon": "🕹️",
+      "place": "The Game Shed",
+      "story": "Chilaka sets up a shed where every game starts as a tiny function. Make the judge, the dice, the snake and the fight."
+    },
+    {
+      "id": "game-adventure",
+      "track": "games",
+      "title": "Project: Escape the Village",
+      "title_te": "ప్రాజెక్ట్: గ్రామం నుండి తప్పించుకో",
+      "blurb": "Build a text adventure in 4 steps.",
+      "icon": "🗺️",
+      "place": "The Adventure Hall",
+      "story": "Rooms, items and a locked temple door: build a whole text adventure from your own functions.",
+      "capstone": true
+    },
+    {
+      "id": "micro-jobs",
+      "track": "jobs",
+      "title": "Micro-Jobs",
+      "title_te": "చిన్న పనులు",
+      "blurb": "Ten short jobs from real shops, schools and clubs.",
+      "icon": "💼",
+      "place": "The Job Board",
+      "story": "People around Aata-gram pin small jobs on the board. Each one is a short brief and a function to write."
+    },
+    {
+      "id": "web-html",
+      "track": "web",
+      "title": "HTML: Page Structure",
+      "title_te": "HTML పేజీ",
+      "blurb": "Headings, links, images, lists, forms.",
+      "icon": "🧱",
+      "place": "The Builders' Yard",
+      "story": "Every page starts as bricks. Learn the tags that hold it up."
+    },
+    {
+      "id": "web-css",
+      "track": "web",
+      "title": "CSS: Make It Look Good",
+      "title_te": "CSS శైలి",
+      "blurb": "Selectors, box model, flexbox, grid, responsive.",
+      "icon": "🎨",
+      "place": "The Paint Shed",
+      "story": "Colour, space and layout turn plain bricks into a place people like."
+    },
+    {
+      "id": "web-js",
+      "track": "web",
+      "title": "JavaScript: Make It Move",
+      "title_te": "JavaScript చర్య",
+      "blurb": "Events, the DOM, loops, JSON.",
+      "icon": "⚡",
+      "place": "The Clock Tower",
+      "story": "Pages that react: clicks, keys, timers and data."
+    },
+    {
+      "id": "web-project",
+      "track": "web",
+      "title": "Web Project: Quiz Page",
+      "title_te": "వెబ్ ప్రాజెక్ట్",
+      "blurb": "Build a small quiz page in four steps.",
+      "icon": "🧩",
+      "place": "The Town Hall",
+      "story": "Put HTML, CSS and JavaScript together in one working page."
+    },
+    {
+      "id": "sh-basics",
+      "track": "shell",
+      "title": "Script Basics",
+      "title_te": "స్క్రిప్ట్ ప్రాథమికాలు",
+      "blurb": "Echo, variables, arguments and arithmetic.",
+      "icon": "📜",
+      "place": "The Script Hut",
+      "story": "Your first lines of bash, one command at a time."
+    },
+    {
+      "id": "sh-flow",
+      "track": "shell",
+      "title": "Decisions and Loops",
+      "title_te": "నిర్ణయాలు మరియు లూపులు",
+      "blurb": "if, case, for and while.",
+      "icon": "🔀",
+      "place": "The Crossroads",
+      "story": "Teach your script to choose and to repeat."
+    },
+    {
+      "id": "sh-scripts",
+      "track": "shell",
+      "title": "Real Scripts",
+      "title_te": "నిజమైన స్క్రిప్టులు",
+      "blurb": "Functions, exit codes, pipelines, arrays and strict mode.",
+      "icon": "🧰",
+      "place": "The Toolshed",
+      "story": "Build tools you can trust and reuse."
+    },
+    {
+      "id": "sh-project",
+      "track": "shell",
+      "title": "Shell Project: Log Report",
+      "title_te": "షెల్ ప్రాజెక్ట్",
+      "blurb": "A nightly log report, built in four steps.",
+      "icon": "📊",
+      "place": "The Night Office",
+      "story": "Count levels, find the top error and exit with a useful status."
+    },
+    {
+      "id": "rust-basics",
+      "track": "rust",
+      "title": "Rust Basics",
+      "blurb": "let, mut, types and functions.",
+      "icon": "🦀",
+      "place": "The Iron Dock",
+      "story": "Chilaka found a crab at the Iron Dock. Rust is fast, safe and strict, and the compiler explains every mistake."
+    },
+    {
+      "id": "rust-own",
+      "track": "rust",
+      "title": "Ownership and Borrowing",
+      "blurb": "Moves, clones and references.",
+      "icon": "🌉",
+      "place": "The Borrow Bridge",
+      "story": "Every crate on the bridge has exactly one owner. Learn to move, clone and lend."
+    },
+    {
+      "id": "rust-read",
+      "track": "rust",
+      "title": "Compiler Court",
+      "blurb": "Read Rust code and find what the compiler would say.",
+      "icon": "⚖️",
+      "place": "The Compiler Court",
+      "story": "The compiler is the judge. Read the code, predict the verdict and fix the case."
+    },
+    {
+      "id": "rust-run",
+      "track": "rust",
+      "title": "Write Real Rust",
+      "title_te": "నిజమైన రస్ట్ రాయి",
+      "blurb": "Run your own Rust in the browser: functions, structs, enums and maps.",
+      "icon": "🔨",
+      "place": "The Iron Dock Workshop",
+      "story": "The crab hands you a hammer. Write real Rust, run it here, and let the checker tell you what the compiler would say."
+    },
+    {
+      "id": "go-read",
+      "track": "go",
+      "title": "Read Go Code",
+      "blurb": "Predict, debug and explain Go programs.",
+      "icon": "🔍",
+      "place": "The Gopher Reading Room",
+      "story": "No typing here. Read the Go code like the compiler would."
+    },
+    {
+      "id": "sql-read",
+      "track": "sql",
+      "title": "Read SQL",
+      "blurb": "Predict, debug and explain queries.",
+      "icon": "🔍",
+      "place": "The Ledger Reading Room",
+      "story": "No typing here. Read the query, then tell what rows come back."
+    },
+    {
+      "id": "sh-read",
+      "track": "shell",
+      "title": "Read Shell",
+      "blurb": "Predict, debug and explain shell scripts.",
+      "icon": "🔍",
+      "place": "The Cafe Reading Room",
+      "story": "No typing here. Read the script like the shell would."
+    },
+    {
+      "id": "cap-cli",
+      "track": "projects",
+      "title": "Capstone: Command-line Tool",
+      "title_te": "క్యాప్‌స్టోన్: కమాండ్ లైన్ టూల్",
+      "blurb": "Build a to-do tool that reads commands.",
+      "icon": "🧰",
+      "place": "The Toolsmith Tower",
+      "story": "A tool is a loop of small decisions: read a line, understand it, do the work, print the answer.",
+      "capstone": true
+    },
+    {
+      "id": "cap-api",
+      "track": "projects",
+      "title": "Capstone: Mini API Router",
+      "title_te": "క్యాప్‌స్టోన్: మినీ API రూటర్",
+      "blurb": "Match URLs and answer like a web API.",
+      "icon": "🛣️",
+      "place": "The Router Roundabout",
+      "story": "Every web framework starts with a router: which function answers this URL?",
+      "capstone": true
+    },
+    {
+      "id": "cap-web",
+      "track": "projects",
+      "title": "Capstone: Tiny Web Page Maker",
+      "title_te": "క్యాప్‌స్టోన్: చిన్న వెబ్ పేజీ మేకర్",
+      "blurb": "Turn data into safe HTML.",
+      "icon": "🌐",
+      "place": "The Page Press",
+      "story": "Every website turns data into text for browsers. Doing it safely keeps visitors protected.",
+      "capstone": true
+    },
+    {
+      "id": "cap-data",
+      "track": "projects",
+      "title": "Capstone: Data Report",
+      "title_te": "క్యాప్‌స్టోన్: డేటా రిపోర్ట్",
+      "blurb": "Read CSV text and print a sorted report.",
+      "icon": "📊",
+      "place": "The Report Room",
+      "story": "Companies run on reports: read the numbers, group them, rank them and print them clearly.",
+      "capstone": true
+    },
+    {
+      "id": "city-fix",
+      "track": "projects",
+      "title": "City Fixers",
+      "title_te": "నగర మరమ్మతులు",
+      "blurb": "Fix the city's problems with code and watch it come alive.",
+      "icon": "🏙️",
+      "place": "The Control Room",
+      "story": "The city sends you problems: a jam, a power cut, a leak. Each fix you write plays out on the city map."
+    },
+    {
+      "id": "gym-hash",
+      "track": "gym",
+      "title": "Hashing",
+      "blurb": "Dictionaries and sets turn slow searches into instant lookups.",
+      "icon": "🗂️",
+      "place": "The Ledger Hall",
+      "story": "Every ladder has three rungs: make it work, make it fast, then explain why it is fast."
+    },
+    {
+      "id": "gym-two",
+      "track": "gym",
+      "title": "Two Pointers",
+      "blurb": "Walk from both ends, or with two fingers, and never repeat work.",
+      "icon": "👉👈",
+      "place": "The Rope Bridge",
+      "story": "Every ladder has three rungs: make it work, make it fast, then explain why it is fast."
+    },
+    {
+      "id": "gym-window",
+      "track": "gym",
+      "title": "Sliding Window",
+      "blurb": "Slide a window along the data and update it instead of recounting.",
+      "icon": "🪟",
+      "place": "The Window Walk",
+      "story": "Every ladder has three rungs: make it work, make it fast, then explain why it is fast."
+    },
+    {
+      "id": "gym-stack",
+      "track": "gym",
+      "title": "Stack",
+      "blurb": "Last in, first out: the shape of nesting, undo and 'next bigger'.",
+      "icon": "🥞",
+      "place": "The Plate Pile",
+      "story": "Every ladder has three rungs: make it work, make it fast, then explain why it is fast."
+    },
+    {
+      "id": "gym-bsearch",
+      "track": "gym",
+      "title": "Binary Search",
+      "blurb": "Halve the search each step, on lists and on answers.",
+      "icon": "🔎",
+      "place": "The Sorted Shelf",
+      "story": "Every ladder has three rungs: make it work, make it fast, then explain why it is fast."
+    },
+    {
+      "id": "gym-graph",
+      "track": "gym",
+      "title": "Graph Search",
+      "blurb": "Explore mazes, networks and groups once each with BFS and DFS.",
+      "icon": "🕸️",
+      "place": "The Road Map",
+      "story": "Every ladder has three rungs: make it work, make it fast, then explain why it is fast."
+    },
+    {
+      "id": "gym-dp",
+      "track": "gym",
+      "title": "Dynamic Programming",
+      "blurb": "Solve each small question once and reuse the answer.",
+      "icon": "🧩",
+      "place": "The Memory Cellar",
+      "story": "Every ladder has three rungs: make it work, make it fast, then explain why it is fast."
+    },
+    {
+      "id": "gym-greedy",
+      "track": "gym",
+      "title": "Greedy",
+      "blurb": "Make the best local choice and prove it is enough.",
+      "icon": "🎯",
+      "place": "The Quick-Choice Market",
+      "story": "Every ladder has three rungs: make it work, make it fast, then explain why it is fast."
+    },
+    {
+      "id": "py-data",
+      "track": "automation",
+      "title": "Data & Automation Toolbox",
+      "blurb": "CSV, JSON, dates, regex, collections and file names: the scripts people actually write.",
+      "icon": "🧰",
+      "place": "The Automation Workshop",
+      "story": "Real jobs rarely start with a clean list. They start with a messy file."
+    },
+    {
+      "id": "sql-practice",
+      "track": "sql",
+      "title": "SQL Practice Lab",
+      "blurb": "CASE, COALESCE, dates, self joins, paging and subqueries.",
+      "icon": "🧪",
+      "place": "The Query Lab",
+      "story": "Extra practice on the queries that come up again and again."
+    },
+    {
+      "id": "git-teamwork",
+      "track": "git",
+      "title": "Git for Teams",
+      "blurb": "Topic branches, catching up with main, stashing, pruning and tagging.",
+      "icon": "🤝",
+      "place": "The Review Bridge",
+      "story": "How a team keeps one history tidy."
+    },
+    {
+      "id": "cli-power",
+      "track": "shell",
+      "title": "Command-Line Power Tools",
+      "blurb": "Arguments, loops, case and arithmetic in small scripts.",
+      "icon": "⚡",
+      "place": "The Power Station",
+      "story": "Small scripts that save big chunks of time."
+    },
+    {
+      "id": "real-bugs",
+      "track": "automation",
+      "title": "Fix a Real Bug",
+      "blurb": "Ten bugs that ship to production: empty slices, shared defaults, float money, leap years, aliasing and more.",
+      "icon": "🪲",
+      "place": "The Postmortem Room",
+      "story": "These are the bugs that real teams write postmortems about. Find the trigger, then fix it."
+    },
+    {
+      "id": "mini-python",
+      "track": "projects",
+      "title": "Mini Projects: Python",
+      "blurb": "Seven small tools you could really use: bill splitting, log digest, passwords, streaks, to-do, a text adventure and tic-tac-toe.",
+      "icon": "🧰",
+      "place": "The Workbench",
+      "story": "Small, finished tools. Each one has a few edge cases that only show up when you test them."
+    },
+    {
+      "id": "mini-sre",
+      "track": "projects",
+      "title": "Mini Projects: SRE and DevOps",
+      "blurb": "Seven on-call tools: uptime, error budgets, incident timelines, a config checker, retries, a rate limiter and a cron reader.",
+      "icon": "🚨",
+      "place": "The Pager Room",
+      "story": "The small tools every on-call engineer ends up writing. Now you write them first."
+    },
+    {
+      "id": "mini-data",
+      "track": "automation",
+      "title": "Mini Projects: Data and Automation",
+      "blurb": "Four scripts that save real time: a CSV cleaner, an invoice, a grade book and a link shortener's core.",
+      "icon": "🧹",
+      "place": "The Spreadsheet Shed",
+      "story": "Messy input in, tidy output out."
+    },
+    {
+      "id": "mini-games",
+      "track": "games",
+      "title": "Mini Projects: Games",
+      "blurb": "Four classic games as pure logic: a Wordle scorer, Conway's Game of Life, a maze solver and hangman.",
+      "icon": "🎮",
+      "place": "The Arcade Back Room",
+      "story": "Games make good tests: the rules are exact, and the edge cases are fun."
+    },
+    {
+      "id": "mini-build",
+      "track": "gym",
+      "title": "Mini Projects: Build It Yourself",
+      "blurb": "Four things interviewers ask you to build: an LRU cache, an autocomplete trie, a key-value store with expiry and an event scheduler.",
+      "icon": "🏗",
+      "place": "The Whiteboard Annex",
+      "story": "Not one function: a small data structure with several methods that must work together."
+    },
+    {
+      "id": "mini-sql",
+      "track": "sql",
+      "title": "Mini Projects: SQL Reports",
+      "blurb": "Three real reports: customer spend, a ranked leaderboard and a signup funnel.",
+      "icon": "📊",
+      "place": "The Report Room",
+      "story": "Managers ask for numbers. You answer with one query."
+    },
+    {
+      "id": "mini-git",
+      "track": "git",
+      "title": "Mini Projects: Git in Practice",
+      "blurb": "Three team situations: a real merge conflict across files, hunting a bad commit, and cutting a patch release.",
+      "icon": "🔧",
+      "place": "The Release Dock",
+      "story": "Real git work is rarely one command. These are short scenarios you will meet on a team."
+    },
+    {
+      "id": "mini-cli",
+      "track": "shell",
+      "title": "Mini Projects: Command Line",
+      "blurb": "Two scripts you would really run: a safe cleanup and a disk-usage report.",
+      "icon": "🖥",
+      "place": "The Ops Terminal",
+      "story": "Short bash scripts with a dry-run mode and clean output."
+    },
+    {
+      "id": "lab-typeout",
+      "track": "gym",
+      "title": "Type the Output",
+      "blurb": "Read the code, then type exactly what it prints. No choices to guess from.",
+      "icon": "⌨️",
+      "place": "The Prediction Booth",
+      "story": "Experts do not run code to find out what it does. They run it in their head first. Train that muscle.",
+      "extra": true
+    },
+    {
+      "id": "lab-tests",
+      "track": "gym",
+      "title": "Write the Test",
+      "blurb": "You get a correct function and three buggy copies. Write test cases that catch every bug.",
+      "icon": "🧪",
+      "place": "The Test Bench",
+      "story": "Anyone can write a test that passes. A good test fails when the code is wrong. Catch all the bugs.",
+      "extra": true
+    },
+    {
+      "id": "lab-review",
+      "track": "gym",
+      "title": "Review the Diff",
+      "blurb": "A teammate opened a pull request. Flag the lines that carry the mistake, and leave the harmless ones alone.",
+      "icon": "🧐",
+      "place": "The Review Desk",
+      "story": "Reading a diff is a daily skill. Real reviewers find bugs without running anything.",
+      "extra": true
+    },
+    {
+      "id": "lab-refactor",
+      "track": "gym",
+      "title": "Refactor Clinic",
+      "blurb": "The code already works. Make it shorter or clearer, and keep every test green.",
+      "icon": "🩺",
+      "place": "The Clinic",
+      "story": "Making working code better is a different skill from making code work.",
+      "extra": true
+    },
+    {
+      "id": "cfg-json",
+      "track": "automation",
+      "title": "JSON, Strictly",
+      "blurb": "JSON looks easy and is strict. Fix it, write it, read it.",
+      "icon": "🧾",
+      "place": "The Strict Registry",
+      "story": "Machines read JSON, and machines do not forgive a stray comma. Learn what they expect.",
+      "extra": true
+    },
+    {
+      "id": "cfg-yaml",
+      "track": "automation",
+      "title": "YAML, Carefully",
+      "blurb": "Spaces matter, colons matter, quotes matter. Config files for real tools.",
+      "icon": "📄",
+      "place": "The Indent Workshop",
+      "story": "YAML runs half the cloud: Docker, Kubernetes, CI. One wrong space changes the meaning.",
+      "extra": true
+    },
+    {
+      "id": "sh-text",
+      "track": "shell",
+      "title": "Text Power Tools",
+      "blurb": "awk for columns and sums, find for files.",
+      "icon": "🧰",
+      "place": "The Text Mill",
+      "story": "Real servers hide their answers in text files. awk and find dig them out."
+    },
+    {
+      "id": "py-gen",
+      "track": "automation",
+      "title": "Generators and Iterators",
+      "blurb": "Produce values one at a time, lazily.",
+      "icon": "♾️",
+      "place": "The Lazy Spring",
+      "story": "Generators let a function hand back a stream instead of one big list."
+    },
+    {
+      "id": "py-deco",
+      "track": "automation",
+      "title": "Decorators and Context Managers",
+      "blurb": "Wrap behaviour around functions and blocks.",
+      "icon": "🎁",
+      "place": "The Wrapping Desk",
+      "story": "Decorators and with-blocks add behaviour without touching the code inside."
+    },
+    {
+      "id": "py-types",
+      "track": "automation",
+      "title": "Dataclasses and Type Hints",
+      "blurb": "Describe your data and let Python write the boilerplate.",
+      "icon": "🏷️",
+      "place": "The Label Shop",
+      "story": "Dataclasses and type hints make code shorter and easier to read."
+    },
+    {
+      "id": "py-test",
+      "track": "automation",
+      "title": "Errors and Testing",
+      "blurb": "Raise the right error, then prove the code works.",
+      "icon": "🧪",
+      "place": "The Proving Ground",
+      "story": "Good programs fail loudly and are tested before anyone trusts them."
+    },
+    {
+      "id": "capstone-python",
+      "track": "python",
+      "title": "Python Capstone: Library Desk",
+      "blurb": "One program that uses functions, dicts, loops and errors together.",
+      "icon": "🏁",
+      "place": "The Library Desk",
+      "story": "Run a whole day of a small library from a list of commands.",
+      "extra": true
+    },
+    {
+      "id": "capstone-career",
+      "track": "career",
+      "title": "Career Capstone: The Review Queue",
+      "blurb": "Sort a pile of pull requests the way a good lead would.",
+      "icon": "🏁",
+      "place": "The Review Queue",
+      "story": "Eight pull requests wait. Decide the order.",
+      "extra": true
+    },
+    {
+      "id": "capstone-games",
+      "track": "games",
+      "title": "Games Capstone: The Dungeon Engine",
+      "blurb": "Rules, moves and a win condition in one engine.",
+      "icon": "🏁",
+      "place": "The Last Room",
+      "story": "Walk a hero through a tiny dungeon and report what happened.",
+      "extra": true
+    },
+    {
+      "id": "capstone-jobs",
+      "track": "jobs",
+      "title": "Jobs Capstone: The Invoice Batch",
+      "blurb": "Money, rounding and messy input.",
+      "icon": "🏁",
+      "place": "The Billing Desk",
+      "story": "A day's invoices contain mistakes. Total them with care.",
+      "extra": true
+    },
+    {
+      "id": "capstone-security",
+      "track": "security",
+      "title": "Security Capstone: The Hardened Door",
+      "blurb": "A login check that stands up to hidden attacks.",
+      "icon": "🏁",
+      "place": "The Hardened Door",
+      "story": "Write one function that a careful attacker cannot get past.",
+      "extra": true
+    },
+    {
+      "id": "capstone-http",
+      "track": "http",
+      "title": "HTTP Capstone: The Mini Router",
+      "blurb": "Routing, methods and status codes in one function.",
+      "icon": "🏁",
+      "place": "The Router Room",
+      "story": "A tiny web framework, in one function.",
+      "extra": true
+    },
+    {
+      "id": "capstone-projects",
+      "track": "projects",
+      "title": "Projects Capstone: The Stock Room",
+      "blurb": "A small inventory engine with real rules.",
+      "icon": "🏁",
+      "place": "The Stock Room",
+      "story": "Orders arrive, shelves empty, and reorders must be planned.",
+      "extra": true
+    },
+    {
+      "id": "capstone-automation",
+      "track": "automation",
+      "title": "Automation Capstone: The Config Linter",
+      "blurb": "Check a settings dict against rules and report every problem.",
+      "icon": "🏁",
+      "place": "The Linter Lab",
+      "story": "Before a deploy, every config must be checked, and every problem listed.",
+      "extra": true
+    },
+    {
+      "id": "capstone-ops",
+      "track": "ops",
+      "title": "Ops Capstone: The Incident Triage",
+      "blurb": "A shell script that reads logs and tells on-call what is burning.",
+      "icon": "🏁",
+      "place": "The War Room",
+      "story": "Three services logged errors overnight. Rank them.",
+      "extra": true
+    },
+    {
+      "id": "capstone-shell",
+      "track": "shell",
+      "title": "Shell Capstone: The Backup Rotation",
+      "blurb": "Keep the newest backups and report what to delete.",
+      "icon": "🏁",
+      "place": "The Backup Vault",
+      "story": "Disk is nearly full. Decide which backups go.",
+      "extra": true
+    },
+    {
+      "id": "capstone-sql",
+      "track": "sql",
+      "title": "SQL Capstone: The Churn Report",
+      "blurb": "Windows, joins and a hidden-data trap in one query.",
+      "icon": "🏁",
+      "place": "The Retention Room",
+      "story": "Which customers went quiet?",
+      "extra": true
+    },
+    {
+      "id": "capstone-git",
+      "track": "git",
+      "title": "Git Capstone: The Release Day",
+      "blurb": "Merge a feature, undo a bad commit, and keep history honest.",
+      "icon": "🏁",
+      "place": "The Release Dock",
+      "story": "Friday release: one feature goes in, one mistake comes out.",
+      "extra": true
+    },
+    {
+      "id": "rust-more",
+      "track": "rust",
+      "title": "Rust Tidepools",
+      "blurb": "Option, Result, iterators, traits and lifetimes in small programs.",
+      "icon": "🐚",
+      "place": "The Tidepools",
+      "story": "Small pools, each holding one idea from the Rust reef."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "capx-security",
+  "region": "capstone-security",
+  "order": 1,
+  "title": "Harden the Path Check",
+  "story": "A file server must only serve files under /srv/public. People try ../ tricks, absolute paths and sneaky repeats.",
+  "goal": "Write safe_path(user_path) returning the cleaned absolute path under /srv/public (e.g. 'docs/a.txt' -> '/srv/public/docs/a.txt'), or None if the request is unsafe. Unsafe: empty, starts with /, contains a NUL character, or after resolving '.' and '..' would leave /srv/public.",
+  "type": "write-code",
+  "starter": "def safe_path(user_path):\n    return '/srv/public/' + user_path\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "a normal file",
+      "expr": "safe_path('docs/a.txt')",
+      "expect": "'/srv/public/docs/a.txt'"
+    },
+    {
+      "kind": "eval",
+      "label": "dot segments",
+      "expr": "safe_path('docs/./x/../a.txt')",
+      "expect": "'/srv/public/docs/a.txt'"
+    },
+    {
+      "kind": "eval",
+      "label": "escape upward",
+      "expr": "safe_path('../etc/passwd')",
+      "expect": "None"
+    },
+    {
+      "kind": "eval",
+      "label": "absolute path",
+      "expr": "safe_path('/etc/passwd')",
+      "expect": "None"
+    },
+    {
+      "kind": "eval",
+      "label": "escape after going down",
+      "expr": "safe_path('a/../../b')",
+      "expect": "None",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "empty",
+      "expr": "safe_path('')",
+      "expect": "None",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "NUL byte",
+      "expr": "safe_path('a.txt\\x00.png')",
+      "expect": "None",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "only dots",
+      "expr": "safe_path('..')",
+      "expect": "None",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "double slashes",
+      "expr": "safe_path('a//b.txt')",
+      "expect": "'/srv/public/a/b.txt'",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Never trust the string as written. Resolve . and .. yourself and check where you end up.",
+    "Walk the parts. '..' pops one folder, but popping from nothing means you escaped. posixpath.normpath does the same work.",
+    "def safe_path(user_path):\n    if not user_path or user_path.startswith('/') or '\\x00' in user_path:\n        return None\n    out = []\n    for part in user_path.split('/'):\n        if part in ('', '.'):\n            continue\n        if part == '..':\n            if not out:\n                return None\n            out.pop()\n        else:\n            out.append(part)\n    if not out:\n        return None\n    return '/srv/public/' + '/'.join(out)\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 150,
+  "skills": [
+    "project",
+    "security",
+    "input-validation"
+  ],
+  "requires": [
+    "patch-06-boss"
+  ],
+  "solution": "def safe_path(user_path):\n    if not user_path or user_path.startswith('/') or '\\x00' in user_path:\n        return None\n    out = []\n    for part in user_path.split('/'):\n        if part in ('', '.'):\n            continue\n        if part == '..':\n            if not out:\n                return None\n            out.pop()\n        else:\n            out.append(part)\n    if not out:\n        return None\n    return '/srv/public/' + '/'.join(out)\n",
+  "alt": "import posixpath\n\n\ndef safe_path(user_path):\n    if not user_path or user_path[0] == '/' or chr(0) in user_path:\n        return None\n    norm = posixpath.normpath('/srv/public/' + user_path)\n    if not norm.startswith('/srv/public/'):\n        return None\n    return norm\n",
+  "project": true,
+  "capstone": true
+}
