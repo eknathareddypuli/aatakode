@@ -1,0 +1,122 @@
+{
+  "id": "msq-01-shopreport",
+  "region": "mini-sql",
+  "order": 1,
+  "title": "Customer Spend Report",
+  "story": "The owner wants to see every customer, including the ones who bought nothing, with what they actually received.",
+  "goal": "For every customer show name, orders (how many DELIVERED orders) and spent (sum of qty * price over delivered orders, 0 if none). Most spent first, ties by name. Customers with no delivered orders must still appear.",
+  "type": "sql",
+  "starter": "SELECT ;",
+  "tests": [
+    {
+      "kind": "rows",
+      "label": "Returns the right rows",
+      "expect": [
+        [
+          "Asha",
+          3,
+          590.0
+        ],
+        [
+          "Meena",
+          1,
+          360.0
+        ],
+        [
+          "Ravi",
+          1,
+          150.0
+        ],
+        [
+          "Divya",
+          0,
+          0
+        ],
+        [
+          "Kiran",
+          0,
+          0
+        ]
+      ],
+      "ordered": true,
+      "cols": [
+        "name",
+        "orders",
+        "spent"
+      ]
+    },
+    {
+      "kind": "source",
+      "label": "Uses LEFT JOIN",
+      "pattern": "LEFT\\s+JOIN"
+    },
+    {
+      "kind": "rows",
+      "label": "Hidden check on other data",
+      "hidden": true,
+      "setup": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT);\nINSERT INTO customers VALUES (1,'Asha','Hyderabad'),(2,'Ravi','Guntur'),(3,'Meena','Hyderabad'),(4,'Kiran','Tirupati'),(5,'Divya','Guntur');\nCREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price REAL);\nINSERT INTO products VALUES (1,'Bread',40.0),(2,'Cake',450.0),(3,'Bun',15.0),(4,'Cookies',120.0);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, product_id INTEGER, qty INTEGER, status TEXT);\nINSERT INTO orders VALUES (1,1,1,2,'delivered'),(2,1,2,1,'delivered'),(3,2,3,10,'delivered'),(4,2,4,2,'cancelled'),(5,3,1,1,'pending'),(6,3,4,3,'delivered'),(7,1,3,4,'delivered'),(8,5,2,1,'cancelled');\nINSERT INTO customers VALUES (6,'Zoya','Guntur'),(7,'Bhavya','Tirupati'); INSERT INTO orders VALUES (9,6,2,2,'delivered'),(10,7,1,5,'cancelled'),(11,4,3,2,'delivered');",
+      "expect": [
+        [
+          "Zoya",
+          1,
+          900.0
+        ],
+        [
+          "Asha",
+          3,
+          590.0
+        ],
+        [
+          "Meena",
+          1,
+          360.0
+        ],
+        [
+          "Ravi",
+          1,
+          150.0
+        ],
+        [
+          "Kiran",
+          1,
+          30.0
+        ],
+        [
+          "Bhavya",
+          0,
+          0
+        ],
+        [
+          "Divya",
+          0,
+          0
+        ]
+      ],
+      "ordered": true
+    }
+  ],
+  "hints": [
+    "A customer with no delivered orders vanishes with a plain JOIN. Which join keeps them?",
+    "Put the status test in the ON clause of the LEFT JOIN, not in WHERE, otherwise the customers without orders are filtered out again.",
+    "SELECT c.name, COUNT(o.id) AS orders, COALESCE(SUM(o.qty * p.price), 0) AS spent\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id AND o.status = 'delivered'\nLEFT JOIN products p ON p.id = o.product_id\nGROUP BY c.id\nORDER BY spent DESC, c.name;"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 50,
+  "skills": [
+    "project",
+    "sql",
+    "reporting"
+  ],
+  "requires": [
+    "sqa-04-cte"
+  ],
+  "solution": "SELECT c.name, COUNT(o.id) AS orders, COALESCE(SUM(o.qty * p.price), 0) AS spent\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id AND o.status = 'delivered'\nLEFT JOIN products p ON p.id = o.product_id\nGROUP BY c.id\nORDER BY spent DESC, c.name;",
+  "alt": "WITH delivered AS (\n  SELECT o.customer_id, o.id, o.qty * p.price AS amount\n  FROM orders o JOIN products p ON p.id = o.product_id\n  WHERE o.status = 'delivered'\n)\nSELECT c.name, COUNT(d.id) AS orders, COALESCE(SUM(d.amount), 0) AS spent\nFROM customers c LEFT JOIN delivered d ON d.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY spent DESC, c.name;",
+  "project": true,
+  "setup": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT);\nINSERT INTO customers VALUES (1,'Asha','Hyderabad'),(2,'Ravi','Guntur'),(3,'Meena','Hyderabad'),(4,'Kiran','Tirupati'),(5,'Divya','Guntur');\nCREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price REAL);\nINSERT INTO products VALUES (1,'Bread',40.0),(2,'Cake',450.0),(3,'Bun',15.0),(4,'Cookies',120.0);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, product_id INTEGER, qty INTEGER, status TEXT);\nINSERT INTO orders VALUES (1,1,1,2,'delivered'),(2,1,2,1,'delivered'),(3,2,3,10,'delivered'),(4,2,4,2,'cancelled'),(5,3,1,1,'pending'),(6,3,4,3,'delivered'),(7,1,3,4,'delivered'),(8,5,2,1,'cancelled');"
+}

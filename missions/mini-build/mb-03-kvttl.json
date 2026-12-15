@@ -1,0 +1,75 @@
+{
+  "id": "mb-03-kvttl",
+  "region": "mini-build",
+  "order": 3,
+  "title": "Key-Value Store with Expiry",
+  "story": "Redis in miniature: values that disappear after a time-to-live. The clock is passed in, so tests are fast.",
+  "goal": "Write class KV with set(key, value, now, ttl=None) (ttl is seconds; with no ttl the key never expires), get(key, now) (the value, or None if missing or expired; a key set at time t with ttl T is gone at time t + T and later), delete(key) (returns True if it existed), and count(now) (the number of live keys).",
+  "type": "write-code",
+  "starter": "class KV:\n    def __init__(self):\n        pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "Set and get",
+      "expr": "(lambda s: [s.set('a', 1, 0), s.get('a', 5), s.get('b', 5)])(KV())",
+      "expect": "[None, 1, None]"
+    },
+    {
+      "kind": "eval",
+      "label": "Expiry",
+      "expr": "(lambda s: [s.set('a', 1, 10, ttl=5), s.get('a', 14), s.get('a', 15), s.get('a', 99)])(KV())",
+      "expect": "[None, 1, None, None]"
+    },
+    {
+      "kind": "eval",
+      "label": "Counting live keys",
+      "expr": "(lambda s: [s.set('a', 1, 0, ttl=10), s.set('b', 2, 0), s.set('c', 3, 0, ttl=3), s.count(1), s.count(5), s.count(10)])(KV())",
+      "expect": "[None, None, None, 3, 2, 1]"
+    },
+    {
+      "kind": "eval",
+      "label": "Delete",
+      "expr": "(lambda s: [s.set('a', 1, 0), s.delete('a'), s.delete('a'), s.get('a', 0)])(KV())",
+      "expect": "[None, True, False, None]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Overwriting resets the ttl",
+      "expr": "(lambda s: [s.set('a', 1, 0, ttl=5), s.set('a', 2, 4, ttl=5), s.get('a', 6), s.get('a', 9)])(KV())",
+      "expect": "[None, None, 2, None]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Overwriting without ttl makes it permanent",
+      "expr": "(lambda s: [s.set('a', 1, 0, ttl=5), s.set('a', 2, 1), s.get('a', 100)])(KV())",
+      "expect": "[None, None, 2]",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Store (value, expires_at) for each key, with expires_at = None for never.",
+    "Write one helper that decides if a key is alive at time now (missing, or now >= expires_at means gone) and use it in get and count.",
+    "class KV:\n    def __init__(self):\n        self.data = {}\n\n    def set(self, key, value, now, ttl=None):\n        self.data[key] = (value, None if ttl is None else now + ttl)\n\n    def _live(self, key, now):\n        item = self.data.get(key)\n        if item is None:\n            return None\n        if item[1] is not None and now >= item[1]:\n            del self.data[key]\n            return None\n        return item\n\n    def get(self, key, now):\n        item = self._live(key, now)\n        return None if item is None else item[0]\n\n    def delete(self, key):\n        return self.data.pop(key, None) is not None\n\n    def count(self, now):\n        return sum(1 for k in list(self.data) if self._live(k, now) is not None)\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 55,
+  "skills": [
+    "project",
+    "design",
+    "hash-map",
+    "time"
+  ],
+  "requires": [
+    "ob-boss"
+  ],
+  "solution": "class KV:\n    def __init__(self):\n        self.data = {}\n\n    def set(self, key, value, now, ttl=None):\n        self.data[key] = (value, None if ttl is None else now + ttl)\n\n    def _live(self, key, now):\n        item = self.data.get(key)\n        if item is None:\n            return None\n        if item[1] is not None and now >= item[1]:\n            del self.data[key]\n            return None\n        return item\n\n    def get(self, key, now):\n        item = self._live(key, now)\n        return None if item is None else item[0]\n\n    def delete(self, key):\n        return self.data.pop(key, None) is not None\n\n    def count(self, now):\n        return sum(1 for k in list(self.data) if self._live(k, now) is not None)\n",
+  "alt": "class KV:\n    def __init__(self):\n        self.values = {}\n        self.expires = {}\n\n    def set(self, key, value, now, ttl=None):\n        self.values[key] = value\n        if ttl is None:\n            self.expires.pop(key, None)\n        else:\n            self.expires[key] = now + ttl\n\n    def alive(self, key, now):\n        return key in self.values and (key not in self.expires or now < self.expires[key])\n\n    def get(self, key, now):\n        return self.values[key] if self.alive(key, now) else None\n\n    def delete(self, key):\n        existed = key in self.values\n        self.values.pop(key, None)\n        self.expires.pop(key, None)\n        return existed\n\n    def count(self, now):\n        return sum(self.alive(k, now) for k in self.values)\n",
+  "project": true
+}

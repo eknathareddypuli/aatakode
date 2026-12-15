@@ -1,0 +1,68 @@
+{
+  "id": "mb-04-scheduler",
+  "region": "mini-build",
+  "order": 4,
+  "title": "Event Scheduler",
+  "story": "A queue where the next thing to happen is always at the front. Heaps were made for this.",
+  "goal": "Write class Scheduler with add(time, name), run_until(t) (remove and return the names of all events with time <= t, in time order; events with the same time come out in the order they were added) and pending() (how many events are waiting). Use heapq.",
+  "type": "write-code",
+  "starter": "import heapq\n\nclass Scheduler:\n    def __init__(self):\n        pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "Events come out in time order",
+      "expr": "(lambda s: [s.add(5, 'c'), s.add(1, 'a'), s.add(3, 'b'), s.run_until(4), s.pending(), s.run_until(10), s.pending()])(Scheduler())",
+      "expect": "[None, None, None, ['a', 'b'], 1, ['c'], 0]"
+    },
+    {
+      "kind": "eval",
+      "label": "Ties keep the order they were added",
+      "expr": "(lambda s: [s.add(2, 'x'), s.add(2, 'y'), s.add(2, 'z'), s.run_until(2)])(Scheduler())",
+      "expect": "[None, None, None, ['x', 'y', 'z']]"
+    },
+    {
+      "kind": "eval",
+      "label": "Nothing is due yet",
+      "expr": "(lambda s: [s.add(9, 'late'), s.run_until(1), s.pending()])(Scheduler())",
+      "expect": "[None, [], 1]"
+    },
+    {
+      "kind": "eval",
+      "label": "Can add after running",
+      "expr": "(lambda s: [s.add(1, 'a'), s.run_until(1), s.add(2, 'b'), s.run_until(5)])(Scheduler())",
+      "expect": "[None, ['a'], None, ['b']]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Empty scheduler",
+      "expr": "(lambda s: [s.run_until(100), s.pending()])(Scheduler())",
+      "expect": "[[], 0]",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "heapq.heappush(heap, (time, ...)) keeps the smallest tuple at heap[0].",
+    "Ties in time would compare the next tuple item. Put a counter second, (time, counter, name), so earlier additions win and names are never compared.",
+    "import heapq\n\nclass Scheduler:\n    def __init__(self):\n        self.heap = []\n        self.n = 0\n\n    def add(self, time, name):\n        heapq.heappush(self.heap, (time, self.n, name))\n        self.n += 1\n\n    def run_until(self, t):\n        out = []\n        while self.heap and self.heap[0][0] <= t:\n            out.append(heapq.heappop(self.heap)[2])\n        return out\n\n    def pending(self):\n        return len(self.heap)\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 55,
+  "skills": [
+    "project",
+    "design",
+    "heap",
+    "scheduling"
+  ],
+  "requires": [
+    "ob-boss"
+  ],
+  "solution": "import heapq\n\nclass Scheduler:\n    def __init__(self):\n        self.heap = []\n        self.n = 0\n\n    def add(self, time, name):\n        heapq.heappush(self.heap, (time, self.n, name))\n        self.n += 1\n\n    def run_until(self, t):\n        out = []\n        while self.heap and self.heap[0][0] <= t:\n            out.append(heapq.heappop(self.heap)[2])\n        return out\n\n    def pending(self):\n        return len(self.heap)\n",
+  "alt": "import heapq\n\nclass Scheduler:\n    def __init__(self):\n        self.items = []\n        self.counter = 0\n\n    def add(self, time, name):\n        self.counter += 1\n        heapq.heappush(self.items, [time, self.counter, name])\n\n    def run_until(self, t):\n        done = []\n        while len(self.items) > 0 and self.items[0][0] <= t:\n            time, _, name = heapq.heappop(self.items)\n            done.append(name)\n        return done\n\n    def pending(self):\n        return len(self.items)\n",
+  "project": true
+}

@@ -904,6 +904,312 @@
       "icon": "🪲",
       "place": "The Postmortem Room",
       "story": "These are the bugs that real teams write postmortems about. Find the trigger, then fix it."
+    },
+    {
+      "id": "mini-python",
+      "track": "projects",
+      "title": "Mini Projects: Python",
+      "blurb": "Seven small tools you could really use: bill splitting, log digest, passwords, streaks, to-do, a text adventure and tic-tac-toe.",
+      "icon": "🧰",
+      "place": "The Workbench",
+      "story": "Small, finished tools. Each one has a few edge cases that only show up when you test them."
+    },
+    {
+      "id": "mini-sre",
+      "track": "projects",
+      "title": "Mini Projects: SRE and DevOps",
+      "blurb": "Seven on-call tools: uptime, error budgets, incident timelines, a config checker, retries, a rate limiter and a cron reader.",
+      "icon": "🚨",
+      "place": "The Pager Room",
+      "story": "The small tools every on-call engineer ends up writing. Now you write them first."
+    },
+    {
+      "id": "mini-data",
+      "track": "automation",
+      "title": "Mini Projects: Data and Automation",
+      "blurb": "Four scripts that save real time: a CSV cleaner, an invoice, a grade book and a link shortener's core.",
+      "icon": "🧹",
+      "place": "The Spreadsheet Shed",
+      "story": "Messy input in, tidy output out."
+    },
+    {
+      "id": "mini-games",
+      "track": "games",
+      "title": "Mini Projects: Games",
+      "blurb": "Four classic games as pure logic: a Wordle scorer, Conway's Game of Life, a maze solver and hangman.",
+      "icon": "🎮",
+      "place": "The Arcade Back Room",
+      "story": "Games make good tests: the rules are exact, and the edge cases are fun."
+    },
+    {
+      "id": "mini-build",
+      "track": "gym",
+      "title": "Mini Projects: Build It Yourself",
+      "blurb": "Four things interviewers ask you to build: an LRU cache, an autocomplete trie, a key-value store with expiry and an event scheduler.",
+      "icon": "🏗",
+      "place": "The Whiteboard Annex",
+      "story": "Not one function: a small data structure with several methods that must work together."
+    },
+    {
+      "id": "mini-sql",
+      "track": "sql",
+      "title": "Mini Projects: SQL Reports",
+      "blurb": "Three real reports: customer spend, a ranked leaderboard and a signup funnel.",
+      "icon": "📊",
+      "place": "The Report Room",
+      "story": "Managers ask for numbers. You answer with one query."
+    },
+    {
+      "id": "mini-git",
+      "track": "git",
+      "title": "Mini Projects: Git in Practice",
+      "blurb": "Three team situations: a real merge conflict across files, hunting a bad commit, and cutting a patch release.",
+      "icon": "🔧",
+      "place": "The Release Dock",
+      "story": "Real git work is rarely one command. These are short scenarios you will meet on a team."
+    },
+    {
+      "id": "mini-cli",
+      "track": "shell",
+      "title": "Mini Projects: Command Line",
+      "blurb": "Two scripts you would really run: a safe cleanup and a disk-usage report.",
+      "icon": "🖥",
+      "place": "The Ops Terminal",
+      "story": "Short bash scripts with a dry-run mode and clean output."
+    },
+    {
+      "id": "lab-typeout",
+      "track": "gym",
+      "title": "Type the Output",
+      "blurb": "Read the code, then type exactly what it prints. No choices to guess from.",
+      "icon": "⌨️",
+      "place": "The Prediction Booth",
+      "story": "Experts do not run code to find out what it does. They run it in their head first. Train that muscle.",
+      "extra": true
+    },
+    {
+      "id": "lab-tests",
+      "track": "gym",
+      "title": "Write the Test",
+      "blurb": "You get a correct function and three buggy copies. Write test cases that catch every bug.",
+      "icon": "🧪",
+      "place": "The Test Bench",
+      "story": "Anyone can write a test that passes. A good test fails when the code is wrong. Catch all the bugs.",
+      "extra": true
+    },
+    {
+      "id": "lab-review",
+      "track": "gym",
+      "title": "Review the Diff",
+      "blurb": "A teammate opened a pull request. Flag the lines that carry the mistake, and leave the harmless ones alone.",
+      "icon": "🧐",
+      "place": "The Review Desk",
+      "story": "Reading a diff is a daily skill. Real reviewers find bugs without running anything.",
+      "extra": true
+    },
+    {
+      "id": "lab-refactor",
+      "track": "gym",
+      "title": "Refactor Clinic",
+      "blurb": "The code already works. Make it shorter or clearer, and keep every test green.",
+      "icon": "🩺",
+      "place": "The Clinic",
+      "story": "Making working code better is a different skill from making code work.",
+      "extra": true
+    },
+    {
+      "id": "cfg-json",
+      "track": "automation",
+      "title": "JSON, Strictly",
+      "blurb": "JSON looks easy and is strict. Fix it, write it, read it.",
+      "icon": "🧾",
+      "place": "The Strict Registry",
+      "story": "Machines read JSON, and machines do not forgive a stray comma. Learn what they expect.",
+      "extra": true
+    },
+    {
+      "id": "cfg-yaml",
+      "track": "automation",
+      "title": "YAML, Carefully",
+      "blurb": "Spaces matter, colons matter, quotes matter. Config files for real tools.",
+      "icon": "📄",
+      "place": "The Indent Workshop",
+      "story": "YAML runs half the cloud: Docker, Kubernetes, CI. One wrong space changes the meaning.",
+      "extra": true
+    },
+    {
+      "id": "sh-text",
+      "track": "shell",
+      "title": "Text Power Tools",
+      "blurb": "awk for columns and sums, find for files.",
+      "icon": "🧰",
+      "place": "The Text Mill",
+      "story": "Real servers hide their answers in text files. awk and find dig them out."
+    },
+    {
+      "id": "py-gen",
+      "track": "automation",
+      "title": "Generators and Iterators",
+      "blurb": "Produce values one at a time, lazily.",
+      "icon": "♾️",
+      "place": "The Lazy Spring",
+      "story": "Generators let a function hand back a stream instead of one big list."
+    },
+    {
+      "id": "py-deco",
+      "track": "automation",
+      "title": "Decorators and Context Managers",
+      "blurb": "Wrap behaviour around functions and blocks.",
+      "icon": "🎁",
+      "place": "The Wrapping Desk",
+      "story": "Decorators and with-blocks add behaviour without touching the code inside."
+    },
+    {
+      "id": "py-types",
+      "track": "automation",
+      "title": "Dataclasses and Type Hints",
+      "blurb": "Describe your data and let Python write the boilerplate.",
+      "icon": "🏷️",
+      "place": "The Label Shop",
+      "story": "Dataclasses and type hints make code shorter and easier to read."
+    },
+    {
+      "id": "py-test",
+      "track": "automation",
+      "title": "Errors and Testing",
+      "blurb": "Raise the right error, then prove the code works.",
+      "icon": "🧪",
+      "place": "The Proving Ground",
+      "story": "Good programs fail loudly and are tested before anyone trusts them."
+    },
+    {
+      "id": "capstone-python",
+      "track": "python",
+      "title": "Python Capstone: Library Desk",
+      "blurb": "One program that uses functions, dicts, loops and errors together.",
+      "icon": "🏁",
+      "place": "The Library Desk",
+      "story": "Run a whole day of a small library from a list of commands.",
+      "extra": true
+    },
+    {
+      "id": "capstone-career",
+      "track": "career",
+      "title": "Career Capstone: The Review Queue",
+      "blurb": "Sort a pile of pull requests the way a good lead would.",
+      "icon": "🏁",
+      "place": "The Review Queue",
+      "story": "Eight pull requests wait. Decide the order.",
+      "extra": true
+    },
+    {
+      "id": "capstone-games",
+      "track": "games",
+      "title": "Games Capstone: The Dungeon Engine",
+      "blurb": "Rules, moves and a win condition in one engine.",
+      "icon": "🏁",
+      "place": "The Last Room",
+      "story": "Walk a hero through a tiny dungeon and report what happened.",
+      "extra": true
+    },
+    {
+      "id": "capstone-jobs",
+      "track": "jobs",
+      "title": "Jobs Capstone: The Invoice Batch",
+      "blurb": "Money, rounding and messy input.",
+      "icon": "🏁",
+      "place": "The Billing Desk",
+      "story": "A day's invoices contain mistakes. Total them with care.",
+      "extra": true
+    },
+    {
+      "id": "capstone-security",
+      "track": "security",
+      "title": "Security Capstone: The Hardened Door",
+      "blurb": "A login check that stands up to hidden attacks.",
+      "icon": "🏁",
+      "place": "The Hardened Door",
+      "story": "Write one function that a careful attacker cannot get past.",
+      "extra": true
+    },
+    {
+      "id": "capstone-http",
+      "track": "http",
+      "title": "HTTP Capstone: The Mini Router",
+      "blurb": "Routing, methods and status codes in one function.",
+      "icon": "🏁",
+      "place": "The Router Room",
+      "story": "A tiny web framework, in one function.",
+      "extra": true
+    },
+    {
+      "id": "capstone-projects",
+      "track": "projects",
+      "title": "Projects Capstone: The Stock Room",
+      "blurb": "A small inventory engine with real rules.",
+      "icon": "🏁",
+      "place": "The Stock Room",
+      "story": "Orders arrive, shelves empty, and reorders must be planned.",
+      "extra": true
+    },
+    {
+      "id": "capstone-automation",
+      "track": "automation",
+      "title": "Automation Capstone: The Config Linter",
+      "blurb": "Check a settings dict against rules and report every problem.",
+      "icon": "🏁",
+      "place": "The Linter Lab",
+      "story": "Before a deploy, every config must be checked, and every problem listed.",
+      "extra": true
+    },
+    {
+      "id": "capstone-ops",
+      "track": "ops",
+      "title": "Ops Capstone: The Incident Triage",
+      "blurb": "A shell script that reads logs and tells on-call what is burning.",
+      "icon": "🏁",
+      "place": "The War Room",
+      "story": "Three services logged errors overnight. Rank them.",
+      "extra": true
+    },
+    {
+      "id": "capstone-shell",
+      "track": "shell",
+      "title": "Shell Capstone: The Backup Rotation",
+      "blurb": "Keep the newest backups and report what to delete.",
+      "icon": "🏁",
+      "place": "The Backup Vault",
+      "story": "Disk is nearly full. Decide which backups go.",
+      "extra": true
+    },
+    {
+      "id": "capstone-sql",
+      "track": "sql",
+      "title": "SQL Capstone: The Churn Report",
+      "blurb": "Windows, joins and a hidden-data trap in one query.",
+      "icon": "🏁",
+      "place": "The Retention Room",
+      "story": "Which customers went quiet?",
+      "extra": true
+    },
+    {
+      "id": "capstone-git",
+      "track": "git",
+      "title": "Git Capstone: The Release Day",
+      "blurb": "Merge a feature, undo a bad commit, and keep history honest.",
+      "icon": "🏁",
+      "place": "The Release Dock",
+      "story": "Friday release: one feature goes in, one mistake comes out.",
+      "extra": true
+    },
+    {
+      "id": "rust-more",
+      "track": "rust",
+      "title": "Rust Tidepools",
+      "blurb": "Option, Result, iterators, traits and lifetimes in small programs.",
+      "icon": "🐚",
+      "place": "The Tidepools",
+      "story": "Small pools, each holding one idea from the Rust reef."
     }
   ]
 }
