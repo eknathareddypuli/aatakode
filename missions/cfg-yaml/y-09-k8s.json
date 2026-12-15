@@ -1,0 +1,80 @@
+{
+  "id": "y-09-k8s",
+  "region": "cfg-yaml",
+  "order": 9,
+  "title": "A Kubernetes Deployment",
+  "story": "Kubernetes reads YAML like this every second.",
+  "goal": "Write a Deployment named web with 3 replicas, selector app=web, and one container named web with image nginx:1.25 and containerPort 80.",
+  "type": "cfg",
+  "lang": "yaml",
+  "starter": "apiVersion: apps/v1\nkind: Deployment\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "path",
+      "path": "kind",
+      "equals": "Deployment",
+      "label": "kind is \"Deployment\""
+    },
+    {
+      "kind": "path",
+      "path": "metadata.name",
+      "equals": "web",
+      "label": "metadata.name is \"web\""
+    },
+    {
+      "kind": "path",
+      "path": "spec.replicas",
+      "equals": 3,
+      "label": "spec.replicas is 3"
+    },
+    {
+      "kind": "path",
+      "path": "spec.selector.matchLabels.app",
+      "equals": "web",
+      "label": "spec.selector.matchLabels.app is \"web\""
+    },
+    {
+      "kind": "path",
+      "path": "spec.template.metadata.labels.app",
+      "equals": "web",
+      "label": "pod labels match the selector",
+      "hidden": true
+    },
+    {
+      "kind": "path",
+      "path": "spec.template.spec.containers[0].image",
+      "equals": "nginx:1.25",
+      "label": "spec.template.spec.containers[0].image is \"nginx:1.25\""
+    },
+    {
+      "kind": "path",
+      "path": "spec.template.spec.containers[0].ports[0].containerPort",
+      "equals": 80,
+      "label": "spec.template.spec.containers[0].ports[0].containerPort is 80"
+    }
+  ],
+  "hints": [
+    "The shape is metadata, then spec, then template, then spec again, then containers (a list).",
+    "The pod template labels must match the selector's matchLabels.",
+    "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: web\n  template:\n    metadata:\n      labels:\n        app: web\n    spec:\n      containers:\n        - name: web\n          image: nginx:1.25\n          ports:\n            - containerPort: 80\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 40,
+  "skills": [
+    "config",
+    "yaml"
+  ],
+  "requires": [
+    "y-08-compose"
+  ],
+  "solution": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: web\n  template:\n    metadata:\n      labels:\n        app: web\n    spec:\n      containers:\n        - name: web\n          image: nginx:1.25\n          ports:\n            - containerPort: 80\n"
+}

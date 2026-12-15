@@ -1,0 +1,77 @@
+{
+  "id": "mcli-01-cleanup",
+  "region": "mini-cli",
+  "order": 1,
+  "title": "Safe Cleanup Script",
+  "story": "Disk is filling up with leftover .tmp and .bak files. Remove them, but let people see what will happen first.",
+  "goal": "Write a script that deletes every *.tmp and *.bak file in the current folder. For each one, in alphabetical order, print 'removed NAME', then 'N files removed'. With the argument -n (dry run) delete nothing: print 'would remove NAME' for each, then 'N files would be removed'. After that, in both modes, print 'keep NAME' for every file that is still there, alphabetically.",
+  "type": "shell",
+  "starter": "# write your script here\n",
+  "tests": [
+    {
+      "label": "real run",
+      "kind": "sh-out",
+      "expect": "removed a.tmp\nremoved b.bak\nremoved c.tmp\n3 files removed\nkeep keep.txt\nkeep notes.md\n"
+    },
+    {
+      "label": "dry run changes nothing",
+      "kind": "sh-out",
+      "args": [
+        "-n"
+      ],
+      "expect": "would remove a.tmp\nwould remove b.bak\nwould remove c.tmp\n3 files would be removed\nkeep a.tmp\nkeep b.bak\nkeep c.tmp\nkeep keep.txt\nkeep notes.md\n"
+    },
+    {
+      "label": "more files, real run",
+      "kind": "sh-out",
+      "files": {
+        "d.bak": "1",
+        "zz.txt": "z"
+      },
+      "expect": "removed a.tmp\nremoved b.bak\nremoved c.tmp\nremoved d.bak\n4 files removed\nkeep keep.txt\nkeep notes.md\nkeep zz.txt\n",
+      "hidden": true
+    },
+    {
+      "label": "more files, dry run",
+      "kind": "sh-out",
+      "args": [
+        "-n"
+      ],
+      "files": {
+        "e.tmp": "1"
+      },
+      "expect": "would remove a.tmp\nwould remove b.bak\nwould remove c.tmp\nwould remove e.tmp\n4 files would be removed\nkeep a.tmp\nkeep b.bak\nkeep c.tmp\nkeep e.tmp\nkeep keep.txt\nkeep notes.md\n",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Loop over everything with for f in * and use case \"$f\" in *.tmp|*.bak) ... esac so the names come out in alphabetical order.",
+    "Count with n=$((n + 1)). Read the flag from $1. In dry-run mode the files still exist, so the final keep loop lists them too.",
+    "dry=0\n[ \"$1\" = \"-n\" ] && dry=1\nn=0\nfor f in *; do\n  case \"$f\" in\n    *.tmp|*.bak)\n      n=$((n + 1))\n      if [ $dry -eq 1 ]; then\n        echo \"would remove $f\"\n      else\n        rm \"$f\"\n        echo \"removed $f\"\n      fi\n      ;;\n  esac\ndone\nif [ $dry -eq 1 ]; then\n  echo \"$n files would be removed\"\nelse\n  echo \"$n files removed\"\nfi\nfor f in *; do\n  echo \"keep $f\"\ndone\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 50,
+  "skills": [
+    "project",
+    "shell",
+    "automation"
+  ],
+  "requires": [
+    "cp-01-count"
+  ],
+  "solution": "dry=0\n[ \"$1\" = \"-n\" ] && dry=1\nn=0\nfor f in *; do\n  case \"$f\" in\n    *.tmp|*.bak)\n      n=$((n + 1))\n      if [ $dry -eq 1 ]; then\n        echo \"would remove $f\"\n      else\n        rm \"$f\"\n        echo \"removed $f\"\n      fi\n      ;;\n  esac\ndone\nif [ $dry -eq 1 ]; then\n  echo \"$n files would be removed\"\nelse\n  echo \"$n files removed\"\nfi\nfor f in *; do\n  echo \"keep $f\"\ndone\n",
+  "project": true,
+  "lang": "bash",
+  "files": {
+    "a.tmp": "x",
+    "b.bak": "yy",
+    "keep.txt": "important",
+    "c.tmp": "z",
+    "notes.md": "n"
+  }
+}

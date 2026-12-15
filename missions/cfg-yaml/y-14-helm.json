@@ -1,0 +1,73 @@
+{
+  "id": "y-14-helm",
+  "region": "cfg-yaml",
+  "order": 14,
+  "title": "Helm Values",
+  "story": "Values files decide how a chart is installed.",
+  "goal": "Write values: replicaCount 2 (number), image.repository nginx, image.tag \"1.25\" (text), ingress.enabled false, resources.limits with cpu \"500m\" and memory \"256Mi\" (text).",
+  "type": "cfg",
+  "lang": "yaml",
+  "starter": "replicaCount: two\nimage:\n  repository: nginx\n  tag: 1.25\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "path",
+      "path": "replicaCount",
+      "equals": 2,
+      "label": "replicaCount is 2"
+    },
+    {
+      "kind": "path",
+      "path": "image.repository",
+      "equals": "nginx",
+      "label": "image.repository is \"nginx\""
+    },
+    {
+      "kind": "path",
+      "path": "image.tag",
+      "equals": "1.25",
+      "label": "image.tag is \"1.25\""
+    },
+    {
+      "kind": "path",
+      "path": "ingress.enabled",
+      "equals": false,
+      "label": "ingress.enabled is false"
+    },
+    {
+      "kind": "path",
+      "path": "resources.limits.cpu",
+      "equals": "500m",
+      "label": "resources.limits.cpu is \"500m\""
+    },
+    {
+      "kind": "path",
+      "path": "resources.limits.memory",
+      "equals": "256Mi",
+      "label": "resources.limits.memory is \"256Mi\""
+    }
+  ],
+  "hints": [
+    "replicaCount must be a number, not the word two.",
+    "Quote the tag so 1.25 stays text, and add the two missing blocks.",
+    "replicaCount: 2\nimage:\n  repository: nginx\n  tag: \"1.25\"\ningress:\n  enabled: false\nresources:\n  limits:\n    cpu: \"500m\"\n    memory: \"256Mi\"\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 35,
+  "skills": [
+    "config",
+    "yaml"
+  ],
+  "requires": [
+    "y-09-k8s"
+  ],
+  "solution": "replicaCount: 2\nimage:\n  repository: nginx\n  tag: \"1.25\"\ningress:\n  enabled: false\nresources:\n  limits:\n    cpu: \"500m\"\n    memory: \"256Mi\"\n"
+}

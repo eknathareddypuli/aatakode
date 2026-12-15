@@ -1,0 +1,64 @@
+{
+  "id": "y-08-compose",
+  "region": "cfg-yaml",
+  "order": 8,
+  "title": "A Docker Compose File",
+  "story": "The web service needs its port and settings.",
+  "goal": "Fix this compose file: web uses image nginx:1.25 and publishes the text \"8080:80\"; db uses image postgres:16 with the environment variable POSTGRES_PASSWORD set to the text \"example\".",
+  "type": "cfg",
+  "lang": "yaml",
+  "starter": "services:\n  web:\n    image: nginx:1.25\n    ports:\n    - 8080:80\n  db:\n  image: postgres:16\n  environment:\n    POSTGRES_PASSWORD: example\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "path",
+      "path": "services.web.image",
+      "equals": "nginx:1.25",
+      "label": "services.web.image is \"nginx:1.25\""
+    },
+    {
+      "kind": "path",
+      "path": "services.web.ports",
+      "equals": [
+        "8080:80"
+      ],
+      "label": "services.web.ports is [\"8080:80\"]"
+    },
+    {
+      "kind": "path",
+      "path": "services.db.image",
+      "equals": "postgres:16",
+      "label": "services.db.image is \"postgres:16\""
+    },
+    {
+      "kind": "path",
+      "path": "services.db.environment.POSTGRES_PASSWORD",
+      "equals": "example",
+      "label": "services.db.environment.POSTGRES_PASSWORD is \"example\""
+    }
+  ],
+  "hints": [
+    "image and environment belong inside db, so they must be indented deeper than db.",
+    "Keep the ports value in quotes so it stays text.",
+    "services:\n  web:\n    image: nginx:1.25\n    ports:\n      - \"8080:80\"\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: example\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 30,
+  "skills": [
+    "config",
+    "yaml"
+  ],
+  "requires": [
+    "y-04-list-of-maps",
+    "y-05-quotes"
+  ],
+  "solution": "services:\n  web:\n    image: nginx:1.25\n    ports:\n      - \"8080:80\"\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: example\n"
+}

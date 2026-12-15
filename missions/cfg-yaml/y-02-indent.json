@@ -1,0 +1,60 @@
+{
+  "id": "y-02-indent",
+  "region": "cfg-yaml",
+  "order": 2,
+  "title": "Indentation Is Structure",
+  "story": "The indentation of this database block is broken.",
+  "goal": "Fix it: db holds host (localhost) and port (5432) as nested keys, and debug is a separate top-level key.",
+  "type": "cfg",
+  "lang": "yaml",
+  "starter": "db:\n  host: localhost\n   port: 5432\ndebug: true\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "path",
+      "path": "db.host",
+      "equals": "localhost",
+      "label": "db.host is \"localhost\""
+    },
+    {
+      "kind": "path",
+      "path": "db.port",
+      "equals": 5432,
+      "label": "db.port is 5432"
+    },
+    {
+      "kind": "path",
+      "path": "debug",
+      "equals": true,
+      "label": "debug is true"
+    },
+    {
+      "kind": "absent",
+      "path": "db.debug",
+      "label": "debug is not inside db"
+    }
+  ],
+  "hints": [
+    "Siblings must start in exactly the same column.",
+    "Use 2 spaces per level, and never a tab.",
+    "db:\n  host: localhost\n  port: 5432\ndebug: true\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 20,
+  "skills": [
+    "config",
+    "yaml"
+  ],
+  "requires": [
+    "y-01-keyvalue"
+  ],
+  "solution": "db:\n  host: localhost\n  port: 5432\ndebug: true\n"
+}

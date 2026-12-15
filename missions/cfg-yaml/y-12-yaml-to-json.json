@@ -1,0 +1,65 @@
+{
+  "id": "y-12-yaml-to-json",
+  "region": "cfg-yaml",
+  "order": 12,
+  "title": "From YAML to JSON",
+  "story": "Now the other direction, as strict JSON.",
+  "goal": "Rewrite this YAML as JSON: `name: api`, `ports: [80, 443]`, `debug: false`, and `limits:` with `cpu: \"500m\"`.",
+  "type": "cfg",
+  "lang": "json",
+  "starter": "name: api\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "path",
+      "path": "name",
+      "equals": "api",
+      "label": "name is \"api\""
+    },
+    {
+      "kind": "path",
+      "path": "ports",
+      "equals": [
+        80,
+        443
+      ],
+      "label": "ports is [80, 443]"
+    },
+    {
+      "kind": "path",
+      "path": "debug",
+      "equals": false,
+      "label": "debug is false"
+    },
+    {
+      "kind": "path",
+      "path": "limits.cpu",
+      "equals": "500m",
+      "label": "limits.cpu is \"500m\""
+    }
+  ],
+  "hints": [
+    "Braces and double quotes everywhere.",
+    "false and numbers stay unquoted, and 500m is quoted text.",
+    "{\"name\": \"api\", \"ports\": [80, 443], \"debug\": false, \"limits\": {\"cpu\": \"500m\"}}\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 25,
+  "skills": [
+    "config",
+    "json"
+  ],
+  "requires": [
+    "y-11-json-to-yaml",
+    "j-04-comments"
+  ],
+  "solution": "{\"name\": \"api\", \"ports\": [80, 443], \"debug\": false, \"limits\": {\"cpu\": \"500m\"}}\n"
+}

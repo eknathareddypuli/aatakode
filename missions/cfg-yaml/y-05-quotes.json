@@ -1,0 +1,55 @@
+{
+  "id": "y-05-quotes",
+  "region": "cfg-yaml",
+  "order": 5,
+  "title": "When to Quote",
+  "story": "YAML guesses types. Sometimes it guesses wrong.",
+  "goal": "Make version the text \"3.10\" (not the number 3.1), zip the text \"01234\", and note the text Warning: disk full.",
+  "type": "cfg",
+  "lang": "yaml",
+  "starter": "version: 3.10\nzip: 01234\nnote: Warning: disk full\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "path",
+      "path": "version",
+      "equals": "3.10",
+      "label": "version is \"3.10\""
+    },
+    {
+      "kind": "path",
+      "path": "zip",
+      "equals": "01234",
+      "label": "zip is \"01234\""
+    },
+    {
+      "kind": "path",
+      "path": "note",
+      "equals": "Warning: disk full",
+      "label": "note is \"Warning: disk full\""
+    }
+  ],
+  "hints": [
+    "Unquoted 3.10 is read as the number 3.1. Quotes keep it as text.",
+    "A value that contains a colon and a space must be quoted too.",
+    "version: \"3.10\"\nzip: \"01234\"\nnote: \"Warning: disk full\"\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 25,
+  "skills": [
+    "config",
+    "yaml"
+  ],
+  "requires": [
+    "y-02-indent"
+  ],
+  "solution": "version: \"3.10\"\nzip: \"01234\"\nnote: \"Warning: disk full\"\n"
+}

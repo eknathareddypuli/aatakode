@@ -1,0 +1,68 @@
+{
+  "id": "md-01-csvclean",
+  "region": "mini-data",
+  "order": 1,
+  "title": "CSV Cleaner",
+  "story": "The export from the old system is a mess. Clean it, and report what you could not use.",
+  "goal": "Write clean_rows(text). text is CSV with the header name,email,joined,amount. For each data row: strip spaces, lowercase the email, and convert a joined date written D/M/YYYY into YYYY-MM-DD (zero-padded; dates already in YYYY-MM-DD stay). A row is BAD if the email has no '@' or the amount is not a number. Skip rows whose (cleaned) email was already seen. Return (good, bad): good is a list of tuples (name, email, joined, amount as float); bad is the list of file line numbers of bad rows (the header is line 1).",
+  "type": "write-code",
+  "starter": "import csv, io\n\ndef clean_rows(text):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "Mixed bag",
+      "expr": "clean_rows('name,email,joined,amount\\n Asha ,ASHA@Mail.com,05/03/2026, 120.50\\nRavi,ravi@mail.com,2026-03-06,80\\nbad,not-an-email,2026-03-07,10\\nMeena,meena@mail.com,2026-03-08,abc\\nAsha Again,asha@mail.com,2026-03-09,15\\n')",
+      "expect": "([('Asha', 'asha@mail.com', '2026-03-05', 120.5), ('Ravi', 'ravi@mail.com', '2026-03-06', 80.0)], [4, 5])"
+    },
+    {
+      "kind": "eval",
+      "label": "Dates and duplicate emails",
+      "expr": "clean_rows('name,email,joined,amount\\nA,a@x.io,1/2/2026,1\\nB,B@X.IO,2026-02-01,2\\n')",
+      "expect": "([('A', 'a@x.io', '2026-02-01', 1.0), ('B', 'b@x.io', '2026-02-01', 2.0)], [])"
+    },
+    {
+      "kind": "eval",
+      "label": "Header only",
+      "expr": "clean_rows('name,email,joined,amount\\n')",
+      "expect": "([], [])"
+    },
+    {
+      "kind": "eval",
+      "label": "Everything bad",
+      "expr": "clean_rows('name,email,joined,amount\\nx,y,2026-01-01,1\\nz,z@z.z,2026-01-01,q\\n')",
+      "expect": "([], [2, 3])",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Amounts become floats",
+      "expr": "clean_rows('name,email,joined,amount\\nA,a@b.c,2026-01-01,7\\n')",
+      "expect": "([('A', 'a@b.c', '2026-01-01', 7.0)], [])",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "csv.DictReader(io.StringIO(text)) gives you one dict per row, keyed by the header.",
+    "enumerate(reader, start=2) gives the line number. Check bad rows first, then skip duplicates, so a bad row is never counted as seen.",
+    "import csv, io\n\ndef clean_rows(text):\n    good, bad, seen = [], [], set()\n    for n, row in enumerate(csv.DictReader(io.StringIO(text.strip())), start=2):\n        name = row[\"name\"].strip()\n        email = row[\"email\"].strip().lower()\n        joined = row[\"joined\"].strip()\n        try:\n            amount = float(row[\"amount\"].strip())\n        except ValueError:\n            bad.append(n)\n            continue\n        if \"@\" not in email:\n            bad.append(n)\n            continue\n        if \"/\" in joined:\n            d, m, y = joined.split(\"/\")\n            joined = f\"{y}-{m.zfill(2)}-{d.zfill(2)}\"\n        if email in seen:\n            continue\n        seen.add(email)\n        good.append((name, email, joined, amount))\n    return good, bad\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 45,
+  "skills": [
+    "project",
+    "csv",
+    "cleaning",
+    "dates"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "import csv, io\n\ndef clean_rows(text):\n    good, bad, seen = [], [], set()\n    for n, row in enumerate(csv.DictReader(io.StringIO(text.strip())), start=2):\n        name = row[\"name\"].strip()\n        email = row[\"email\"].strip().lower()\n        joined = row[\"joined\"].strip()\n        try:\n            amount = float(row[\"amount\"].strip())\n        except ValueError:\n            bad.append(n)\n            continue\n        if \"@\" not in email:\n            bad.append(n)\n            continue\n        if \"/\" in joined:\n            d, m, y = joined.split(\"/\")\n            joined = f\"{y}-{m.zfill(2)}-{d.zfill(2)}\"\n        if email in seen:\n            continue\n        seen.add(email)\n        good.append((name, email, joined, amount))\n    return good, bad\n",
+  "alt": "import csv, io\n\ndef clean_rows(text):\n    rows = list(csv.reader(io.StringIO(text.strip())))\n    good, bad, seen = [], [], set()\n    for n, r in enumerate(rows[1:], 2):\n        name, email, joined, amt = [c.strip() for c in r]\n        email = email.lower()\n        if \"@\" not in email:\n            bad.append(n); continue\n        try:\n            amt = float(amt)\n        except ValueError:\n            bad.append(n); continue\n        if joined.count(\"/\") == 2:\n            d, m, y = joined.split(\"/\")\n            joined = \"-\".join([y, m.rjust(2, \"0\"), d.rjust(2, \"0\")])\n        if email not in seen:\n            seen.add(email)\n            good.append((name, email, joined, amt))\n    return good, bad\n",
+  "project": true
+}

@@ -1,0 +1,49 @@
+{
+  "id": "y-06-multiline",
+  "region": "cfg-yaml",
+  "order": 6,
+  "title": "Multi-line Text",
+  "story": "Scripts and descriptions run over several lines.",
+  "goal": "Make script a literal block that keeps its line breaks (two lines: echo one, echo two), and summary a folded block that joins its lines with spaces.",
+  "type": "cfg",
+  "lang": "yaml",
+  "starter": "script: echo one; echo two\nsummary: a long\n  description\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "path",
+      "path": "script",
+      "equals": "echo one\necho two\n",
+      "label": "script is \"echo one\\necho two\\n\""
+    },
+    {
+      "kind": "path",
+      "path": "summary",
+      "equals": "a long description\n",
+      "label": "summary is \"a long description\\n\""
+    }
+  ],
+  "hints": [
+    "A | after the key keeps every line break.",
+    "A > after the key folds the lines into one line.",
+    "script: |\n  echo one\n  echo two\nsummary: >\n  a long\n  description\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 25,
+  "skills": [
+    "config",
+    "yaml"
+  ],
+  "requires": [
+    "y-05-quotes"
+  ],
+  "solution": "script: |\n  echo one\n  echo two\nsummary: >\n  a long\n  description\n"
+}

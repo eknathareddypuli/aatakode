@@ -1,0 +1,64 @@
+{
+  "id": "y-11-json-to-yaml",
+  "region": "cfg-yaml",
+  "order": 11,
+  "title": "From JSON to YAML",
+  "story": "YAML is a superset of what JSON can say. Rewrite it the YAML way.",
+  "goal": "Rewrite {\"app\": {\"name\": \"shop\", \"replicas\": 2, \"env\": [\"dev\", \"prod\"]}} as block-style YAML (no braces, no JSON quotes needed).",
+  "type": "cfg",
+  "lang": "yaml",
+  "starter": "{\"app\": {\"name\": \"shop\", \"replicas\": 2, \"env\": [\"dev\", \"prod\"]}}\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "path",
+      "path": "app.name",
+      "equals": "shop",
+      "label": "app.name is \"shop\""
+    },
+    {
+      "kind": "path",
+      "path": "app.replicas",
+      "equals": 2,
+      "label": "app.replicas is 2"
+    },
+    {
+      "kind": "path",
+      "path": "app.env",
+      "equals": [
+        "dev",
+        "prod"
+      ],
+      "label": "app.env is [\"dev\", \"prod\"]"
+    },
+    {
+      "kind": "source",
+      "pattern": "[{}]",
+      "label": "No braces left",
+      "absent": true
+    }
+  ],
+  "hints": [
+    "Each nested object becomes an indented block.",
+    "Lists become lines starting with a dash.",
+    "app:\n  name: shop\n  replicas: 2\n  env:\n    - dev\n    - prod\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 25,
+  "skills": [
+    "config",
+    "yaml"
+  ],
+  "requires": [
+    "y-03-lists"
+  ],
+  "solution": "app:\n  name: shop\n  replicas: 2\n  env:\n    - dev\n    - prod\n"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "y-10-actions",
+  "region": "cfg-yaml",
+  "order": 10,
+  "title": "A CI Workflow",
+  "story": "GitHub Actions workflow with a wrong indent.",
+  "goal": "Fix the workflow: job build runs on ubuntu-latest, with steps that use actions/checkout@v4 and then run npm test.",
+  "type": "cfg",
+  "lang": "yaml",
+  "starter": "name: ci\non: push\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@v4\n   - run: npm test\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "path",
+      "path": "jobs.build.runs-on",
+      "equals": "ubuntu-latest",
+      "label": "jobs.build.runs-on is \"ubuntu-latest\""
+    },
+    {
+      "kind": "path",
+      "path": "jobs.build.steps[0].uses",
+      "equals": "actions/checkout@v4",
+      "label": "jobs.build.steps[0].uses is \"actions/checkout@v4\""
+    },
+    {
+      "kind": "path",
+      "path": "jobs.build.steps[1].run",
+      "equals": "npm test",
+      "label": "jobs.build.steps[1].run is \"npm test\""
+    },
+    {
+      "kind": "len",
+      "path": "jobs.build.steps",
+      "label": "jobs.build.steps has the right size",
+      "eq": 2
+    }
+  ],
+  "hints": [
+    "Both dashes must be at the same indent.",
+    "Indent the step list by two spaces under steps.",
+    "name: ci\non: push\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm test\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 30,
+  "skills": [
+    "config",
+    "yaml"
+  ],
+  "requires": [
+    "y-08-compose"
+  ],
+  "solution": "name: ci\non: push\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm test\n"
+}

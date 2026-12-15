@@ -1,0 +1,70 @@
+{
+  "id": "y-01-keyvalue",
+  "region": "cfg-yaml",
+  "order": 1,
+  "title": "Key and Value",
+  "story": "The smallest YAML file.",
+  "goal": "Write four lines: name is AataKode, version is 3 (a number), free is true, price is 0.",
+  "type": "cfg",
+  "lang": "yaml",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "path",
+      "path": "name",
+      "equals": "AataKode",
+      "label": "name is \"AataKode\""
+    },
+    {
+      "kind": "path",
+      "path": "version",
+      "equals": 3,
+      "label": "version is 3"
+    },
+    {
+      "kind": "path",
+      "path": "free",
+      "equals": true,
+      "label": "free is true"
+    },
+    {
+      "kind": "path",
+      "path": "price",
+      "equals": 0,
+      "label": "price is 0"
+    },
+    {
+      "kind": "only",
+      "path": "",
+      "keys": [
+        "name",
+        "version",
+        "free",
+        "price"
+      ],
+      "label": "only those four keys"
+    }
+  ],
+  "hints": [
+    "Each line is key, a colon, a space, then the value.",
+    "true and numbers need no quotes.",
+    "name: AataKode\nversion: 3\nfree: true\nprice: 0\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 15,
+  "skills": [
+    "config",
+    "yaml"
+  ],
+  "requires": [],
+  "solution": "name: AataKode\nversion: 3\nfree: true\nprice: 0\n"
+}

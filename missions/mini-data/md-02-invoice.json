@@ -1,0 +1,75 @@
+{
+  "id": "md-02-invoice",
+  "region": "mini-data",
+  "order": 2,
+  "title": "Invoice Maker",
+  "story": "Print an invoice a customer can read, with tax that is rounded the way accountants expect.",
+  "goal": "Write money(p) ('Rs 65.50' from 6550 paise) and invoice(items, gst_pct). items are tuples (name, qty, unit price in paise). Lines, joined by newlines, each written as the label padded to 12 characters, a space, then the amount: one line per item ('Tea x2'), then 'Subtotal', then 'GST 5%' (the tax percent as a whole number), then 'Total'. Tax is subtotal * gst_pct / 100 rounded to the nearest paisa with halves rounding UP; use whole-number arithmetic, not floats.",
+  "type": "write-code",
+  "starter": "def money(p):\n    pass\n\ndef invoice(items, gst_pct):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "Two items at 5% GST",
+      "expr": "invoice([('Tea', 2, 2000), ('Biscuit', 1, 2550)], 5)",
+      "expect": "'Tea x2       Rs 40.00\\nBiscuit x1   Rs 25.50\\nSubtotal     Rs 65.50\\nGST 5%       Rs 3.28\\nTotal        Rs 68.78'"
+    },
+    {
+      "kind": "eval",
+      "label": "Money formatting",
+      "expr": "[money(6550), money(5), money(0), money(123456)]",
+      "expect": "['Rs 65.50', 'Rs 0.05', 'Rs 0.00', 'Rs 1234.56']"
+    },
+    {
+      "kind": "eval",
+      "label": "Halves round up",
+      "expr": "invoice([('A', 1, 1010)], 5)",
+      "expect": "'A x1         Rs 10.10\\nSubtotal     Rs 10.10\\nGST 5%       Rs 0.51\\nTotal        Rs 10.61'"
+    },
+    {
+      "kind": "eval",
+      "label": "No tax",
+      "expr": "invoice([('Pen', 3, 500)], 0)",
+      "expect": "'Pen x3       Rs 15.00\\nSubtotal     Rs 15.00\\nGST 0%       Rs 0.00\\nTotal        Rs 15.00'",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "A long item name",
+      "expr": "invoice([('Notebook', 10, 12000)], 18)",
+      "expect": "'Notebook x10 Rs 1200.00\\nSubtotal     Rs 1200.00\\nGST 18%      Rs 216.00\\nTotal        Rs 1416.00'",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "No items",
+      "expr": "invoice([], 5)",
+      "expect": "'Subtotal     Rs 0.00\\nGST 5%       Rs 0.00\\nTotal        Rs 0.00'",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Count money in paise (integers). Use divmod(p, 100) or // and % to get rupees and paise.",
+    "Rounding half up with integers: (subtotal * pct + 50) // 100. A format spec like f'{label:<12}' pads on the right.",
+    "def money(p):\n    return f\"Rs {p // 100}.{p % 100:02d}\"\n\ndef invoice(items, gst_pct):\n    lines = []\n    subtotal = 0\n    for name, qty, unit in items:\n        amount = qty * unit\n        subtotal += amount\n        lines.append(f\"{name + ' x' + str(qty):<12} {money(amount)}\")\n    tax = (subtotal * gst_pct + 50) // 100\n    lines.append(f\"{'Subtotal':<12} {money(subtotal)}\")\n    lines.append(f\"{'GST ' + str(gst_pct) + '%':<12} {money(tax)}\")\n    lines.append(f\"{'Total':<12} {money(subtotal + tax)}\")\n    return \"\\n\".join(lines)\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 45,
+  "skills": [
+    "project",
+    "strings",
+    "money",
+    "formatting"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def money(p):\n    return f\"Rs {p // 100}.{p % 100:02d}\"\n\ndef invoice(items, gst_pct):\n    lines = []\n    subtotal = 0\n    for name, qty, unit in items:\n        amount = qty * unit\n        subtotal += amount\n        lines.append(f\"{name + ' x' + str(qty):<12} {money(amount)}\")\n    tax = (subtotal * gst_pct + 50) // 100\n    lines.append(f\"{'Subtotal':<12} {money(subtotal)}\")\n    lines.append(f\"{'GST ' + str(gst_pct) + '%':<12} {money(tax)}\")\n    lines.append(f\"{'Total':<12} {money(subtotal + tax)}\")\n    return \"\\n\".join(lines)\n",
+  "alt": "def money(p):\n    rupees, paise = divmod(p, 100)\n    return \"Rs %d.%02d\" % (rupees, paise)\n\ndef invoice(items, gst_pct):\n    rows = [(\"%s x%d\" % (n, q), q * u) for n, q, u in items]\n    sub = sum(a for _, a in rows)\n    tax = (sub * gst_pct * 2 + 100) // 200\n    rows += [(\"Subtotal\", sub), (\"GST %d%%\" % gst_pct, tax), (\"Total\", sub + tax)]\n    return \"\\n\".join(label.ljust(12) + \" \" + money(a) for label, a in rows)\n",
+  "project": true
+}

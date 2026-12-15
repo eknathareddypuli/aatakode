@@ -1,0 +1,56 @@
+{
+  "id": "y-03-lists",
+  "region": "cfg-yaml",
+  "order": 3,
+  "title": "Lists",
+  "story": "A list can be written two ways.",
+  "goal": "Write fruits as a list of apple, banana, cherry using dashes, and colors as the inline list [red, green].",
+  "type": "cfg",
+  "lang": "yaml",
+  "starter": "fruits:\ncolors:\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "path",
+      "path": "fruits",
+      "equals": [
+        "apple",
+        "banana",
+        "cherry"
+      ],
+      "label": "fruits is [\"apple\", \"banana\", \"cherry\"]"
+    },
+    {
+      "kind": "path",
+      "path": "colors",
+      "equals": [
+        "red",
+        "green"
+      ],
+      "label": "colors is [\"red\", \"green\"]"
+    }
+  ],
+  "hints": [
+    "Block lists put one dash per line, indented under the key.",
+    "Inline lists use square brackets with commas.",
+    "fruits:\n  - apple\n  - banana\n  - cherry\ncolors: [red, green]\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 20,
+  "skills": [
+    "config",
+    "yaml"
+  ],
+  "requires": [
+    "y-02-indent"
+  ],
+  "solution": "fruits:\n  - apple\n  - banana\n  - cherry\ncolors: [red, green]\n"
+}

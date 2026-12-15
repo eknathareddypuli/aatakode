@@ -1,0 +1,75 @@
+{
+  "id": "md-03-grades",
+  "region": "mini-data",
+  "order": 3,
+  "title": "Grade Book",
+  "story": "Averages, grade letters and a leaderboard where ties share a rank.",
+  "goal": "Write grade(avg): 'A' for 85 and up, 'B' for 70+, 'C' for 55+, 'D' for 40+, otherwise 'F'. Write report(scores) where scores maps a name to a list of marks. Return a list of (rank, name, avg, grade), best average first, ties sorted by name. avg is the mean rounded to 1 decimal (0.0 for no marks). Ranks are competition ranks: people with equal averages share a rank and the next rank skips (1, 2, 2, 4).",
+  "type": "write-code",
+  "starter": "def grade(avg):\n    pass\n\ndef report(scores):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "Grade bands",
+      "expr": "[grade(100), grade(85), grade(84.9), grade(70), grade(55), grade(40), grade(39.9)]",
+      "expect": "['A', 'A', 'B', 'B', 'C', 'D', 'F']"
+    },
+    {
+      "kind": "eval",
+      "label": "Full report with a tie",
+      "expr": "report({'Asha': [90, 80, 85], 'Ravi': [70, 75, 80], 'Meena': [90, 80, 85], 'Kiran': [30, 40], 'Zoya': []})",
+      "expect": "[(1, 'Asha', 85.0, 'A'), (1, 'Meena', 85.0, 'A'), (3, 'Ravi', 75.0, 'B'), (4, 'Kiran', 35.0, 'F'), (5, 'Zoya', 0.0, 'F')]"
+    },
+    {
+      "kind": "eval",
+      "label": "One student",
+      "expr": "report({'Solo': [60, 61]})",
+      "expect": "[(1, 'Solo', 60.5, 'C')]"
+    },
+    {
+      "kind": "eval",
+      "label": "Nobody",
+      "expr": "report({})",
+      "expect": "[]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Three way tie",
+      "expr": "report({'C': [50], 'A': [50], 'B': [50]})",
+      "expect": "[(1, 'A', 50.0, 'D'), (1, 'B', 50.0, 'D'), (1, 'C', 50.0, 'D')]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Tie then skip",
+      "expr": "report({'a': [90], 'b': [90], 'c': [80], 'd': [80], 'e': [70]})",
+      "expect": "[(1, 'a', 90.0, 'A'), (1, 'b', 90.0, 'A'), (3, 'c', 80.0, 'B'), (3, 'd', 80.0, 'B'), (5, 'e', 70.0, 'B')]",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Compute (name, average) pairs first, sort them, and only then work out ranks.",
+    "Walking down the sorted list: if this average equals the previous one, reuse the previous rank; otherwise the rank is the position (i + 1).",
+    "def grade(avg):\n    for cut, letter in ((85, \"A\"), (70, \"B\"), (55, \"C\"), (40, \"D\")):\n        if avg >= cut:\n            return letter\n    return \"F\"\n\ndef report(scores):\n    rows = []\n    for name, marks in scores.items():\n        avg = round(sum(marks) / len(marks), 1) if marks else 0.0\n        rows.append((name, avg))\n    rows.sort(key=lambda r: (-r[1], r[0]))\n    out = []\n    for i, (name, avg) in enumerate(rows):\n        rank = out[-1][0] if out and out[-1][2] == avg else i + 1\n        out.append((rank, name, avg, grade(avg)))\n    return out\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 45,
+  "skills": [
+    "project",
+    "dicts",
+    "sorting",
+    "data"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def grade(avg):\n    for cut, letter in ((85, \"A\"), (70, \"B\"), (55, \"C\"), (40, \"D\")):\n        if avg >= cut:\n            return letter\n    return \"F\"\n\ndef report(scores):\n    rows = []\n    for name, marks in scores.items():\n        avg = round(sum(marks) / len(marks), 1) if marks else 0.0\n        rows.append((name, avg))\n    rows.sort(key=lambda r: (-r[1], r[0]))\n    out = []\n    for i, (name, avg) in enumerate(rows):\n        rank = out[-1][0] if out and out[-1][2] == avg else i + 1\n        out.append((rank, name, avg, grade(avg)))\n    return out\n",
+  "alt": "def grade(avg):\n    if avg >= 85: return \"A\"\n    if avg >= 70: return \"B\"\n    if avg >= 55: return \"C\"\n    if avg >= 40: return \"D\"\n    return \"F\"\n\ndef report(scores):\n    avgs = {n: (round(sum(m) / len(m), 1) if m else 0.0) for n, m in scores.items()}\n    order = sorted(avgs, key=lambda n: (-avgs[n], n))\n    result = []\n    for i, n in enumerate(order):\n        better = sum(1 for o in avgs.values() if o > avgs[n])\n        result.append((better + 1, n, avgs[n], grade(avgs[n])))\n    return result\n",
+  "project": true
+}

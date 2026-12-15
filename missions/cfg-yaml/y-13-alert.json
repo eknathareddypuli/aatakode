@@ -1,0 +1,67 @@
+{
+  "id": "y-13-alert",
+  "region": "cfg-yaml",
+  "order": 13,
+  "title": "A Prometheus Alert",
+  "story": "Alerting rules are YAML too.",
+  "goal": "Write one group named web with one rule: alert HighErrors, expr `rate(errors_total[5m]) > 0.1` (text), for 5m (text), and labels severity page.",
+  "type": "cfg",
+  "lang": "yaml",
+  "starter": "groups:\n  - name: web\n    rules: []\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "path",
+      "path": "groups[0].name",
+      "equals": "web",
+      "label": "groups[0].name is \"web\""
+    },
+    {
+      "kind": "path",
+      "path": "groups[0].rules[0].alert",
+      "equals": "HighErrors",
+      "label": "groups[0].rules[0].alert is \"HighErrors\""
+    },
+    {
+      "kind": "path",
+      "path": "groups[0].rules[0].expr",
+      "equals": "rate(errors_total[5m]) > 0.1",
+      "label": "groups[0].rules[0].expr is \"rate(errors_total[5m]) > 0.1\""
+    },
+    {
+      "kind": "path",
+      "path": "groups[0].rules[0].for",
+      "equals": "5m",
+      "label": "groups[0].rules[0].for is \"5m\""
+    },
+    {
+      "kind": "path",
+      "path": "groups[0].rules[0].labels.severity",
+      "equals": "page",
+      "label": "groups[0].rules[0].labels.severity is \"page\""
+    }
+  ],
+  "hints": [
+    "The expression contains brackets, so put the whole thing in quotes.",
+    "rules is a list, so the rule starts with a dash.",
+    "groups:\n  - name: web\n    rules:\n      - alert: HighErrors\n        expr: \"rate(errors_total[5m]) > 0.1\"\n        for: 5m\n        labels:\n          severity: page\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 35,
+  "skills": [
+    "config",
+    "yaml"
+  ],
+  "requires": [
+    "y-10-actions"
+  ],
+  "solution": "groups:\n  - name: web\n    rules:\n      - alert: HighErrors\n        expr: \"rate(errors_total[5m]) > 0.1\"\n        for: 5m\n        labels:\n          severity: page\n"
+}

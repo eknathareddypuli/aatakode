@@ -1,0 +1,64 @@
+{
+  "id": "y-04-list-of-maps",
+  "region": "cfg-yaml",
+  "order": 4,
+  "title": "A List of Mappings",
+  "story": "Each server is a small object.",
+  "goal": "Write servers: two items, web (port 80, tls false) and api (port 8443, tls true).",
+  "type": "cfg",
+  "lang": "yaml",
+  "starter": "servers:\n  - name: web\n    port: 80\n  name: api\n    port: 8443\n",
+  "tests": [
+    {
+      "kind": "parses",
+      "label": "The document parses"
+    },
+    {
+      "kind": "len",
+      "path": "servers",
+      "label": "servers has the right size",
+      "eq": 2
+    },
+    {
+      "kind": "each",
+      "path": "servers",
+      "label": "each server has name, port and tls",
+      "has": [
+        "name",
+        "port",
+        "tls"
+      ],
+      "types": {
+        "name": "string",
+        "port": "integer",
+        "tls": "boolean"
+      }
+    },
+    {
+      "kind": "path",
+      "path": "servers[1].port",
+      "equals": 8443,
+      "label": "servers[1].port is 8443"
+    }
+  ],
+  "hints": [
+    "Every item starts with its own dash.",
+    "The keys of one item line up under the first key, after the dash.",
+    "servers:\n  - name: web\n    port: 80\n    tls: false\n  - name: api\n    port: 8443\n    tls: true\n"
+  ],
+  "socratic": [
+    "What does the parser expect to see next at the place it complains about?",
+    "Is every key, string and bracket opened and closed the way the format requires?",
+    "Which check failed, and which line does it point at?"
+  ],
+  "explain": "In one sentence: which mistake would you spot fastest next time?",
+  "xp": 25,
+  "skills": [
+    "config",
+    "yaml"
+  ],
+  "requires": [
+    "y-03-lists"
+  ],
+  "solution": "servers:\n  - name: web\n    port: 80\n    tls: false\n  - name: api\n    port: 8443\n    tls: true\n"
+}

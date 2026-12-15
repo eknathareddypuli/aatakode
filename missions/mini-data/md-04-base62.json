@@ -1,0 +1,74 @@
+{
+  "id": "md-04-base62",
+  "region": "mini-data",
+  "order": 4,
+  "title": "Short Link Core",
+  "story": "Every URL shortener turns a number into a short code. Build the core, with no duplicates.",
+  "goal": "ALPHABET is '0-9', then 'a-z', then 'A-Z' (62 characters). Write encode(n) (number to base 62 text, 0 is '0') and decode(s) (back). Write class Shortener: add(url) returns the code for that URL (ids start at 125; adding the same URL again returns the same code) and get(code) returns the URL or None.",
+  "type": "write-code",
+  "starter": "ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'\n\ndef encode(n):\n    pass\n\ndef decode(s):\n    pass\n\nclass Shortener:\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "Encoding",
+      "expr": "[encode(0), encode(61), encode(62), encode(125), encode(3844)]",
+      "expect": "['0', 'Z', '10', '21', '100']"
+    },
+    {
+      "kind": "eval",
+      "label": "Decoding",
+      "expr": "[decode('0'), decode('Z'), decode('10'), decode('21')]",
+      "expect": "[0, 61, 62, 125]"
+    },
+    {
+      "kind": "eval",
+      "label": "Round trip",
+      "expr": "all(decode(encode(n)) == n for n in range(0, 5000))",
+      "expect": "True"
+    },
+    {
+      "kind": "eval",
+      "label": "Add and get",
+      "expr": "(lambda s: [s.add('a.com'), s.add('b.com'), s.add('a.com'), s.get('21'), s.get('22'), s.get('zz')])(Shortener())",
+      "expect": "['21', '22', '21', 'a.com', 'b.com', None]"
+    },
+    {
+      "kind": "eval",
+      "label": "Big numbers",
+      "expr": "[encode(10 ** 9), decode(encode(10 ** 12))]",
+      "expect": "['15FTGg', 1000000000000]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Separate shorteners are independent",
+      "expr": "(lambda a, b: [a.add('x'), a.add('y'), b.add('z')])(Shortener(), Shortener())",
+      "expect": "['21', '22', '21']",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Like converting to binary, but dividing by 62: collect divmod(n, 62) remainders, last remainder first.",
+    "Keep two dicts, url to code and code to url. Only hand out a new id when the URL is new.",
+    "ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'\n\ndef encode(n):\n    if n == 0:\n        return ALPHABET[0]\n    out = ''\n    while n:\n        n, r = divmod(n, 62)\n        out = ALPHABET[r] + out\n    return out\n\ndef decode(s):\n    n = 0\n    for ch in s:\n        n = n * 62 + ALPHABET.index(ch)\n    return n\n\nclass Shortener:\n    def __init__(self):\n        self.next_id = 125\n        self.by_url = {}\n        self.by_code = {}\n\n    def add(self, url):\n        if url in self.by_url:\n            return self.by_url[url]\n        code = encode(self.next_id)\n        self.next_id += 1\n        self.by_url[url] = code\n        self.by_code[code] = url\n        return code\n\n    def get(self, code):\n        return self.by_code.get(code)\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 50,
+  "skills": [
+    "project",
+    "classes",
+    "dicts",
+    "encoding"
+  ],
+  "requires": [
+    "ob-boss"
+  ],
+  "solution": "ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'\n\ndef encode(n):\n    if n == 0:\n        return ALPHABET[0]\n    out = ''\n    while n:\n        n, r = divmod(n, 62)\n        out = ALPHABET[r] + out\n    return out\n\ndef decode(s):\n    n = 0\n    for ch in s:\n        n = n * 62 + ALPHABET.index(ch)\n    return n\n\nclass Shortener:\n    def __init__(self):\n        self.next_id = 125\n        self.by_url = {}\n        self.by_code = {}\n\n    def add(self, url):\n        if url in self.by_url:\n            return self.by_url[url]\n        code = encode(self.next_id)\n        self.next_id += 1\n        self.by_url[url] = code\n        self.by_code[code] = url\n        return code\n\n    def get(self, code):\n        return self.by_code.get(code)\n",
+  "alt": "ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'\n\ndef encode(n):\n    digits = []\n    while True:\n        digits.append(ALPHABET[n % 62])\n        n //= 62\n        if n == 0:\n            break\n    return ''.join(reversed(digits))\n\ndef decode(s):\n    total = 0\n    for c in s:\n        total = total * 62 + ALPHABET.find(c)\n    return total\n\nclass Shortener:\n    def __init__(self):\n        self.urls = []\n\n    def add(self, url):\n        if url not in self.urls:\n            self.urls.append(url)\n        return encode(125 + self.urls.index(url))\n\n    def get(self, code):\n        i = decode(code) - 125\n        return self.urls[i] if 0 <= i < len(self.urls) else None\n",
+  "project": true
+}
