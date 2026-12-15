@@ -133,3 +133,6 @@ Honest limits:
 - Region test-out unlocks a region; it does not mark the skipped missions solved, so their XP and stars still have to be earned.
 - Changing hint XP and adding pacing changes earned XP slightly for existing learners going forward; past XP is unchanged.
 - Mock interview scores are an estimate (tests plus step budget), not a real interviewer.
+
+## v13: Mini Projects
+Shipped: 34 mini projects (`#/minis`), badges Built It (5) and Master Builder (all), three git simulator fixes. Mini regions are kept out of goal paths and out of the SQL Sage and Git Guardian badges. Ideas next: `git bisect` and `find`/`du` in the simulators, a share card per finished project, project walkthrough videos.

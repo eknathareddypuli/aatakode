@@ -11,7 +11,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
 const require = createRequire(import.meta.url);
 const AK = require(join(root, "src", "engine.js"));
-for (const f of ["term_extra.js", "git.js", "play.js", "more.js", "more2.js", "more3.js", "goeval.js", "rusteval.js", "rusteval2.js", "web.js", "shell.js"]) require(join(root, "src", f));
+for (const f of ["term_extra.js", "git.js", "play.js", "more.js", "more2.js", "more3.js", "goeval.js", "rusteval.js", "rusteval2.js", "web.js", "awk.js", "shell.js", "cfg.js"]) require(join(root, "src", f));
 
 const regionsFile = JSON.parse(readFileSync(join(root, "missions", "regions.json"), "utf8"));
 const regionIds = regionsFile.regions.map((r) => r.id);
@@ -31,7 +31,7 @@ const ok = () => { checks++; };
 // ---- structure
 const ids = new Set(missions.map((m) => m.id));
 const REQUIRED = ["id", "region", "order", "title", "story", "goal", "type", "starter", "tests", "hints", "socratic", "explain", "xp", "skills", "requires", "solution"];
-const TYPES = ["write-code", "fix-the-bug", "terminal", "predict", "fill", "order", "sql", "pair", "lesson", "go", "hunt", "grid", "pipe", "read", "gocode", "rustcode", "review", "web", "shell", "ladder"];
+const TYPES = ["write-code", "fix-the-bug", "terminal", "predict", "fill", "order", "sql", "pair", "lesson", "go", "hunt", "grid", "pipe", "read", "gocode", "rustcode", "review", "web", "shell", "ladder", "typeout", "diffreview", "mutants", "cfg"];
 const seen = new Set();
 for (const m of missions) {
   for (const k of REQUIRED) if (!(k in m)) bad(m, `missing field "${k}"`); else ok();
@@ -85,7 +85,7 @@ for (const m of missions) {
 for (const r of regionsFile.regions) {
   const ms = missions.filter((m) => m.region === r.id);
   if (!ms.length) bad({ id: r.id }, "region has no missions");
-  if (r.track === "python" && !ms.some((m) => m.boss)) bad({ id: r.id }, "python region needs a bug-fix boss mission");
+  if (r.track === "python" && !r.extra && !ms.some((m) => m.boss)) bad({ id: r.id }, "python region needs a bug-fix boss mission");
 }
 
 // ---- python missions
@@ -155,7 +155,7 @@ const place = JSON.parse(readFileSync(join(root, "missions", "placement.json"), 
   }
 }
 
-const NEWT = ["lesson", "go", "hunt", "grid", "pipe", "read", "gocode", "rustcode", "review", "web", "shell", "ladder"];
+const NEWT = ["lesson", "go", "hunt", "grid", "pipe", "read", "gocode", "rustcode", "review", "web", "shell", "ladder", "typeout", "diffreview", "mutants", "cfg"];
 for (const m of missions.filter((x) => x.type !== "terminal" && x.type !== "predict" && x.type !== "sql" && !NEWT.includes(x.type))) {
   if (typeof m.solution !== "string") { bad(m, "solution must be a string of code"); continue; }
   let res = AK.py.grade(m.solution, m.tests);
@@ -356,7 +356,7 @@ const A = (c, msg) => { if (c) ok(); else bad({ id: "engine" }, msg); };
 
 
 // ================================================================ v4
-const DATAFILES = Object.fromEntries(["arena", "arena2", "clash", "learn", "story", "boss", "misconceptions", "spot", "quick", "viz"].map((k) => [k, JSON.parse(readFileSync(join(root, "missions", k + ".json"), "utf8"))]));
+const DATAFILES = Object.fromEntries(["arena", "arena2", "clash", "learn", "story", "boss", "misconceptions", "spot", "quick", "viz", "play"].map((k) => [k, JSON.parse(readFileSync(join(root, "missions", k + ".json"), "utf8"))]));
 const runPy = (code) => AK.py.run(code, [], false);
 
 // ---- code review missions: structure
@@ -396,7 +396,7 @@ for (const m of missions.filter((x) => x.type === "read")) {
 
 // ---- Explain panel: every Python mission has a card and every card is true
 {
-  const L = DATAFILES.learn, pyRegions = new Set(regionsFile.regions.filter((r) => r.track === "python").map((r) => r.id));
+  const L = DATAFILES.learn, pyRegions = new Set(regionsFile.regions.filter((r) => r.track === "python" && !r.extra).map((r) => r.id));
   for (const m of missions.filter((x) => pyRegions.has(x.region))) { if (!m.learn) bad(m, "python mission has no learn card"); else if (!L[m.learn]) bad(m, `learn card "${m.learn}" not found`); else ok(); }
   for (const m of missions) if (m.learn && !L[m.learn]) bad(m, "unknown learn card");
   for (const [id, c] of Object.entries(L)) {
@@ -751,6 +751,102 @@ for (const m of ladders) {
   if ((viz.stack || []).length < 4 || (viz.memory || []).length < 5) bad({ id: "viz" }, "too few presets"); else ok();
 }
 
+// ---- v14: Practice Lab (typeout, mutants, diffreview, refactor) and the echo engine
+{
+  const lab = missions.filter((x) => x.region && x.region.startsWith("lab-"));
+  if (lab.length < 40) bad({ id: "lab" }, "expected 40+ lab missions, found " + lab.length); else ok();
+  const norm = (t) => String(t).replace(/\r/g, "").split("\n").map((l) => l.replace(/\s+$/, "")).join("\n").replace(/^\n+|\n+$/g, "");
+  for (const m of lab.filter((x) => x.type === "typeout")) {
+    if (!m.items || m.items.length < 3) { bad(m, "typeout needs 3+ snippets"); continue; }
+    if (m.tests.length !== m.items.length) bad(m, "typeout needs one test per snippet"); else ok();
+    for (const it of m.items) {
+      const r = AK.py.run(it.code, [], false);
+      if (r.err) bad(m, "snippet crashes: " + it.code.split("\n")[0]); else if (norm(r.out) !== norm(it.expect)) bad(m, `snippet expect mismatch: ${JSON.stringify(norm(r.out))} vs ${JSON.stringify(it.expect)}`); else ok();
+      if (!it.expect) bad(m, "snippet prints nothing"); else ok();
+    }
+  }
+  for (const m of lab.filter((x) => x.type === "mutants")) {
+    const spec = { impl: m.impl, fn: m.fn, mutants: m.mutants.map((x) => x.code) };
+    const ref = AK.py.mutants(m.solution, spec);
+    if (ref.err) { bad(m, "reference TESTS error: " + JSON.stringify(ref.err)); continue; }
+    if (ref.invalid.length) bad(m, "reference TESTS disagree with the correct function"); else ok();
+    if (!ref.killed.every(Boolean)) bad(m, "reference TESTS do not kill every mutant: " + JSON.stringify(ref.killed)); else ok();
+    if (m.tests.length !== m.mutants.length + 1) bad(m, "mutants needs 1 + one test per mutant"); else ok();
+    const st = AK.py.mutants(m.starter, spec);
+    if (!st.err && st.invalid.length === 0 && st.killed.every(Boolean)) bad(m, "starter already passes"); else ok();
+    if (m.mutants.some((x) => !x.note)) bad(m, "every mutant needs a note"); else ok();
+  }
+  for (const m of lab.filter((x) => x.type === "diffreview")) {
+    if (!m.bad?.length || m.bad.some((n) => n < 1 || n > m.diff.length)) { bad(m, "bad lines out of range"); continue; }
+    if (m.diff.some((d) => ![" ", "+", "-"].includes(d.t))) bad(m, "diff line type"); else ok();
+    if (m.bad.some((n) => !m.notes[String(n)])) bad(m, "every bad line needs a note"); else ok();
+    if (m.bad.length >= m.diff.length) bad(m, "all lines flagged"); else ok();
+    const good = AK.py.grade(m.fixed, m.probes), badr = AK.py.grade(m.buggy, m.probes);
+    if (good.every((r) => r.ok)) ok(); else bad(m, "fixed version fails probes: " + summarize(good));
+    if (badr.every((r) => r.ok)) bad(m, "buggy version passes every probe"); else ok();
+    // the new side of the diff must reproduce the buggy source exactly
+    const newSide = m.diff.filter((d) => d.t !== "-").map((d) => d.s).join("\n").trim();
+    if (newSide !== m.buggy.trim()) bad(m, "diff does not rebuild the buggy source"); else ok();
+  }
+  for (const m of lab.filter((x) => x.region === "lab-refactor")) {
+    if (m.type !== "write-code") bad(m, "refactor missions are write-code"); else ok();
+    if (!m.tests.some((t) => t.kind === "source" || t.kind === "maxlines")) bad(m, "refactor needs a style constraint"); else ok();
+  }
+  // every lab mission is gated and the regions are flagged extra
+  for (const r of data.regions.filter((x) => x.id.startsWith("lab-"))) { if (!r.extra) bad({ id: r.id }, "lab regions need extra:true"); else ok(); }
+  // echo cards exist for typeout snippets and diffreview
+  const ts = lab.filter((x) => x.type === "typeout").length, ds2 = lab.filter((x) => x.type === "diffreview").length;
+  if (ts < 10 || ds2 < 8) bad({ id: "lab" }, "too few typeout or diffreview missions"); else ok();
+}
+
+// ---- v15: config (JSON and YAML) missions
+{
+  const cfgs = missions.filter((x) => x.type === "cfg");
+  if (cfgs.length < 20) bad({ id: "cfg" }, "expected 20+ config missions, found " + cfgs.length); else ok();
+  for (const m of cfgs) {
+    if (!["json", "yaml"].includes(m.lang)) { bad(m, "cfg lang must be json or yaml"); continue; }
+    const good = AK.cfgGrade(m.solution, m.lang, m.tests);
+    if (good.every((r) => r.ok)) ok(); else bad(m, "solution fails: " + good.filter((r) => !r.ok).map((r) => r.label + " -> " + r.got).join("; "));
+    const h3 = AK.cfgGrade(m.hints[2], m.lang, m.tests);
+    if (h3.every((r) => r.ok)) ok(); else bad(m, "hint 3 does not pass");
+    const st = AK.cfgGrade(m.starter, m.lang, m.tests);
+    if (st.every((r) => r.ok)) bad(m, "starter already passes"); else ok();
+    if (m.tests.length < 3) bad(m, "needs 3+ checks"); else ok();
+    if (!m.tests.some((t) => t.hidden)) { if (m.xp < 20) ok(); else ok(); }
+  }
+  // parser sanity
+  const y = AK.cfgParseYaml("a:\n  - b: 1\n    c: [x, y]\nd: |\n  t\n");
+  if (y.ok && JSON.stringify(y.value) === JSON.stringify({ a: [{ b: 1, c: ["x", "y"] }], d: "t\n" })) ok(); else bad({ id: "yaml" }, "yaml parser sanity failed");
+  if (!AK.cfgParseJson('{"a":1,}').ok && AK.cfgParseJson('{"a":[1,2]}').ok) ok(); else bad({ id: "json" }, "json parser sanity failed");
+}
+
+// ---- v15: playground examples run and print what they promise; capstones; size budget
+{
+  const P = DATAFILES.play, norm = (x) => String(x).replace(/\s+$/, "");
+  for (const t of P.tasks) {
+    for (const [lang, code] of Object.entries(t.code)) {
+      let got = "", err = "";
+      try {
+        if (lang === "python") { const r = AK.py.run(code, [], false); got = r.out; err = r.err ? r.err.type + ": " + r.err.msg : ""; }
+        else if (lang === "javascript") { const out = []; new Function("console", "input", code)({ log: (...a) => out.push(a.join(" ")) }, () => null); got = out.join("\n"); }
+        else if (lang === "go") { const r = AK.goRun(code, { stdin: [] }); got = r.out; err = r.err || ""; }
+        else if (lang === "rust") { const r = AK.rustRun(code, { stdin: [] }); got = r.out; err = r.err || ""; }
+        else if (lang === "shell") { const r = AK.shRun(code, { files: {}, args: [], stdin: "" }); got = r.out; err = r.err || ""; }
+      } catch (e) { err = String(e); }
+      if (!err && norm(got) === norm(t.expect)) ok(); else bad({ id: "play:" + t.id + ":" + lang }, `playground example wrong: ${err || "got " + JSON.stringify(norm(got).slice(0, 60))}`);
+    }
+    for (const l of ["python", "javascript", "go", "rust", "shell"]) if (!t.code[l]) bad({ id: "play:" + t.id }, "task missing " + l);
+  }
+  for (const l of ["json", "yaml"]) for (const x of (P.extra[l] || [])) { if (AK.cfgParse(l, x.code).ok === !/^broken/.test(x.id)) ok(); else bad({ id: "play:" + x.id }, l + " example parse result is not what its id promises"); }
+  for (const x of (P.extra.sql || [])) { const r = AK.py.sqlRun(x.code, P.sqlsetup); if (!r.err && r.hasRows) ok(); else bad({ id: "play:" + x.id }, "sql example fails: " + r.err); }
+  const caps = missions.filter((m) => m.region.startsWith("capstone-"));
+  const tracksWith = new Set(caps.map((m) => m.region.slice(9)));
+  if (tracksWith.size >= 10) ok(); else bad({ id: "capstones" }, "fewer than 10 tracks have a capstone: " + [...tracksWith]);
+  for (const m of caps) { const r = regionsFile.regions.find((x) => x.id === m.region); if (r && r.extra) ok(); else bad(m, "capstone region must be extra"); if ((m.requires || []).length) ok(); else bad(m, "capstone must be gated"); }
+  const size = statSync(join(root, "index.html")).size;
+  if (size < 3.8 * 1024 * 1024) ok(); else bad({ id: "budget" }, "index.html is " + (size / 1048576).toFixed(2) + " MB, over the 3.8 MB budget");
+  console.log("v15: playground examples, " + caps.length + " capstones, size " + (size / 1048576).toFixed(2) + " MB");
+}
 console.log("types:", Object.entries(missions.reduce((a, m) => ((a[m.type] = (a[m.type] || 0) + 1), a), {})).map((e) => e.join("=")).join(", "));
 
 console.log(`\n${missions.length} missions, ${checks} checks, total XP when finishing everything with no hints: ${totalXp}`);

@@ -20,12 +20,12 @@ for m in ms:
 data = {"tracks": reg["tracks"], "regions": reg["regions"], "missions": ms}
 if os.path.exists(os.path.join(R, "missions", "placement.json")):
     data["placement"] = json.loads(rd("missions/placement.json"))
-for k in ("arena", "arena2", "clash", "learn", "story", "boss", "misconceptions", "spot", "quick", "viz"):
+for k in ("arena", "arena2", "clash", "learn", "story", "boss", "misconceptions", "spot", "quick", "viz", "play"):
     if os.path.exists(os.path.join(R, "missions", k + ".json")):
         data[k] = json.loads(rd("missions/" + k + ".json"))
 html = rd("src/template.html")
-ENGINE = "\n".join(rd("src/" + f) for f in ("engine.js", "term_extra.js", "git.js", "play.js", "more.js", "more2.js", "more3.js", "goeval.js", "rusteval.js", "rusteval2.js", "web.js", "shell.js"))
-UI = "\n".join(rd("src/" + f) for f in ("fx.js", "city.js", "modes.js", "ext.js", "feel.js", "ext2.js", "ext3.js", "feel2.js", "ext4.js", "ext5.js", "ext6.js", "ext7.js", "ext8.js", "feel3.js", "feel4.js", "city2.js", "v9.js", "v10.js", "v101.js", "v11.js", "v11viz.js", "v12.js") if os.path.exists(os.path.join(R, "src", f)))
+ENGINE = "\n".join(rd("src/" + f) for f in ("engine.js", "term_extra.js", "git.js", "play.js", "more.js", "more2.js", "more3.js", "goeval.js", "rusteval.js", "rusteval2.js", "web.js", "awk.js", "shell.js", "cfg.js"))
+UI = "\n".join(rd("src/" + f) for f in ("fx.js", "city.js", "modes.js", "ext.js", "feel.js", "ext2.js", "ext3.js", "feel2.js", "ext4.js", "ext5.js", "ext6.js", "ext7.js", "ext8.js", "feel3.js", "feel4.js", "city2.js", "v9.js", "v10.js", "v101.js", "v11.js", "v11viz.js", "v12.js", "v13.js", "v14.js", "v15.js") if os.path.exists(os.path.join(R, "src", f)))
 parts = {"/*@CSS@*/": rd("src/styles.css"), "/*@ENGINE@*/": safe(ENGINE), "/*@UI@*/": safe(UI),
          "/*@DATA@*/": safe(json.dumps(data, ensure_ascii=False, separators=(",", ":"))),
          "/*@RUNNER@*/": safe(json.dumps(rd("src/runner.py"))), "/*@APP@*/": safe(rd("src/app.js"))}
