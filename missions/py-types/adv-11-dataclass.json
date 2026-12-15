@@ -1,0 +1,62 @@
+{
+  "id": "adv-11-dataclass",
+  "region": "py-types",
+  "order": 1,
+  "title": "Your First Dataclass",
+  "story": "Stop writing __init__ by hand.",
+  "goal": "Write a dataclass Point with int fields x and y (y defaults to 0) and a method dist2() returning x*x + y*y.",
+  "type": "write-code",
+  "starter": "class Point:\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "repr is written for you",
+      "expr": "repr(Point(1, 2))",
+      "expect": "'Point(x=1, y=2)'"
+    },
+    {
+      "kind": "eval",
+      "label": "default y",
+      "expr": "Point(3).y",
+      "expect": "0"
+    },
+    {
+      "kind": "eval",
+      "label": "dist2",
+      "expr": "Point(3, 4).dist2()",
+      "expect": "25"
+    },
+    {
+      "kind": "eval",
+      "label": "equality",
+      "expr": "Point(1, 2) == Point(1, 2)",
+      "expect": "True",
+      "hidden": true
+    },
+    {
+      "kind": "source",
+      "pattern": "@dataclass",
+      "label": "Uses @dataclass"
+    }
+  ],
+  "hints": [
+    "@dataclass above the class, then each field as name: type.",
+    "A field with = value has a default, so it must come after fields without one.",
+    "from dataclasses import dataclass\n\n\n@dataclass\nclass Point:\n    x: int\n    y: int = 0\n\n    def dist2(self):\n        return self.x * self.x + self.y * self.y\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 35,
+  "skills": [
+    "dataclasses"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "from dataclasses import dataclass\n\n\n@dataclass\nclass Point:\n    x: int\n    y: int = 0\n\n    def dist2(self):\n        return self.x * self.x + self.y * self.y\n",
+  "alt": "from dataclasses import dataclass\n\n\n@dataclass\nclass Point:\n    x: int\n    y: int = 0\n\n    def dist2(self) -> int:\n        return self.x ** 2 + self.y ** 2\n"
+}

@@ -1,0 +1,81 @@
+{
+  "id": "ms-02-budget",
+  "region": "mini-sre",
+  "order": 2,
+  "title": "Error Budget",
+  "story": "A 99.9% target means you may fail 0.1% of requests. How much of that have you burned?",
+  "goal": "Write error_budget(slo, total, failed) returning (allowed, remaining, burn_pct): allowed = round(total * (100 - slo) / 100), remaining = allowed - failed (may be negative), burn_pct = failed / allowed as a percent rounded to 1 decimal. If allowed is 0, burn_pct is 0.0 with no failures and 100.0 otherwise. Write deploy_policy(burn_pct): below 50 'normal', 50 to under 100 'careful', 100 or more 'freeze'.",
+  "type": "write-code",
+  "starter": "def error_budget(slo, total, failed):\n    pass\n\ndef deploy_policy(burn_pct):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "A healthy month",
+      "expr": "error_budget(99.9, 1000000, 250)",
+      "expect": "(1000, 750, 25.0)"
+    },
+    {
+      "kind": "eval",
+      "label": "Half burned",
+      "expr": "error_budget(99.9, 1000000, 500)",
+      "expect": "(1000, 500, 50.0)"
+    },
+    {
+      "kind": "eval",
+      "label": "Overspent",
+      "expr": "error_budget(99.9, 1000000, 1500)",
+      "expect": "(1000, -500, 150.0)"
+    },
+    {
+      "kind": "eval",
+      "label": "Policy bands",
+      "expr": "[deploy_policy(0.0), deploy_policy(49.9), deploy_policy(50.0), deploy_policy(99.9), deploy_policy(100.0)]",
+      "expect": "['normal', 'normal', 'careful', 'careful', 'freeze']"
+    },
+    {
+      "kind": "eval",
+      "label": "A strict 99.99%",
+      "expr": "error_budget(99.99, 2000000, 100)",
+      "expect": "(200, 100, 50.0)",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Tiny traffic",
+      "expr": "error_budget(99.0, 10, 0)",
+      "expect": "(0, 0, 0.0)",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "No allowance",
+      "expr": "[error_budget(100, 1000, 0), error_budget(100, 1000, 3)]",
+      "expect": "[(0, 0, 0.0), (0, -3, 100.0)]",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "allowed is the number of requests you are allowed to fail: total times the failure percentage.",
+    "Guard the division: when allowed is 0 you cannot divide by it. Use the two special results from the goal.",
+    "def error_budget(slo, total, failed):\n    allowed = round(total * (100 - slo) / 100)\n    remaining = allowed - failed\n    if allowed == 0:\n        burn = 0.0 if failed == 0 else 100.0\n    else:\n        burn = round(100 * failed / allowed, 1)\n    return (allowed, remaining, burn)\n\ndef deploy_policy(burn_pct):\n    if burn_pct >= 100:\n        return \"freeze\"\n    if burn_pct >= 50:\n        return \"careful\"\n    return \"normal\"\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 45,
+  "skills": [
+    "project",
+    "sre",
+    "slo",
+    "math"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def error_budget(slo, total, failed):\n    allowed = round(total * (100 - slo) / 100)\n    remaining = allowed - failed\n    if allowed == 0:\n        burn = 0.0 if failed == 0 else 100.0\n    else:\n        burn = round(100 * failed / allowed, 1)\n    return (allowed, remaining, burn)\n\ndef deploy_policy(burn_pct):\n    if burn_pct >= 100:\n        return \"freeze\"\n    if burn_pct >= 50:\n        return \"careful\"\n    return \"normal\"\n",
+  "alt": "def error_budget(slo, total, failed):\n    allowed = int(total * (100 - slo) / 100 + 0.5)\n    if allowed:\n        burn = round(failed * 100 / allowed, 1)\n    else:\n        burn = 100.0 if failed else 0.0\n    return allowed, allowed - failed, burn\n\ndef deploy_policy(burn_pct):\n    return \"freeze\" if burn_pct >= 100 else (\"careful\" if burn_pct >= 50 else \"normal\")\n",
+  "project": true
+}

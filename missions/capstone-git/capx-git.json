@@ -1,0 +1,133 @@
+{
+  "id": "capx-git",
+  "region": "capstone-git",
+  "order": 1,
+  "title": "Ship the Feature, Drop the Mistake",
+  "story": "feature/search is ready. But someone committed secrets.env on main this week. Ship the feature and remove the secret file from the branch tip, without rewriting history.",
+  "goal": "Merge feature/search into main, and undo the commit that added secrets.env with git revert. At the end search.py exists, secrets.env is gone, app.py is still there, and the history was kept.",
+  "type": "terminal",
+  "starter": {
+    "cwd": "/home/oncall/repo",
+    "files": {},
+    "git": {
+      "root": "/home/oncall/repo",
+      "commits": [
+        {
+          "msg": "start app",
+          "files": {
+            "app.py": "print('hi')\n"
+          },
+          "author": "Asha"
+        },
+        {
+          "msg": "add secrets",
+          "files": {
+            "secrets.env": "KEY=abc\n"
+          },
+          "author": "Ravi"
+        },
+        {
+          "msg": "update app",
+          "files": {
+            "app.py": "print('hello')\n"
+          },
+          "author": "Kiran"
+        }
+      ],
+      "branches": [
+        {
+          "name": "feature/search",
+          "from": "main~2",
+          "commits": [
+            {
+              "msg": "add search",
+              "files": {
+                "search.py": "def find():\n    pass\n"
+              },
+              "author": "Meena"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "kind": "git",
+      "check": "merged",
+      "label": "feature/search is merged",
+      "branch": "feature/search"
+    },
+    {
+      "kind": "git",
+      "check": "in-head",
+      "label": "search.py is on main",
+      "path": "search.py"
+    },
+    {
+      "kind": "git",
+      "check": "not-in-head",
+      "label": "secrets.env is gone",
+      "path": "secrets.env"
+    },
+    {
+      "kind": "git",
+      "check": "in-head",
+      "label": "app.py is still there",
+      "path": "app.py"
+    },
+    {
+      "kind": "git",
+      "check": "file-at-head",
+      "label": "app.py keeps the newest change",
+      "path": "app.py",
+      "text": "hello"
+    },
+    {
+      "kind": "git",
+      "check": "commit-msg",
+      "label": "A revert commit exists",
+      "value": "Revert"
+    },
+    {
+      "kind": "git",
+      "check": "commits",
+      "label": "History was kept, not rewritten",
+      "min": 5
+    },
+    {
+      "kind": "git",
+      "check": "clean",
+      "label": "Nothing left uncommitted"
+    }
+  ],
+  "hints": [
+    "Do the two jobs in either order. git log shows which commit added secrets.env.",
+    "git merge feature/search, then git revert on the commit that added secrets.env. Use git log first to count how far back it is, then check with git status.",
+    "Run:\ngit revert HEAD~1 --no-edit\ngit merge feature/search -m \"merge search\""
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 120,
+  "skills": [
+    "project",
+    "git",
+    "teamwork"
+  ],
+  "requires": [
+    "git-18-boss-stash"
+  ],
+  "solution": {
+    "commands": [
+      "git revert HEAD~1 --no-edit",
+      "git merge feature/search -m \"merge search\""
+    ]
+  },
+  "project": true,
+  "tool": "git",
+  "capstone": true
+}

@@ -1,0 +1,70 @@
+{
+  "id": "capx-python",
+  "region": "capstone-python",
+  "order": 1,
+  "title": "Run the Library Desk",
+  "story": "Commands arrive one per line: 'add TITLE', 'borrow TITLE NAME', 'return TITLE'. Bad commands must not crash the day.",
+  "goal": "Write run_day(commands) that returns a dict with 'on_shelf' (sorted titles), 'out' (dict title -> name) and 'errors' (count of commands that could not be done: borrowing a missing or already-borrowed title, returning a title that is not out, or an unknown command).",
+  "type": "write-code",
+  "starter": "def run_day(commands):\n    return {}\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "a normal day",
+      "expr": "run_day(['add Dune', 'add Emma', 'borrow Dune Asha', 'return Dune', 'borrow Emma Ravi'])",
+      "expect": "{'on_shelf': ['Dune'], 'out': {'Emma': 'Ravi'}, 'errors': 0}"
+    },
+    {
+      "kind": "eval",
+      "label": "errors are counted",
+      "expr": "run_day(['borrow Ghost Asha', 'add Dune', 'borrow Dune A', 'borrow Dune B', 'return Emma', 'fly Dune'])",
+      "expect": "{'on_shelf': [], 'out': {'Dune': 'A'}, 'errors': 4}"
+    },
+    {
+      "kind": "eval",
+      "label": "empty day",
+      "expr": "run_day([])",
+      "expect": "{'on_shelf': [], 'out': {}, 'errors': 0}",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "adding twice keeps one copy",
+      "expr": "run_day(['add X', 'add X'])",
+      "expect": "{'on_shelf': ['X'], 'out': {}, 'errors': 0}",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "a bad shape of command",
+      "expr": "run_day(['add', 'borrow X', 'return X Y'])",
+      "expect": "{'on_shelf': [], 'out': {}, 'errors': 3}",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Keep a set of titles, a dict of who has what, and an error counter. Handle each command shape in its own branch.",
+    "Split the line into words. Check len(parts) and parts[0] before looking at the data. Anything that falls through is an error.",
+    "def run_day(commands):\n    shelf, out, errors = set(), {}, 0\n    for c in commands:\n        p = c.split()\n        if len(p) == 2 and p[0] == 'add':\n            shelf.add(p[1])\n        elif len(p) == 3 and p[0] == 'borrow' and p[1] in shelf and p[1] not in out:\n            out[p[1]] = p[2]\n        elif len(p) == 2 and p[0] == 'return' and p[1] in out:\n            del out[p[1]]\n        else:\n            errors += 1\n    return {'on_shelf': sorted(t for t in shelf if t not in out), 'out': out, 'errors': errors}\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 120,
+  "skills": [
+    "project",
+    "functions",
+    "dicts",
+    "loops"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def run_day(commands):\n    shelf, out, errors = set(), {}, 0\n    for c in commands:\n        p = c.split()\n        if len(p) == 2 and p[0] == 'add':\n            shelf.add(p[1])\n        elif len(p) == 3 and p[0] == 'borrow' and p[1] in shelf and p[1] not in out:\n            out[p[1]] = p[2]\n        elif len(p) == 2 and p[0] == 'return' and p[1] in out:\n            del out[p[1]]\n        else:\n            errors += 1\n    return {'on_shelf': sorted(t for t in shelf if t not in out), 'out': out, 'errors': errors}\n",
+  "alt": "def run_day(commands):\n    shelf = []\n    out = {}\n    bad = 0\n    for line in commands:\n        parts = line.split(' ')\n        cmd = parts[0]\n        if cmd == 'add' and len(parts) == 2:\n            if parts[1] not in shelf:\n                shelf.append(parts[1])\n        elif cmd == 'borrow' and len(parts) == 3:\n            if parts[1] in shelf and parts[1] not in out:\n                out[parts[1]] = parts[2]\n            else:\n                bad += 1\n        elif cmd == 'return' and len(parts) == 2:\n            if parts[1] in out:\n                out.pop(parts[1])\n            else:\n                bad += 1\n        else:\n            bad += 1\n    return {'on_shelf': sorted(t for t in shelf if t not in out), 'out': out, 'errors': bad}\n",
+  "project": true,
+  "capstone": true
+}

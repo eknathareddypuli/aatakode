@@ -1,0 +1,81 @@
+{
+  "id": "ms-04-config",
+  "region": "mini-sre",
+  "order": 4,
+  "title": "Config Linter",
+  "story": "Bad config causes real outages. Catch it before the deploy, with line numbers.",
+  "goal": "Write lint(text) returning a list of error strings. Lines are 'key = value'; blank lines and lines starting with # are ignored (but they still count for line numbers, which start at 1). Errors in line order: 'line N: expected key = value', 'line N: duplicate key KEY', \"line N: bad port 'VALUE'\" (port must be a whole number from 1 to 65535), \"line N: bad env 'VALUE'\" (env must be dev, staging or prod). Then, for each missing required key in the order host, port, env: 'missing key: KEY'.",
+  "type": "write-code",
+  "starter": "def lint(text):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "A clean file",
+      "expr": "lint('# service\\nhost = api.local\\nport = 8080\\nenv = prod\\n')",
+      "expect": "[]"
+    },
+    {
+      "kind": "eval",
+      "label": "Several mistakes",
+      "expr": "lint('host = api.local\\nport = 99999\\nenv = qa\\nthis line is wrong\\nhost = again\\n')",
+      "expect": "[\"line 2: bad port '99999'\", \"line 3: bad env 'qa'\", 'line 4: expected key = value', 'line 5: duplicate key host']"
+    },
+    {
+      "kind": "eval",
+      "label": "Missing keys and a comment",
+      "expr": "lint('# only a comment\\nport = abc\\n\\n')",
+      "expect": "[\"line 2: bad port 'abc'\", 'missing key: host', 'missing key: env']"
+    },
+    {
+      "kind": "eval",
+      "label": "Empty text",
+      "expr": "lint('')",
+      "expect": "['missing key: host', 'missing key: port', 'missing key: env']"
+    },
+    {
+      "kind": "eval",
+      "label": "Port zero and negative",
+      "expr": "lint('host = h\\nport = 0\\nenv = dev')",
+      "expect": "[\"line 2: bad port '0'\"]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Spaces around values",
+      "expr": "lint('  host =  h  \\n port=443\\nenv =staging')",
+      "expect": "[]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Value may contain =",
+      "expr": "lint('host = a=b\\nport = 1\\nenv = dev')",
+      "expect": "[]",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Use enumerate(text.splitlines(), start=1) so the line numbers match what an editor shows.",
+    "Split once with line.split('=', 1). A duplicate key is reported on the later line, and its value is ignored.",
+    "REQUIRED = [\"host\", \"port\", \"env\"]\n\ndef lint(text):\n    errors, seen = [], {}\n    for n, raw in enumerate(text.splitlines(), start=1):\n        line = raw.strip()\n        if not line or line.startswith(\"#\"):\n            continue\n        if \"=\" not in line:\n            errors.append(f\"line {n}: expected key = value\")\n            continue\n        key, value = (p.strip() for p in line.split(\"=\", 1))\n        if key in seen:\n            errors.append(f\"line {n}: duplicate key {key}\")\n            continue\n        seen[key] = value\n        if key == \"port\" and not (value.isdigit() and 1 <= int(value) <= 65535):\n            errors.append(f\"line {n}: bad port '{value}'\")\n        if key == \"env\" and value not in (\"dev\", \"staging\", \"prod\"):\n            errors.append(f\"line {n}: bad env '{value}'\")\n    for key in REQUIRED:\n        if key not in seen:\n            errors.append(f\"missing key: {key}\")\n    return errors\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 45,
+  "skills": [
+    "project",
+    "sre",
+    "parsing",
+    "validation"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "REQUIRED = [\"host\", \"port\", \"env\"]\n\ndef lint(text):\n    errors, seen = [], {}\n    for n, raw in enumerate(text.splitlines(), start=1):\n        line = raw.strip()\n        if not line or line.startswith(\"#\"):\n            continue\n        if \"=\" not in line:\n            errors.append(f\"line {n}: expected key = value\")\n            continue\n        key, value = (p.strip() for p in line.split(\"=\", 1))\n        if key in seen:\n            errors.append(f\"line {n}: duplicate key {key}\")\n            continue\n        seen[key] = value\n        if key == \"port\" and not (value.isdigit() and 1 <= int(value) <= 65535):\n            errors.append(f\"line {n}: bad port '{value}'\")\n        if key == \"env\" and value not in (\"dev\", \"staging\", \"prod\"):\n            errors.append(f\"line {n}: bad env '{value}'\")\n    for key in REQUIRED:\n        if key not in seen:\n            errors.append(f\"missing key: {key}\")\n    return errors\n",
+  "alt": "def lint(text):\n    errs = []\n    found = set()\n    for i, line in enumerate(text.split(\"\\n\"), 1):\n        s = line.strip()\n        if s == \"\" or s[0] == \"#\":\n            continue\n        if s.count(\"=\") == 0:\n            errs.append(\"line %d: expected key = value\" % i)\n            continue\n        k, v = [x.strip() for x in s.split(\"=\", 1)]\n        if k in found:\n            errs.append(\"line %d: duplicate key %s\" % (i, k))\n            continue\n        found.add(k)\n        if k == \"port\":\n            if not v.isdigit() or int(v) < 1 or int(v) > 65535:\n                errs.append(\"line %d: bad port '%s'\" % (i, v))\n        elif k == \"env\":\n            if v not in [\"dev\", \"staging\", \"prod\"]:\n                errs.append(\"line %d: bad env '%s'\" % (i, v))\n    for k in [\"host\", \"port\", \"env\"]:\n        if k not in found:\n            errs.append(\"missing key: \" + k)\n    return errs\n",
+  "project": true
+}

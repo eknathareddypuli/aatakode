@@ -1,0 +1,74 @@
+{
+  "id": "ms-03-incident",
+  "region": "mini-sre",
+  "order": 3,
+  "title": "Incident Timeline",
+  "story": "After the outage, someone has to answer: how long until we noticed, how long until someone picked it up, how long until it was fixed?",
+  "goal": "events is a list like '12:07 detected' (HH:MM then a kind; kinds are started, detected, acked, resolved, in any order). Write incident_times(events) returning (time to detect, time to ack, time to resolve) in minutes: detected minus started, acked minus detected, resolved minus started. Times can cross midnight. Also write fmt_duration(m): '45m' under an hour, otherwise like '1h 05m'.",
+  "type": "write-code",
+  "starter": "def incident_times(events):\n    pass\n\ndef fmt_duration(m):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "A normal incident",
+      "expr": "incident_times(['12:01 started', '12:07 detected', '12:12 acked', '13:06 resolved'])",
+      "expect": "(6, 5, 65)"
+    },
+    {
+      "kind": "eval",
+      "label": "Events out of order",
+      "expr": "incident_times(['13:06 resolved', '12:12 acked', '12:07 detected', '12:01 started'])",
+      "expect": "(6, 5, 65)"
+    },
+    {
+      "kind": "eval",
+      "label": "Across midnight",
+      "expr": "incident_times(['23:50 started', '00:05 detected', '00:09 acked', '01:20 resolved'])",
+      "expect": "(15, 4, 90)"
+    },
+    {
+      "kind": "eval",
+      "label": "Durations",
+      "expr": "[fmt_duration(45), fmt_duration(60), fmt_duration(65), fmt_duration(130)]",
+      "expect": "['45m', '1h 00m', '1h 05m', '2h 10m']"
+    },
+    {
+      "kind": "eval",
+      "label": "Zero",
+      "expr": "fmt_duration(0)",
+      "expect": "'0m'",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "All at once",
+      "expr": "incident_times(['10:00 started', '10:00 detected', '10:00 acked', '10:00 resolved'])",
+      "expect": "(0, 0, 0)",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Turn 'HH:MM' into minutes since midnight: hours * 60 + minutes. Store each kind in a dict.",
+    "A time that goes backwards has crossed midnight. (b - a) % 1440 fixes that in one step.",
+    "def to_min(t):\n    h, m = t.split(\":\")\n    return int(h) * 60 + int(m)\n\ndef incident_times(events):\n    at = {}\n    for line in events:\n        t, kind = line.split(\" \", 1)\n        at[kind.strip()] = to_min(t)\n    return ((at[\"detected\"] - at[\"started\"]) % 1440,\n            (at[\"acked\"] - at[\"detected\"]) % 1440,\n            (at[\"resolved\"] - at[\"started\"]) % 1440)\n\ndef fmt_duration(m):\n    if m < 60:\n        return f\"{m}m\"\n    return f\"{m // 60}h {m % 60:02d}m\"\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 45,
+  "skills": [
+    "project",
+    "sre",
+    "dates",
+    "dicts"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def to_min(t):\n    h, m = t.split(\":\")\n    return int(h) * 60 + int(m)\n\ndef incident_times(events):\n    at = {}\n    for line in events:\n        t, kind = line.split(\" \", 1)\n        at[kind.strip()] = to_min(t)\n    return ((at[\"detected\"] - at[\"started\"]) % 1440,\n            (at[\"acked\"] - at[\"detected\"]) % 1440,\n            (at[\"resolved\"] - at[\"started\"]) % 1440)\n\ndef fmt_duration(m):\n    if m < 60:\n        return f\"{m}m\"\n    return f\"{m // 60}h {m % 60:02d}m\"\n",
+  "alt": "def incident_times(events):\n    at = {}\n    for e in events:\n        hhmm, kind = e.split()\n        h, m = map(int, hhmm.split(\":\"))\n        at[kind] = h * 60 + m\n    d = lambda a, b: (at[b] - at[a]) % (24 * 60)\n    return (d(\"started\", \"detected\"), d(\"detected\", \"acked\"), d(\"started\", \"resolved\"))\n\ndef fmt_duration(m):\n    h, r = divmod(m, 60)\n    return \"%dm\" % r if h == 0 else \"%dh %02dm\" % (h, r)\n",
+  "project": true
+}

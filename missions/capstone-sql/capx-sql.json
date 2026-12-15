@@ -1,0 +1,74 @@
+{
+  "id": "capx-sql",
+  "region": "capstone-sql",
+  "order": 1,
+  "title": "Find the Quiet Customers",
+  "story": "Marketing wants pro customers who have not logged in since 2026-11-15, or never have.",
+  "goal": "Return name and last_login for every customer on the 'pro' plan whose latest login is before 2026-11-15, or who never logged in (last_login is NULL). Order by name.",
+  "type": "sql",
+  "starter": "SELECT name, last_login FROM customers;",
+  "tests": [
+    {
+      "kind": "rows",
+      "label": "Returns the right rows",
+      "expect": [
+        [
+          "Kiran",
+          null
+        ],
+        [
+          "Meena",
+          "2026-11-06"
+        ]
+      ],
+      "ordered": true,
+      "cols": [
+        "name",
+        "last_login"
+      ]
+    },
+    {
+      "kind": "source",
+      "label": "Handles customers with no logins at all",
+      "pattern": "(?i)left\\s+join|coalesce|is\\s+null"
+    },
+    {
+      "kind": "rows",
+      "label": "Hidden check on other data",
+      "hidden": true,
+      "setup": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, plan TEXT);\nINSERT INTO customers VALUES (1,'Asha','pro'),(2,'Ravi','free'),(3,'Meena','pro'),(4,'Kiran','pro'),(5,'Divya','free');\nCREATE TABLE logins (customer_id INTEGER, day TEXT);\nINSERT INTO logins VALUES (1,'2026-11-28'),(1,'2026-12-01'),(2,'2026-10-02'),(3,'2026-11-05'),(3,'2026-11-06'),(5,'2026-12-02');\n\nINSERT INTO customers VALUES (6,'Zoya','pro'); INSERT INTO logins VALUES (4,'2026-12-03'),(6,'2026-11-01'),(6,'2026-12-04');",
+      "expect": [
+        [
+          "Meena",
+          "2026-11-06"
+        ]
+      ],
+      "ordered": true
+    }
+  ],
+  "hints": [
+    "A customer with no logins has no row in logins. An inner join would lose them.",
+    "LEFT JOIN logins, GROUP BY the customer, and filter groups with HAVING on MAX(day). NULL needs IS NULL.",
+    "SELECT c.name, MAX(l.day) AS last_login\nFROM customers c LEFT JOIN logins l ON l.customer_id = c.id\nWHERE c.plan = 'pro'\nGROUP BY c.id\nHAVING MAX(l.day) IS NULL OR MAX(l.day) < '2026-11-15'\nORDER BY c.name;"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 90,
+  "skills": [
+    "project",
+    "sql",
+    "reporting"
+  ],
+  "requires": [
+    "sqc-04-boss"
+  ],
+  "solution": "SELECT c.name, MAX(l.day) AS last_login\nFROM customers c LEFT JOIN logins l ON l.customer_id = c.id\nWHERE c.plan = 'pro'\nGROUP BY c.id\nHAVING MAX(l.day) IS NULL OR MAX(l.day) < '2026-11-15'\nORDER BY c.name;",
+  "alt": "SELECT c.name, (SELECT MAX(day) FROM logins l WHERE l.customer_id = c.id) AS last_login FROM customers c WHERE c.plan = 'pro' AND COALESCE((SELECT MAX(day) FROM logins l WHERE l.customer_id = c.id), '0000') < '2026-11-15' ORDER BY c.name;",
+  "project": true,
+  "setup": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, plan TEXT);\nINSERT INTO customers VALUES (1,'Asha','pro'),(2,'Ravi','free'),(3,'Meena','pro'),(4,'Kiran','pro'),(5,'Divya','free');\nCREATE TABLE logins (customer_id INTEGER, day TEXT);\nINSERT INTO logins VALUES (1,'2026-11-28'),(1,'2026-12-01'),(2,'2026-10-02'),(3,'2026-11-05'),(3,'2026-11-06'),(5,'2026-12-02');\n",
+  "capstone": true
+}

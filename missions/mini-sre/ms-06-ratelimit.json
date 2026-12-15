@@ -1,0 +1,68 @@
+{
+  "id": "ms-06-ratelimit",
+  "region": "mini-sre",
+  "order": 6,
+  "title": "Token Bucket Rate Limiter",
+  "story": "An API lets 3 requests burst through, then refills one token per second. Classic, and common in interviews too.",
+  "goal": "Write class TokenBucket(capacity, rate): it starts full (capacity tokens). allow(now) refills (now - last call time) * rate tokens, never above capacity, then spends one token and returns True if it has at least 1, else False. Time is passed in as a number of seconds, so no real clock is needed. The first call's 'last time' is 0.",
+  "type": "write-code",
+  "starter": "class TokenBucket:\n    def __init__(self, capacity, rate):\n        pass\n\n    def allow(self, now):\n        pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "Burst of three then blocked",
+      "expr": "(lambda b: [b.allow(0) for _ in range(5)])(TokenBucket(3, 1))",
+      "expect": "[True, True, True, False, False]"
+    },
+    {
+      "kind": "eval",
+      "label": "Refills over time",
+      "expr": "(lambda b: [b.allow(t) for t in (0, 0, 0, 0, 1, 1.5, 2)])(TokenBucket(3, 1))",
+      "expect": "[True, True, True, False, True, False, True]"
+    },
+    {
+      "kind": "eval",
+      "label": "Capacity is a cap",
+      "expr": "(lambda b: [b.allow(100) for _ in range(5)])(TokenBucket(3, 1))",
+      "expect": "[True, True, True, False, False]"
+    },
+    {
+      "kind": "eval",
+      "label": "Faster refill",
+      "expr": "(lambda b: [b.allow(t) for t in (0, 0, 0, 0.5, 0.5)])(TokenBucket(2, 2))",
+      "expect": "[True, True, False, True, False]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Each bucket has its own tokens",
+      "expr": "(lambda a, b: [a.allow(0), a.allow(0), b.allow(0)])(TokenBucket(1, 1), TokenBucket(1, 1))",
+      "expect": "[True, False, True]",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Track the number of tokens and the time of the last call.",
+    "On each call: tokens = min(capacity, tokens + elapsed * rate). Then if tokens >= 1, subtract 1 and allow.",
+    "class TokenBucket:\n    def __init__(self, capacity, rate):\n        self.capacity = capacity\n        self.rate = rate\n        self.tokens = capacity\n        self.last = 0\n\n    def allow(self, now):\n        self.tokens = min(self.capacity, self.tokens + (now - self.last) * self.rate)\n        self.last = now\n        if self.tokens >= 1:\n            self.tokens -= 1\n            return True\n        return False\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 50,
+  "skills": [
+    "project",
+    "sre",
+    "classes",
+    "rate-limit"
+  ],
+  "requires": [
+    "ob-boss"
+  ],
+  "solution": "class TokenBucket:\n    def __init__(self, capacity, rate):\n        self.capacity = capacity\n        self.rate = rate\n        self.tokens = capacity\n        self.last = 0\n\n    def allow(self, now):\n        self.tokens = min(self.capacity, self.tokens + (now - self.last) * self.rate)\n        self.last = now\n        if self.tokens >= 1:\n            self.tokens -= 1\n            return True\n        return False\n",
+  "alt": "class TokenBucket:\n    def __init__(self, capacity, rate):\n        self.cap, self.rate = capacity, rate\n        self.level, self.t = float(capacity), 0\n\n    def allow(self, now):\n        gained = (now - self.t) * self.rate\n        self.level = self.cap if self.level + gained > self.cap else self.level + gained\n        self.t = now\n        if self.level < 1:\n            return False\n        self.level -= 1\n        return True\n",
+  "project": true
+}

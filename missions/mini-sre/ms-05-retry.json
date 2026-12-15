@@ -1,0 +1,74 @@
+{
+  "id": "ms-05-retry",
+  "region": "mini-sre",
+  "order": 5,
+  "title": "Retry with Backoff",
+  "story": "Networks fail. A good client waits, then tries again, waiting longer each time.",
+  "goal": "Write retry(fn, attempts, base_delay, sleep). Call fn(); if it raises an exception, call sleep(base_delay * 2 ** i) for attempt number i (starting at 0) and try again. Return fn's result on success. After the last attempt fails, re-raise the exception and do not sleep after it. make_flaky and attempt are given: please keep them.",
+  "type": "write-code",
+  "starter": "def make_flaky(fails):\n    state = {'n': 0}\n    def fn():\n        state['n'] += 1\n        if state['n'] <= fails:\n            raise ConnectionError('down')\n        return 'ok'\n    return fn\n\ndef attempt(fn):\n    try:\n        return fn()\n    except Exception as e:\n        return type(e).__name__\n\ndef retry(fn, attempts, base_delay, sleep):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "Works first time",
+      "expr": "(lambda d: (retry(make_flaky(0), 3, 1, d.append), d))([])",
+      "expect": "('ok', [])"
+    },
+    {
+      "kind": "eval",
+      "label": "Recovers on the third try",
+      "expr": "(lambda d: (retry(make_flaky(2), 5, 1, d.append), d))([])",
+      "expect": "('ok', [1, 2])"
+    },
+    {
+      "kind": "eval",
+      "label": "Gives up and re-raises",
+      "expr": "attempt(lambda: retry(make_flaky(9), 3, 1, lambda s: None))",
+      "expect": "'ConnectionError'"
+    },
+    {
+      "kind": "eval",
+      "label": "Delays double",
+      "expr": "(lambda d: (attempt(lambda: retry(make_flaky(9), 4, 0.5, d.append)), d))([])",
+      "expect": "('ConnectionError', [0.5, 1.0, 2.0])"
+    },
+    {
+      "kind": "eval",
+      "label": "One attempt means no sleeping",
+      "expr": "(lambda d: (attempt(lambda: retry(make_flaky(1), 1, 1, d.append)), d))([])",
+      "expect": "('ConnectionError', [])",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "The last failure does not sleep",
+      "expr": "(lambda d: (attempt(lambda: retry(make_flaky(9), 2, 3, d.append)), d))([])",
+      "expect": "('ConnectionError', [3])",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Loop for i in range(attempts) with try/except around the call to fn().",
+    "In the except branch: if this was the last attempt, raise (a bare raise re-raises the same error). Otherwise sleep for base_delay * 2 ** i.",
+    "def make_flaky(fails):\n    state = {'n': 0}\n    def fn():\n        state['n'] += 1\n        if state['n'] <= fails:\n            raise ConnectionError('down')\n        return 'ok'\n    return fn\n\ndef attempt(fn):\n    try:\n        return fn()\n    except Exception as e:\n        return type(e).__name__\n\ndef retry(fn, attempts, base_delay, sleep):\n    for i in range(attempts):\n        try:\n            return fn()\n        except Exception:\n            if i == attempts - 1:\n                raise\n            sleep(base_delay * 2 ** i)\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 45,
+  "skills": [
+    "project",
+    "sre",
+    "exceptions",
+    "reliability"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def make_flaky(fails):\n    state = {'n': 0}\n    def fn():\n        state['n'] += 1\n        if state['n'] <= fails:\n            raise ConnectionError('down')\n        return 'ok'\n    return fn\n\ndef attempt(fn):\n    try:\n        return fn()\n    except Exception as e:\n        return type(e).__name__\n\ndef retry(fn, attempts, base_delay, sleep):\n    for i in range(attempts):\n        try:\n            return fn()\n        except Exception:\n            if i == attempts - 1:\n                raise\n            sleep(base_delay * 2 ** i)\n",
+  "alt": "def make_flaky(fails):\n    state = {'n': 0}\n    def fn():\n        state['n'] += 1\n        if state['n'] <= fails:\n            raise ConnectionError('down')\n        return 'ok'\n    return fn\n\ndef attempt(fn):\n    try:\n        return fn()\n    except Exception as e:\n        return type(e).__name__\n\ndef retry(fn, attempts, base_delay, sleep):\n    last = None\n    for i in range(attempts):\n        try:\n            return fn()\n        except Exception as e:\n            last = e\n            if i < attempts - 1:\n                sleep(base_delay * (2 ** i))\n    raise last\n",
+  "project": true
+}

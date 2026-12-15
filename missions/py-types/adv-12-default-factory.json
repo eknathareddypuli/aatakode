@@ -1,0 +1,57 @@
+{
+  "id": "adv-12-default-factory",
+  "region": "py-types",
+  "order": 2,
+  "title": "Lists Inside a Dataclass",
+  "story": "A shared default list is the classic bug.",
+  "goal": "Write a dataclass Basket with a list field items (a fresh empty list for each basket) and a method add(name, price) that stores (name, price) and a method total().",
+  "type": "write-code",
+  "starter": "from dataclasses import dataclass\n\n\n@dataclass\nclass Basket:\n    items: list = []\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "total",
+      "expr": "(lambda b: (b.add('tea', 3), b.add('jam', 5), b.total())[-1])(Basket())",
+      "expect": "8"
+    },
+    {
+      "kind": "eval",
+      "label": "baskets are separate",
+      "expr": "(lambda a, b: (a.add('x', 1), len(b.items))[-1])(Basket(), Basket())",
+      "expect": "0"
+    },
+    {
+      "kind": "eval",
+      "label": "empty total",
+      "expr": "Basket().total()",
+      "expect": "0",
+      "hidden": true
+    },
+    {
+      "kind": "source",
+      "pattern": "default_factory",
+      "label": "Uses default_factory"
+    }
+  ],
+  "hints": [
+    "A plain [] default is rejected, because every instance would share it.",
+    "field(default_factory=list) builds a new list for each basket.",
+    "from dataclasses import dataclass, field\n\n\n@dataclass\nclass Basket:\n    items: list = field(default_factory=list)\n\n    def add(self, name, price):\n        self.items.append((name, price))\n\n    def total(self):\n        return sum(p for _, p in self.items)\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 40,
+  "skills": [
+    "dataclasses",
+    "lists"
+  ],
+  "requires": [
+    "adv-11-dataclass"
+  ],
+  "solution": "from dataclasses import dataclass, field\n\n\n@dataclass\nclass Basket:\n    items: list = field(default_factory=list)\n\n    def add(self, name, price):\n        self.items.append((name, price))\n\n    def total(self):\n        return sum(p for _, p in self.items)\n",
+  "alt": "from dataclasses import dataclass, field\n\n\n@dataclass\nclass Basket:\n    items: list = field(default_factory=lambda: [])\n\n    def add(self, name, price):\n        self.items = self.items + [(name, price)]\n\n    def total(self):\n        t = 0\n        for _, p in self.items:\n            t += p\n        return t\n"
+}

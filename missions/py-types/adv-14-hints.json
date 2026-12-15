@@ -1,0 +1,49 @@
+{
+  "id": "adv-14-hints",
+  "region": "py-types",
+  "order": 4,
+  "title": "Add Type Hints",
+  "story": "Hints do not change how code runs. They tell people (and tools) what is expected.",
+  "goal": "Add type hints to total_price: price: float, qty: int, return float. Keep the behaviour.",
+  "type": "write-code",
+  "starter": "def total_price(price, qty):\n    return price * qty\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "works",
+      "expr": "total_price(2.5, 4)",
+      "expect": "10.0"
+    },
+    {
+      "kind": "eval",
+      "label": "annotations",
+      "expr": "[(k, v.__name__) for k, v in total_price.__annotations__.items()]",
+      "expect": "[('price', 'float'), ('qty', 'int'), ('return', 'float')]"
+    },
+    {
+      "kind": "source",
+      "pattern": "->\\s*float",
+      "label": "Return type is float"
+    }
+  ],
+  "hints": [
+    "name: type for each parameter, and -> type before the colon for the result.",
+    "float, int and str are the usual hint types.",
+    "def total_price(price: float, qty: int) -> float:\n    return price * qty\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 30,
+  "skills": [
+    "type hints"
+  ],
+  "requires": [
+    "adv-11-dataclass"
+  ],
+  "solution": "def total_price(price: float, qty: int) -> float:\n    return price * qty\n",
+  "alt": "def total_price(price: float, qty: int) -> float:\n    result: float = price * qty\n    return result\n"
+}

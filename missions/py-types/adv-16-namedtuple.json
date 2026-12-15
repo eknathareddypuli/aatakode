@@ -1,0 +1,64 @@
+{
+  "id": "adv-16-namedtuple",
+  "region": "py-types",
+  "order": 6,
+  "title": "NamedTuple and TypedDict",
+  "story": "Light-weight records.",
+  "goal": "Write a NamedTuple Item(name: str, price: float) and a function cheapest(items) returning the name of the Item with the lowest price.",
+  "type": "write-code",
+  "starter": "def cheapest(items):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "cheapest",
+      "expr": "cheapest([Item('tea', 3.5), Item('jam', 2.0), Item('mug', 8.0)])",
+      "expect": "'jam'"
+    },
+    {
+      "kind": "eval",
+      "label": "field access",
+      "expr": "Item('a', 1.5).price",
+      "expect": "1.5"
+    },
+    {
+      "kind": "eval",
+      "label": "unpacking",
+      "expr": "(lambda n, p: (n, p))(*Item('x', 2.0))",
+      "expect": "('x', 2.0)",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "is a tuple",
+      "expr": "isinstance(Item('a', 1), tuple)",
+      "expect": "True",
+      "hidden": true
+    },
+    {
+      "kind": "source",
+      "pattern": "NamedTuple",
+      "label": "Uses NamedTuple"
+    }
+  ],
+  "hints": [
+    "class Item(NamedTuple) with name: type lines works like a dataclass that is also a tuple.",
+    "min(items, key=...) finds the smallest by a rule.",
+    "from typing import NamedTuple\n\n\nclass Item(NamedTuple):\n    name: str\n    price: float\n\n\ndef cheapest(items):\n    return min(items, key=lambda i: i.price).name\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 40,
+  "skills": [
+    "type hints",
+    "tuples"
+  ],
+  "requires": [
+    "adv-15-optional"
+  ],
+  "solution": "from typing import NamedTuple\n\n\nclass Item(NamedTuple):\n    name: str\n    price: float\n\n\ndef cheapest(items):\n    return min(items, key=lambda i: i.price).name\n",
+  "alt": "from typing import NamedTuple\n\n\nclass Item(NamedTuple):\n    name: str\n    price: float\n\n\ndef cheapest(items):\n    best = items[0]\n    for it in items[1:]:\n        if it.price < best.price:\n            best = it\n    return best.name\n"
+}

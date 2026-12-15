@@ -1,0 +1,87 @@
+{
+  "id": "ms-01-uptime",
+  "region": "mini-sre",
+  "order": 1,
+  "title": "Uptime Calculator",
+  "story": "Your service is checked once a minute. Was the 99.9% promise kept?",
+  "goal": "checks is a list of 'up' and 'down' strings, one per minute. Write availability(checks) (percent up, rounded to 3 decimals, 100.0 for an empty list), meets_slo(checks, slo) (True when availability is at least slo) and longest_outage(checks) (the longest run of 'down').",
+  "type": "write-code",
+  "starter": "def availability(checks):\n    pass\n\ndef meets_slo(checks, slo):\n    pass\n\ndef longest_outage(checks):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "Two bad minutes in a thousand",
+      "expr": "availability(['up'] * 998 + ['down'] * 2)",
+      "expect": "99.8"
+    },
+    {
+      "kind": "eval",
+      "label": "Misses 99.9%",
+      "expr": "meets_slo(['up'] * 998 + ['down'] * 2, 99.9)",
+      "expect": "False"
+    },
+    {
+      "kind": "eval",
+      "label": "Meets 99.9%",
+      "expr": "meets_slo(['up'] * 999 + ['down'], 99.9)",
+      "expect": "True"
+    },
+    {
+      "kind": "eval",
+      "label": "Longest outage",
+      "expr": "longest_outage(['up', 'down', 'down', 'up', 'down', 'down', 'down', 'up'])",
+      "expect": "3"
+    },
+    {
+      "kind": "eval",
+      "label": "Empty list",
+      "expr": "[availability([]), longest_outage([])]",
+      "expect": "[100.0, 0]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Never down",
+      "expr": "longest_outage(['up'] * 5)",
+      "expect": "0",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Down at the very end",
+      "expr": "longest_outage(['up', 'down', 'down'])",
+      "expect": "2",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "Rounding",
+      "expr": "availability(['up', 'up', 'down'])",
+      "expect": "66.667",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "str.count('up') on a list counts matching items too: checks.count('up').",
+    "For the longest run, keep a running counter that resets to 0 on 'up' and remember the best value seen.",
+    "def availability(checks):\n    if not checks:\n        return 100.0\n    return round(100 * checks.count(\"up\") / len(checks), 3)\n\ndef meets_slo(checks, slo):\n    return availability(checks) >= slo\n\ndef longest_outage(checks):\n    best = run = 0\n    for c in checks:\n        run = run + 1 if c == \"down\" else 0\n        best = max(best, run)\n    return best\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 45,
+  "skills": [
+    "project",
+    "sre",
+    "slo"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def availability(checks):\n    if not checks:\n        return 100.0\n    return round(100 * checks.count(\"up\") / len(checks), 3)\n\ndef meets_slo(checks, slo):\n    return availability(checks) >= slo\n\ndef longest_outage(checks):\n    best = run = 0\n    for c in checks:\n        run = run + 1 if c == \"down\" else 0\n        best = max(best, run)\n    return best\n",
+  "alt": "from itertools import groupby\n\ndef availability(checks):\n    return round(100 * sum(c == \"up\" for c in checks) / len(checks), 3) if checks else 100.0\n\ndef meets_slo(checks, slo):\n    return availability(checks) >= slo\n\ndef longest_outage(checks):\n    runs = [len(list(g)) for k, g in groupby(checks) if k == \"down\"]\n    return max(runs) if runs else 0\n",
+  "project": true
+}

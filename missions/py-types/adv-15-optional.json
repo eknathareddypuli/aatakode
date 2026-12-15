@@ -1,0 +1,68 @@
+{
+  "id": "adv-15-optional",
+  "region": "py-types",
+  "order": 5,
+  "title": "Maybe a Value",
+  "story": "Some functions might return nothing.",
+  "goal": "Write find_user(users, name) -> int | None returning the id of the first user dict with that name, or None. Add the hints.",
+  "type": "write-code",
+  "starter": "def find_user(users, name):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "found",
+      "expr": "find_user([{'id': 1, 'name': 'a'}, {'id': 2, 'name': 'b'}], 'b')",
+      "expect": "2"
+    },
+    {
+      "kind": "eval",
+      "label": "missing",
+      "expr": "find_user([{'id': 1, 'name': 'a'}], 'z')",
+      "expect": "None"
+    },
+    {
+      "kind": "eval",
+      "label": "first match wins",
+      "expr": "find_user([{'id': 7, 'name': 'a'}, {'id': 8, 'name': 'a'}], 'a')",
+      "expect": "7",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "empty",
+      "expr": "find_user([], 'a')",
+      "expect": "None",
+      "hidden": true
+    },
+    {
+      "kind": "source",
+      "pattern": "\\|\\s*None",
+      "label": "Return hint allows None"
+    },
+    {
+      "kind": "source",
+      "pattern": "name\\s*:\\s*str",
+      "label": "name is hinted as str"
+    }
+  ],
+  "hints": [
+    "Return None when nothing matches. int | None means 'an int or None'.",
+    "Annotate the parameters too: users: list[dict], name: str.",
+    "def find_user(users: list[dict], name: str) -> int | None:\n    for u in users:\n        if u['name'] == name:\n            return u['id']\n    return None\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 35,
+  "skills": [
+    "type hints"
+  ],
+  "requires": [
+    "adv-14-hints"
+  ],
+  "solution": "def find_user(users: list[dict], name: str) -> int | None:\n    for u in users:\n        if u['name'] == name:\n            return u['id']\n    return None\n",
+  "alt": "def find_user(users: list[dict], name: str) -> int | None:\n    matches = [u['id'] for u in users if u['name'] == name]\n    return matches[0] if matches else None\n"
+}
