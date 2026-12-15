@@ -1,0 +1,74 @@
+{
+  "id": "lab-tt-09-discount",
+  "region": "lab-tests",
+  "order": 9,
+  "title": "Discount",
+  "story": "A teammate rewrote discount three times. Two of the copies are wrong. You cannot see which, but tests can.",
+  "goal": "Spec: discount orders under 100 get no discount. Otherwise take pct percent off and round to 2 decimals. Write TESTS (a list of (arguments, expected) pairs). Every case must be right for the correct function, and together they must fail every buggy copy.",
+  "type": "mutants",
+  "lang": "python",
+  "fn": "discount",
+  "impl": "def discount(price, pct):\n    if price < 100:\n        return price\n    return round(price * (100 - pct) / 100, 2)\n",
+  "mutants": [
+    {
+      "code": "def discount(price, pct):\n    if price <= 100:\n        return price\n    return round(price * (100 - pct) / 100, 2)\n",
+      "note": "An order of exactly 100 got no discount."
+    },
+    {
+      "code": "def discount(price, pct):\n    if price < 100:\n        return price\n    return price * (100 - pct) / 100\n",
+      "note": "The result was not rounded."
+    },
+    {
+      "code": "def discount(price, pct):\n    if price < 100:\n        return price\n    return round(price * pct / 100, 2)\n",
+      "note": "It returned the discount, not the new price."
+    },
+    {
+      "code": "def discount(price, pct):\n    return round(price * (100 - pct) / 100, 2)\n",
+      "note": "Small orders were discounted too."
+    }
+  ],
+  "starter": "# Write TESTS as a list of (arguments, expected result) pairs.\n# One argument is written plainly: ('abc', 3) or ([1, 2], 3).  Several arguments go in a tuple: ((2, 3), 5).\n# The correct function is on the left. Three buggy copies are hiding.\nTESTS = [\n    # ((5, 0, 10), 5),\n]\n",
+  "tests": [
+    {
+      "kind": "mutants",
+      "label": "Every case is right for the correct function"
+    },
+    {
+      "kind": "mutants",
+      "label": "Bug 1 is caught"
+    },
+    {
+      "kind": "mutants",
+      "label": "Bug 2 is caught"
+    },
+    {
+      "kind": "mutants",
+      "label": "Bug 3 is caught"
+    },
+    {
+      "kind": "mutants",
+      "label": "Bug 4 is caught"
+    }
+  ],
+  "hints": [
+    "The boundary is the star here. Also try a price that needs rounding.",
+    "Each bug is a plain mistake: a boundary, a forgotten case, a wrong operator. Which input would make that mistake show?",
+    "Add one case for each kind of input listed in the first hint. Fewer, sharper cases beat many similar ones."
+  ],
+  "socratic": [
+    "What is the smallest input that is still interesting?",
+    "Which input sits right on a boundary?",
+    "Which bug escaped, and what input would reveal it?"
+  ],
+  "explain": "In one sentence: what kind of case caught the sneakiest bug?",
+  "xp": 35,
+  "skills": [
+    "testing",
+    "edge cases",
+    "functions"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "TESTS = [\n    ((50, 10), 50),\n    ((100, 10), 90.0),\n    ((123.45, 15), 104.93),\n    ((200, 25), 150.0),\n]\n"
+}

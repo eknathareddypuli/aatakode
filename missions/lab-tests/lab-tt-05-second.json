@@ -1,0 +1,66 @@
+{
+  "id": "lab-tt-05-second",
+  "region": "lab-tests",
+  "order": 5,
+  "title": "Second Largest",
+  "story": "A teammate rewrote second_largest three times. Two of the copies are wrong. You cannot see which, but tests can.",
+  "goal": "Spec: second_largest the second largest DIFFERENT number, or None if there is none. Write TESTS (a list of (arguments, expected) pairs). Every case must be right for the correct function, and together they must fail every buggy copy.",
+  "type": "mutants",
+  "lang": "python",
+  "fn": "second_largest",
+  "impl": "def second_largest(xs):\n    u = sorted(set(xs))\n    return u[-2] if len(u) >= 2 else None\n",
+  "mutants": [
+    {
+      "code": "def second_largest(xs):\n    return sorted(xs)[-2] if len(xs) >= 2 else None\n",
+      "note": "Repeated numbers were counted twice."
+    },
+    {
+      "code": "def second_largest(xs):\n    u = sorted(set(xs))\n    return u[-2] if len(u) >= 2 else (u[-1] if u else None)\n",
+      "note": "A single value was returned as its own second place."
+    },
+    {
+      "code": "def second_largest(xs):\n    u = sorted(set(xs))\n    return u[0] if len(u) >= 2 else None\n",
+      "note": "The smallest was returned, not the second largest."
+    }
+  ],
+  "starter": "# Write TESTS as a list of (arguments, expected result) pairs.\n# One argument is written plainly: ('abc', 3) or ([1, 2], 3).  Several arguments go in a tuple: ((2, 3), 5).\n# The correct function is on the left. Three buggy copies are hiding.\nTESTS = [\n    # ((5, 0, 10), 5),\n]\n",
+  "tests": [
+    {
+      "kind": "mutants",
+      "label": "Every case is right for the correct function"
+    },
+    {
+      "kind": "mutants",
+      "label": "Bug 1 is caught"
+    },
+    {
+      "kind": "mutants",
+      "label": "Bug 2 is caught"
+    },
+    {
+      "kind": "mutants",
+      "label": "Bug 3 is caught"
+    }
+  ],
+  "hints": [
+    "Think about duplicates, a list with one value, an empty list, and a list longer than two.",
+    "Each bug is a plain mistake: a boundary, a forgotten case, a wrong operator. Which input would make that mistake show?",
+    "Add one case for each kind of input listed in the first hint. Fewer, sharper cases beat many similar ones."
+  ],
+  "socratic": [
+    "What is the smallest input that is still interesting?",
+    "Which input sits right on a boundary?",
+    "Which bug escaped, and what input would reveal it?"
+  ],
+  "explain": "In one sentence: what kind of case caught the sneakiest bug?",
+  "xp": 35,
+  "skills": [
+    "testing",
+    "edge cases",
+    "functions"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "TESTS = [\n    ([3, 1, 2], 2),\n    ([5, 5, 3], 3),\n    ([4], None),\n    ([], None),\n    ([7, 7], None),\n]\n"
+}

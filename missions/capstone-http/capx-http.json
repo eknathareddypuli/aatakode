@@ -1,0 +1,81 @@
+{
+  "id": "capx-http",
+  "region": "capstone-http",
+  "order": 1,
+  "title": "Route the Request",
+  "story": "Routes look like '/users/<id>'. A request is (method, path). Answer with a status code and body, like a real server.",
+  "goal": "Write handle(routes, method, path). routes maps a pattern to a dict of {method: name}. Return (200, name) when the pattern and method match (the <id> part matches one non-empty segment; return the whole thing as name + ':' + id when the pattern has <id>, otherwise just name). Return (405, 'method not allowed') when the path matches but not the method, and (404, 'not found') otherwise.",
+  "type": "write-code",
+  "starter": "def handle(routes, method, path):\n    return (404, 'not found')\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "a plain route",
+      "expr": "handle({'/users': {'GET': 'list'}}, 'GET', '/users')",
+      "expect": "(200, 'list')"
+    },
+    {
+      "kind": "eval",
+      "label": "an id route",
+      "expr": "handle({'/users/<id>': {'GET': 'show', 'DELETE': 'remove'}}, 'DELETE', '/users/42')",
+      "expect": "(200, 'remove:42')"
+    },
+    {
+      "kind": "eval",
+      "label": "wrong method",
+      "expr": "handle({'/users': {'GET': 'list'}}, 'POST', '/users')",
+      "expect": "(405, 'method not allowed')"
+    },
+    {
+      "kind": "eval",
+      "label": "unknown path",
+      "expr": "handle({'/users': {'GET': 'list'}}, 'GET', '/nope')",
+      "expect": "(404, 'not found')"
+    },
+    {
+      "kind": "eval",
+      "label": "trailing slash is fine",
+      "expr": "handle({'/a/b': {'GET': 'x'}}, 'GET', '/a/b/')",
+      "expect": "(200, 'x')",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "root path",
+      "expr": "handle({'/': {'GET': 'home'}}, 'GET', '/')",
+      "expect": "(200, 'home')",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "too many segments",
+      "expr": "handle({'/users/<id>': {'GET': 's'}}, 'GET', '/users/1/2')",
+      "expect": "(404, 'not found')",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Split both the pattern and the path into segments and compare them one by one.",
+    "A <id> segment matches anything. Remember whether any pattern matched the path at all: that is the difference between 405 and 404.",
+    "def handle(routes, method, path):\n    segs = path.strip('/').split('/') if path.strip('/') else []\n    matched = False\n    for pat, table in routes.items():\n        ps = pat.strip('/').split('/') if pat.strip('/') else []\n        if len(ps) != len(segs):\n            continue\n        ident = None\n        ok = True\n        for a, b in zip(ps, segs):\n            if a == '<id>':\n                if b == '':\n                    ok = False\n                ident = b\n            elif a != b:\n                ok = False\n        if not ok:\n            continue\n        matched = True\n        if method in table:\n            return (200, table[method] + (':' + ident if ident is not None else ''))\n    return (405, 'method not allowed') if matched else (404, 'not found')\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 140,
+  "skills": [
+    "project",
+    "http",
+    "routing"
+  ],
+  "requires": [
+    "api-06-boss"
+  ],
+  "solution": "def handle(routes, method, path):\n    segs = path.strip('/').split('/') if path.strip('/') else []\n    matched = False\n    for pat, table in routes.items():\n        ps = pat.strip('/').split('/') if pat.strip('/') else []\n        if len(ps) != len(segs):\n            continue\n        ident = None\n        ok = True\n        for a, b in zip(ps, segs):\n            if a == '<id>':\n                if b == '':\n                    ok = False\n                ident = b\n            elif a != b:\n                ok = False\n        if not ok:\n            continue\n        matched = True\n        if method in table:\n            return (200, table[method] + (':' + ident if ident is not None else ''))\n    return (405, 'method not allowed') if matched else (404, 'not found')\n",
+  "alt": "def handle(routes, method, path):\n    def split(p):\n        return [x for x in p.split('/') if x != '']\n    want = split(path)\n    found = False\n    for pat in routes:\n        have = split(pat)\n        if len(have) != len(want):\n            continue\n        param = None\n        same = True\n        for h, w in zip(have, want):\n            if h == '<id>':\n                param = w\n            elif h != w:\n                same = False\n                break\n        if same:\n            found = True\n            name = routes[pat].get(method)\n            if name is not None:\n                return (200, name if param is None else name + ':' + param)\n    if found:\n        return (405, 'method not allowed')\n    return (404, 'not found')\n",
+  "project": true,
+  "capstone": true
+}

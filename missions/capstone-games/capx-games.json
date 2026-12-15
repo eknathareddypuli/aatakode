@@ -1,0 +1,81 @@
+{
+  "id": "capx-games",
+  "region": "capstone-games",
+  "order": 1,
+  "title": "Play the Dungeon",
+  "story": "A grid map: '#' wall, '.' floor, 'K' key, 'D' door (needs a key), 'E' exit. The hero starts at the top-left cell (0, 0) and follows moves 'U','D','L','R'.",
+  "goal": "Write play(grid, moves). grid is a list of strings. Return 'win' if the hero stands on E, 'stuck' if the moves end elsewhere. A wall or the edge blocks a move (hero stays). A door blocks unless the hero has picked up a key (any key opens any door, and the key is used up when the door is opened; the door cell becomes floor).",
+  "type": "write-code",
+  "starter": "def play(grid, moves):\n    return 'stuck'\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "walk to the exit",
+      "expr": "play(['..E', '.#.', '...'], 'RR')",
+      "expect": "'win'"
+    },
+    {
+      "kind": "eval",
+      "label": "walls block",
+      "expr": "play(['.#E', '...', '...'], 'RRDDRU')",
+      "expect": "'stuck'"
+    },
+    {
+      "kind": "eval",
+      "label": "a door needs a key",
+      "expr": "play(['.DE', '...', '...'], 'RR')",
+      "expect": "'stuck'"
+    },
+    {
+      "kind": "eval",
+      "label": "take the key then open",
+      "expr": "play(['.KDE'], 'RRR')",
+      "expect": "'win'"
+    },
+    {
+      "kind": "eval",
+      "label": "a key opens only one door",
+      "expr": "play(['KDDE'], 'RRR')",
+      "expect": "'stuck'",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "edges block",
+      "expr": "play(['E.'], 'LU')",
+      "expect": "'stuck'",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "stops at the exit",
+      "expr": "play(['.E.'], 'RRR')",
+      "expect": "'win'",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Track the hero's row, column and number of keys. Compute the target cell for each move before deciding.",
+    "For every move: if the target is outside or a wall, skip. If it is a door, you need a key (and use it up). If it is a key, pick it up. Then move and check for E.",
+    "def play(grid, moves):\n    g = [list(r) for r in grid]\n    r = c = 0\n    keys = 0\n    d = {'U': (-1, 0), 'D': (1, 0), 'L': (0, -1), 'R': (0, 1)}\n    for m in moves:\n        dr, dc = d[m]\n        nr, nc = r + dr, c + dc\n        if not (0 <= nr < len(g) and 0 <= nc < len(g[0])) or g[nr][nc] == '#':\n            continue\n        if g[nr][nc] == 'D':\n            if keys == 0:\n                continue\n            keys -= 1\n            g[nr][nc] = '.'\n        if g[nr][nc] == 'K':\n            keys += 1\n            g[nr][nc] = '.'\n        r, c = nr, nc\n        if g[r][c] == 'E':\n            return 'win'\n    return 'stuck'\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 140,
+  "skills": [
+    "project",
+    "grids",
+    "state"
+  ],
+  "requires": [
+    "gw-11-boss"
+  ],
+  "solution": "def play(grid, moves):\n    g = [list(r) for r in grid]\n    r = c = 0\n    keys = 0\n    d = {'U': (-1, 0), 'D': (1, 0), 'L': (0, -1), 'R': (0, 1)}\n    for m in moves:\n        dr, dc = d[m]\n        nr, nc = r + dr, c + dc\n        if not (0 <= nr < len(g) and 0 <= nc < len(g[0])) or g[nr][nc] == '#':\n            continue\n        if g[nr][nc] == 'D':\n            if keys == 0:\n                continue\n            keys -= 1\n            g[nr][nc] = '.'\n        if g[nr][nc] == 'K':\n            keys += 1\n            g[nr][nc] = '.'\n        r, c = nr, nc\n        if g[r][c] == 'E':\n            return 'win'\n    return 'stuck'\n",
+  "alt": "def play(grid, moves):\n    cells = {(i, j): ch for i, row in enumerate(grid) for j, ch in enumerate(row)}\n    pos = (0, 0)\n    keys = 0\n    step = {'U': (-1, 0), 'D': (1, 0), 'L': (0, -1), 'R': (0, 1)}\n    for m in moves:\n        t = (pos[0] + step[m][0], pos[1] + step[m][1])\n        ch = cells.get(t, '#')\n        if ch == '#':\n            continue\n        if ch == 'D':\n            if not keys:\n                continue\n            keys -= 1\n            cells[t] = '.'\n        elif ch == 'K':\n            keys += 1\n            cells[t] = '.'\n        pos = t\n        if cells[pos] == 'E':\n            return 'win'\n    return 'stuck'\n",
+  "project": true,
+  "capstone": true
+}

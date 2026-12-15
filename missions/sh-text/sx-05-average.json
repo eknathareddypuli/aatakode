@@ -1,0 +1,50 @@
+{
+  "id": "sx-05-average",
+  "region": "sh-text",
+  "order": 5,
+  "title": "Average per Team",
+  "story": "The teacher wants the average score of each team.",
+  "goal": "Print 'team average' for every team in scores.csv (header row first), with one decimal place, sorted by team.",
+  "type": "shell",
+  "starter": "# write your script here\n",
+  "tests": [
+    {
+      "label": "three teams",
+      "kind": "sh-out",
+      "expect": "blue 57.5\ngreen 38.0\nred 81.5\n"
+    },
+    {
+      "label": "one team",
+      "files": {
+        "scores.csv": "name,team,score\nA,x,10\nB,x,15\n"
+      },
+      "hidden": true,
+      "kind": "sh-out",
+      "expect": "x 12.5\n"
+    }
+  ],
+  "hints": [
+    "Keep two arrays, one for sums and one for counts, both indexed by team.",
+    "printf \"%s %.1f\\n\" prints with one decimal. Pipe to sort at the end.",
+    "awk -F, 'NR > 1 {s[$2] += $3; c[$2]++} END {for (t in s) printf \"%s %.1f\\n\", t, s[t] / c[t]}' scores.csv | sort\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 55,
+  "skills": [
+    "shell",
+    "automation"
+  ],
+  "requires": [
+    "sx-04-count"
+  ],
+  "solution": "awk -F, 'NR > 1 {s[$2] += $3; c[$2]++} END {for (t in s) printf \"%s %.1f\\n\", t, s[t] / c[t]}' scores.csv | sort\n",
+  "lang": "bash",
+  "files": {
+    "scores.csv": "name,team,score\nAsha,red,72\nRavi,blue,55\nMeena,red,91\nKiran,blue,60\nDev,green,38\n"
+  }
+}

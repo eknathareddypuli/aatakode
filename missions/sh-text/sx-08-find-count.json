@@ -1,0 +1,65 @@
+{
+  "id": "sx-08-find-count",
+  "region": "sh-text",
+  "order": 8,
+  "title": "Count the Python Files",
+  "story": "How big is the codebase?",
+  "goal": "Print how many .py files exist anywhere below the current folder, as just a number.",
+  "type": "shell",
+  "starter": "# write your script here\n",
+  "tests": [
+    {
+      "label": "two files",
+      "kind": "sh-out",
+      "expect": "2\n"
+    },
+    {
+      "label": "more files",
+      "files": {
+        "src/util.py": "u",
+        "tools/gen.py": "g"
+      },
+      "hidden": true,
+      "kind": "sh-out",
+      "expect": "4\n"
+    },
+    {
+      "label": "none",
+      "files": {},
+      "hidden": true,
+      "kind": "sh-out",
+      "expect": "2\n"
+    }
+  ],
+  "hints": [
+    "find . -name '*.py' lists them. Count lines with wc -l.",
+    "Some wc builds pad the number with spaces. tr -d ' ' removes them.",
+    "find . -name '*.py' | wc -l | tr -d ' '\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 45,
+  "skills": [
+    "shell",
+    "automation"
+  ],
+  "requires": [
+    "sx-07-find-logs"
+  ],
+  "solution": "find . -name '*.py' | wc -l | tr -d ' '\n",
+  "alt": "n=0\nfor f in $(find . -name '*.py'); do\n  n=$((n + 1))\ndone\necho $n\n",
+  "lang": "bash",
+  "files": {
+    "logs/app/today.log": "x",
+    "logs/app/old.log.gz": "y",
+    "logs/db/db.log": "z",
+    "logs/notes.txt": "n",
+    "readme.md": "r",
+    "src/main.py": "m",
+    "src/test.py": "t"
+  }
+}

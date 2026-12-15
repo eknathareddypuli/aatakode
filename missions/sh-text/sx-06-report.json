@@ -1,0 +1,50 @@
+{
+  "id": "sx-06-report",
+  "region": "sh-text",
+  "order": 6,
+  "title": "Make a Report",
+  "story": "Turn the CSV into lines people can read.",
+  "goal": "For every row of people.csv (after the header) print 'Name: <name> | Age: <age> | City: <city>'.",
+  "type": "shell",
+  "starter": "# write your script here\n",
+  "tests": [
+    {
+      "label": "two people",
+      "kind": "sh-out",
+      "expect": "Name: Asha | Age: 31 | City: Pune\nName: Ravi | Age: 28 | City: Chennai\n"
+    },
+    {
+      "label": "one person",
+      "files": {
+        "people.csv": "name,age,city\nMeena,40,Delhi\n"
+      },
+      "hidden": true,
+      "kind": "sh-out",
+      "expect": "Name: Meena | Age: 40 | City: Delhi\n"
+    }
+  ],
+  "hints": [
+    "printf takes a format string, then the values to fill in.",
+    "Skip the header with NR > 1, and use -F, for commas.",
+    "awk -F, 'NR > 1 {printf \"Name: %s | Age: %s | City: %s\\n\", $1, $2, $3}' people.csv\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 40,
+  "skills": [
+    "shell",
+    "automation"
+  ],
+  "requires": [
+    "sx-03-filter"
+  ],
+  "solution": "awk -F, 'NR > 1 {printf \"Name: %s | Age: %s | City: %s\\n\", $1, $2, $3}' people.csv\n",
+  "lang": "bash",
+  "files": {
+    "people.csv": "name,age,city\nAsha,31,Pune\nRavi,28,Chennai\n"
+  }
+}

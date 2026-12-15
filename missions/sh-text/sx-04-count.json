@@ -1,0 +1,51 @@
+{
+  "id": "sx-04-count",
+  "region": "sh-text",
+  "order": 4,
+  "title": "Count by Key",
+  "story": "How many requests did each user make?",
+  "goal": "Print each user and their request count as 'user count', sorted by user name.",
+  "type": "shell",
+  "starter": "# write your script here\n",
+  "tests": [
+    {
+      "label": "three users",
+      "kind": "sh-out",
+      "expect": "alice 2\nbob 2\ncarol 1\n"
+    },
+    {
+      "label": "one user",
+      "files": {
+        "access.log": "1.1.1.1 zed 1\n1.1.1.1 zed 2\n"
+      },
+      "hidden": true,
+      "kind": "sh-out",
+      "expect": "zed 2\n"
+    }
+  ],
+  "hints": [
+    "An awk array counts: n[$2]++ adds one for each user.",
+    "for (u in n) walks the keys, in no fixed order, so pipe the result to sort.",
+    "awk '{n[$2]++} END {for (u in n) print u, n[u]}' access.log | sort\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 50,
+  "skills": [
+    "shell",
+    "automation"
+  ],
+  "requires": [
+    "sx-03-filter"
+  ],
+  "solution": "awk '{n[$2]++} END {for (u in n) print u, n[u]}' access.log | sort\n",
+  "alt": "cut -d' ' -f2 access.log | sort | uniq -c | awk '{print $2, $1}'\n",
+  "lang": "bash",
+  "files": {
+    "access.log": "10.0.0.1 alice 512\n10.0.0.2 bob 2048\n10.0.0.1 alice 128\n10.0.0.3 carol 4096\n10.0.0.2 bob 64\n"
+  }
+}

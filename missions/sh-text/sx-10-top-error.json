@@ -1,0 +1,51 @@
+{
+  "id": "sx-10-top-error",
+  "region": "sh-text",
+  "order": 10,
+  "title": "The Top Error",
+  "story": "Which error code appears most often?",
+  "goal": "Print the most frequent code from the ERROR lines of app.log as 'code count'. Lines look like '2026-11-26 ERROR E42 message'.",
+  "type": "shell",
+  "starter": "# write your script here\n",
+  "tests": [
+    {
+      "label": "E42 wins",
+      "kind": "sh-out",
+      "expect": "E42 3\n"
+    },
+    {
+      "label": "E7 wins",
+      "files": {
+        "app.log": "a ERROR E7 x\nb ERROR E7 x\nc ERROR E1 y\n"
+      },
+      "hidden": true,
+      "kind": "sh-out",
+      "expect": "E7 2\n"
+    }
+  ],
+  "hints": [
+    "Only ERROR lines count: test the second field.",
+    "Count by code, then sort numerically on the count, biggest first, and keep one line.",
+    "awk '$2 == \"ERROR\" {n[$3]++} END {for (c in n) print c, n[c]}' app.log | sort -k2,2nr | head -1\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 60,
+  "skills": [
+    "shell",
+    "automation"
+  ],
+  "requires": [
+    "sx-05-average"
+  ],
+  "solution": "awk '$2 == \"ERROR\" {n[$3]++} END {for (c in n) print c, n[c]}' app.log | sort -k2,2nr | head -1\n",
+  "alt": "grep ERROR app.log | awk '{print $3}' | sort | uniq -c | sort -rn | head -1 | awk '{print $2, $1}'\n",
+  "lang": "bash",
+  "files": {
+    "app.log": "t1 INFO ok\nt2 ERROR E42 disk\nt3 ERROR E7 net\nt4 ERROR E42 disk\nt5 WARN slow\nt6 ERROR E42 disk\nt7 ERROR E7 net\n"
+  }
+}

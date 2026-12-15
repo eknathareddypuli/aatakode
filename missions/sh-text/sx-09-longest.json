@@ -1,0 +1,50 @@
+{
+  "id": "sx-09-longest",
+  "region": "sh-text",
+  "order": 9,
+  "title": "The Longest Line",
+  "story": "A config file has one line that is far too long.",
+  "goal": "Print the length and then the text of the longest line of config.txt, as 'LENGTH text'.",
+  "type": "shell",
+  "starter": "# write your script here\n",
+  "tests": [
+    {
+      "label": "one long line",
+      "kind": "sh-out",
+      "expect": "22 name=production-server\n"
+    },
+    {
+      "label": "different file",
+      "files": {
+        "config.txt": "ab\nabcd\nabc\n"
+      },
+      "hidden": true,
+      "kind": "sh-out",
+      "expect": "4 abcd\n"
+    }
+  ],
+  "hints": [
+    "length($0) is the length of the whole line. Remember the biggest so far.",
+    "Keep both the longest length and the line itself in variables.",
+    "awk '{ if (length($0) > m) { m = length($0); l = $0 } } END { print m, l }' config.txt\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 45,
+  "skills": [
+    "shell",
+    "automation"
+  ],
+  "requires": [
+    "sx-04-count"
+  ],
+  "solution": "awk '{ if (length($0) > m) { m = length($0); l = $0 } } END { print m, l }' config.txt\n",
+  "lang": "bash",
+  "files": {
+    "config.txt": "a=1\nname=production-server\nx=22\nmode=on\n"
+  }
+}
