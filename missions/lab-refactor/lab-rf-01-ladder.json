@@ -1,0 +1,77 @@
+{
+  "id": "lab-rf-01-ladder",
+  "region": "lab-refactor",
+  "order": 1,
+  "title": "Retire the elif Ladder",
+  "story": "Six branches say almost the same thing.",
+  "goal": "Keep day_type working but remove every elif and fit in 8 lines of code or fewer.",
+  "type": "write-code",
+  "starter": "def day_type(d):\n    if d == 'sat':\n        return 'weekend'\n    elif d == 'sun':\n        return 'weekend'\n    elif d == 'mon':\n        return 'weekday'\n    elif d == 'tue':\n        return 'weekday'\n    elif d == 'wed':\n        return 'weekday'\n    elif d == 'thu':\n        return 'weekday'\n    elif d == 'fri':\n        return 'weekday'\n    else:\n        return 'unknown'\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "day_type('sat')",
+      "expr": "day_type('sat')",
+      "expect": "'weekend'"
+    },
+    {
+      "kind": "eval",
+      "label": "day_type('wed')",
+      "expr": "day_type('wed')",
+      "expect": "'weekday'"
+    },
+    {
+      "kind": "eval",
+      "label": "day_type('xyz')",
+      "expr": "day_type('xyz')",
+      "expect": "'unknown'"
+    },
+    {
+      "kind": "eval",
+      "label": "day_type('')",
+      "expr": "day_type('')",
+      "expect": "'unknown'",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "day_type('SUN')",
+      "expr": "day_type('SUN')",
+      "expect": "'unknown'",
+      "hidden": true
+    },
+    {
+      "kind": "source",
+      "label": "No elif left",
+      "pattern": "\\belif\\b",
+      "absent": true
+    },
+    {
+      "kind": "maxlines",
+      "max": 8,
+      "label": "8 lines of code or fewer"
+    }
+  ],
+  "hints": [
+    "Two groups of days share an answer. Which data structure answers 'is this day in the group?'",
+    "A set of weekend days and a set of weekdays, with plain ifs, removes the ladder. A dictionary lookup with .get(key, default) also works.",
+    "WEEKEND = {'sat', 'sun'}\nWEEKDAYS = {'mon', 'tue', 'wed', 'thu', 'fri'}\n\ndef day_type(d):\n    if d in WEEKEND:\n        return 'weekend'\n    if d in WEEKDAYS:\n        return 'weekday'\n    return 'unknown'\n"
+  ],
+  "socratic": [
+    "What does this code do, in one sentence?",
+    "Which part repeats or says more than it needs to?",
+    "What must stay exactly the same?"
+  ],
+  "explain": "In one sentence: why is your version easier to read?",
+  "xp": 30,
+  "skills": [
+    "refactor",
+    "clean code",
+    "readability"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "WEEKEND = {'sat', 'sun'}\nWEEKDAYS = {'mon', 'tue', 'wed', 'thu', 'fri'}\n\ndef day_type(d):\n    if d in WEEKEND:\n        return 'weekend'\n    if d in WEEKDAYS:\n        return 'weekday'\n    return 'unknown'\n",
+  "alt": "def day_type(d):\n    kinds = {'sat': 'weekend', 'sun': 'weekend', 'mon': 'weekday', 'tue': 'weekday', 'wed': 'weekday', 'thu': 'weekday', 'fri': 'weekday'}\n    return kinds.get(d, 'unknown')\n"
+}

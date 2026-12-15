@@ -1,0 +1,72 @@
+{
+  "id": "lab-rf-04-early",
+  "region": "lab-refactor",
+  "order": 4,
+  "title": "Flatten with Early Returns",
+  "story": "Nested branches hide the real rule.",
+  "goal": "Make shipping flat: remove every else: and handle the bad case first with an early return.",
+  "type": "write-code",
+  "starter": "def shipping(weight, express):\n    if weight > 0:\n        if express:\n            cost = 50\n        else:\n            cost = 20\n        return cost + weight * 2\n    else:\n        return 0\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "shipping(2, True)",
+      "expr": "shipping(2, True)",
+      "expect": "54"
+    },
+    {
+      "kind": "eval",
+      "label": "shipping(3, False)",
+      "expr": "shipping(3, False)",
+      "expect": "26"
+    },
+    {
+      "kind": "eval",
+      "label": "shipping(0, True)",
+      "expr": "shipping(0, True)",
+      "expect": "0"
+    },
+    {
+      "kind": "eval",
+      "label": "shipping(-1, False)",
+      "expr": "shipping(-1, False)",
+      "expect": "0",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "shipping(1, True)",
+      "expr": "shipping(1, True)",
+      "expect": "52",
+      "hidden": true
+    },
+    {
+      "kind": "source",
+      "label": "No else: branches",
+      "pattern": "\\belse\\s*:",
+      "absent": true
+    }
+  ],
+  "hints": [
+    "Which input is the odd one out? Deal with it first and return.",
+    "if weight <= 0: return 0. After that the rest needs no else.",
+    "def shipping(weight, express):\n    if weight <= 0:\n        return 0\n    base = 50 if express else 20\n    return base + weight * 2\n"
+  ],
+  "socratic": [
+    "What does this code do, in one sentence?",
+    "Which part repeats or says more than it needs to?",
+    "What must stay exactly the same?"
+  ],
+  "explain": "In one sentence: why is your version easier to read?",
+  "xp": 30,
+  "skills": [
+    "refactor",
+    "clean code",
+    "readability"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def shipping(weight, express):\n    if weight <= 0:\n        return 0\n    base = 50 if express else 20\n    return base + weight * 2\n",
+  "alt": "def shipping(weight, express):\n    if weight <= 0:\n        return 0\n    if express:\n        return 50 + weight * 2\n    return 20 + weight * 2\n"
+}

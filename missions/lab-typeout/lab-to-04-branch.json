@@ -1,0 +1,60 @@
+{
+  "id": "lab-to-04-branch",
+  "region": "lab-typeout",
+  "order": 4,
+  "title": "Which Branch?",
+  "story": "The order of the branches matters.",
+  "goal": "Type exactly what each snippet prints, line by line. Capital letters, spaces and brackets all count. Work it out on paper first.",
+  "type": "typeout",
+  "lang": "python",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "typeout",
+      "label": "Snippet 1"
+    },
+    {
+      "kind": "typeout",
+      "label": "Snippet 2"
+    },
+    {
+      "kind": "typeout",
+      "label": "Snippet 3"
+    }
+  ],
+  "items": [
+    {
+      "code": "score = 70\nif score >= 90:\n    g = \"A\"\nelif score >= 60:\n    g = \"B\"\nelif score >= 70:\n    g = \"C\"\nelse:\n    g = \"D\"\nprint(g)",
+      "expect": "B"
+    },
+    {
+      "code": "x = 3\nif x % 2 == 0:\n    print(\"even\")\nprint(\"odd?\")",
+      "expect": "odd?"
+    },
+    {
+      "code": "print(1 < 2 < 3, 1 < 3 < 2)",
+      "expect": "True False"
+    }
+  ],
+  "hints": [
+    "Take the first snippet only. Write down each variable after every line.",
+    "Python checks the conditions from the top and stops at the first one that is true. A line that is not indented belongs to no branch, so it always runs.",
+    "Use “Show the real output” under a snippet. It costs a hint, and the mistake goes into your Echo review."
+  ],
+  "socratic": [
+    "Which line changes a value, and which line only reads one?",
+    "Write the value of every variable after each line. Did your answer change?",
+    "Where did your prediction first differ from the real output?"
+  ],
+  "explain": "In one sentence: which snippet surprised you, and why?",
+  "xp": 20,
+  "skills": [
+    "predicting",
+    "tracing",
+    "reading code"
+  ],
+  "requires": [
+    "py-07-bugfix-2"
+  ],
+  "solution": "B\n---\nodd?\n---\nTrue False"
+}

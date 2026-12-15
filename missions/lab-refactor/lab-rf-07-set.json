@@ -1,0 +1,71 @@
+{
+  "id": "lab-rf-07-set",
+  "region": "lab-refactor",
+  "order": 7,
+  "title": "A Set Instead of a Chain of ors",
+  "story": "Five comparisons for one idea.",
+  "goal": "Rewrite is_vowel without the word or. It must still reject text longer than one letter.",
+  "type": "write-code",
+  "starter": "def is_vowel(c):\n    if c == 'a' or c == 'e' or c == 'i' or c == 'o' or c == 'u':\n        return True\n    return False\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "is_vowel('a')",
+      "expr": "is_vowel('a')",
+      "expect": "True"
+    },
+    {
+      "kind": "eval",
+      "label": "is_vowel('b')",
+      "expr": "is_vowel('b')",
+      "expect": "False"
+    },
+    {
+      "kind": "eval",
+      "label": "is_vowel('ae')",
+      "expr": "is_vowel('ae')",
+      "expect": "False",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "is_vowel('')",
+      "expr": "is_vowel('')",
+      "expect": "False",
+      "hidden": true
+    },
+    {
+      "kind": "source",
+      "label": "No or",
+      "pattern": "\\bor\\b",
+      "absent": true
+    },
+    {
+      "kind": "maxlines",
+      "max": 3,
+      "label": "3 lines of code or fewer"
+    }
+  ],
+  "hints": [
+    "Is the letter a member of a small group? Python has the word in for that.",
+    "Careful: 'ae' in 'aeiou' is True for text, but 'ae' in {'a','e','i','o','u'} is False.",
+    "def is_vowel(c):\n    return c in {'a', 'e', 'i', 'o', 'u'}\n"
+  ],
+  "socratic": [
+    "What does this code do, in one sentence?",
+    "Which part repeats or says more than it needs to?",
+    "What must stay exactly the same?"
+  ],
+  "explain": "In one sentence: why is your version easier to read?",
+  "xp": 30,
+  "skills": [
+    "refactor",
+    "clean code",
+    "readability"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def is_vowel(c):\n    return c in {'a', 'e', 'i', 'o', 'u'}\n",
+  "alt": "VOWELS = ('a', 'e', 'i', 'o', 'u')\n\ndef is_vowel(c):\n    return c in VOWELS\n"
+}

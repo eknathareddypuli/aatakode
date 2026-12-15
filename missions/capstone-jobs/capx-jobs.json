@@ -1,0 +1,75 @@
+{
+  "id": "capx-jobs",
+  "region": "capstone-jobs",
+  "order": 1,
+  "title": "Close the Billing Day",
+  "story": "Each line is 'customer,item,qty,unit_price'. Bad lines are skipped and counted. Orders of 10 or more units of one line get 10% off that line.",
+  "goal": "Write close_day(lines). Return {'totals': {customer: total}, 'skipped': n}. Totals are rounded to 2 decimals. A line is bad if it does not have exactly 4 fields or qty is not a positive whole number or price is not a non-negative number.",
+  "type": "write-code",
+  "starter": "def close_day(lines):\n    return {}\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "two customers",
+      "expr": "close_day(['asha,tea,2,15.5', 'ravi,cake,1,450', 'asha,bun,3,10'])",
+      "expect": "{'totals': {'asha': 61.0, 'ravi': 450.0}, 'skipped': 0}"
+    },
+    {
+      "kind": "eval",
+      "label": "bulk discount",
+      "expr": "close_day(['meena,pen,10,5', 'meena,pen,9,5'])",
+      "expect": "{'totals': {'meena': 90.0}, 'skipped': 0}"
+    },
+    {
+      "kind": "eval",
+      "label": "bad lines are skipped",
+      "expr": "close_day(['a,b,c', 'asha,tea,x,5', 'asha,tea,2,y', 'asha,tea,0,5', 'asha,tea,1,-1', 'asha,tea,1,5'])",
+      "expect": "{'totals': {'asha': 5.0}, 'skipped': 5}"
+    },
+    {
+      "kind": "eval",
+      "label": "spaces around fields",
+      "expr": "close_day([' asha , tea , 2 , 1.25 '])",
+      "expect": "{'totals': {'asha': 2.5}, 'skipped': 0}",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "empty",
+      "expr": "close_day([])",
+      "expect": "{'totals': {}, 'skipped': 0}",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "rounding",
+      "expr": "close_day(['z,i,3,0.1', 'z,i,3,0.2'])",
+      "expect": "{'totals': {'z': 0.9}, 'skipped': 0}",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Validate first, calculate after. A try/except around the number conversions keeps the loop short.",
+    "int('x') raises ValueError, and so does float('y'). Remember to strip spaces and to check qty > 0 and price >= 0.",
+    "def close_day(lines):\n    totals, skipped = {}, 0\n    for line in lines:\n        f = [x.strip() for x in line.split(',')]\n        try:\n            if len(f) != 4:\n                raise ValueError\n            qty, price = int(f[2]), float(f[3])\n            if qty <= 0 or price < 0:\n                raise ValueError\n        except ValueError:\n            skipped += 1\n            continue\n        amt = qty * price\n        if qty >= 10:\n            amt *= 0.9\n        totals[f[0]] = totals.get(f[0], 0) + amt\n    return {'totals': {k: round(v, 2) for k, v in totals.items()}, 'skipped': skipped}\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 140,
+  "skills": [
+    "project",
+    "errors",
+    "money"
+  ],
+  "requires": [
+    "mj-10-boss"
+  ],
+  "solution": "def close_day(lines):\n    totals, skipped = {}, 0\n    for line in lines:\n        f = [x.strip() for x in line.split(',')]\n        try:\n            if len(f) != 4:\n                raise ValueError\n            qty, price = int(f[2]), float(f[3])\n            if qty <= 0 or price < 0:\n                raise ValueError\n        except ValueError:\n            skipped += 1\n            continue\n        amt = qty * price\n        if qty >= 10:\n            amt *= 0.9\n        totals[f[0]] = totals.get(f[0], 0) + amt\n    return {'totals': {k: round(v, 2) for k, v in totals.items()}, 'skipped': skipped}\n",
+  "alt": "def close_day(lines):\n    out = {}\n    bad = 0\n    for line in lines:\n        parts = line.split(',')\n        if len(parts) != 4:\n            bad += 1\n            continue\n        name, _, q, p = [x.strip() for x in parts]\n        if not q.isdigit() or int(q) == 0:\n            bad += 1\n            continue\n        try:\n            price = float(p)\n        except ValueError:\n            bad += 1\n            continue\n        if price < 0:\n            bad += 1\n            continue\n        q = int(q)\n        amount = q * price * (0.9 if q >= 10 else 1)\n        out[name] = out.get(name, 0) + amount\n    return {'totals': {k: round(v, 2) for k, v in out.items()}, 'skipped': bad}\n",
+  "project": true,
+  "capstone": true
+}

@@ -1,0 +1,59 @@
+{
+  "id": "adv-08-repeat",
+  "region": "py-deco",
+  "order": 3,
+  "title": "A Decorator With Arguments",
+  "story": "Run a function several times.",
+  "goal": "Write repeat(n): a decorator factory so @repeat(3) makes the function run 3 times, returning a list of the results.",
+  "type": "write-code",
+  "starter": "def repeat(n):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "three times",
+      "expr": "repeat(3)(lambda x: x + 1)(10)",
+      "expect": "[11, 11, 11]"
+    },
+    {
+      "kind": "eval",
+      "label": "once",
+      "expr": "repeat(1)(lambda: 'hi')()",
+      "expect": "['hi']"
+    },
+    {
+      "kind": "eval",
+      "label": "zero times",
+      "expr": "repeat(0)(lambda: 1)()",
+      "expect": "[]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "counts side effects",
+      "expr": "(lambda log: (repeat(2)(lambda: log.append(1))(), len(log)))([])",
+      "expect": "([None, None], 2)",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "repeat(n) returns the real decorator, and that returns the wrapper: three levels.",
+    "Call fn(...) inside a list comprehension that loops n times.",
+    "def repeat(n):\n    def deco(fn):\n        def wrapper(*args, **kwargs):\n            return [fn(*args, **kwargs) for _ in range(n)]\n        return wrapper\n    return deco\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 50,
+  "skills": [
+    "decorators",
+    "closures"
+  ],
+  "requires": [
+    "adv-07-memo"
+  ],
+  "solution": "def repeat(n):\n    def deco(fn):\n        def wrapper(*args, **kwargs):\n            return [fn(*args, **kwargs) for _ in range(n)]\n        return wrapper\n    return deco\n",
+  "alt": "def repeat(n):\n    def deco(fn):\n        def wrapper(*a, **k):\n            out = []\n            for _ in range(n):\n                out.append(fn(*a, **k))\n            return out\n        return wrapper\n    return deco\n"
+}

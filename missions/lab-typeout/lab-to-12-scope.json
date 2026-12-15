@@ -1,0 +1,60 @@
+{
+  "id": "lab-to-12-scope",
+  "region": "lab-typeout",
+  "order": 12,
+  "title": "Scope and Defaults",
+  "story": "Three famous surprises.",
+  "goal": "Type exactly what each snippet prints, line by line. Capital letters, spaces and brackets all count. Work it out on paper first.",
+  "type": "typeout",
+  "lang": "python",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "typeout",
+      "label": "Snippet 1"
+    },
+    {
+      "kind": "typeout",
+      "label": "Snippet 2"
+    },
+    {
+      "kind": "typeout",
+      "label": "Snippet 3"
+    }
+  ],
+  "items": [
+    {
+      "code": "def add(x, acc=[]):\n    acc.append(x)\n    return acc\nadd(1)\nprint(add(2))",
+      "expect": "[1, 2]"
+    },
+    {
+      "code": "x = 10\ndef show():\n    x = 5\n    return x\nprint(show(), x)",
+      "expect": "5 10"
+    },
+    {
+      "code": "def fact(n):\n    return 1 if n <= 1 else n * fact(n - 1)\nprint(fact(5))",
+      "expect": "120"
+    }
+  ],
+  "hints": [
+    "Take the first snippet only. Write down each variable after every line.",
+    "A default value like acc=[] is created ONCE, when the function is defined. Assigning to a name inside a function makes a new local name.",
+    "Use “Show the real output” under a snippet. It costs a hint, and the mistake goes into your Echo review."
+  ],
+  "socratic": [
+    "Which line changes a value, and which line only reads one?",
+    "Write the value of every variable after each line. Did your answer change?",
+    "Where did your prediction first differ from the real output?"
+  ],
+  "explain": "In one sentence: which snippet surprised you, and why?",
+  "xp": 20,
+  "skills": [
+    "predicting",
+    "tracing",
+    "reading code"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "[1, 2]\n---\n5 10\n---\n120"
+}

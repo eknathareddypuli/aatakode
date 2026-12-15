@@ -1,0 +1,60 @@
+{
+  "id": "lab-to-08-lists",
+  "region": "lab-typeout",
+  "order": 8,
+  "title": "Lists Share",
+  "story": "Two names, one list: the classic trap.",
+  "goal": "Type exactly what each snippet prints, line by line. Capital letters, spaces and brackets all count. Work it out on paper first.",
+  "type": "typeout",
+  "lang": "python",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "typeout",
+      "label": "Snippet 1"
+    },
+    {
+      "kind": "typeout",
+      "label": "Snippet 2"
+    },
+    {
+      "kind": "typeout",
+      "label": "Snippet 3"
+    }
+  ],
+  "items": [
+    {
+      "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
+      "expect": "[1, 2, 3, 4]"
+    },
+    {
+      "code": "a = [1, 2, 3]\nb = a[:]\nb.append(4)\nprint(a, b)",
+      "expect": "[1, 2, 3] [1, 2, 3, 4]"
+    },
+    {
+      "code": "nums = [3, 1, 2]\nprint(sorted(nums), nums)",
+      "expect": "[1, 2, 3] [3, 1, 2]"
+    }
+  ],
+  "hints": [
+    "Take the first snippet only. Write down each variable after every line.",
+    "b = a does not copy the list. Both names point at the same list. sorted() returns a new list. .sort() changes the list in place.",
+    "Use “Show the real output” under a snippet. It costs a hint, and the mistake goes into your Echo review."
+  ],
+  "socratic": [
+    "Which line changes a value, and which line only reads one?",
+    "Write the value of every variable after each line. Did your answer change?",
+    "Where did your prediction first differ from the real output?"
+  ],
+  "explain": "In one sentence: which snippet surprised you, and why?",
+  "xp": 20,
+  "skills": [
+    "predicting",
+    "tracing",
+    "reading code"
+  ],
+  "requires": [
+    "py-13-bugfix-4"
+  ],
+  "solution": "[1, 2, 3, 4]\n---\n[1, 2, 3] [1, 2, 3, 4]\n---\n[1, 2, 3] [3, 1, 2]"
+}

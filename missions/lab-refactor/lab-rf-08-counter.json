@@ -1,0 +1,64 @@
+{
+  "id": "lab-rf-08-counter",
+  "region": "lab-refactor",
+  "order": 8,
+  "title": "Count with Less Code",
+  "story": "A classic counting loop that can lose its if/else.",
+  "goal": "Rewrite word_counts without any else: and in 5 lines of code or fewer.",
+  "type": "write-code",
+  "starter": "def word_counts(words):\n    counts = {}\n    for w in words:\n        if w in counts:\n            counts[w] = counts[w] + 1\n        else:\n            counts[w] = 1\n    return counts\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "word_counts(['a', 'b', 'a'])",
+      "expr": "word_counts(['a', 'b', 'a'])",
+      "expect": "{'a': 2, 'b': 1}"
+    },
+    {
+      "kind": "eval",
+      "label": "word_counts([])",
+      "expr": "word_counts([])",
+      "expect": "{}"
+    },
+    {
+      "kind": "eval",
+      "label": "word_counts(['x'] * 3)",
+      "expr": "word_counts(['x'] * 3)",
+      "expect": "{'x': 3}",
+      "hidden": true
+    },
+    {
+      "kind": "source",
+      "label": "No else:",
+      "pattern": "\\belse\\s*:",
+      "absent": true
+    },
+    {
+      "kind": "maxlines",
+      "max": 5,
+      "label": "5 lines of code or fewer"
+    }
+  ],
+  "hints": [
+    "dict.get(key, 0) returns 0 for a missing key, so one line can replace the if/else.",
+    "counts[w] = counts.get(w, 0) + 1, or collections.Counter.",
+    "from collections import Counter\n\ndef word_counts(words):\n    return dict(Counter(words))\n"
+  ],
+  "socratic": [
+    "What does this code do, in one sentence?",
+    "Which part repeats or says more than it needs to?",
+    "What must stay exactly the same?"
+  ],
+  "explain": "In one sentence: why is your version easier to read?",
+  "xp": 30,
+  "skills": [
+    "refactor",
+    "clean code",
+    "readability"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "from collections import Counter\n\ndef word_counts(words):\n    return dict(Counter(words))\n",
+  "alt": "def word_counts(words):\n    counts = {}\n    for w in words:\n        counts[w] = counts.get(w, 0) + 1\n    return counts\n"
+}
