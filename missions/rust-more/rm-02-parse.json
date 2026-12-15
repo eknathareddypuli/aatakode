@@ -1,0 +1,65 @@
+{
+  "id": "rm-02-parse",
+  "region": "rust-more",
+  "order": 2,
+  "title": "Parse or Fail",
+  "story": "Strings from users are not always numbers.",
+  "goal": "Write parse_age(s: &str) -> Result<u32, String>: Ok(age) for a whole number 0 to 150, otherwise Err with the text \"not a valid age\".",
+  "type": "rustcode",
+  "starter": "fn parse_age(s: &str) -> Result<u32, String> {\n    Err(String::from(\"todo\"))\n}\n\nfn main() {\n    // try your function here\n}\n",
+  "tests": [
+    {
+      "kind": "rust-call",
+      "label": "a good age",
+      "expr": "parse_age(\"42\")",
+      "expect": "Ok(42)"
+    },
+    {
+      "kind": "rust-call",
+      "label": "not a number",
+      "expr": "parse_age(\"abc\")",
+      "expect": "Err(\"not a valid age\")"
+    },
+    {
+      "kind": "rust-call",
+      "label": "too old",
+      "expr": "parse_age(\"200\")",
+      "expect": "Err(\"not a valid age\")"
+    },
+    {
+      "kind": "rust-call",
+      "label": "spaces are trimmed",
+      "expr": "parse_age(\" 7 \")",
+      "expect": "Ok(7)",
+      "hidden": true
+    },
+    {
+      "kind": "rust-call",
+      "label": "negative",
+      "expr": "parse_age(\"-3\")",
+      "expect": "Err(\"not a valid age\")",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "str::parse::<u32>() returns a Result.",
+    "Match on it: Ok(n) with a guard n <= 150, and everything else is the error.",
+    "fn parse_age(s: &str) -> Result<u32, String> {\n    match s.trim().parse::<u32>() {\n        Ok(n) if n <= 150 => Ok(n),\n        _ => Err(String::from(\"not a valid age\")),\n    }\n}"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 40,
+  "skills": [
+    "rust-own",
+    "result"
+  ],
+  "requires": [
+    "rm-01-largest"
+  ],
+  "solution": "fn parse_age(s: &str) -> Result<u32, String> {\n    match s.trim().parse::<u32>() {\n        Ok(n) if n <= 150 => Ok(n),\n        _ => Err(String::from(\"not a valid age\")),\n    }\n}\nfn main() {}\n",
+  "lang": "rust"
+}

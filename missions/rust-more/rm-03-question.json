@@ -1,0 +1,59 @@
+{
+  "id": "rm-03-question",
+  "region": "rust-more",
+  "order": 3,
+  "title": "The ? Operator",
+  "story": "Chain two fallible steps without nested matches.",
+  "goal": "Write add_strs(a: &str, b: &str) -> Result<i32, std::num::ParseIntError> that parses both and returns the sum, using ?.",
+  "type": "rustcode",
+  "starter": "fn add_strs(a: &str, b: &str) -> Result<i32, std::num::ParseIntError> {\n    Ok(0)\n}\n\nfn main() {\n    // try your function here\n}\n",
+  "tests": [
+    {
+      "kind": "rust-call",
+      "label": "two numbers",
+      "expr": "add_strs(\"2\", \"40\")",
+      "expect": "Ok(42)"
+    },
+    {
+      "kind": "rust-call",
+      "label": "first is bad",
+      "expr": "add_strs(\"x\", \"1\").is_err()",
+      "expect": "true"
+    },
+    {
+      "kind": "rust-call",
+      "label": "second is bad",
+      "expr": "add_strs(\"1\", \"y\").is_err()",
+      "expect": "true",
+      "hidden": true
+    },
+    {
+      "kind": "rust-call",
+      "label": "negative",
+      "expr": "add_strs(\"-5\", \" 2 \")",
+      "expect": "Ok(-3)",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "A ? after a Result returns the error early, or gives you the Ok value.",
+    "let x: i32 = a.trim().parse()?; then the same for b, then Ok(x + y).",
+    "fn add_strs(a: &str, b: &str) -> Result<i32, std::num::ParseIntError> {\n    let x: i32 = a.trim().parse()?;\n    let y: i32 = b.trim().parse()?;\n    Ok(x + y)\n}"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 45,
+  "skills": [
+    "rust-own",
+    "result"
+  ],
+  "requires": [
+    "rm-02-parse"
+  ],
+  "solution": "fn add_strs(a: &str, b: &str) -> Result<i32, std::num::ParseIntError> {\n    let x: i32 = a.trim().parse()?;\n    let y: i32 = b.trim().parse()?;\n    Ok(x + y)\n}\nfn main() {}\n",
+  "lang": "rust"
+}

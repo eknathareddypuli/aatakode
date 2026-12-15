@@ -1,0 +1,59 @@
+{
+  "id": "rm-11-split",
+  "region": "rust-more",
+  "order": 11,
+  "title": "Parse a Line",
+  "story": "Split, parse, and sum a line of numbers, ignoring bad ones.",
+  "goal": "Write sum_valid(line: &str) -> i32: split on commas, add the pieces that parse as i32, skip the rest.",
+  "type": "rustcode",
+  "starter": "fn sum_valid(line: &str) -> i32 {\n    0\n}\n\nfn main() {\n    // try your function here\n}\n",
+  "tests": [
+    {
+      "kind": "rust-call",
+      "label": "clean",
+      "expr": "sum_valid(\"1,2,3\")",
+      "expect": "6"
+    },
+    {
+      "kind": "rust-call",
+      "label": "with junk",
+      "expr": "sum_valid(\"4,x,6\")",
+      "expect": "10"
+    },
+    {
+      "kind": "rust-call",
+      "label": "empty",
+      "expr": "sum_valid(\"\")",
+      "expect": "0",
+      "hidden": true
+    },
+    {
+      "kind": "rust-call",
+      "label": "spaces and negatives",
+      "expr": "sum_valid(\" -2 , 10 \")",
+      "expect": "8",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "split(',') gives pieces. parse() may fail.",
+    "filter_map with .ok() keeps only the Some values.",
+    "fn sum_valid(line: &str) -> i32 {\n    line.split(',').filter_map(|p| p.trim().parse::<i32>().ok()).sum()\n}"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 40,
+  "skills": [
+    "rust-own"
+  ],
+  "requires": [
+    "rm-10-enum"
+  ],
+  "solution": "fn sum_valid(line: &str) -> i32 {\n    line.split(',').filter_map(|p| p.trim().parse::<i32>().ok()).sum()\n}\nfn main() {}\n",
+  "alt": "fn sum_valid(line: &str) -> i32 {\n    let mut t = 0;\n    for p in line.split(',') {\n        if let Ok(n) = p.trim().parse::<i32>() {\n            t += n;\n        }\n    }\n    t\n}\nfn main() {}\n",
+  "lang": "rust"
+}

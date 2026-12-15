@@ -1,0 +1,52 @@
+{
+  "id": "adv-02-infinite",
+  "region": "py-gen",
+  "order": 2,
+  "title": "An Endless Stream",
+  "story": "Fibonacci numbers never end, and a generator does not need them to.",
+  "goal": "Write fib(), a generator that yields 0, 1, 1, 2, 3, 5, ... forever.",
+  "type": "write-code",
+  "starter": "def fib():\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "first eight",
+      "expr": "list(__import__('itertools').islice(fib(), 8))",
+      "expect": "[0, 1, 1, 2, 3, 5, 8, 13]"
+    },
+    {
+      "kind": "eval",
+      "label": "tenth",
+      "expr": "list(__import__('itertools').islice(fib(), 10))[-1]",
+      "expect": "34",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "next works",
+      "expr": "next(iter(fib()))",
+      "expect": "0",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Keep two numbers and update both after every yield.",
+    "a, b = b, a + b moves the pair forward in one line.",
+    "def fib():\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a + b\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 35,
+  "skills": [
+    "generators"
+  ],
+  "requires": [
+    "adv-01-generator"
+  ],
+  "solution": "def fib():\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a + b\n",
+  "alt": "def fib():\n    a = 0\n    b = 1\n    while True:\n        yield a\n        c = a + b\n        a = b\n        b = c\n"
+}

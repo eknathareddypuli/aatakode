@@ -1,0 +1,58 @@
+{
+  "id": "rm-01-largest",
+  "region": "rust-more",
+  "order": 1,
+  "title": "The Largest Number",
+  "story": "Find the biggest in a slice, or say there is none.",
+  "goal": "Write largest(v: &[i32]) -> Option<i32>.",
+  "type": "rustcode",
+  "starter": "fn largest(v: &[i32]) -> Option<i32> {\n    None\n}\n\nfn main() {\n    // try your function here\n}\n",
+  "tests": [
+    {
+      "kind": "rust-call",
+      "label": "a few numbers",
+      "expr": "largest(&[3, 9, 2])",
+      "expect": "Some(9)"
+    },
+    {
+      "kind": "rust-call",
+      "label": "one number",
+      "expr": "largest(&[5])",
+      "expect": "Some(5)"
+    },
+    {
+      "kind": "rust-call",
+      "label": "empty gives None",
+      "expr": "largest(&[])",
+      "expect": "None",
+      "hidden": true
+    },
+    {
+      "kind": "rust-call",
+      "label": "negatives",
+      "expr": "largest(&[-5, -2, -9])",
+      "expect": "Some(-2)",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Return None for an empty slice. Otherwise keep the best so far.",
+    "Match on the current best: Some(b) with b >= n stays, otherwise n replaces it.",
+    "fn largest(v: &[i32]) -> Option<i32> {\n    let mut best: Option<i32> = None;\n    for &n in v {\n        best = match best {\n            Some(b) if b >= n => Some(b),\n            _ => Some(n),\n        };\n    }\n    best\n}"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 35,
+  "skills": [
+    "rust-own"
+  ],
+  "requires": [
+    "rw-10-words"
+  ],
+  "solution": "fn largest(v: &[i32]) -> Option<i32> {\n    let mut best: Option<i32> = None;\n    for &n in v {\n        best = match best {\n            Some(b) if b >= n => Some(b),\n            _ => Some(n),\n        };\n    }\n    best\n}\nfn main() {}\n",
+  "lang": "rust"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "adv-03-genexp",
+  "region": "py-gen",
+  "order": 3,
+  "title": "Generator Expressions",
+  "story": "Sum a million squares without building a million-item list.",
+  "goal": "Write odd_squares_total(nums): the sum of the squares of the odd numbers, using a generator expression inside sum(), with no square brackets.",
+  "type": "write-code",
+  "starter": "def odd_squares_total(nums):\n    total = 0\n    for n in nums:\n        if n % 2:\n            total += n * n\n    return total\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "mixed",
+      "expr": "odd_squares_total([1, 2, 3, 4, 5])",
+      "expect": "35"
+    },
+    {
+      "kind": "eval",
+      "label": "empty",
+      "expr": "odd_squares_total([])",
+      "expect": "0"
+    },
+    {
+      "kind": "eval",
+      "label": "negatives",
+      "expr": "odd_squares_total([-3, -2])",
+      "expect": "9",
+      "hidden": true
+    },
+    {
+      "kind": "source",
+      "pattern": "\\bsum\\s*\\(\\s*[^\\[]*\\bfor\\b",
+      "label": "Uses sum() with a generator"
+    },
+    {
+      "kind": "source",
+      "pattern": "\\[[^\\]]*\\bfor\\b",
+      "label": "No list comprehension",
+      "absent": true
+    },
+    {
+      "kind": "source",
+      "pattern": "(?m)^\\s*for\\s",
+      "label": "No for statement",
+      "absent": true
+    }
+  ],
+  "hints": [
+    "A generator expression looks like a list comprehension, with parentheses.",
+    "Inside sum() the parentheses of the call are enough: sum(n * n for n in nums if ...).",
+    "def odd_squares_total(nums):\n    return sum(n * n for n in nums if n % 2)\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 35,
+  "skills": [
+    "generators",
+    "comprehensions"
+  ],
+  "requires": [
+    "adv-02-infinite"
+  ],
+  "solution": "def odd_squares_total(nums):\n    return sum(n * n for n in nums if n % 2)\n",
+  "alt": "def odd_squares_total(nums):\n    return sum((n ** 2 for n in nums if n % 2 == 1))\n"
+}

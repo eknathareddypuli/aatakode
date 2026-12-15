@@ -1,0 +1,59 @@
+{
+  "id": "rm-08-lifetime",
+  "region": "rust-more",
+  "order": 8,
+  "title": "Which Reference Lives Long Enough?",
+  "story": "Returning a reference needs a lifetime name.",
+  "goal": "Write longest<'a>(a: &'a str, b: &'a str) -> &'a str that returns the longer string (a on a tie).",
+  "type": "rustcode",
+  "starter": "fn longest<'a>(a: &'a str, b: &'a str) -> &'a str {\n    a\n}\n\nfn main() {\n    // try your function here\n}\n",
+  "tests": [
+    {
+      "kind": "rust-call",
+      "label": "second is longer",
+      "expr": "longest(\"hi\", \"hello\")",
+      "expect": "\"hello\""
+    },
+    {
+      "kind": "rust-call",
+      "label": "first is longer",
+      "expr": "longest(\"hello\", \"hi\")",
+      "expect": "\"hello\""
+    },
+    {
+      "kind": "rust-call",
+      "label": "tie gives the first",
+      "expr": "longest(\"ab\", \"cd\")",
+      "expect": "\"ab\"",
+      "hidden": true
+    },
+    {
+      "kind": "rust-call",
+      "label": "empty",
+      "expr": "longest(\"\", \"x\")",
+      "expect": "\"x\"",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "The 'a says: the result lives as long as both inputs.",
+    "Compare lengths with .len(). On a tie, return a.",
+    "fn longest<'a>(a: &'a str, b: &'a str) -> &'a str {\n    if b.len() > a.len() {\n        b\n    } else {\n        a\n    }\n}"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 40,
+  "skills": [
+    "rust-own",
+    "lifetimes"
+  ],
+  "requires": [
+    "rm-07-trait"
+  ],
+  "solution": "fn longest<'a>(a: &'a str, b: &'a str) -> &'a str {\n    if b.len() > a.len() {\n        b\n    } else {\n        a\n    }\n}\nfn main() {}\n",
+  "lang": "rust"
+}

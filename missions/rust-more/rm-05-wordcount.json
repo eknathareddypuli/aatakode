@@ -1,0 +1,59 @@
+{
+  "id": "rm-05-wordcount",
+  "region": "rust-more",
+  "order": 5,
+  "title": "Count Words",
+  "story": "A HashMap counts anything.",
+  "goal": "Write count(words: &[&str]) -> usize: the number of distinct words (case-sensitive).",
+  "type": "rustcode",
+  "starter": "use std::collections::HashMap;\n\nfn count(words: &[&str]) -> usize {\n    0\n}\n\nfn main() {\n    // try your function here\n}\n",
+  "tests": [
+    {
+      "kind": "rust-call",
+      "label": "repeats",
+      "expr": "count(&[\"a\", \"b\", \"a\"])",
+      "expect": "2"
+    },
+    {
+      "kind": "rust-call",
+      "label": "all different",
+      "expr": "count(&[\"x\", \"y\", \"z\"])",
+      "expect": "3"
+    },
+    {
+      "kind": "rust-call",
+      "label": "case matters",
+      "expr": "count(&[\"A\", \"a\"])",
+      "expect": "2",
+      "hidden": true
+    },
+    {
+      "kind": "rust-call",
+      "label": "empty",
+      "expr": "count(&[])",
+      "expect": "0",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "A HashMap key appears once however many times you insert it.",
+    "entry(w).or_insert(0) gives you a counter you can += into. m.len() is the number of keys.",
+    "use std::collections::HashMap;\n\nfn count(words: &[&str]) -> usize {\n    let mut m: HashMap<&str, i32> = HashMap::new();\n    for w in words {\n        *m.entry(w).or_insert(0) += 1;\n    }\n    m.len()\n}"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 40,
+  "skills": [
+    "rust-own",
+    "hashmap"
+  ],
+  "requires": [
+    "rm-04-iter-sum"
+  ],
+  "solution": "use std::collections::HashMap;\n\nfn count(words: &[&str]) -> usize {\n    let mut m: HashMap<&str, i32> = HashMap::new();\n    for w in words {\n        *m.entry(w).or_insert(0) += 1;\n    }\n    m.len()\n}\nfn main() {}\n",
+  "lang": "rust"
+}

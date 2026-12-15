@@ -1,0 +1,60 @@
+{
+  "id": "rm-12-boss",
+  "region": "rust-more",
+  "order": 12,
+  "title": "Tidepool Boss: A Tiny Bank",
+  "story": "Put it together: a struct, a Result and a rule.",
+  "goal": "Write struct Account { bal: i32 } with withdraw(&mut self, n: i32) -> Result<i32, String>: Err(\"insufficient\") if n > bal, otherwise reduce and return Ok(new balance). The tests use a helper that makes an account and withdraws twice.",
+  "type": "rustcode",
+  "starter": "struct Account {\n    bal: i32,\n}\n\nimpl Account {\n    fn withdraw(&mut self, n: i32) -> Result<i32, String> {\n        Ok(self.bal)\n    }\n}\n\nfn twice(bal: i32, a: i32, b: i32) -> (Result<i32, String>, Result<i32, String>) {\n    let mut acc = Account { bal };\n    let r1 = acc.withdraw(a);\n    let r2 = acc.withdraw(b);\n    (r1, r2)\n}\n\nfn main() {\n    // try your function here\n}\n",
+  "tests": [
+    {
+      "kind": "rust-call",
+      "label": "both fine",
+      "expr": "twice(100, 30, 20)",
+      "expect": "(Ok(70), Ok(50))"
+    },
+    {
+      "kind": "rust-call",
+      "label": "second fails",
+      "expr": "twice(50, 30, 30)",
+      "expect": "(Ok(20), Err(\"insufficient\"))"
+    },
+    {
+      "kind": "rust-call",
+      "label": "first fails",
+      "expr": "twice(10, 20, 5)",
+      "expect": "(Err(\"insufficient\"), Ok(5))",
+      "hidden": true
+    },
+    {
+      "kind": "rust-call",
+      "label": "exactly the balance",
+      "expr": "twice(40, 40, 0)",
+      "expect": "(Ok(0), Ok(0))",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "A method that changes the struct takes &mut self.",
+    "Check n > self.bal first and return Err early. Then subtract and return Ok(self.bal).",
+    "struct Account {\n    bal: i32,\n}\n\nimpl Account {\n    fn withdraw(&mut self, n: i32) -> Result<i32, String> {\n        if n > self.bal {\n            return Err(String::from(\"insufficient\"));\n        }\n        self.bal -= n;\n        Ok(self.bal)\n    }\n}\n\nfn twice(bal: i32, a: i32, b: i32) -> (Result<i32, String>, Result<i32, String>) {\n    let mut acc = Account { bal };\n    let r1 = acc.withdraw(a);\n    let r2 = acc.withdraw(b);\n    (r1, r2)\n}"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 70,
+  "skills": [
+    "rust-own",
+    "structs",
+    "result"
+  ],
+  "requires": [
+    "rm-11-split"
+  ],
+  "solution": "struct Account {\n    bal: i32,\n}\n\nimpl Account {\n    fn withdraw(&mut self, n: i32) -> Result<i32, String> {\n        if n > self.bal {\n            return Err(String::from(\"insufficient\"));\n        }\n        self.bal -= n;\n        Ok(self.bal)\n    }\n}\n\nfn twice(bal: i32, a: i32, b: i32) -> (Result<i32, String>, Result<i32, String>) {\n    let mut acc = Account { bal };\n    let r1 = acc.withdraw(a);\n    let r2 = acc.withdraw(b);\n    (r1, r2)\n}\nfn main() {}\n",
+  "lang": "rust"
+}

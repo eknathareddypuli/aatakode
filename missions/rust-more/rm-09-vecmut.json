@@ -1,0 +1,52 @@
+{
+  "id": "rm-09-vecmut",
+  "region": "rust-more",
+  "order": 9,
+  "title": "Change a Vector in Place",
+  "story": "A mutable borrow lets a function edit the caller's data.",
+  "goal": "Write double_all(v: &mut Vec<i32>) that doubles every number in place, then call it via the tests (they use a helper).",
+  "type": "rustcode",
+  "starter": "fn double_all(v: &mut Vec<i32>) {\n}\n\nfn doubled(mut v: Vec<i32>) -> Vec<i32> {\n    double_all(&mut v);\n    v\n}\n\nfn main() {\n    // try your function here\n}\n",
+  "tests": [
+    {
+      "kind": "rust-call",
+      "label": "a few",
+      "expr": "doubled(vec![1, 2, 3])",
+      "expect": "[2, 4, 6]"
+    },
+    {
+      "kind": "rust-call",
+      "label": "empty",
+      "expr": "doubled(vec![])",
+      "expect": "[]"
+    },
+    {
+      "kind": "rust-call",
+      "label": "negatives",
+      "expr": "doubled(vec![-4, 0, 5])",
+      "expect": "[-8, 0, 10]",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "iter_mut() gives &mut i32 items.",
+    "Write *x *= 2 to change the value behind the reference.",
+    "fn double_all(v: &mut Vec<i32>) {\n    for x in v.iter_mut() {\n        *x *= 2;\n    }\n}\n\nfn doubled(mut v: Vec<i32>) -> Vec<i32> {\n    double_all(&mut v);\n    v\n}"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 40,
+  "skills": [
+    "rust-own",
+    "borrowing"
+  ],
+  "requires": [
+    "rm-08-lifetime"
+  ],
+  "solution": "fn double_all(v: &mut Vec<i32>) {\n    for x in v.iter_mut() {\n        *x *= 2;\n    }\n}\n\nfn doubled(mut v: Vec<i32>) -> Vec<i32> {\n    double_all(&mut v);\n    v\n}\nfn main() {}\n",
+  "lang": "rust"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "rm-06-struct",
+  "region": "rust-more",
+  "order": 6,
+  "title": "A Struct and Its Methods",
+  "story": "Group data and behaviour.",
+  "goal": "Write struct Rect { w: u32, h: u32 } with methods area(&self) -> u32 and is_square(&self) -> bool.",
+  "type": "rustcode",
+  "starter": "struct Rect {\n    w: u32,\n    h: u32,\n}\n\nimpl Rect {\n}\n\nfn main() {\n    // try your function here\n}\n",
+  "tests": [
+    {
+      "kind": "rust-call",
+      "label": "area",
+      "expr": "Rect { w: 3, h: 4 }.area()",
+      "expect": "12"
+    },
+    {
+      "kind": "rust-call",
+      "label": "not square",
+      "expr": "Rect { w: 3, h: 4 }.is_square()",
+      "expect": "false"
+    },
+    {
+      "kind": "rust-call",
+      "label": "square",
+      "expr": "Rect { w: 5, h: 5 }.is_square()",
+      "expect": "true",
+      "hidden": true
+    },
+    {
+      "kind": "rust-call",
+      "label": "zero",
+      "expr": "Rect { w: 0, h: 9 }.area()",
+      "expect": "0",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Methods live inside impl Rect { ... } and take &self.",
+    "Use self.w and self.h. Return without a semicolon.",
+    "struct Rect {\n    w: u32,\n    h: u32,\n}\n\nimpl Rect {\n    fn area(&self) -> u32 {\n        self.w * self.h\n    }\n    fn is_square(&self) -> bool {\n        self.w == self.h\n    }\n}"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 40,
+  "skills": [
+    "rust-own",
+    "structs"
+  ],
+  "requires": [
+    "rm-05-wordcount"
+  ],
+  "solution": "struct Rect {\n    w: u32,\n    h: u32,\n}\n\nimpl Rect {\n    fn area(&self) -> u32 {\n        self.w * self.h\n    }\n    fn is_square(&self) -> bool {\n        self.w == self.h\n    }\n}\nfn main() {}\n",
+  "lang": "rust"
+}

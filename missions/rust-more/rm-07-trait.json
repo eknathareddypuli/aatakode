@@ -1,0 +1,59 @@
+{
+  "id": "rm-07-trait",
+  "region": "rust-more",
+  "order": 7,
+  "title": "Make a Trait",
+  "story": "Different shapes, one interface.",
+  "goal": "Write trait Shape { fn area(&self) -> f64; } and implement it for Circle { r: f64 } (3.0 * r * r for this exercise) and Square { s: f64 }.",
+  "type": "rustcode",
+  "starter": "trait Shape {\n    fn area(&self) -> f64;\n}\n\nstruct Circle {\n    r: f64,\n}\n\nstruct Square {\n    s: f64,\n}\n\nfn main() {\n    // try your function here\n}\n",
+  "tests": [
+    {
+      "kind": "rust-call",
+      "label": "circle",
+      "expr": "Circle { r: 2.0 }.area()",
+      "expect": "12.0"
+    },
+    {
+      "kind": "rust-call",
+      "label": "square",
+      "expr": "Square { s: 3.0 }.area()",
+      "expect": "9.0"
+    },
+    {
+      "kind": "rust-call",
+      "label": "zero circle",
+      "expr": "Circle { r: 0.0 }.area()",
+      "expect": "0.0",
+      "hidden": true
+    },
+    {
+      "kind": "rust-call",
+      "label": "square of 1.5",
+      "expr": "Square { s: 1.5 }.area()",
+      "expect": "2.25",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "impl Shape for Circle { ... } fills in the trait for one type.",
+    "Write one impl block per type, each with fn area(&self) -> f64.",
+    "trait Shape {\n    fn area(&self) -> f64;\n}\n\nstruct Circle {\n    r: f64,\n}\n\nstruct Square {\n    s: f64,\n}\n\nimpl Shape for Circle {\n    fn area(&self) -> f64 {\n        3.0 * self.r * self.r\n    }\n}\n\nimpl Shape for Square {\n    fn area(&self) -> f64 {\n        self.s * self.s\n    }\n}"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 45,
+  "skills": [
+    "rust-own",
+    "traits"
+  ],
+  "requires": [
+    "rm-06-struct"
+  ],
+  "solution": "trait Shape {\n    fn area(&self) -> f64;\n}\n\nstruct Circle {\n    r: f64,\n}\n\nstruct Square {\n    s: f64,\n}\n\nimpl Shape for Circle {\n    fn area(&self) -> f64 {\n        3.0 * self.r * self.r\n    }\n}\n\nimpl Shape for Square {\n    fn area(&self) -> f64 {\n        self.s * self.s\n    }\n}\nfn main() {}\n",
+  "lang": "rust"
+}

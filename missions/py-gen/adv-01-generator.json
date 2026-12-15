@@ -1,0 +1,63 @@
+{
+  "id": "adv-01-generator",
+  "region": "py-gen",
+  "order": 1,
+  "title": "Your First Generator",
+  "story": "A function with yield pauses and resumes.",
+  "goal": "Write countdown(n), a generator that yields n, n-1, ... down to 1.",
+  "type": "write-code",
+  "starter": "def countdown(n):\n    # yield the numbers one at a time\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "three",
+      "expr": "list(countdown(3))",
+      "expect": "[3, 2, 1]"
+    },
+    {
+      "kind": "eval",
+      "label": "one",
+      "expr": "list(countdown(1))",
+      "expect": "[1]"
+    },
+    {
+      "kind": "eval",
+      "label": "zero gives nothing",
+      "expr": "list(countdown(0))",
+      "expect": "[]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "lazy",
+      "expr": "type(countdown(2)).__name__",
+      "expect": "'generator'",
+      "hidden": true
+    },
+    {
+      "kind": "source",
+      "pattern": "\\byield\\b",
+      "label": "Uses yield"
+    }
+  ],
+  "hints": [
+    "yield hands back one value and remembers where it stopped.",
+    "Wrap a loop around yield. Wrap the call in list() to see every value.",
+    "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 30,
+  "skills": [
+    "generators"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n",
+  "alt": "def countdown(n):\n    for i in range(n, 0, -1):\n        yield i\n"
+}

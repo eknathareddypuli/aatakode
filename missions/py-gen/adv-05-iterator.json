@@ -1,0 +1,57 @@
+{
+  "id": "adv-05-iterator",
+  "region": "py-gen",
+  "order": 5,
+  "title": "Write an Iterator Class",
+  "story": "for loops call two special methods behind the scenes.",
+  "goal": "Write a class Countdown(n) that can be used in a for loop and counts n, n-1, ..., 1, using __iter__ and __next__. A second loop over the same object starts again from n.",
+  "type": "write-code",
+  "starter": "class Countdown:\n    def __init__(self, n):\n        self.n = n\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "loop",
+      "expr": "list(Countdown(3))",
+      "expect": "[3, 2, 1]"
+    },
+    {
+      "kind": "eval",
+      "label": "twice",
+      "expr": "(lambda c: (list(c), list(c)))(Countdown(2))",
+      "expect": "([2, 1], [2, 1])"
+    },
+    {
+      "kind": "eval",
+      "label": "empty",
+      "expr": "list(Countdown(0))",
+      "expect": "[]",
+      "hidden": true
+    },
+    {
+      "kind": "source",
+      "pattern": "__next__",
+      "label": "Defines __next__"
+    }
+  ],
+  "hints": [
+    "__iter__ returns the iterator, and __next__ returns the next value.",
+    "Raise StopIteration when there is nothing left.",
+    "class Countdown:\n    def __init__(self, n):\n        self.n = n\n\n    def __iter__(self):\n        self.cur = self.n\n        return self\n\n    def __next__(self):\n        if self.cur <= 0:\n            raise StopIteration\n        v = self.cur\n        self.cur -= 1\n        return v\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 45,
+  "skills": [
+    "iterators",
+    "classes"
+  ],
+  "requires": [
+    "adv-04-yield-from"
+  ],
+  "solution": "class Countdown:\n    def __init__(self, n):\n        self.n = n\n\n    def __iter__(self):\n        self.cur = self.n\n        return self\n\n    def __next__(self):\n        if self.cur <= 0:\n            raise StopIteration\n        v = self.cur\n        self.cur -= 1\n        return v\n",
+  "alt": "class Countdown:\n    def __init__(self, n):\n        self.n = n\n\n    def __iter__(self):\n        return CountdownIter(self.n)\n\n\nclass CountdownIter:\n    def __init__(self, n):\n        self.cur = n\n\n    def __next__(self):\n        if self.cur == 0:\n            raise StopIteration\n        self.cur -= 1\n        return self.cur + 1\n"
+}

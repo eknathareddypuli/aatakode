@@ -1,0 +1,64 @@
+{
+  "id": "adv-04-yield-from",
+  "region": "py-gen",
+  "order": 4,
+  "title": "yield from",
+  "story": "Lists inside lists inside lists.",
+  "goal": "Write flatten(items), a generator that yields every non-list value of a nested list, in order, using yield from for the recursion.",
+  "type": "write-code",
+  "starter": "def flatten(items):\n    out = []\n    return out\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "nested",
+      "expr": "list(flatten([1, [2, [3, 4]], 5]))",
+      "expect": "[1, 2, 3, 4, 5]"
+    },
+    {
+      "kind": "eval",
+      "label": "flat",
+      "expr": "list(flatten([1, 2]))",
+      "expect": "[1, 2]"
+    },
+    {
+      "kind": "eval",
+      "label": "empty inner",
+      "expr": "list(flatten([[], [[]], 7]))",
+      "expect": "[7]",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "strings stay whole",
+      "expr": "list(flatten(['ab', ['cd']]))",
+      "expect": "['ab', 'cd']",
+      "hidden": true
+    },
+    {
+      "kind": "source",
+      "pattern": "yield from",
+      "label": "Uses yield from"
+    }
+  ],
+  "hints": [
+    "If an item is a list, recurse; otherwise yield it.",
+    "yield from flatten(x) re-yields everything the inner call produces.",
+    "def flatten(items):\n    for x in items:\n        if isinstance(x, list):\n            yield from flatten(x)\n        else:\n            yield x\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 40,
+  "skills": [
+    "generators",
+    "recursion"
+  ],
+  "requires": [
+    "adv-03-genexp"
+  ],
+  "solution": "def flatten(items):\n    for x in items:\n        if isinstance(x, list):\n            yield from flatten(x)\n        else:\n            yield x\n",
+  "alt": "def flatten(items):\n    i = 0\n    while i < len(items):\n        x = items[i]\n        i += 1\n        if type(x) is list:\n            yield from flatten(x)\n            continue\n        yield x\n"
+}
