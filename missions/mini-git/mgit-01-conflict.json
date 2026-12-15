@@ -1,0 +1,146 @@
+{
+  "id": "mgit-01-conflict",
+  "region": "mini-git",
+  "order": 1,
+  "title": "Merge Two Teams' Work",
+  "story": "Asha changed the port. Ravi, on a branch, changed the port too and added a log line. Now both must live in main.",
+  "goal": "Merge feature/logging into main. The merge will conflict in config.ini. Keep port = 9000 (Ravi's) AND keep both Asha's line retries = 3 and Ravi's line log = on. Remove every conflict marker and finish the merge commit.",
+  "type": "terminal",
+  "starter": {
+    "cwd": "/home/oncall/repo",
+    "files": {},
+    "git": {
+      "root": "/home/oncall/repo",
+      "commits": [
+        {
+          "msg": "base config",
+          "files": {
+            "config.ini": "port = 8000\n",
+            "README.md": "svc\n"
+          },
+          "author": "Asha"
+        },
+        {
+          "msg": "retries and port",
+          "files": {
+            "config.ini": "port = 8080\nretries = 3\n"
+          },
+          "author": "Asha"
+        }
+      ],
+      "branches": [
+        {
+          "name": "feature/logging",
+          "from": "main~1",
+          "commits": [
+            {
+              "msg": "turn logging on",
+              "files": {
+                "config.ini": "port = 9000\nlog = on\n"
+              },
+              "author": "Ravi"
+            },
+            {
+              "msg": "notes",
+              "files": {
+                "NOTES.md": "logging added\n"
+              },
+              "author": "Ravi"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "kind": "git",
+      "check": "merged",
+      "label": "feature/logging is merged",
+      "branch": "feature/logging"
+    },
+    {
+      "kind": "git",
+      "check": "no-conflict",
+      "label": "No conflict markers remain"
+    },
+    {
+      "kind": "git",
+      "check": "file",
+      "label": "port = 9000 kept",
+      "path": "config.ini",
+      "text": "port = 9000"
+    },
+    {
+      "kind": "git",
+      "check": "file",
+      "label": "retries = 3 kept",
+      "path": "config.ini",
+      "text": "retries = 3"
+    },
+    {
+      "kind": "git",
+      "check": "file",
+      "label": "log = on kept",
+      "path": "config.ini",
+      "text": "log = on"
+    },
+    {
+      "kind": "git",
+      "check": "file-not",
+      "label": "Old port is gone",
+      "path": "config.ini",
+      "text": "8080"
+    },
+    {
+      "kind": "git",
+      "check": "in-head",
+      "label": "NOTES.md came across",
+      "path": "NOTES.md"
+    },
+    {
+      "kind": "git",
+      "check": "merging",
+      "label": "The merge is finished",
+      "value": false
+    },
+    {
+      "kind": "git",
+      "check": "parents",
+      "label": "A real merge commit",
+      "n": 2
+    }
+  ],
+  "hints": [
+    "Run git merge feature/logging, then open config.ini and read between <<<<<<< and >>>>>>>.",
+    "Write the final file by hand with all three lines, git add config.ini, then git commit. git status shows what is left.",
+    "Run:\ngit merge feature/logging\necho 'port = 9000' > config.ini\necho 'retries = 3' >> config.ini\necho 'log = on' >> config.ini\ngit add config.ini\ngit commit -m \"merge feature/logging\""
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 55,
+  "skills": [
+    "project",
+    "git",
+    "teamwork"
+  ],
+  "requires": [
+    "gtw-01-topic"
+  ],
+  "solution": {
+    "commands": [
+      "git merge feature/logging",
+      "echo 'port = 9000' > config.ini",
+      "echo 'retries = 3' >> config.ini",
+      "echo 'log = on' >> config.ini",
+      "git add config.ini",
+      "git commit -m \"merge feature/logging\""
+    ]
+  },
+  "project": true,
+  "tool": "git"
+}

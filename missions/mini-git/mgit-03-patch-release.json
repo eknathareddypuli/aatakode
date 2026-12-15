@@ -1,0 +1,124 @@
+{
+  "id": "mgit-03-patch-release",
+  "region": "mini-git",
+  "order": 3,
+  "title": "Cut a Patch Release",
+  "story": "v1.0 is live. A hotfix branch fixes a crash. Ship it as v1.0.1 without dragging in the unfinished work on main.",
+  "goal": "Create the branch release/1.0.1 from the v1.0 tag, merge hotfix/crash into it, and tag the result v1.0.1. The unfinished work (wip.py) must NOT be on the release branch. Stay on release/1.0.1.",
+  "type": "terminal",
+  "starter": {
+    "cwd": "/home/oncall/repo",
+    "files": {},
+    "git": {
+      "root": "/home/oncall/repo",
+      "commits": [
+        {
+          "msg": "version 1.0",
+          "files": {
+            "app.py": "run()\n",
+            "VERSION": "1.0\n"
+          },
+          "author": "Asha"
+        },
+        {
+          "msg": "start new feature",
+          "files": {
+            "wip.py": "# unfinished\n"
+          },
+          "author": "Ravi"
+        }
+      ],
+      "tags": {
+        "v1.0": "main~1"
+      },
+      "branches": [
+        {
+          "name": "hotfix/crash",
+          "from": "main~1",
+          "commits": [
+            {
+              "msg": "fix crash on empty input",
+              "files": {
+                "app.py": "run(safe=True)\n"
+              },
+              "author": "Meena"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "kind": "git",
+      "check": "branch-is",
+      "label": "You are on release/1.0.1",
+      "value": "release/1.0.1"
+    },
+    {
+      "kind": "git",
+      "check": "merged",
+      "label": "The hotfix is in",
+      "branch": "hotfix/crash"
+    },
+    {
+      "kind": "git",
+      "check": "file-at-head",
+      "label": "The fix is in app.py",
+      "path": "app.py",
+      "text": "safe=True"
+    },
+    {
+      "kind": "git",
+      "check": "not-in-head",
+      "label": "wip.py is NOT on the release",
+      "path": "wip.py"
+    },
+    {
+      "kind": "git",
+      "check": "tag",
+      "label": "Tag v1.0.1 exists",
+      "name": "v1.0.1"
+    },
+    {
+      "kind": "git",
+      "check": "head-is",
+      "label": "v1.0.1 points at the release",
+      "rev": "v1.0.1"
+    },
+    {
+      "kind": "git",
+      "check": "clean",
+      "label": "Nothing left uncommitted"
+    }
+  ],
+  "hints": [
+    "A branch can start from a tag: git switch -c NAME TAG.",
+    "Merge the hotfix into your new branch, then tag. Because the hotfix branched from v1.0 the merge is simple.",
+    "Run:\ngit switch -c release/1.0.1 v1.0\ngit merge hotfix/crash\ngit tag v1.0.1"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 55,
+  "skills": [
+    "project",
+    "git",
+    "teamwork"
+  ],
+  "requires": [
+    "gtw-05-release"
+  ],
+  "solution": {
+    "commands": [
+      "git switch -c release/1.0.1 v1.0",
+      "git merge hotfix/crash",
+      "git tag v1.0.1"
+    ]
+  },
+  "project": true,
+  "tool": "git"
+}

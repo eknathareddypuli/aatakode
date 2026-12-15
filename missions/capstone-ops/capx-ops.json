@@ -1,0 +1,72 @@
+{
+  "id": "capx-ops",
+  "region": "capstone-ops",
+  "order": 1,
+  "title": "Rank the Burning Services",
+  "story": "On-call has two minutes before the standup.",
+  "goal": "Read incident.log (date service LEVEL message). Print one line per service that has ERROR lines, as 'service count', most errors first, ties by service name. Print nothing for services with no errors.",
+  "type": "shell",
+  "starter": "# write your script here\n",
+  "tests": [
+    {
+      "label": "three services",
+      "kind": "sh-out",
+      "expect": "db 3\napi 2\nweb 1\n"
+    },
+    {
+      "label": "a tie",
+      "files": {
+        "incident.log": "d b ERROR x\nd a ERROR y\nd c INFO z\n"
+      },
+      "hidden": true,
+      "kind": "sh-out",
+      "expect": "a 1\nb 1\n"
+    },
+    {
+      "label": "all quiet",
+      "files": {
+        "incident.log": "d a INFO x\n"
+      },
+      "hidden": true,
+      "kind": "sh-out",
+      "expect": ""
+    },
+    {
+      "label": "one noisy",
+      "files": {
+        "incident.log": "d z ERROR 1\nd z ERROR 2\nd z ERROR 3\n"
+      },
+      "hidden": true,
+      "kind": "sh-out",
+      "expect": "z 3\n"
+    }
+  ],
+  "hints": [
+    "Count with an awk array, only for lines whose third field is ERROR.",
+    "Sort twice in one command: sort -k2,2nr -k1,1 means count descending, then name.",
+    "awk '$3 == \"ERROR\" {n[$2]++} END {for (s in n) print s, n[s]}' incident.log | sort -k2,2nr -k1,1\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 150,
+  "skills": [
+    "project",
+    "shell",
+    "automation"
+  ],
+  "requires": [
+    "linux-20-capstone"
+  ],
+  "solution": "awk '$3 == \"ERROR\" {n[$2]++} END {for (s in n) print s, n[s]}' incident.log | sort -k2,2nr -k1,1\n",
+  "alt": "grep ' ERROR ' incident.log | awk '{print $2}' | sort | uniq -c | awk '{print $2, $1}' | sort -k2,2nr -k1,1\n",
+  "project": true,
+  "lang": "bash",
+  "files": {
+    "incident.log": "2026-12-01 api ERROR timeout\n2026-12-01 db ERROR disk\n2026-12-01 api INFO ok\n2026-12-01 api ERROR timeout\n2026-12-01 web ERROR 502\n2026-12-01 db ERROR disk\n2026-12-01 db ERROR disk\n2026-12-01 web INFO ok\n"
+  },
+  "capstone": true
+}

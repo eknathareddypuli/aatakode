@@ -1,0 +1,125 @@
+{
+  "id": "mgit-02-bad-commit",
+  "region": "mini-git",
+  "order": 2,
+  "title": "Hunt the Bad Commit",
+  "story": "The app broke sometime this week. One commit switched debug mode on. The messages do not tell you which, so read the changes.",
+  "goal": "Find the commit that adds debug.cfg with debug = on and undo just that commit with git revert, keeping every other change. A revert commit must exist, debug.cfg must be gone, and notes.txt, cache.py and api.py must still be there.",
+  "type": "terminal",
+  "starter": {
+    "cwd": "/home/oncall/repo",
+    "files": {},
+    "git": {
+      "root": "/home/oncall/repo",
+      "commits": [
+        {
+          "msg": "start service",
+          "files": {
+            "api.py": "def get():\n    return 1\n"
+          },
+          "author": "Asha"
+        },
+        {
+          "msg": "add notes",
+          "files": {
+            "notes.txt": "v1\n"
+          },
+          "author": "Ravi"
+        },
+        {
+          "msg": "tidy settings",
+          "files": {
+            "debug.cfg": "debug = on\n"
+          },
+          "author": "Kiran"
+        },
+        {
+          "msg": "add cache",
+          "files": {
+            "cache.py": "CACHE = {}\n"
+          },
+          "author": "Meena"
+        },
+        {
+          "msg": "update notes",
+          "files": {
+            "notes.txt": "v2\n"
+          },
+          "author": "Ravi"
+        }
+      ]
+    }
+  },
+  "tests": [
+    {
+      "kind": "git",
+      "check": "not-in-head",
+      "label": "debug.cfg is gone",
+      "path": "debug.cfg"
+    },
+    {
+      "kind": "git",
+      "check": "in-head",
+      "label": "cache.py is still there",
+      "path": "cache.py"
+    },
+    {
+      "kind": "git",
+      "check": "in-head",
+      "label": "api.py is still there",
+      "path": "api.py"
+    },
+    {
+      "kind": "git",
+      "check": "file-at-head",
+      "label": "notes.txt keeps v2",
+      "path": "notes.txt",
+      "text": "v2"
+    },
+    {
+      "kind": "git",
+      "check": "commit-msg",
+      "label": "A revert commit exists",
+      "value": "Revert"
+    },
+    {
+      "kind": "git",
+      "check": "commits",
+      "label": "History was kept, not rewritten",
+      "min": 6
+    },
+    {
+      "kind": "git",
+      "check": "clean",
+      "label": "Nothing left uncommitted"
+    }
+  ],
+  "hints": [
+    "git log --stat lists the files each commit touched. Which commit added debug.cfg?",
+    "Counting back from HEAD: HEAD is the newest. git revert HEAD~2 --no-edit undoes the third newest commit with a new commit. Check the answer with git log first.",
+    "Run:\ngit log --stat\ngit revert HEAD~2 --no-edit"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 55,
+  "skills": [
+    "project",
+    "git",
+    "teamwork"
+  ],
+  "requires": [
+    "git-16-revert"
+  ],
+  "solution": {
+    "commands": [
+      "git log --stat",
+      "git revert HEAD~2 --no-edit"
+    ]
+  },
+  "project": true,
+  "tool": "git"
+}
