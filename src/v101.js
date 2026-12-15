@@ -118,7 +118,7 @@
   }
 
   /* 6. reminders and badge */
-  function dueCount() { try { return window.AK_V10 ? window.AK_V10.dueRewrites().length : 0; } catch (e) { return 0; } }
+  function dueCount() { try { return (window.AK_V10 ? window.AK_V10.dueRewrites().length : 0) + (window.AK_V14 ? window.AK_V14.dueCount() : 0); } catch (e) { return 0; } }
   function badge() { try { var n = dueCount(); if (navigator.setAppBadge) { if (n > 0) navigator.setAppBadge(n); else navigator.clearAppBadge && navigator.clearAppBadge(); } } catch (e) { /* ignore */ } }
   chain("route", badge); chain("solved", badge);
   function pushMeta() {

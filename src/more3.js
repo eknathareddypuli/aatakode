@@ -48,7 +48,7 @@
     { id: "jobs", icon: "🧰", en: "Practise real jobs", line: "Python basics, then short jobs from shops, schools and clubs.", stages: [{ label: "Python basics", of: [Rg("first-steps"), Rg("decisions"), Rg("loops"), Rg("strings"), Rg("collections"), Rg("functions")] }, { label: "Micro-Jobs", of: [T("jobs")] }] },
   ];
   AK.goalById = (id) => AK.GOALS.find((g) => g.id === id) || null;
-  const expand = (data, of) => { const out = []; of.forEach((tok) => { const [k, id] = tok.split(":"); if (k === "track") data.regions.filter((r) => r.track === id).forEach((r) => out.push(r.id)); else out.push(id); }); return out; };
+  const expand = (data, of) => { const out = []; of.forEach((tok) => { const [k, id] = tok.split(":"); if (k === "track") data.regions.filter((r) => r.track === id && r.id.indexOf("mini-") !== 0 && !r.extra).forEach((r) => out.push(r.id)); else out.push(id); }); return out; };
   /* The path as ordered stages of region ids. `primer` (Go) puts the Python First Steps region in front. */
   AK.pathOf = function (S, data, goalId, primer) {
     const g = AK.goalById(goalId != null ? goalId : AK.v5(S).goal); if (!g) return null;
@@ -106,7 +106,7 @@
 
   /* ---------------------------------------------------------------- mastery map */
   AK.CONCEPTS = [
-    { id: "rust", icon: "🦀", en: "Rust: ownership and borrowing", regions: ["rust-basics", "rust-own", "rust-run", "rust-read"], skills: ["rust"] },
+    { id: "rust", icon: "🦀", en: "Rust: ownership and borrowing", regions: ["rust-basics", "rust-own", "rust-run", "rust-read", "rust-more"], skills: ["rust"] },
     { id: "basics", icon: "🔤", en: "Variables and printing", regions: ["first-steps"], skills: ["print", "variables", "input", "f-strings", "arithmetic", "math"] },
     { id: "decisions", icon: "🔀", en: "Decisions (if / else)", regions: ["decisions"], skills: ["if", "elif", "conditions"] },
     { id: "loops", icon: "🔁", en: "Loops", regions: ["loops"], skills: ["loops", "for", "while", "range"] },
@@ -114,22 +114,24 @@
     { id: "collections", icon: "🧺", en: "Lists, dicts and sets", regions: ["collections"], skills: ["lists", "dicts", "dictionaries", "sets", "tuples"] },
     { id: "functions", icon: "🧩", en: "Functions", regions: ["functions"], skills: ["functions", "return", "defaults", "default-args"] },
     { id: "classes", icon: "🏛", en: "Classes and objects", regions: ["objects"], skills: ["classes", "methods"] },
-    { id: "errors", icon: "🐛", en: "Errors and debugging", regions: ["modules-debug", "pair-parrot"], skills: ["debugging", "try/except", "raise", "troubleshooting", "investigation"] },
-    { id: "automation", icon: "🧰", en: "Data and automation with Python", regions: ["py-data", "real-bugs"], skills: ["csv", "json", "dates", "regex", "collections", "automation"] },
+    { id: "errors", icon: "🐛", en: "Errors and debugging", regions: ["modules-debug", "pair-parrot", "lab-tests"], skills: ["debugging", "try/except", "raise", "troubleshooting", "investigation"] },
+    { id: "automation", icon: "🧰", en: "Data and automation with Python", regions: ["py-data", "real-bugs", "mini-data"], skills: ["csv", "json", "dates", "regex", "collections", "automation"] },
     { id: "files", icon: "📂", en: "Files, JSON and data", regions: ["files-errors"], skills: ["files", "json", "stdin"] },
-    { id: "style", icon: "✨", en: "Clean code", regions: ["clean-code"], skills: ["style", "naming", "docstring"] },
-    { id: "reading", icon: "📖", en: "Reading code", regions: ["read-code", "code-review"], skills: ["reading code", "code review"] },
-    { id: "algo", icon: "🧭", en: "Searching, sorting and interviews", regions: ["problem-solving", "interview-prep"], skills: ["sorting", "search", "order", "interview"] },
-    { id: "sql", icon: "🗄", en: "SQL and databases", regions: ["sql-select", "sql-aggregate", "sql-joins", "sql-modify", "sql-advanced", "sql-capstone", "sql-practice"], skills: ["sql", "group-by"] },
-    { id: "git", icon: "🌿", en: "Git", regions: ["git-basics", "git-branches", "git-undo", "git-read", "git-teamwork"], skills: ["git"] },
+    { id: "style", icon: "✨", en: "Clean code", regions: ["clean-code", "lab-refactor"], skills: ["style", "naming", "docstring"] },
+    { id: "reading", icon: "📖", en: "Reading code", regions: ["read-code", "code-review", "lab-typeout", "lab-review"], skills: ["reading code", "code review"] },
+    { id: "algo", icon: "🧭", en: "Searching, sorting and interviews", regions: ["problem-solving", "interview-prep", "mini-build"], skills: ["sorting", "search", "order", "interview"] },
+    { id: "sql", icon: "🗄", en: "SQL and databases", regions: ["sql-select", "sql-aggregate", "sql-joins", "sql-modify", "sql-advanced", "sql-capstone", "sql-practice", "mini-sql"], skills: ["sql", "group-by"] },
+    { id: "git", icon: "🌿", en: "Git", regions: ["git-basics", "git-branches", "git-undo", "git-read", "git-teamwork", "mini-git"], skills: ["git"] },
     { id: "shell", icon: "💻", en: "Linux and the shell", regions: ["debug-the-outage", "mystery-cases", "pipe-plumber"], skills: ["linux", "shell", "permissions", "processes", "pipes", "logs"] },
     { id: "go", icon: "🐹", en: "Go", regions: ["go-basics", "go-data", "go-flow", "go-write", "go-project"], skills: ["go-basics", "go-data", "go-flow"] },
     { id: "web", icon: "🌐", en: "Web basics", regions: ["web-html", "web-css", "web-js", "web-project"], skills: ["html", "css", "js"] },
-    { id: "bash", icon: "📜", en: "Shell scripting", regions: ["sh-basics", "sh-flow", "sh-scripts", "sh-project", "cli-power"], skills: ["shell", "echo", "variables", "arguments", "arithmetic", "if", "for", "while", "case", "functions", "arrays", "pipes", "exit-status", "robustness"] },
+    { id: "bash", icon: "📜", en: "Shell scripting", regions: ["sh-basics", "sh-flow", "sh-scripts", "sh-project", "cli-power", "sh-text", "mini-cli"], skills: ["shell", "echo", "variables", "arguments", "arithmetic", "if", "for", "while", "case", "functions", "arrays", "pipes", "exit-status", "robustness"] },
     { id: "http", icon: "🌐", en: "HTTP and APIs", regions: ["http-curl", "api-python"], skills: ["http"] },
     { id: "security", icon: "🔐", en: "Security", regions: ["sec-spot", "sec-patch", "sec-ops"], skills: ["security"] },
-    { id: "projects", icon: "🏗", en: "Projects and real jobs", regions: ["real-world", "python-devops", "proj-logs", "proj-kv", "proj-shortener", "micro-jobs"], skills: ["project", "real-world", "devops"] },
-    { id: "games", icon: "🕹", en: "Games and puzzles", regions: ["game-workshop", "game-adventure", "golf-shrine", "maze-basics"], skills: ["games", "robot", "golf"] },
+    { id: "projects", icon: "🏗", en: "Projects and real jobs", regions: ["real-world", "python-devops", "proj-logs", "proj-kv", "proj-shortener", "micro-jobs", "mini-python", "mini-sre"], skills: ["project", "real-world", "devops"] },
+    { id: "config", icon: "🧾", en: "Config files: JSON and YAML", regions: ["cfg-json", "cfg-yaml"], skills: ["config", "json", "yaml"] },
+    { id: "pyadv", icon: "🎓", en: "Advanced Python: generators, decorators, dataclasses, testing", regions: ["py-gen", "py-deco", "py-types", "py-test"], skills: ["generators", "iterators", "decorators", "closures", "context managers", "dataclasses", "type hints", "testing", "assert", "raise", "comprehensions"] },
+    { id: "games", icon: "🕹", en: "Games and puzzles", regions: ["game-workshop", "game-adventure", "golf-shrine", "maze-basics", "mini-games"], skills: ["games", "robot", "golf"] },
   ];
   const inConcept = (c, m) => c.regions.indexOf(m.region) >= 0 || (m.skills || []).some((s) => c.skills.indexOf(s) >= 0);
   /* Quality of one solved mission: a first-try, no-hint solve is 1.0. Retries and hints lower it a little, never below 0.4,

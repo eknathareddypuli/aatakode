@@ -150,7 +150,7 @@
       };
       (spec.commits || []).forEach((c) => apply(c, G.head));
       (spec.branches || []).forEach((b) => {
-        const keep = G.head; G.branches[b.name] = b.from ? (spec.tags && spec.tags[b.from]) || G.branches[b.from] : headId(); G.head = b.name;
+        const keep = G.head; G.branches[b.name] = b.from ? (spec.tags && spec.tags[b.from]) || G.branches[b.from] || resolve(b.from) : headId(); G.head = b.name;
         (b.commits || []).forEach((c) => apply(c, b.name)); G.head = keep;
       });
       Object.keys(spec.tags || {}).forEach((t2) => { G.tags[t2] = resolve(spec.tags[t2]) || headId(); });
@@ -401,8 +401,8 @@
         const c = G.commits[id], par = c.parents[0] ? G.commits[c.parents[0]].tree : {}, h = headTree(), tree = copy(h), conflicts = [];
         changesBetween(par, c.tree).forEach((ch) => { const cur = h[ch.path]; if (cur === c.tree[ch.path]) { if (par[ch.path] === undefined) delete tree[ch.path]; else tree[ch.path] = par[ch.path]; } else if (cur !== par[ch.path]) conflicts.push(ch.path); });
         if (conflicts.length) return "error: could not revert " + short(id) + "... " + c.msg + "\nCONFLICT: " + conflicts.join(", ") + " changed since that commit. Resolve by hand.";
-        const nid = newCommit(tree, [headId()], "Revert \"" + c.msg + "\"\n\nThis reverts commit " + id + "."); moveHead(nid, "revert: " + c.msg);
-        applyTree(tree); return "[" + (G.detached ? "detached HEAD" : G.head) + " " + short(nid) + "] Revert \"" + c.msg + "\"";
+        const nid = newCommit(tree, [headId()], "Revert \"" + c.msg + "\"\n\nThis reverts commit " + id + ".");
+        applyTree(tree); moveHead(nid, "revert: " + c.msg); return "[" + (G.detached ? "detached HEAD" : G.head) + " " + short(nid) + "] Revert \"" + c.msg + "\"";
       },
       stash(args) {
         const sub = args[0] || "push";
@@ -442,7 +442,9 @@
       const name = rest[0]; if (!name) return "fatal: missing branch or commit argument";
       if (create) {
         if (name in G.branches && fl.indexOf("-B") < 0 && fl.indexOf("-C") < 0) return "fatal: a branch named '" + name + "' already exists";
-        const from = rest[1] ? resolve(rest[1]) : headId(); if (!from) return "fatal: not a valid object name"; G.branches[name] = from; G.head = name; G.detached = null; G.reflog.unshift({ id: from, msg: "checkout: moving to " + name });
+        const prevTip = headId(), from = rest[1] ? resolve(rest[1]) : headId(); if (!from) return "fatal: not a valid object name";
+        if (from !== prevTip) { const tgt = G.commits[from].tree, blocked = dirtyBlock(tgt); if (blocked.length) return "error: Your local changes to the following files would be overwritten by checkout:\n\t" + blocked.join("\n\t") + "\nPlease commit your changes or stash them before you switch branches.\nAborting"; applyTree(tgt); }
+        G.branches[name] = from; G.head = name; G.detached = null; G.reflog.unshift({ id: from, msg: "checkout: moving to " + name });
         return "Switched to a new branch '" + name + "'";
       }
       const isBranch = name in G.branches && !detach, id = isBranch ? G.branches[name] : resolve(name);

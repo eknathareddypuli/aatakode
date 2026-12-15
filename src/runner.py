@@ -284,6 +284,76 @@ def _grade(code, tests_json):
     return json.dumps(results)
 
 
+# ---------------------------------------------------------------- "write the test" missions (mutation testing)
+import copy
+
+
+def _load_fn(src, name):
+    ns = {}
+    exec(compile(src, _FN, "exec"), ns)
+    return ns[name]
+
+
+def _mutants(code, spec_json):
+    spec = json.loads(spec_json)
+    out = {"err": None, "n": 0, "invalid": [], "killed": [], "dups": 0}
+    r = _exec(code, [])
+    if r["err"]:
+        out["err"] = r["err"]
+        return json.dumps(out)
+    tests = r["ns"].get("TESTS")
+    if not isinstance(tests, (list, tuple)) or not tests:
+        out["err"] = {"type": "TESTS", "msg": "Define TESTS as a list of (arguments, expected) pairs, for example TESTS = [((2, 3), 5)].", "line": None}
+        return json.dumps(out)
+    if len(tests) > 40:
+        out["err"] = {"type": "TESTS", "msg": "Use at most 40 cases. Fewer, sharper cases are better.", "line": None}
+        return json.dumps(out)
+    cases = []
+    for i, c in enumerate(tests):
+        if not isinstance(c, (list, tuple)) or len(c) != 2:
+            out["err"] = {"type": "TESTS", "msg": "Case " + str(i + 1) + " must be a pair: (arguments, expected).", "line": None}
+            return json.dumps(out)
+        args = c[0] if isinstance(c[0], tuple) else (c[0],)
+        cases.append((tuple(args), c[1]))
+    out["n"] = len(cases)
+    seen = set()
+    for a, e in cases:
+        k = repr((a, e))
+        if k in seen:
+            out["dups"] += 1
+        seen.add(k)
+    ref = _load_fn(spec["impl"], spec["fn"])
+    valid = []
+    for i, (a, e) in enumerate(cases):
+        try:
+            got = _guarded(lambda: ref(*copy.deepcopy(a)))
+            ok = got == e
+        except BaseException as ex:
+            got, ok = type(ex).__name__, False
+        if ok:
+            valid.append((a, e))
+        else:
+            out["invalid"].append({"i": i + 1, "args": _short(a, 40), "expect": _short(e, 40), "got": _short(got, 40)})
+    for src in spec["mutants"]:
+        try:
+            fn = _load_fn(src, spec["fn"])
+        except BaseException:
+            out["killed"].append(True)
+            continue
+        dead = False
+        for a, e in valid:
+            try:
+                got = _guarded(lambda: fn(*copy.deepcopy(a)))
+                if got != e:
+                    dead = True
+                    break
+            except BaseException:
+                dead = True
+                break
+        out["killed"].append(dead)
+    return json.dumps(out)
+
+
 # ---------------------------------------------------------------- SQL missions (sqlite3 runs inside the browser too)
 import sqlite3
 

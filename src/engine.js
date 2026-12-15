@@ -168,6 +168,8 @@
     { id: "builder", icon: "🏗️", en: "Village Builder", te: "గ్రామ నిర్మాత", desc: "Place 6 buildings in Aata-gram." },
     { id: "pal", icon: "🐿️", en: "Chilaka's Pal", te: "చిలుక స్నేహితుడు", desc: "Adopt a companion for Chilaka." },
     { id: "day-outage", icon: "🌅", en: "On Call Today", te: "ఈ రోజు ఆన్-కాల్", desc: "Solve an Outage of the Day." },
+    { id: "built-it", icon: "🧰", en: "Built It", te: "నేనే చేశాను", desc: "Finish 5 Mini Projects." },
+    { id: "master-builder", icon: "🏗️", en: "Master Builder", te: "ప్రధాన నిర్మాత", desc: "Finish every Mini Project." },
   ];
   AK.regionBadge = function (region) {
     return { id: "region-" + region.id, icon: region.icon || "🏁", en: region.title + " cleared", te: (region.title_te || region.title) + " పూర్తి", desc: "Beat the boss of " + region.title + "." };
@@ -197,7 +199,10 @@
     const pyRegions = data.regions.filter((r) => r.track === "python");
     for (const r of data.regions) if (AK.regionComplete(S, data, r.id)) give("region-" + r.id);
     if (pyRegions.length && pyRegions.every((r) => AK.regionComplete(S, data, r.id))) give("python-graduate");
-    const trackDone = (id) => { const rs = data.regions.filter((r) => r.track === id); return rs.length > 0 && rs.every((r) => AK.regionComplete(S, data, r.id)); };
+    const trackDone = (id) => { const rs = data.regions.filter((r) => r.track === id && r.id.indexOf("mini-") !== 0 && !r.extra); return rs.length > 0 && rs.every((r) => AK.regionComplete(S, data, r.id)); };
+    const minis = data.missions.filter((m) => m.region.indexOf("mini-") === 0);
+    if (minis.filter((m) => S.solved[m.id]).length >= 5) give("built-it");
+    if (minis.length && minis.every((m) => S.solved[m.id])) give("master-builder");
     if (trackDone("sql")) give("sql-sage");
     if (trackDone("git")) give("git-guardian");
     if (trackDone("career")) give("career-ready");
@@ -643,7 +648,7 @@
     setRunnerSource: function (src) { PY.runner = src; },
     init: function (pyodide) {
       pyodide.runPython(PY.runner);
-      PY.fns = { coach: pyodide.globals.get("_coach"), run: pyodide.globals.get("_run"), grade: pyodide.globals.get("_grade"), sqlGrade: pyodide.globals.get("_sql_grade"), sqlRun: pyodide.globals.get("_sql_run"), sqlSchema: pyodide.globals.get("_sql_schema"), gridRun: pyodide.globals.get("_grid_run"), arenaRun: pyodide.globals.get("_arena_run") };
+      PY.fns = { coach: pyodide.globals.get("_coach"), run: pyodide.globals.get("_run"), grade: pyodide.globals.get("_grade"), sqlGrade: pyodide.globals.get("_sql_grade"), sqlRun: pyodide.globals.get("_sql_run"), sqlSchema: pyodide.globals.get("_sql_schema"), gridRun: pyodide.globals.get("_grid_run"), arenaRun: pyodide.globals.get("_arena_run"), mutants: pyodide.globals.get("_mutants") };
     },
     run: function (code, stdin, trace) { return JSON.parse(PY.fns.run(code, JSON.stringify(stdin || []), trace === 2 ? 2 : !!trace)); },
     grade: function (code, tests) { return JSON.parse(PY.fns.grade(code, JSON.stringify(tests))); },
@@ -652,6 +657,7 @@
     sqlRun: function (query, setup) { return JSON.parse(PY.fns.sqlRun(query, setup)); },
     sqlSchema: function (setup) { return JSON.parse(PY.fns.sqlSchema(setup)); },
     gridRun: function (code, grid) { return JSON.parse(PY.fns.gridRun(code, JSON.stringify(grid))); },
+    mutants: function (code, spec) { return JSON.parse(PY.fns.mutants(code, JSON.stringify(spec))); },
     arenaRun: function (code, opp, cfg) { return JSON.parse(PY.fns.arenaRun(code, opp, JSON.stringify(cfg))); },
   };
 

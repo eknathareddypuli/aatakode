@@ -886,9 +886,62 @@
       const cmds = []; scripts.join("\n").split(/\n|;(?![^/]*\/[^/]*$)/).forEach((sc) => { sc = sc.trim(); if (!sc) return; let addr = null; let m = /^(\$|\d+)(?:,(\$|\d+))?/.exec(sc) || null; let rest = sc; if (m) { addr = { a: m[1], b: m[2] }; rest = sc.slice(m[0].length); } else { const rm = /^\/((?:[^/\\]|\\.)*)\//.exec(sc); if (rm) { addr = { re: new RegExp(rm[1]) }; rest = sc.slice(rm[0].length); } } rest = rest.trim();
         if (rest[0] === "s") { const d = rest[1]; const parts = []; let cur = "", k = 2; for (; k < rest.length && parts.length < 3; k++) { if (rest[k] === "\\" && k + 1 < rest.length) { cur += rest[k] + rest[k + 1]; k++; continue; } if (rest[k] === d) { parts.push(cur); cur = ""; } else cur += rest[k]; } if (parts.length < 2) { parts.push(cur); } const flags = (parts[2] || rest.slice(k)).trim(); let pat = parts[0]; if (!ere) pat = pat.replace(/\\([+?|(){}])/g, "\u0001$1").replace(/([+?|(){}])/g, "\\$1").replace(/\u0001([+?|(){}])/g, "$1"); try { cmds.push({ addr, k: "s", re: new RegExp(pat, (flags.includes("g") ? "g" : "") + (flags.includes("I") || flags.includes("i") ? "i" : "")), rep: parts[1].replace(/\\(\d)/g, "$$$1").replace(/&/g, "$$&").replace(/\\&/g, "&").replace(/\\n/g, "\n"), p: flags.includes("p") }); } catch (e) { cmds.push({ k: "err" }); } } else if (rest === "d") cmds.push({ addr, k: "d" }); else if (rest === "p") cmds.push({ addr, k: "p" }); else if (rest[0] === "y") { const d = rest[1]; const ps = rest.slice(2).split(d); cmds.push({ addr, k: "y", from: ps[0], to: ps[1] }); } else if (rest[0] === "q") cmds.push({ addr, k: "q" }); });
       const ins = readInputs(this, files, "sed"); ins.forEach((f) => { const lines = linesOf(f.text); const last = lines.length; for (let ix = 0; ix < lines.length; ix++) { let l = lines[ix], del = false, quit = false; const n = ix + 1; for (const c of cmds) { if (c.k === "err") { this.writeErr("sed: invalid regex\n"); return 1; } let hit = true; if (c.addr) { if (c.addr.re) hit = c.addr.re.test(l); else { const a = c.addr.a === "$" ? last : Number(c.addr.a); const b = c.addr.b == null ? null : c.addr.b === "$" ? last : Number(c.addr.b); hit = b == null ? n === a : n >= a && n <= b; } } if (!hit) continue; if (c.k === "s") { const before = l; l = l.replace(c.re, c.rep); if (c.p && before !== l) this.write(l + "\n"); } else if (c.k === "d") { del = true; break; } else if (c.k === "p") this.write(l + "\n"); else if (c.k === "y") l = [...l].map((ch) => { const k = c.from.indexOf(ch); return k >= 0 ? c.to[k] : ch; }).join(""); else if (c.k === "q") quit = true; } if (!del && !quiet) this.write(l + "\n"); if (quit) break; } if (f.stdin) this.stdin.pos = this.stdin.buf.length; }); return 0; },
-    awk() { this.writeErr("awk is not available in this shell. Try cut, sort, uniq, grep or sed.\n"); return 127; },
+    awk(args) {
+      let fs = null; const vars = {}; let prog = null, progFile = null; const files = [];
+      for (let i = 0; i < args.length; i++) {
+        const a = args[i];
+        if (prog === null && progFile === null && a.startsWith("-F")) { fs = a.length > 2 ? a.slice(2) : args[++i]; if (fs === "\\t" || fs === "t") fs = "\t"; }
+        else if (prog === null && a === "-v") { const kv = String(args[++i] || ""); const ix = kv.indexOf("="); if (ix > 0) vars[kv.slice(0, ix)] = kv.slice(ix + 1); }
+        else if (prog === null && a.startsWith("-v") && a.length > 2) { const kv = a.slice(2); const ix = kv.indexOf("="); if (ix > 0) vars[kv.slice(0, ix)] = kv.slice(ix + 1); }
+        else if (prog === null && progFile === null && a === "-f") progFile = args[++i];
+        else if (prog === null && progFile === null) prog = a;
+        else files.push(a);
+      }
+      if (progFile !== null) { const p = this.abs(progFile); if (!this.files.has(p)) { this.writeErr("awk: can't open file " + progFile + "\n"); return 2; } prog = this.files.get(p); }
+      if (prog === null) { this.writeErr("usage: awk [-F fs][-v var=value] 'prog' [file ...]\n"); return 2; }
+      const ins = readInputs(this, files, "awk"); let text = "";
+      ins.forEach((f) => { text += f.text; if (f.text && !f.text.endsWith("\n")) text += "\n"; if (f.stdin) this.stdin.pos = this.stdin.buf.length; });
+      const r = AK.awkRun(prog, text, { fs: fs, vars: vars });
+      if (r.out) this.write(r.out); if (r.err) this.writeErr(r.err);
+      return ins.bad && !r.code ? 2 : r.code;
+    },
     date() { this.write("Thu Nov 26 12:00:00 UTC 2026\n"); return 0; },
-    find() { this.writeErr("find is not available in this shell. Try ls or a for loop with a glob.\n"); return 127; },
+    find(args) {
+      const paths = []; const pred = []; let maxd = Infinity, mind = 0, i = 0;
+      const globRe = (g, ci) => new RegExp("^" + g.replace(/[.+^${}()|\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\?/g, ".") + "$", ci ? "i" : "");
+      while (i < args.length && !/^[-!(]/.test(args[i])) paths.push(args[i++]);
+      let neg = false;
+      for (; i < args.length; i++) {
+        const a = args[i];
+        if (a === "-name" || a === "-iname") { const re = globRe(args[++i] || "", a === "-iname"); const n = neg; neg = false; pred.push((e) => re.test(e.base) !== n); }
+        else if (a === "-type") { const t = args[++i]; const n = neg; neg = false; pred.push((e) => ((t === "d" ? e.dir : t === "f" ? !e.dir : true)) !== n); }
+        else if (a === "-maxdepth") maxd = Number(args[++i]); else if (a === "-mindepth") mind = Number(args[++i]);
+        else if (a === "-empty") { const n = neg; neg = false; pred.push((e) => (e.dir ? e.empty : e.size === 0) !== n); }
+        else if (a === "-not" || a === "!") neg = !neg;
+        else if (a === "-print" || a === "-a" || a === "-and") { /* default */ }
+        else { this.writeErr("find: unsupported option " + a + " (this shell supports -name -iname -type -maxdepth -mindepth -empty -not)\n"); return 1; }
+      }
+      if (!paths.length) paths.push(".");
+      const allFiles = Array.from(this.files.keys());
+      let st = 0;
+      paths.forEach((root) => {
+        const ab = this.abs(root).replace(/\/$/, "") || "/";
+        const isD = this.isDir(ab);
+        if (!isD && !this.files.has(ab)) { this.writeErr("find: '" + root + "': No such file or directory\n"); st = 1; return; }
+        const rootShown = root.replace(/\/$/, "") || "/";
+        const shown = (p) => rootShown + (p === ab ? "" : p.slice(ab === "/" ? 0 : ab.length));
+        const ents = [{ p: ab, dir: isD }];
+        if (isD) { const seen = new Set(); allFiles.forEach((f) => { if (!f.startsWith(ab === "/" ? "/" : ab + "/")) return; ents.push({ p: f, dir: false }); const parts = f.slice(ab === "/" ? 1 : ab.length + 1).split("/"); let cur = ab; for (let k = 0; k < parts.length - 1; k++) { cur = (cur === "/" ? "" : cur) + "/" + parts[k]; if (!seen.has(cur)) { seen.add(cur); ents.push({ p: cur, dir: true }); } } }); }
+        ents.sort((x, y) => (shown(x.p) < shown(y.p) ? -1 : 1));
+        ents.forEach((e) => {
+          const rel = e.p === ab ? 0 : e.p.slice(ab === "/" ? 1 : ab.length + 1).split("/").length;
+          if (rel > maxd || rel < mind) return;
+          const ent = { base: e.p === ab ? rootShown.split("/").pop() || "/" : e.p.split("/").pop(), dir: e.dir, size: e.dir ? 0 : String(this.files.get(e.p) || "").length, empty: e.dir && !allFiles.some((f) => f.startsWith(e.p + "/")) };
+          if (pred.every((fn) => fn(ent))) this.write(shown(e.p) + "\n");
+        });
+      });
+      return st;
+    },
   };
   function Buffer_len(t) { let n = 0; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); n += c < 0x80 ? 1 : c < 0x800 ? 2 : c >= 0xd800 && c < 0xdc00 ? (i++, 4) : 3; } return n; }
 
