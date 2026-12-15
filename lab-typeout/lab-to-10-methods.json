@@ -1,0 +1,60 @@
+{
+  "id": "lab-to-10-methods",
+  "region": "lab-typeout",
+  "order": 10,
+  "title": "Slices and Methods",
+  "story": "Methods that return something, and methods that change the list.",
+  "goal": "Type exactly what each snippet prints, line by line. Capital letters, spaces and brackets all count. Work it out on paper first.",
+  "type": "typeout",
+  "lang": "python",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "typeout",
+      "label": "Snippet 1"
+    },
+    {
+      "kind": "typeout",
+      "label": "Snippet 2"
+    },
+    {
+      "kind": "typeout",
+      "label": "Snippet 3"
+    }
+  ],
+  "items": [
+    {
+      "code": "xs = [10, 20, 30, 40, 50]\nprint(xs[1:4], xs[-2:], xs[::2])",
+      "expect": "[20, 30, 40] [40, 50] [10, 30, 50]"
+    },
+    {
+      "code": "xs = [1, 2, 3]\nprint(xs.pop(), xs)",
+      "expect": "3 [1, 2]"
+    },
+    {
+      "code": "t = (1, 2)\na, b = t\nprint(b, a)",
+      "expect": "2 1"
+    }
+  ],
+  "hints": [
+    "Take the first snippet only. Write down each variable after every line.",
+    "xs[1:4] holds positions 1, 2 and 3. pop() removes the last item AND gives it back. a, b = t unpacks the pair in order.",
+    "Use “Show the real output” under a snippet. It costs a hint, and the mistake goes into your Echo review."
+  ],
+  "socratic": [
+    "Which line changes a value, and which line only reads one?",
+    "Write the value of every variable after each line. Did your answer change?",
+    "Where did your prediction first differ from the real output?"
+  ],
+  "explain": "In one sentence: which snippet surprised you, and why?",
+  "xp": 20,
+  "skills": [
+    "predicting",
+    "tracing",
+    "reading code"
+  ],
+  "requires": [
+    "py-13-bugfix-4"
+  ],
+  "solution": "[20, 30, 40] [40, 50] [10, 30, 50]\n---\n3 [1, 2]\n---\n2 1"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "adv-07-memo",
+  "region": "py-deco",
+  "order": 2,
+  "title": "Remember the Answers",
+  "story": "Slow functions called with the same input again and again.",
+  "goal": "Write memoize(fn): a decorator that stores results by argument so fn runs only once per distinct argument (positional only).",
+  "type": "write-code",
+  "starter": "def memoize(fn):\n    return fn\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "runs once per argument",
+      "expr": "(lambda log: ((lambda f: (f(2), f(2), f(3), f(2)))(memoize(lambda x: log.append(x) or x * x)), log))([])",
+      "expect": "((4, 4, 9, 4), [2, 3])"
+    },
+    {
+      "kind": "eval",
+      "label": "returns the right value",
+      "expr": "memoize(lambda a, b: a + b)(2, 3)",
+      "expect": "5"
+    },
+    {
+      "kind": "eval",
+      "label": "different arguments",
+      "expr": "(lambda f: (f(1, 2), f(2, 1)))(memoize(lambda a, b: a - b))",
+      "expect": "(-1, 1)",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Use a dictionary inside the decorator as the cache.",
+    "Tuples can be dictionary keys, so use the args tuple as the key.",
+    "def memoize(fn):\n    cache = {}\n    def wrapper(*args):\n        if args not in cache:\n            cache[args] = fn(*args)\n        return cache[args]\n    return wrapper\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 45,
+  "skills": [
+    "decorators",
+    "dicts"
+  ],
+  "requires": [
+    "adv-06-counter"
+  ],
+  "solution": "def memoize(fn):\n    cache = {}\n    def wrapper(*args):\n        if args not in cache:\n            cache[args] = fn(*args)\n        return cache[args]\n    return wrapper\n",
+  "alt": "def memoize(fn):\n    seen = {}\n    def wrapper(*args):\n        try:\n            return seen[args]\n        except KeyError:\n            seen[args] = fn(*args)\n            return seen[args]\n    return wrapper\n"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "lab-to-11-functions",
+  "region": "lab-typeout",
+  "order": 11,
+  "title": "Function Traps",
+  "story": "What a function can and cannot change.",
+  "goal": "Type exactly what each snippet prints, line by line. Capital letters, spaces and brackets all count. Work it out on paper first.",
+  "type": "typeout",
+  "lang": "python",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "typeout",
+      "label": "Snippet 1"
+    },
+    {
+      "kind": "typeout",
+      "label": "Snippet 2"
+    },
+    {
+      "kind": "typeout",
+      "label": "Snippet 3"
+    }
+  ],
+  "items": [
+    {
+      "code": "def f(x):\n    x = x + 1\n    return x\nn = 5\nf(n)\nprint(n)",
+      "expect": "5"
+    },
+    {
+      "code": "def g(a, b=2):\n    return a * b\nprint(g(3), g(3, 4), g(b=5, a=1))",
+      "expect": "6 12 5"
+    },
+    {
+      "code": "def h():\n    print(\"hi\")\nr = h()\nprint(r)",
+      "expect": "hi\nNone"
+    }
+  ],
+  "hints": [
+    "Take the first snippet only. Write down each variable after every line.",
+    "Numbers are not changed by a function that rebinds its own copy of the name. A function with no return gives back None.",
+    "Use “Show the real output” under a snippet. It costs a hint, and the mistake goes into your Echo review."
+  ],
+  "socratic": [
+    "Which line changes a value, and which line only reads one?",
+    "Write the value of every variable after each line. Did your answer change?",
+    "Where did your prediction first differ from the real output?"
+  ],
+  "explain": "In one sentence: which snippet surprised you, and why?",
+  "xp": 20,
+  "skills": [
+    "predicting",
+    "tracing",
+    "reading code"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "5\n---\n6 12 5\n---\nhi\nNone"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "lab-to-02-order",
+  "region": "lab-typeout",
+  "order": 2,
+  "title": "Order of Operations",
+  "story": "Brackets and operators decide the answer.",
+  "goal": "Type exactly what each snippet prints, line by line. Capital letters, spaces and brackets all count. Work it out on paper first.",
+  "type": "typeout",
+  "lang": "python",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "typeout",
+      "label": "Snippet 1"
+    },
+    {
+      "kind": "typeout",
+      "label": "Snippet 2"
+    },
+    {
+      "kind": "typeout",
+      "label": "Snippet 3"
+    }
+  ],
+  "items": [
+    {
+      "code": "print(2 + 3 * 4 ** 2)",
+      "expect": "50"
+    },
+    {
+      "code": "print((2 + 3) * 4 ** 2)",
+      "expect": "80"
+    },
+    {
+      "code": "n = 10\nn += 5\nn *= 2\nprint(n, n - 1)",
+      "expect": "30 29"
+    }
+  ],
+  "hints": [
+    "Take the first snippet only. Write down each variable after every line.",
+    "Exponent first, then multiply and divide, then add and subtract. Brackets go before everything. n += 5 means n = n + 5. Update n one line at a time.",
+    "Use “Show the real output” under a snippet. It costs a hint, and the mistake goes into your Echo review."
+  ],
+  "socratic": [
+    "Which line changes a value, and which line only reads one?",
+    "Write the value of every variable after each line. Did your answer change?",
+    "Where did your prediction first differ from the real output?"
+  ],
+  "explain": "In one sentence: which snippet surprised you, and why?",
+  "xp": 20,
+  "skills": [
+    "predicting",
+    "tracing",
+    "reading code"
+  ],
+  "requires": [
+    "py-04-bugfix-1"
+  ],
+  "solution": "50\n---\n80\n---\n30 29"
+}

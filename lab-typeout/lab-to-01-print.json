@@ -1,0 +1,60 @@
+{
+  "id": "lab-to-01-print",
+  "region": "lab-typeout",
+  "order": 1,
+  "title": "Print Parade",
+  "story": "Numbers and text behave differently than you expect.",
+  "goal": "Type exactly what each snippet prints, line by line. Capital letters, spaces and brackets all count. Work it out on paper first.",
+  "type": "typeout",
+  "lang": "python",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "typeout",
+      "label": "Snippet 1"
+    },
+    {
+      "kind": "typeout",
+      "label": "Snippet 2"
+    },
+    {
+      "kind": "typeout",
+      "label": "Snippet 3"
+    }
+  ],
+  "items": [
+    {
+      "code": "x = 7\ny = 2\nprint(x // y, x % y, x / y)",
+      "expect": "3 1 3.5"
+    },
+    {
+      "code": "name = \"tea\"\nprint(name * 2 + \"!\")",
+      "expect": "teatea!"
+    },
+    {
+      "code": "a = \"5\"\nb = 3\nprint(a * b)",
+      "expect": "555"
+    }
+  ],
+  "hints": [
+    "Take the first snippet only. Write down each variable after every line.",
+    "Python has two divisions: / always gives a decimal, // rounds down, and % is the remainder. A string times a number repeats the text. Digits inside quotes are still text.",
+    "Use “Show the real output” under a snippet. It costs a hint, and the mistake goes into your Echo review."
+  ],
+  "socratic": [
+    "Which line changes a value, and which line only reads one?",
+    "Write the value of every variable after each line. Did your answer change?",
+    "Where did your prediction first differ from the real output?"
+  ],
+  "explain": "In one sentence: which snippet surprised you, and why?",
+  "xp": 20,
+  "skills": [
+    "predicting",
+    "tracing",
+    "reading code"
+  ],
+  "requires": [
+    "py-04-bugfix-1"
+  ],
+  "solution": "3 1 3.5\n---\nteatea!\n---\n555"
+}

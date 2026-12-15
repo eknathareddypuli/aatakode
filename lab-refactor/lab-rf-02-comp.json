@@ -1,0 +1,76 @@
+{
+  "id": "lab-rf-02-comp",
+  "region": "lab-refactor",
+  "order": 2,
+  "title": "Sum with a Comprehension",
+  "story": "Four lines to add up some squares.",
+  "goal": "Rewrite total_even_squares so the function body is one line, using sum() and no explicit for statement.",
+  "type": "write-code",
+  "starter": "def total_even_squares(nums):\n    total = 0\n    for n in nums:\n        if n % 2 == 0:\n            total = total + n * n\n    return total\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "total_even_squares([1, 2, 3, 4])",
+      "expr": "total_even_squares([1, 2, 3, 4])",
+      "expect": "20"
+    },
+    {
+      "kind": "eval",
+      "label": "total_even_squares([])",
+      "expr": "total_even_squares([])",
+      "expect": "0"
+    },
+    {
+      "kind": "eval",
+      "label": "total_even_squares([5, 7])",
+      "expr": "total_even_squares([5, 7])",
+      "expect": "0",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "total_even_squares([-2, 2])",
+      "expr": "total_even_squares([-2, 2])",
+      "expect": "8",
+      "hidden": true
+    },
+    {
+      "kind": "source",
+      "label": "Uses sum()",
+      "pattern": "\\bsum\\s*\\("
+    },
+    {
+      "kind": "source",
+      "label": "No for statement",
+      "pattern": "(?m)^\\s*for\\s",
+      "absent": true
+    },
+    {
+      "kind": "maxlines",
+      "max": 2,
+      "label": "2 lines of code or fewer"
+    }
+  ],
+  "hints": [
+    "sum() can add up the results of an expression written inside it.",
+    "sum(n * n for n in nums if n % 2 == 0) adds the squares of the even numbers without a loop statement.",
+    "def total_even_squares(nums):\n    return sum(n * n for n in nums if n % 2 == 0)\n"
+  ],
+  "socratic": [
+    "What does this code do, in one sentence?",
+    "Which part repeats or says more than it needs to?",
+    "What must stay exactly the same?"
+  ],
+  "explain": "In one sentence: why is your version easier to read?",
+  "xp": 30,
+  "skills": [
+    "refactor",
+    "clean code",
+    "readability"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def total_even_squares(nums):\n    return sum(n * n for n in nums if n % 2 == 0)\n",
+  "alt": "def total_even_squares(nums):\n    return sum([n ** 2 for n in nums if n % 2 == 0])\n"
+}

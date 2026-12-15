@@ -1,0 +1,64 @@
+{
+  "id": "lab-rf-05-enum",
+  "region": "lab-refactor",
+  "order": 5,
+  "title": "Use enumerate",
+  "story": "range(len(...)) is a sign something simpler exists.",
+  "goal": "Rewrite label_items without range(len(...)), using enumerate.",
+  "type": "write-code",
+  "starter": "def label_items(items):\n    out = []\n    for i in range(len(items)):\n        out.append(str(i + 1) + '. ' + items[i])\n    return out\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "label_items(['tea', 'jam'])",
+      "expr": "label_items(['tea', 'jam'])",
+      "expect": "['1. tea', '2. jam']"
+    },
+    {
+      "kind": "eval",
+      "label": "label_items([])",
+      "expr": "label_items([])",
+      "expect": "[]"
+    },
+    {
+      "kind": "eval",
+      "label": "label_items(['x'])",
+      "expr": "label_items(['x'])",
+      "expect": "['1. x']",
+      "hidden": true
+    },
+    {
+      "kind": "source",
+      "label": "No range(len(...))",
+      "pattern": "range\\s*\\(\\s*len",
+      "absent": true
+    },
+    {
+      "kind": "source",
+      "label": "Uses enumerate",
+      "pattern": "enumerate"
+    }
+  ],
+  "hints": [
+    "enumerate(items) gives you the position and the item together.",
+    "enumerate(items, 1) starts counting at 1, which is what the labels need.",
+    "def label_items(items):\n    return [f'{i}. {item}' for i, item in enumerate(items, 1)]\n"
+  ],
+  "socratic": [
+    "What does this code do, in one sentence?",
+    "Which part repeats or says more than it needs to?",
+    "What must stay exactly the same?"
+  ],
+  "explain": "In one sentence: why is your version easier to read?",
+  "xp": 30,
+  "skills": [
+    "refactor",
+    "clean code",
+    "readability"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def label_items(items):\n    return [f'{i}. {item}' for i, item in enumerate(items, 1)]\n",
+  "alt": "def label_items(items):\n    out = []\n    for i, item in enumerate(items, start=1):\n        out.append(str(i) + '. ' + item)\n    return out\n"
+}

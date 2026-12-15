@@ -1,0 +1,64 @@
+{
+  "id": "lab-rf-03-bool",
+  "region": "lab-refactor",
+  "order": 3,
+  "title": "Return the Condition",
+  "story": "An if that returns True or False is just a condition in disguise.",
+  "goal": "Shorten is_adult to a single return line, with no if at all.",
+  "type": "write-code",
+  "starter": "def is_adult(age):\n    if age >= 18:\n        return True\n    else:\n        return False\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "is_adult(18)",
+      "expr": "is_adult(18)",
+      "expect": "True"
+    },
+    {
+      "kind": "eval",
+      "label": "is_adult(17)",
+      "expr": "is_adult(17)",
+      "expect": "False"
+    },
+    {
+      "kind": "eval",
+      "label": "is_adult(99)",
+      "expr": "is_adult(99)",
+      "expect": "True",
+      "hidden": true
+    },
+    {
+      "kind": "source",
+      "label": "No if",
+      "pattern": "\\bif\\b",
+      "absent": true
+    },
+    {
+      "kind": "maxlines",
+      "max": 2,
+      "label": "2 lines of code or fewer"
+    }
+  ],
+  "hints": [
+    "age >= 18 already is True or False.",
+    "return age >= 18",
+    "def is_adult(age):\n    return age >= 18\n"
+  ],
+  "socratic": [
+    "What does this code do, in one sentence?",
+    "Which part repeats or says more than it needs to?",
+    "What must stay exactly the same?"
+  ],
+  "explain": "In one sentence: why is your version easier to read?",
+  "xp": 30,
+  "skills": [
+    "refactor",
+    "clean code",
+    "readability"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def is_adult(age):\n    return age >= 18\n",
+  "alt": "def is_adult(age):\n    return not age < 18\n"
+}

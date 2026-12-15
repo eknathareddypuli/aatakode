@@ -1,0 +1,60 @@
+{
+  "id": "lab-to-05-loops",
+  "region": "lab-typeout",
+  "order": 5,
+  "title": "Loop Counter",
+  "story": "Follow the counter, one pass at a time.",
+  "goal": "Type exactly what each snippet prints, line by line. Capital letters, spaces and brackets all count. Work it out on paper first.",
+  "type": "typeout",
+  "lang": "python",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "typeout",
+      "label": "Snippet 1"
+    },
+    {
+      "kind": "typeout",
+      "label": "Snippet 2"
+    },
+    {
+      "kind": "typeout",
+      "label": "Snippet 3"
+    }
+  ],
+  "items": [
+    {
+      "code": "for i in range(3):\n    print(i * 2)",
+      "expect": "0\n2\n4"
+    },
+    {
+      "code": "total = 0\nfor n in range(1, 5):\n    total += n\nprint(total)",
+      "expect": "10"
+    },
+    {
+      "code": "i = 0\nwhile i < 10:\n    i += 4\nprint(i)",
+      "expect": "12"
+    }
+  ],
+  "hints": [
+    "Take the first snippet only. Write down each variable after every line.",
+    "range(3) gives 0, 1, 2. It stops BEFORE the number. A while loop checks the condition before every pass, so it can overshoot by the step size.",
+    "Use “Show the real output” under a snippet. It costs a hint, and the mistake goes into your Echo review."
+  ],
+  "socratic": [
+    "Which line changes a value, and which line only reads one?",
+    "Write the value of every variable after each line. Did your answer change?",
+    "Where did your prediction first differ from the real output?"
+  ],
+  "explain": "In one sentence: which snippet surprised you, and why?",
+  "xp": 20,
+  "skills": [
+    "predicting",
+    "tracing",
+    "reading code"
+  ],
+  "requires": [
+    "py-10-bugfix-3"
+  ],
+  "solution": "0\n2\n4\n---\n10\n---\n12"
+}

@@ -1,0 +1,75 @@
+{
+  "id": "capx-projects",
+  "region": "capstone-projects",
+  "order": 1,
+  "title": "Run the Stock Room",
+  "story": "Stock is a dict item -> count. Orders are (item, qty) pairs processed in order. An order is filled only if the whole quantity is in stock; otherwise it is rejected whole (stock is unchanged).",
+  "goal": "Write fulfil(stock, orders, reorder_at). Return {'stock': new dict (do not change the input), 'rejected': list of rejected items in order, 'reorder': sorted items whose final count is at or below reorder_at}.",
+  "type": "write-code",
+  "starter": "def fulfil(stock, orders, reorder_at):\n    return {}\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "two orders",
+      "expr": "fulfil({'tea': 10, 'cake': 2}, [('tea', 4), ('cake', 1)], 2)",
+      "expect": "{'stock': {'tea': 6, 'cake': 1}, 'rejected': [], 'reorder': ['cake']}"
+    },
+    {
+      "kind": "eval",
+      "label": "rejected whole",
+      "expr": "fulfil({'tea': 3}, [('tea', 5), ('tea', 3)], 0)",
+      "expect": "{'stock': {'tea': 0}, 'rejected': ['tea'], 'reorder': ['tea']}"
+    },
+    {
+      "kind": "eval",
+      "label": "unknown item",
+      "expr": "fulfil({'tea': 3}, [('pen', 1)], 1)",
+      "expect": "{'stock': {'tea': 3}, 'rejected': ['pen'], 'reorder': []}"
+    },
+    {
+      "kind": "eval",
+      "label": "input is not changed",
+      "expr": "(lambda s: (fulfil(s, [('a', 1)], 0), s))({'a': 2})",
+      "expect": "({'stock': {'a': 1}, 'rejected': [], 'reorder': []}, {'a': 2})",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "reorder at the limit",
+      "expr": "fulfil({'a': 5, 'b': 6}, [('a', 2)], 3)",
+      "expect": "{'stock': {'a': 3, 'b': 6}, 'rejected': [], 'reorder': ['a']}",
+      "hidden": true
+    },
+    {
+      "kind": "eval",
+      "label": "no orders",
+      "expr": "fulfil({}, [], 0)",
+      "expect": "{'stock': {}, 'rejected': [], 'reorder': []}",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Copy the stock first so the caller's dict is never changed.",
+    "Check s.get(item, 0) >= qty before subtracting. Unknown items have zero stock.",
+    "def fulfil(stock, orders, reorder_at):\n    s = dict(stock)\n    rejected = []\n    for item, qty in orders:\n        if s.get(item, 0) >= qty:\n            s[item] -= qty\n        else:\n            rejected.append(item)\n    return {'stock': s, 'rejected': rejected, 'reorder': sorted(k for k, v in s.items() if v <= reorder_at)}\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: what was the trickiest edge case in this project?",
+  "xp": 140,
+  "skills": [
+    "project",
+    "state",
+    "dicts"
+  ],
+  "requires": [
+    "cf-06-garden"
+  ],
+  "solution": "def fulfil(stock, orders, reorder_at):\n    s = dict(stock)\n    rejected = []\n    for item, qty in orders:\n        if s.get(item, 0) >= qty:\n            s[item] -= qty\n        else:\n            rejected.append(item)\n    return {'stock': s, 'rejected': rejected, 'reorder': sorted(k for k, v in s.items() if v <= reorder_at)}\n",
+  "alt": "def fulfil(stock, orders, reorder_at):\n    new = {k: v for k, v in stock.items()}\n    bad = []\n    for o in orders:\n        have = new.get(o[0], 0)\n        if o[1] > have:\n            bad.append(o[0])\n            continue\n        new[o[0]] = have - o[1]\n    low = [k for k in new if new[k] <= reorder_at]\n    low.sort()\n    return {'stock': new, 'rejected': bad, 'reorder': low}\n",
+  "project": true,
+  "capstone": true
+}

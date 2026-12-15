@@ -1,0 +1,45 @@
+{
+  "id": "adv-10-contextlib",
+  "region": "py-deco",
+  "order": 5,
+  "title": "A Context Manager From a Generator",
+  "story": "contextlib turns a generator into a with-block.",
+  "goal": "Write timer_log(log, name), a @contextmanager generator that appends 'enter name' before the block and 'exit name' after it (also after an error).",
+  "type": "write-code",
+  "starter": "from contextlib import contextmanager\n\n\ndef timer_log(log, name):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "normal block",
+      "expr": "(lambda log: (lambda cm: (cm.__enter__(), log.append('body'), cm.__exit__(None, None, None), log)[-1])(timer_log(log, 'a')))([])",
+      "expect": "['enter a', 'body', 'exit a']"
+    },
+    {
+      "kind": "eval",
+      "label": "after an error",
+      "expr": "(lambda log: (lambda cm: (cm.__enter__(), cm.__exit__(ValueError, ValueError('x'), None), log)[-1])(timer_log(log, 'b')))([])",
+      "expect": "['enter b', 'exit b']"
+    }
+  ],
+  "hints": [
+    "Code before yield is the enter part, code after it is the exit part.",
+    "Put the yield inside try and the exit line in finally, so it always runs.",
+    "from contextlib import contextmanager\n\n\n@contextmanager\ndef timer_log(log, name):\n    log.append('enter ' + name)\n    try:\n        yield\n    finally:\n        log.append('exit ' + name)\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 45,
+  "skills": [
+    "context managers",
+    "generators"
+  ],
+  "requires": [
+    "adv-09-context-class"
+  ],
+  "solution": "from contextlib import contextmanager\n\n\n@contextmanager\ndef timer_log(log, name):\n    log.append('enter ' + name)\n    try:\n        yield\n    finally:\n        log.append('exit ' + name)\n",
+  "alt": "from contextlib import contextmanager\n\n\n@contextmanager\ndef timer_log(log, name):\n    log.append(f'enter {name}')\n    try:\n        yield log\n    finally:\n        log.append(f'exit {name}')\n"
+}

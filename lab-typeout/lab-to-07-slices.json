@@ -1,0 +1,60 @@
+{
+  "id": "lab-to-07-slices",
+  "region": "lab-typeout",
+  "order": 7,
+  "title": "Slices and Splits",
+  "story": "Indexes, slices and methods on text.",
+  "goal": "Type exactly what each snippet prints, line by line. Capital letters, spaces and brackets all count. Work it out on paper first.",
+  "type": "typeout",
+  "lang": "python",
+  "starter": "",
+  "tests": [
+    {
+      "kind": "typeout",
+      "label": "Snippet 1"
+    },
+    {
+      "kind": "typeout",
+      "label": "Snippet 2"
+    },
+    {
+      "kind": "typeout",
+      "label": "Snippet 3"
+    }
+  ],
+  "items": [
+    {
+      "code": "s = \"python\"\nprint(s[1:4], s[-1], len(s))",
+      "expect": "yth n 6"
+    },
+    {
+      "code": "print(\"a-b-c\".split(\"-\"))",
+      "expect": "['a', 'b', 'c']"
+    },
+    {
+      "code": "w = \"level\"\nprint(w == w[::-1], w[::2])",
+      "expect": "True lvl"
+    }
+  ],
+  "hints": [
+    "Take the first snippet only. Write down each variable after every line.",
+    "s[a:b] starts at a and stops before b. Negative numbers count from the end. [::-1] reverses. [::2] takes every second item.",
+    "Use “Show the real output” under a snippet. It costs a hint, and the mistake goes into your Echo review."
+  ],
+  "socratic": [
+    "Which line changes a value, and which line only reads one?",
+    "Write the value of every variable after each line. Did your answer change?",
+    "Where did your prediction first differ from the real output?"
+  ],
+  "explain": "In one sentence: which snippet surprised you, and why?",
+  "xp": 20,
+  "skills": [
+    "predicting",
+    "tracing",
+    "reading code"
+  ],
+  "requires": [
+    "str-boss"
+  ],
+  "solution": "yth n 6\n---\n['a', 'b', 'c']\n---\nTrue lvl"
+}

@@ -1,0 +1,58 @@
+{
+  "id": "cap-data-02",
+  "region": "cap-data",
+  "order": 2,
+  "title": "Step 2: Group and Add",
+  "story": "Totals per group.",
+  "goal": "Write totals(rows, key, field): a dict that adds up field for each distinct key.",
+  "type": "write-code",
+  "starter": "def parse_csv(text):\n    lines = [l for l in text.strip().split(\"\\n\") if l.strip()]\n    head = lines[0].split(\",\")\n    rows = []\n    for l in lines[1:]:\n        row = {}\n        for k, v in zip(head, l.split(\",\")):\n            row[k] = int(v) if v.isdigit() else v\n        rows.append(row)\n    return rows\n\ndef totals(rows, key, field):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "groups",
+      "expr": "totals([{'i':'tea','q':2},{'i':'tea','q':3},{'i':'chai','q':1}], 'i', 'q')",
+      "expect": "{'tea': 5, 'chai': 1}"
+    },
+    {
+      "kind": "eval",
+      "label": "empty",
+      "expr": "totals([], 'i', 'q')",
+      "expect": "{}"
+    },
+    {
+      "kind": "eval",
+      "label": "single",
+      "expr": "totals([{'i':'a','q':4}], 'i', 'q')",
+      "expect": "{'a': 4}"
+    },
+    {
+      "kind": "eval",
+      "label": "many hidden",
+      "expr": "totals([{'i':'a','q':1},{'i':'b','q':2},{'i':'a','q':3}], 'i', 'q')",
+      "expect": "{'a': 4, 'b': 2}",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "dict.get(key, 0) gives a starting point for a new group.",
+    "Add the field's value each time.",
+    "def parse_csv(text):\n    lines = [l for l in text.strip().split(\"\\n\") if l.strip()]\n    head = lines[0].split(\",\")\n    rows = []\n    for l in lines[1:]:\n        row = {}\n        for k, v in zip(head, l.split(\",\")):\n            row[k] = int(v) if v.isdigit() else v\n        rows.append(row)\n    return rows\n\ndef totals(rows, key, field):\n    out = {}\n    for r in rows:\n        out[r[key]] = out.get(r[key], 0) + r[field]\n    return out\n"
+  ],
+  "socratic": [
+    "What should this new piece take in, and give back?",
+    "Which earlier piece can you reuse?",
+    "Compare your output with the goal. What differs?"
+  ],
+  "explain": "In one sentence: how does this checkpoint build on the last one?",
+  "xp": 35,
+  "skills": [
+    "project",
+    "functions"
+  ],
+  "requires": [
+    "cap-data-01"
+  ],
+  "solution": "def parse_csv(text):\n    lines = [l for l in text.strip().split(\"\\n\") if l.strip()]\n    head = lines[0].split(\",\")\n    rows = []\n    for l in lines[1:]:\n        row = {}\n        for k, v in zip(head, l.split(\",\")):\n            row[k] = int(v) if v.isdigit() else v\n        rows.append(row)\n    return rows\n\ndef totals(rows, key, field):\n    out = {}\n    for r in rows:\n        out[r[key]] = out.get(r[key], 0) + r[field]\n    return out\n",
+  "project_step": true
+}

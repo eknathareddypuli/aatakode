@@ -1,0 +1,64 @@
+{
+  "id": "lab-rf-06-fstring",
+  "region": "lab-refactor",
+  "order": 6,
+  "title": "Say it with an f-string",
+  "story": "Plus signs and str() make this hard to read.",
+  "goal": "Rewrite receipt with an f-string and no + operator.",
+  "type": "write-code",
+  "starter": "def receipt(name, qty, price):\n    return name + ' x' + str(qty) + ' = ' + str(qty * price)\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "receipt('tea', 2, 15)",
+      "expr": "receipt('tea', 2, 15)",
+      "expect": "'tea x2 = 30'"
+    },
+    {
+      "kind": "eval",
+      "label": "receipt('jam', 1, 40)",
+      "expr": "receipt('jam', 1, 40)",
+      "expect": "'jam x1 = 40'"
+    },
+    {
+      "kind": "eval",
+      "label": "receipt('x', 0, 5)",
+      "expr": "receipt('x', 0, 5)",
+      "expect": "'x x0 = 0'",
+      "hidden": true
+    },
+    {
+      "kind": "source",
+      "label": "No + operator",
+      "pattern": "\\+",
+      "absent": true
+    },
+    {
+      "kind": "source",
+      "label": "Uses an f-string",
+      "pattern": "\\bf['\\\"]"
+    }
+  ],
+  "hints": [
+    "An f-string starts with f before the quote and puts values inside {braces}.",
+    "f'{name} x{qty} = {qty * price}'",
+    "def receipt(name, qty, price):\n    return f'{name} x{qty} = {qty * price}'\n"
+  ],
+  "socratic": [
+    "What does this code do, in one sentence?",
+    "Which part repeats or says more than it needs to?",
+    "What must stay exactly the same?"
+  ],
+  "explain": "In one sentence: why is your version easier to read?",
+  "xp": 30,
+  "skills": [
+    "refactor",
+    "clean code",
+    "readability"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def receipt(name, qty, price):\n    return f'{name} x{qty} = {qty * price}'\n",
+  "alt": "def receipt(name, qty, price):\n    return '{} x{} = {}'.format(name, qty, qty * price) if False else f'{name} x{qty} = {qty * price}'\n"
+}

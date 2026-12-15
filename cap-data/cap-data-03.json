@@ -1,0 +1,59 @@
+{
+  "id": "cap-data-03",
+  "region": "cap-data",
+  "order": 3,
+  "title": "Step 3: Print the Report",
+  "story": "Rank and print.",
+  "goal": "Write report(rows): totals per item (key 'item', field 'qty'), biggest first and ties by name, one 'name: N' line each, then a last line 'total: N'.",
+  "type": "write-code",
+  "starter": "def parse_csv(text):\n    lines = [l for l in text.strip().split(\"\\n\") if l.strip()]\n    head = lines[0].split(\",\")\n    rows = []\n    for l in lines[1:]:\n        row = {}\n        for k, v in zip(head, l.split(\",\")):\n            row[k] = int(v) if v.isdigit() else v\n        rows.append(row)\n    return rows\n\ndef totals(rows, key, field):\n    out = {}\n    for r in rows:\n        out[r[key]] = out.get(r[key], 0) + r[field]\n    return out\n\ndef report(rows):\n    pass\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "ranked",
+      "expr": "report([{'item':'tea','qty':2},{'item':'chai','qty':5},{'item':'tea','qty':4}])",
+      "expect": "'tea: 6\\nchai: 5\\ntotal: 11'"
+    },
+    {
+      "kind": "eval",
+      "label": "tie by name",
+      "expr": "report([{'item':'b','qty':1},{'item':'a','qty':1}])",
+      "expect": "'a: 1\\nb: 1\\ntotal: 2'"
+    },
+    {
+      "kind": "eval",
+      "label": "empty",
+      "expr": "report([])",
+      "expect": "'total: 0'"
+    },
+    {
+      "kind": "eval",
+      "label": "from csv hidden",
+      "expr": "report(parse_csv('item,qty\\nx,3\\ny,3\\nx,1'))",
+      "expect": "'x: 4\\ny: 3\\ntotal: 7'",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "Sort by the negative total, then by name.",
+    "Finish with the sum of all totals.",
+    "def parse_csv(text):\n    lines = [l for l in text.strip().split(\"\\n\") if l.strip()]\n    head = lines[0].split(\",\")\n    rows = []\n    for l in lines[1:]:\n        row = {}\n        for k, v in zip(head, l.split(\",\")):\n            row[k] = int(v) if v.isdigit() else v\n        rows.append(row)\n    return rows\n\ndef totals(rows, key, field):\n    out = {}\n    for r in rows:\n        out[r[key]] = out.get(r[key], 0) + r[field]\n    return out\n\ndef report(rows):\n    t = totals(rows, \"item\", \"qty\")\n    ranked = sorted(t.items(), key=lambda kv: (-kv[1], kv[0]))\n    lines = [\"%s: %d\" % (k, v) for k, v in ranked]\n    lines.append(\"total: %d\" % sum(t.values()))\n    return \"\\n\".join(lines)\n"
+  ],
+  "socratic": [
+    "What should this new piece take in, and give back?",
+    "Which earlier piece can you reuse?",
+    "Compare your output with the goal. What differs?"
+  ],
+  "explain": "In one sentence: how does this checkpoint build on the last one?",
+  "xp": 35,
+  "skills": [
+    "project",
+    "functions"
+  ],
+  "requires": [
+    "cap-data-02"
+  ],
+  "solution": "def parse_csv(text):\n    lines = [l for l in text.strip().split(\"\\n\") if l.strip()]\n    head = lines[0].split(\",\")\n    rows = []\n    for l in lines[1:]:\n        row = {}\n        for k, v in zip(head, l.split(\",\")):\n            row[k] = int(v) if v.isdigit() else v\n        rows.append(row)\n    return rows\n\ndef totals(rows, key, field):\n    out = {}\n    for r in rows:\n        out[r[key]] = out.get(r[key], 0) + r[field]\n    return out\n\ndef report(rows):\n    t = totals(rows, \"item\", \"qty\")\n    ranked = sorted(t.items(), key=lambda kv: (-kv[1], kv[0]))\n    lines = [\"%s: %d\" % (k, v) for k, v in ranked]\n    lines.append(\"total: %d\" % sum(t.values()))\n    return \"\\n\".join(lines)\n",
+  "project_step": true,
+  "project": true
+}

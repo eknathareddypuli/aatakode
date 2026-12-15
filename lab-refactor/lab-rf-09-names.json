@@ -1,0 +1,59 @@
+{
+  "id": "lab-rf-09-names",
+  "region": "lab-refactor",
+  "order": 9,
+  "title": "Give Things Names",
+  "story": "Nobody can read single-letter names.",
+  "goal": "Keep the function name f, but rename every parameter and variable to a descriptive name. No single letters from a to e may remain.",
+  "type": "write-code",
+  "starter": "def f(a, b, c):\n    d = a * b\n    e = d * c / 100\n    return d - e\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "f(10, 3, 10)",
+      "expr": "f(10, 3, 10)",
+      "expect": "27.0"
+    },
+    {
+      "kind": "eval",
+      "label": "f(5, 2, 0)",
+      "expr": "f(5, 2, 0)",
+      "expect": "10.0"
+    },
+    {
+      "kind": "eval",
+      "label": "f(100, 1, 50)",
+      "expr": "f(100, 1, 50)",
+      "expect": "50.0",
+      "hidden": true
+    },
+    {
+      "kind": "source",
+      "label": "No single-letter names a to e",
+      "pattern": "\\b[a-e]\\b",
+      "absent": true
+    }
+  ],
+  "hints": [
+    "What does each letter stand for? The formula is price times quantity, minus a percentage.",
+    "price, qty, discount_pct, subtotal, discount",
+    "def f(price, qty, discount_pct):\n    subtotal = price * qty\n    discount = subtotal * discount_pct / 100\n    return subtotal - discount\n"
+  ],
+  "socratic": [
+    "What does this code do, in one sentence?",
+    "Which part repeats or says more than it needs to?",
+    "What must stay exactly the same?"
+  ],
+  "explain": "In one sentence: why is your version easier to read?",
+  "xp": 30,
+  "skills": [
+    "refactor",
+    "clean code",
+    "readability"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def f(price, qty, discount_pct):\n    subtotal = price * qty\n    discount = subtotal * discount_pct / 100\n    return subtotal - discount\n",
+  "alt": "def f(unit_price, quantity, percent_off):\n    gross = unit_price * quantity\n    saving = gross * percent_off / 100\n    return gross - saving\n"
+}

@@ -1,0 +1,64 @@
+{
+  "id": "lab-rf-10-minmax",
+  "region": "lab-refactor",
+  "order": 10,
+  "title": "Let the Built-ins Work",
+  "story": "Two hand-made loops reinvent min and max.",
+  "goal": "Rewrite stats so it has no for statement and fits in 2 lines of code.",
+  "type": "write-code",
+  "starter": "def stats(nums):\n    smallest = nums[0]\n    for n in nums:\n        if n < smallest:\n            smallest = n\n    largest = nums[0]\n    for n in nums:\n        if n > largest:\n            largest = n\n    return smallest, largest\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "stats([3, 1, 2])",
+      "expr": "stats([3, 1, 2])",
+      "expect": "(1, 3)"
+    },
+    {
+      "kind": "eval",
+      "label": "stats([5])",
+      "expr": "stats([5])",
+      "expect": "(5, 5)"
+    },
+    {
+      "kind": "eval",
+      "label": "stats([-2, -9, 4])",
+      "expr": "stats([-2, -9, 4])",
+      "expect": "(-9, 4)",
+      "hidden": true
+    },
+    {
+      "kind": "source",
+      "label": "No for statement",
+      "pattern": "(?m)^\\s*for\\s",
+      "absent": true
+    },
+    {
+      "kind": "maxlines",
+      "max": 2,
+      "label": "2 lines of code or fewer"
+    }
+  ],
+  "hints": [
+    "Python already has functions that find the smallest and the largest.",
+    "return min(nums), max(nums)",
+    "def stats(nums):\n    return min(nums), max(nums)\n"
+  ],
+  "socratic": [
+    "What does this code do, in one sentence?",
+    "Which part repeats or says more than it needs to?",
+    "What must stay exactly the same?"
+  ],
+  "explain": "In one sentence: why is your version easier to read?",
+  "xp": 30,
+  "skills": [
+    "refactor",
+    "clean code",
+    "readability"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def stats(nums):\n    return min(nums), max(nums)\n",
+  "alt": "def stats(nums):\n    return (min(nums), max(nums))\n"
+}

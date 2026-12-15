@@ -1,0 +1,51 @@
+{
+  "id": "adv-06-counter",
+  "region": "py-deco",
+  "order": 1,
+  "title": "Count the Calls",
+  "story": "Which function is called most? Let a decorator count.",
+  "goal": "Write the decorator counted that wraps a function, keeps the number of calls in wrapper.calls (starting at 0) and still returns the result.",
+  "type": "write-code",
+  "starter": "def counted(fn):\n    return fn\n",
+  "tests": [
+    {
+      "kind": "eval",
+      "label": "counts",
+      "expr": "(lambda f: (f(1), f(2), f.calls))(counted(lambda x: x * 2))",
+      "expect": "(2, 4, 2)"
+    },
+    {
+      "kind": "eval",
+      "label": "starts at zero",
+      "expr": "counted(lambda: 0).calls",
+      "expect": "0"
+    },
+    {
+      "kind": "eval",
+      "label": "passes keywords",
+      "expr": "counted(lambda a, b=1: a + b)(2, b=5)",
+      "expect": "7",
+      "hidden": true
+    }
+  ],
+  "hints": [
+    "A decorator takes a function and returns a new function.",
+    "Store the count on the wrapper itself, as an attribute.",
+    "def counted(fn):\n    def wrapper(*args, **kwargs):\n        wrapper.calls += 1\n        return fn(*args, **kwargs)\n    wrapper.calls = 0\n    return wrapper\n"
+  ],
+  "socratic": [
+    "What goes in, and what should come out? Say it in one line.",
+    "Which tiny case could you check by hand first?",
+    "Run the checks: which one fails first, and what does it tell you?"
+  ],
+  "explain": "In one sentence: which idea from this mission would you use again?",
+  "xp": 40,
+  "skills": [
+    "decorators"
+  ],
+  "requires": [
+    "py-16-bugfix-5"
+  ],
+  "solution": "def counted(fn):\n    def wrapper(*args, **kwargs):\n        wrapper.calls += 1\n        return fn(*args, **kwargs)\n    wrapper.calls = 0\n    return wrapper\n",
+  "alt": "import functools\n\n\ndef counted(fn):\n    @functools.wraps(fn)\n    def wrapper(*a, **k):\n        wrapper.calls += 1\n        return fn(*a, **k)\n    wrapper.calls = 0\n    return wrapper\n"
+}
